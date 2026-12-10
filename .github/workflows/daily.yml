@@ -1,0 +1,57 @@
+name: daily-paper
+
+on:
+  schedule:
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-paper
+  cancel-in-progress: false
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Install DSH
+        run: |
+          npm config set registry https://registry.npmmirror.com
+          npm i -g pnpm@10
+          npm i -g @deepseek-ai/dsh@0.2.2-rc.5
+          dsh --version
+
+      - name: Generate digest
+        env:
+          DSH_HOME: ${{ runner.temp }}/dsh-home
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$DSH_HOME" digests papers
+          if [ ! -f papers/shared.md ]; then printf '# 已分享清单\n' > papers/shared.md; fi
+          date -u +%F > /tmp/today
+          dsh headless "$(cat prompt.md)" > /tmp/digest.md 2>/tmp/run.log || true
+          echo "----- run.log tail -----"
+          tail -25 /tmp/run.log || true
+          echo "----- digest size -----"
+          wc -c /tmp/digest.md || true
+          if [ ! -s /tmp/digest.md ]; then echo "::error::empty digest"; exit 1; fi
+          cp /tmp/digest.md "digests/$(cat /tmp/today).md"
+          cp /tmp/digest.md digest.md
+
+      - name: Commit
+        run: |
+          git config user.name "dsh-bot"
+          git config user.email "dsh-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "digest $(date -u +%F)" || echo "nothing to commit"
+          git push

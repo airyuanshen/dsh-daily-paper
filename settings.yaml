@@ -1,0 +1,15 @@
+llm-pi-ai:
+  providers:
+    opencode-go:
+      displayName: OpenCode Go
+      apiKeyEnv: OPENCODE_GO_API_KEY
+      api: openai-completions
+      baseURL: https://opencode.ai/inference/go/openai/v1
+      compat: { thinkingFormat: deepseek, supportsReasoningEffort: true }
+      reasoning: high
+      models:
+        - id: deepseek-v4.1-flash
+          name: DeepSeek V4.1 Flash
+          contextWindow: 1000000
+          maxTokens: 384000
+          input: [text, image]

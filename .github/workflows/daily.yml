@@ -2,7 +2,7 @@ name: daily-paper
 
 on:
   schedule:
-    - cron: "0 1 * * *"
+    - cron: "*/10 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -19,11 +19,26 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: 检查今天是否已经出稿
+        id: check
+        run: |
+          TODAY=$(TZ=Asia/Shanghai date +%F)
+          echo "today=$TODAY" >> "$GITHUB_OUTPUT"
+          if [ -f "digests/$TODAY.md" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "今天（$TODAY）已出稿，跳过"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            echo "今天（$TODAY）还没有稿，开始生成"
+          fi
+
       - uses: actions/setup-node@v4
+        if: steps.check.outputs.skip == 'false'
         with:
           node-version: "24"
 
       - name: Install DSH
+        if: steps.check.outputs.skip == 'false'
         run: |
           npm config set registry https://registry.npmmirror.com
           npm i -g pnpm@10
@@ -31,6 +46,7 @@ jobs:
           dsh --version
 
       - name: Generate digest
+        if: steps.check.outputs.skip == 'false'
         env:
           DSH_HOME: ${{ runner.temp }}/dsh-home
           OPENCODE_GO_API_KEY: ${{ secrets.OPENCODE_GO_API_KEY }}
@@ -40,20 +56,19 @@ jobs:
           mkdir -p "$DSH_HOME" digests papers
           cp settings.yaml "$DSH_HOME/settings.yaml"
           if [ ! -f papers/shared.md ]; then printf '# 已分享清单\n' > papers/shared.md; fi
-          date -u +%F > /tmp/today
           dsh --profile headless --patch ci.patch.yml "$(cat prompt.md)" > /tmp/digest.md 2>/tmp/run.log || true
-          echo "----- run.log tail -----"
           tail -25 /tmp/run.log || true
-          echo "----- digest size -----"
           wc -c /tmp/digest.md || true
           if [ ! -s /tmp/digest.md ]; then echo "::error::empty digest"; exit 1; fi
-          cp /tmp/digest.md "digests/$(cat /tmp/today).md"
+          TODAY=$(TZ=Asia/Shanghai date +%F)
+          cp /tmp/digest.md "digests/$TODAY.md"
           cp /tmp/digest.md digest.md
 
       - name: Commit
+        if: steps.check.outputs.skip == 'false'
         run: |
           git config user.name "dsh-bot"
           git config user.email "dsh-bot@users.noreply.github.com"
           git add -A
-          git commit -m "digest $(date -u +%F)" || echo "nothing to commit"
+          git commit -m "digest $(TZ=Asia/Shanghai date +%F)" || echo "nothing to commit"
           git push

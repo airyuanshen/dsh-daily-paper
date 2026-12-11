@@ -1,3 +1,4 @@
 # 已分享清单
 2026-12-10 | Latent Agents: A Post-Training Procedure for Internalized Multi-Agent Debate | ACL 2026 | https://aclanthology.org/2026.acl-long.709/
 2026-12-10 | Intrinsic Credit Assignment for Long Horizon Interaction | ICML 2026 | https://proceedings.mlr.press/v306/auzina26a.html
+2026-12-11 | Memory is Reconstructed, Not Retrieved: Graph Memory for LLM Agents | ICML 2026 | https://proceedings.mlr.press/v306/ji26d.html

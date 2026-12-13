@@ -63,6 +63,7 @@ jobs:
           TODAY=$(TZ=Asia/Shanghai date +%F)
           cp /tmp/digest.md "digests/$TODAY.md"
           cp /tmp/digest.md digest.md
+          ls -1 digests/*.md | xargs -n1 basename | sed 's/\.md$//' | sort -r > digests/index.txt
 
       - name: Commit
         if: steps.check.outputs.skip == 'false'

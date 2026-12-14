@@ -4,3 +4,4 @@
 2026-12-11 | Memory is Reconstructed, Not Retrieved: Graph Memory for LLM Agents | ICML 2026 | https://proceedings.mlr.press/v306/ji26d.html
 2026-12-12 | Latent Collaboration in Multi-Agent Systems | ICML 2026 | https://proceedings.mlr.press/v306/zou26k.html
 2026-12-12 | Training LLMs for Divide-and-Conquer Reasoning Elevates Test-Time Scalability | ACL 2026 | https://aclanthology.org/2026.acl-long.1588/
+2026-12-14 | Timely Machine: Awareness of Time Makes Test-Time Scaling Agentic | ACL 2026 | https://aclanthology.org/2026.acl-long.211/

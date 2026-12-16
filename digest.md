@@ -1,33 +1,40 @@
-论文标题：Why Does RL Generalize Better Than SFT? A Data-Centric Perspective on VLM Post-Training
-中文：为什么 RL 比 SFT 泛化更好？——从数据视角看 VLM 后训练
-论文链接：https://openaccess.thecvf.com/content/CVPR2026/html/Lu_Why_Does_RL_Generalize_Better_Than_SFT_A_Data-Centric_Perspective_CVPR_2026_paper.html（PDF: https://openaccess.thecvf.com/content/CVPR2026/papers/Lu_Why_Does_RL_Generalize_Better_Than_SFT_A_Data-Centric_Perspective_CVPR_2026_paper.pdf；arXiv: https://arxiv.org/abs/2602.10815；代码: https://github.com/byyx666/DC-SFT）
-作者：Aojun Lu, Tao Feng, Hangjie Yuan, Wei Li, Yanan Sun
-研究机构：四川大学、清华大学、浙江大学
-发表状态：CVPR 2026 主会 Full Paper（CCF-A），已正式发表，CVF Open Access 论文集已公开（正式版见 IEEE Xplore）
+论文标题：Streaming Communication in Multi-Agent Reasoning
+中文：多智能体推理中的流式通信
+论文链接：https://aclanthology.org/2026.emnlp-main.244/（PDF: https://aclanthology.org/2026.emnlp-main.244.pdf）
+作者：Zhen Yang, Xiaogang Xu, Wen Wang, Cong Chen, Xander Xu, Ying-Cong Chen
+研究机构：香港科技大学（广州）、阿里巴巴集团、浙江大学、香港科技大学
+发表状态：EMNLP 2026 主会 Full Paper（CCF-A），已正式发表，ACL Anthology 论文集已公开
 
 核心问题
 
-视觉语言模型（VLM）后训练中，强化学习（RL，如组相对策略优化 GRPO）通常比监督微调（SFT）有更好的分布外（OOD）泛化，常见解释是 RL 靠探索和奖励信号学到了更一般的东西。但作者注意到，GRPO 的组内优势计算本身就会筛数据：每个 prompt 采样一组回答，若全对或全错，组内奖励方差为零，这条样本几乎不产生梯度，真正被更新的只有“有对有错”的中等难度样本；SFT 却对所有样本一视同仁。那么，RL 的 OOD 优势有多少来自这种隐式的难度筛选——如果直接把难样本从 SFT 数据里删掉，能否复现甚至超过 RL 的泛化？
+现有多智能体推理系统通常按串行协议工作：上游 agent 生成完整回答后，下游才开始处理，信息沿有向无环图（DAG）逐层传递。流水线每加深一层就多等一次完整生成，延迟随深度线性增长；下游还必须继承上游整条推理链，包括尾部跑偏的步骤。如果让上游每写完一个推理步骤就立刻传给下游，直觉上信息不完整、质量应当更差。那么流式通信只是拿质量换速度，还是能在特定条件下同时改善延迟与效果？
 
 ① 核心方法
 
-作者用初始化模型对每条训练样本采样 8 个回答，按对错分成 easy（全对）、medium（有对有错）、hard（全错），在 ImageNet 分类（100 类、每类 100 张）和 RefCOCO 指代表达定位（1 万条）上分别用三个子集做等量 SFT，再测分布内（ID）与 OOD（ImageNet-R/A、Ref-L4/Lisa）。结果 hard 子集让 ID 升而 OOD 大跌，medium 子集则兼顾两者。据此提出难度筛选的 SFT（DC-SFT）：训练前先过滤样本，SFT-M 只用 medium，SFT-EM 用 easy+medium（即删掉 hard），其余流程与标准 SFT 完全一致，不引入新网络、奖励模型或 RL 循环，代价只是预先做 8 次采样来估计难度。作者进一步发现，hard 样本的梯度范数显著大于 easy/medium，少量 hard 样本即可主导更新。
+作者提出 STREAMMA：不训练新模型，只把 agent 间的通信单位从“完整回答”变成“推理步骤”。每个 agent 用显式 END_STEP 标记切分输出；上游每完成一步就立刻推入直接后继的队列，下游收到后马上基于当前上下文继续生成/审校，不必等上游收尾。所有节点在 DAG 上并发执行，多前驱节点按到达顺序处理、不设同步屏障，Chain/Tree/Graph 都能流水；下游每次调用把新到步骤追加到上下文，形成可复用的 KV-cache 前缀。与 Serial 相比，STREAMMA 只加步骤边界标记和根节点一段简短 solver 设定，其余 prompt 与解码参数一致，差异全部来自传输时序。
+
+作者把“何时传”形式化：设上游第 j 步正确率为 p_j，正确一步使下游正确率提高 δ、错误一步降低 ε，盈亏平衡阈值 p*=ε/(δ+ε)。按整体、首部/尾部加权正确率与 p* 的比较，定理 1 给出三种协议的六种排序：当首部加权正确率高于 p*、尾部低于 p*（头强尾弱）时 Stream 严格最优，否则 Serial 或 Single 更优。定理 2、3 给出相对 Serial 的加速上界与成本比；在 decode 远慢于 prefill 和缓存读取时，加速上界约为 AS/(S+A−1)，A 为 agent 数、S 为每个 agent 步数。
 
 ② 主要结果
 
-1. 只训 hard 子集（Qwen2.5-VL-7B）时，相对初始化基线，ImageNet 从 78.26 升到 85.34（+7.08），但 ImageNet-R 从 57.32 跌到 43.25（−14.07），ImageNet-A 从 41.13 跌到 34.93（−6.20）；只训 medium 子集时 ImageNet 85.52（+7.26），ImageNet-R 58.67、ImageNet-A 42.49，均略高于基线。
-2. 相对标准 SFT，DC-SFT 的 SFT-EM 在 Qwen2.5-VL-3B 上把四项 OOD 平均分从 56.50 提到 59.44，高于 GRPO 的 58.31；在 7B 上 SFT-M 的 OOD 平均为 60.41，高于 GRPO 的 59.48，SFT-EM 的 ImageNet-R/ImageNet-A 进一步达到 55.90/44.57（SFT 为 49.58/39.14，GRPO 为 51.38/43.65）。
-3. 成本与稳定性（Qwen2.5-VL-7B）：DC-SFT 在 ImageNet 和 RefCOCO 上分别比 GRPO 快 4.9× 和 3.2×；GRPO 训练中途在 ImageNet-R、Ref-L4 上出现明显掉点，DC-SFT 更稳。标准 SFT 里 hard 样本只占 13.5%，但只要往 SFT-EM 中混入 5% 的 hard 样本，ImageNet-R 就掉 3.74、ImageNet-A 掉 2.51（相对 SFT-EM）。
-4. 多模态推理（MMK12/MMMU/WeMath/MathVerse/MathVista/MathVision，Qwen2.5-VL-7B）：SFT-M 平均 55.32，高于标准 SFT 的 53.88 和 GRPO 的 53.12；MiniCPM-V-4 上 SFT-EM 的 ImageNet-R 60.91，高于 SFT 的 48.56 和 GRPO 的 56.70。
+1. 主结果：在 8 个数学/科学/代码 benchmark、3 个模型（Claude Opus 4.6-High、GPT-5.4-None、GLM-5.2-None）和 Chain/Tree/Graph 三种拓扑下，STREAMMA 在所有平均项都高于 Serial。相对 Serial 的平均提升为 Claude +7.3pp、GPT-5.4 +1.5pp、GLM-5.2 +7.2pp；相对 Single 分别 +16.3/+4.9/+20.0pp。最突出的单点是 Claude Opus 4.6 的 HMMT 2026 Chain：63.26→85.61（+22.4pp）。
+
+2. 机制验证：受控扰动固定 Agent1 的 4 步轨迹、每模式跑 100 次，只污染尾部时 Stream 比 Serial 最多高 24.0pp，只污染头部时低 36.0pp，说明收益来自“先拿到可靠前缀”，而非“信息越多越好”。
+
+3. 扩展与效率：在 HMMT 2026/GPT-5.4 上把 A 和 S 都扫到 64（关闭 KV-cache 复用），A=64、S=64 时实测 26.9× 加速，达到定理 2 上界 32.3× 的 83%；A=64 时，S=auto 的 68.2% 提到 S=64 的 73.5%，显示“每 agent 步数”是与“agent 数”正交的 scaling 轴。
+
+4. 成本：在 HMMT 2026/Claude Opus 4.6 的成本-准确率前沿上，Stream×4 以 $2.75 达到 90.9%，高于 Serial×16 的 $5.46/89.4%；KV-cache 全命中时 Stream×4 可降到 $1.61（准确率不变）。
+
+5. 泛化：在 FanOutQA 的 310 题工具增强设定（GPT-5.4，Solver→Reviewer）上，loose/strict 从 66.1/23.9 提到 67.2/24.3，同时 1.17× 加速、成本从 $6.42 降到 $6.39；此外，五种角色协议、两个模型的 10 个设置全部提升（+0.76 至 +9.85pp）。
 
 ③ 通俗理解
 
-像老师带学生刷题：RL 像只讲“有时对、有时错”的题，全对或全错的题产生不了梯度，老师也就不花时间；SFT 却把整本题库平均刷一遍，其中一小撮“怎么做都错”的难题反而梯度最大，把模型带偏。DC-SFT 先把这类题挑出去，再正常刷剩下的题；结果多数 OOD 指标反而比上 RL 补习班好，训练时间还省了 3–5 倍。
+像导师带学生写论文：学生每写完一段就发给导师，导师不用等整篇完稿就批注、纠错；后面写歪时，导师已按前面可靠部分形成修改稿，不易被带偏。但学生开头就写错，导师也会顺着错框架走偏——关键看开头。
 
 ④ 最值得关注的点
 
-此前“SFT 记数据、RL 学泛化”的对比多从优化目标解释；本文把问题拉回数据分布：RL 的优势可以复现为一个很简单的数据筛选操作，且 hard 样本虽只占 13.5%，却因梯度大而主导 SFT。这给了一个便宜的强基线——在加 RL 之前先看难度分布；也提醒我们，GRPO 式“全对/全错组零优势”的隐式过滤本身就在改变训练分布。代价是完全丢掉 hard 会牺牲一点 ID 性能（7B ImageNet 91.44 vs SFT 93.70）；边界是实验集中在 ≤7B 的 Qwen2.5-VL/MiniCPM-V-4、以参数高效微调（LoRA）为主，且 RL 对照只有 GRPO。后续可以把难度估计做成在线、自适应的，或在 ID 与 OOD 之间做更细的取舍。
+此前多智能体研究集中在通信拓扑、传输内容（中间推理或 KV 表示）和 agent 数量上，默认上游生成完再传；此前的流式推理工作也主要被当成加速技巧。本文把通信粒度降到步骤，把“何时传”变成协议变量：头强尾弱时，更早拿到可靠前缀比拿到更完整的回答更有用。作者新给出的 scaling 轴是每 agent 步数 S（与 agent 数正交）；后续可以在线估计步级可靠性，自适应选择 Stream/Serial 或步长，再与 latent/KV 通信、agent 训练结合。边界也清楚：输出要能切成步骤；上游开头被污染时 Stream 会落后（−36pp）；成本优势依赖 KV-cache 复用与 decode 主导定价。
 
 ⑤ 一句话读懂创新点
 
-过去把 RL 的 OOD 优势归因于探索和奖励目标；本文指出 GRPO 的组内优势会把全对/全错样本的梯度清零，真正被学的是中等难度样本，于是直接用“删掉 hard 样本的 SFT”就复现并超过了 RL 的泛化，且更快更稳。
+过去多智能体默认“上游写完、下游开工”，延迟随深度增长，下游还会继承尾部错误；本文把通信单位改成推理步骤，上游每完成一步就推给下游，并用首/尾步正确率阈值证明：当上游头强尾弱时，少而早的上下文比多而晚的完整回答更可靠，无需训练或改权重，只改通信协议就能同时改善延迟和准确率。

@@ -6,3 +6,4 @@
 2026-12-12 | Training LLMs for Divide-and-Conquer Reasoning Elevates Test-Time Scalability | ACL 2026 | https://aclanthology.org/2026.acl-long.1588/
 2026-12-14 | Timely Machine: Awareness of Time Makes Test-Time Scaling Agentic | ACL 2026 | https://aclanthology.org/2026.acl-long.211/
 2026-12-15 | SOAR: Supervision from Observation for Agentic Reinforcement Learning | ACL 2026 | https://aclanthology.org/2026.acl-long.1624/
+2026-12-16 | Why Does RL Generalize Better Than SFT? A Data-Centric Perspective on VLM Post-Training | CVPR 2026 | https://openaccess.thecvf.com/content/CVPR2026/html/Lu_Why_Does_RL_Generalize_Better_Than_SFT_A_Data-Centric_Perspective_CVPR_2026_paper.html

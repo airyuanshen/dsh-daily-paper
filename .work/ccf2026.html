@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CCF 2026 Conference Allowlist | SEER Radar</title>
+  <meta name="description" content="SEER Radar maps recent software engineering research in testing, debugging, programming, venues, topics, PDFs, datasets, and scholars.">
+  <meta name="theme-color" content="#146b5d">
+  <meta name="robots" content="index,follow">
+  <meta name="date" content="2026-10-08">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="/assets/favicon.ico">
+  <link rel="icon" sizes="32x32" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+  <meta name="msapplication-config" content="/assets/browserconfig.xml">
+  <meta property="og:site_name" content="SEER Radar">
+  <meta property="og:title" content="CCF 2026 Conference Allowlist | SEER Radar">
+  <meta property="og:description" content="SEER Radar maps recent software engineering research in testing, debugging, programming, venues, topics, PDFs, datasets, and scholars.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://seer-radar.com/ccf-catalog.html">
+  <meta property="og:image" content="https://seer-radar.com/assets/og-card.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CCF 2026 Conference Allowlist | SEER Radar">
+  <meta name="twitter:description" content="SEER Radar maps recent software engineering research in testing, debugging, programming, venues, topics, PDFs, datasets, and scholars.">
+  <meta name="twitter:image" content="https://seer-radar.com/assets/og-card.svg">
+  <style>
+    :root {
+      --ink: #1b1b18;
+      --paper: #fbf7ec;
+      --line: #d9cdb4;
+      --accent: #146b5d;
+      --warm: #c7622f;
+      --night: #102623;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif;
+      background: radial-gradient(circle at top left, #fff8df, var(--paper) 42%, #edf4ef);
+    }
+    main { max-width: 1120px; margin: 0 auto; padding: 42px 24px 80px; }
+    h1 { font-size: clamp(2.7rem, 7vw, 6rem); line-height: .88; margin: 0 0 18px; letter-spacing: -.05em; }
+    h2 { margin-top: 44px; font-size: 1.8rem; }
+    p, td, li { font-size: 1.02rem; line-height: 1.55; }
+    .hero { border-bottom: 2px solid var(--line); padding-bottom: 32px; }
+    .kicker { color: var(--warm); font-size: .9rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    nav { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0 0; }
+    nav a { color: var(--night); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; background: rgba(255,255,255,.5); }
+    .card-link { color: inherit; display: block; text-decoration: none; }
+    .card-link strong { color: var(--accent); display: block; font-size: 1.45rem; margin-bottom: 8px; }
+    .card-link span { color: #665f52; }
+    .hero-cards { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin: 30px 0 12px; }
+    .hero-card {
+      background: linear-gradient(145deg, rgba(255,255,255,.88), rgba(255,248,223,.62));
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      box-shadow: 0 18px 45px rgba(16, 38, 35, .10);
+      min-height: 158px;
+      padding: 22px;
+      text-decoration: none;
+      transition: transform .16s ease, box-shadow .16s ease;
+    }
+    .hero-card:hover { box-shadow: 0 24px 60px rgba(16, 38, 35, .16); transform: translateY(-3px); }
+    .hero-card small { color: var(--warm); display: block; font-size: .78rem; font-weight: 700; letter-spacing: .12em; margin-bottom: 18px; text-transform: uppercase; }
+    .hero-card strong { color: var(--night); display: block; font-size: 1.75rem; line-height: 1.02; margin-bottom: 12px; }
+    .hero-card span { color: #665f52; display: block; line-height: 1.45; }
+    .live-strip { align-items: end; display: flex; justify-content: space-between; margin-top: 44px; }
+    .live-strip h2 { margin: 0; }
+    .event-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin-top: 18px; }
+    .event-card { border-left: 4px solid var(--warm); }
+    .event-card small { color: var(--warm); display: block; font-family: ui-sans-serif, system-ui, sans-serif; font-size: .76rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .event-card strong { color: var(--night); display: block; font-size: 1.35rem; margin-top: 8px; }
+    .event-card p { margin: 7px 0 10px; }
+    .mini-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .mini-nav a { background: rgba(255,255,255,.58); border: 1px solid var(--line); border-radius: 999px; color: var(--night); padding: 6px 10px; text-decoration: none; }
+    .stats, .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .stat, article { background: rgba(255,255,255,.62); border: 1px solid var(--line); padding: 18px; border-radius: 18px; }
+    .stat strong { display: block; color: var(--accent); font-size: 2rem; }
+    table { width: 100%; border-collapse: collapse; background: rgba(255,255,255,.56); border-radius: 18px; overflow: hidden; }
+    th, td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { color: var(--warm); font-size: .9rem; text-transform: uppercase; letter-spacing: .08em; }
+    .cloud { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .cloud span { font-size: calc(var(--weight) * 1rem); color: var(--accent); background: rgba(255,255,255,.58); border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+    .button { background: var(--accent); border-radius: 999px; color: white; display: inline-block; padding: 10px 15px; text-decoration: none; }
+    .button.secondary { background: transparent; border: 1px solid var(--accent); color: var(--accent); }
+    .summary { background: rgba(255,255,255,.64); border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
+    .chapter { background: rgba(255,255,255,.66); border: 1px solid var(--line); border-radius: 18px; margin-top: 18px; padding: 22px; }
+    .chapter h3 { color: var(--accent); font-size: 1.35rem; margin: 0 0 10px; }
+    .chapter .tag { color: var(--warm); display: inline-block; font-family: ui-sans-serif, system-ui, sans-serif; font-size: .76rem; font-weight: 700; letter-spacing: .08em; margin-bottom: 10px; text-transform: uppercase; }
+    .reading-list li { margin-bottom: 10px; }
+    .notice { color: #776f60; display: block; font-size: .84rem; line-height: 1.45; margin-top: 8px; }
+    .filters { background: rgba(255,255,255,.72); border: 1px solid var(--line); border-radius: 18px; margin: 22px 0; padding: 16px; }
+    .filter-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+    .filters label { color: #665f52; display: grid; font-family: ui-sans-serif, system-ui, sans-serif; font-size: .78rem; font-weight: 700; gap: 6px; letter-spacing: .04em; text-transform: uppercase; }
+    .filters select, .filters input { background: #fffdf7; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); font: inherit; padding: 9px; }
+    .status-pill { border: 1px solid var(--line); border-radius: 999px; display: inline-block; font-family: ui-sans-serif, system-ui, sans-serif; font-size: .72rem; font-weight: 700; margin: 2px 4px 2px 0; padding: 3px 7px; text-transform: uppercase; }
+    .status-pill.expired { color: #8b352e; }
+    .status-pill.imminent, .status-pill.today { color: var(--warm); }
+    .status-pill.recognized { color: var(--accent); }
+    .event-row[hidden] { display: none; }
+    .result-count { color: var(--accent); font-weight: 700; }
+    pre { background: #102623; border-radius: 12px; color: #f7f0df; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-x: auto; padding: 16px; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .94em; }
+    .callout { border-left: 4px solid var(--accent); }
+    .formal-hero h1 { font-size: clamp(2.65rem, 6vw, 5.25rem); line-height: .96; }
+    .decision {
+      background: var(--night);
+      border-radius: 22px;
+      color: #f7f0df;
+      margin: 24px 0;
+      padding: 24px;
+    }
+    .decision p { color: #f7f0df; margin: 8px 0; }
+    .decision strong { color: #ffd38f; }
+    .formula {
+      background: rgba(20,107,93,.09);
+      border: 1px solid rgba(20,107,93,.24);
+      border-radius: 16px;
+      color: var(--night);
+      font-size: 1.12rem;
+      line-height: 1.65;
+      margin: 16px 0;
+      padding: 18px;
+    }
+    .step-grid { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .step { background: rgba(255,255,255,.68); border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
+    .step b { color: var(--warm); display: block; font-family: ui-sans-serif, system-ui, sans-serif; font-size: .78rem; letter-spacing: .08em; margin-bottom: 8px; text-transform: uppercase; }
+    .step strong { color: var(--accent); display: block; font-size: 1.24rem; margin-bottom: 8px; }
+    .anchor-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 8px; }
+    .anchor-nav a { background: rgba(255,255,255,.58); border: 1px solid var(--line); border-radius: 999px; color: var(--night); padding: 7px 11px; text-decoration: none; }
+    .source-list li { margin-bottom: 12px; }
+    iframe.pdf-viewer { background: white; border: 1px solid var(--line); border-radius: 18px; height: 78vh; margin-top: 18px; width: 100%; }
+    small { color: #665f52; }
+    footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: #665f52; }
+    @media (max-width: 720px) {
+      main { padding: 28px 14px 56px; }
+      h1 { font-size: clamp(2.35rem, 16vw, 4.5rem); }
+      nav a, .mini-nav a { flex: 1 1 auto; text-align: center; }
+      .hero-cards { grid-template-columns: 1fr; }
+      .live-strip { align-items: flex-start; flex-direction: column; gap: 14px; }
+      .hero-card { min-height: 132px; }
+      table { display: block; overflow-x: auto; white-space: nowrap; }
+      th, td { padding: 10px; }
+      .grid { grid-template-columns: 1fr; }
+      .formal-hero h1 { font-size: clamp(2.35rem, 12vw, 3.7rem); }
+      .step-grid { grid-template-columns: 1fr; }
+      .decision { border-radius: 18px; padding: 19px; }
+      .anchor-nav a { flex: 1 1 46%; text-align: center; }
+      iframe.pdf-viewer { height: 72vh; }
+    }
+  </style>
+  <link rel="canonical" href="https://seer-radar.com/ccf-catalog.html">
+</head>
+<body>
+<main>
+<section class="hero">
+  <p class="kicker">Software Engineering Empirical Research Radar</p>
+  <h1>CCF 2026 Conference Allowlist</h1>
+  <p>A canonical admission-control reference; active event coverage is intentionally narrower.</p>
+  <nav><a href="index.html">Home</a>
+<a href="research-watch.html">Research Watch</a>
+<a href="venues.html">Venues</a>
+<a href="ccf-calendar.html">CCF Calendar</a>
+<a href="submissions.html">Submissions</a>
+<a href="topics.html">Topics</a>
+<a href="keywords.html">Hot Terms</a>
+<a href="catchup.html">Catch-up</a>
+<a href="repair-tutorial.html">Repair</a>
+<a href="formal-math-tutorial.html">Formal Math</a>
+<a href="papers.html">Papers</a>
+<a href="downloads.html">PDFs</a>
+<a href="datasets.html">Datasets</a>
+<a href="benchmarks.html">Benchmarks</a>
+<a href="scholars.html">Scholars</a>
+<a href="about.html">About</a></nav>
+</section>
+<section class="stats"><div class="stat"><strong>58</strong><span>CCF A conferences</span></div><div class="stat"><strong>132</strong><span>CCF B conferences</span></div><div class="stat"><strong>197</strong><span>CCF C conferences</span></div><div class="stat"><strong>387</strong><span>conference identities across 10 fields</span></div></section>
+<section class="summary">
+  <p>Catalog version: <code>CCF-2026-7</code> · verified 2026-07-31. Aliases and renamed venues resolve to area-qualified identities; ambiguous names such as FSE and SEC require an explicit field.</p>
+  <p>Only venues in this allowlist may enter SEER Radar, and current active coverage is further limited to the SE/systems/performance band. See the <a href="api/ccf-venue-audit.json">latest quarantine audit</a> and <a href="api/ccf-venues.json">machine-readable catalog</a>.</p>
+</section>
+<h2>Field Coverage</h2><table><thead><tr><th>CCF Field</th><th>Conferences</th></tr></thead><tbody><tr><td><strong>Computer Architecture / Parallel and Distributed Computing / Storage Systems</strong><br><small>计算机体系结构/并行与分布计算/存储系统</small></td><td>67</td></tr>
+<tr><td><strong>Computer Networks</strong><br><small>计算机网络</small></td><td>34</td></tr>
+<tr><td><strong>Network and Information Security</strong><br><small>网络与信息安全</small></td><td>46</td></tr>
+<tr><td><strong>Software Engineering / System Software / Programming Languages</strong><br><small>软件工程/系统软件/程序设计语言</small></td><td>57</td></tr>
+<tr><td><strong>Databases / Data Mining / Information Retrieval</strong><br><small>数据库/数据挖掘/内容检索</small></td><td>31</td></tr>
+<tr><td><strong>Theoretical Computer Science</strong><br><small>计算机科学理论</small></td><td>25</td></tr>
+<tr><td><strong>Computer Graphics and Multimedia</strong><br><small>计算机图形学与多媒体</small></td><td>36</td></tr>
+<tr><td><strong>Artificial Intelligence</strong><br><small>人工智能</small></td><td>43</td></tr>
+<tr><td><strong>Human-Computer Interaction and Ubiquitous Computing</strong><br><small>人机交互与普适计算</small></td><td>26</td></tr>
+<tr><td><strong>Interdisciplinary / General / Emerging</strong><br><small>交叉/综合/新兴</small></td><td>22</td></tr></tbody></table>
+<h2>All Conference Identities</h2><table><thead><tr><th>Rank</th><th>Venue</th><th>CCF Field</th><th>Reference</th></tr></thead><tbody><tr><td>A</td><td><strong>ACM SIGOPS ATC</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/usenix/index.html">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>ASPLOS</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/asplos/">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>DAC</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="https://dblp.uni-trier.de/db/conf/dac/">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>EuroSys</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/eurosys/">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>FAST</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/fast/">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>HPCA</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/hpca/">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>HPDC</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/hpdc/">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>ISCA</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/isca/">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>MICRO</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="https://dblp.uni-trier.de/db/conf/micro/index.html">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>PPoPP</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/ppopp/">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>SC</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/sc/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>CGO</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/cgo/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>CLUSTER</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="https://dblp.uni-trier.de/db/conf/cluster/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>CODES+ISSS</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="https://dblp.uni-trier.de/db/conf/codesisss/index.html">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>DATE</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/date/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>Euro-Par</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/europar/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>FPGA</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/fpga/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>HiPEAC</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/hipeac/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>Hot Chips</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="https://dblp.org/db/conf/hotchips/index.html">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>ICCAD</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/iccad/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>ICCD</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/iccd/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>ICDCS</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/icdcs/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>ICPP</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/icpp/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>ICS</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/ics/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>IPDPS</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/ipps/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>ISCAS</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/hpdc/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>ITC</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/itc/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>LISA</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/lisa/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>MSST</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/mss/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>PACT</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/IEEEpact/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>Performance</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/performance/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>PODC</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/podc/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>RTAS</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/rtas/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>SIGMETRICS</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/sigmetrics/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>SoCC</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/cloud/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>SPAA</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/spaa/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>VEE</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/vee/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>APPT</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="https://dblp.uni-trier.de/db/conf/appt/index.html">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>ASAP</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/asap">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>ASP-DAC</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/aspdac">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>ATS</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/ats/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>CASES</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/vee/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>CCGRID</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/IEEEpact/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>CF</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/cf">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>ETS</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/ets/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>FCCM</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/fccm/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>FPL</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/fpl/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>FPT</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/ipps/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>GLSVLSI</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/glvlsi/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>HiPC</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/hipc/index.html">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>HOTI</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/mss/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>HotStorage</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="https://dblp.uni-trier.de/db/conf/hotstorage/index.html">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>HPCC</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/hpcc/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>ICA3PP</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/ics/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>ICPADS</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/performance/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>ISLPED</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/itc/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>ISPA</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/sigmetrics/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>ISPD</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/lisa/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>ITC-Asia</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/europar/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>JCC</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>MASCOTS</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/mascots/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>NAS</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="https://dblp.uni-trier.de/db/conf/nas/index.html">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>NOCS</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/nocs">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>NPC</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/icpp/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>SEC</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="https://dblp.uni-trier.de/db/conf/ieeesec/index.html">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>SYSTOR</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/systor/index.html">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>VTS</strong></td><td>Computer Architecture / Parallel and Distributed Computing / Storage Systems</td><td><a href="http://dblp.uni-trier.de/db/conf/rtas/">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>AAAI</strong></td><td>Artificial Intelligence</td><td><a href="http://dblp.uni-trier.de/db/conf/aaai/">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>ACL</strong></td><td>Artificial Intelligence</td><td><a href="http://dblp.uni-trier.de/db/conf/acl/">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>CVPR</strong></td><td>Artificial Intelligence</td><td><a href="http://dblp.uni-trier.de/db/conf/cvpr/">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>ICCV</strong></td><td>Artificial Intelligence</td><td><a href="http://dblp.uni-trier.de/db/conf/iccv/">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>ICLR</strong></td><td>Artificial Intelligence</td><td><a href="https://dblp.uni-trier.de/db/conf/iclr/index.html">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>ICML</strong></td><td>Artificial Intelligence</td><td><a href="http://dblp.uni-trier.de/db/conf/icml/">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>NeurIPS</strong></td><td>Artificial Intelligence</td><td><a href="http://dblp.uni-trier.de/db/conf/nips/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>AAMAS</strong></td><td>Artificial Intelligence</td><td><a href="http://dblp.uni-trier.de/db/conf/atal/index.html">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>COLING</strong></td><td>Artificial Intelligence</td><td><a href="http://dblp.uni-trier.de/db/conf/coling/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>COLT</strong></td><td>Artificial Intelligence</td><td><a href="http://dblp.uni-trier.de/db/conf/colt/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>ECAI</strong></td><td>Artificial Intelligence</td><td><a href="http://dblp.uni-trier.de/db/conf/ecai/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>ECCV</strong></td><td>Artificial Intelligence</td><td><a href="http://dblp.uni-trier.de/db/conf/eccv/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>EMNLP</strong></td><td>Artificial Intelligence</td><td><a href="http://dblp.uni-trier.de/db/conf/emnlp/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>ICAPS</strong></td><td>Artificial Intelligence</td><td><a href="http://dblp.uni-trier.de/db/conf/aips/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>ICCBR</strong></td><td>Artificial Intelligence</td><td><a href="http://dblp.uni-trier.de/db/conf/iccbr/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>ICRA</strong></td><td>Artificial Intelligence</td><td><a href="http://dblp.uni-trier.de/db/conf/icra/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>IJCAI</strong></td><td>Artificial Intelligence</td><td><a href="http://dblp.uni-trier.de/db/conf/ijcai/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>KR</strong></td><td>Artificial Intelligence</td><td><a href="http://dblp.uni-trier.de/db/conf/kr/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>NAACL</strong></td><td>Artificial Intelligence</td><td><a href="http://dblp.uni-trier.de/db/conf/naacl/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>PPSN</strong></td><td>Artificial Intelligence</td><td><a href="http://dblp.uni-trier.de/db/conf/ppsn/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>UAI</strong></td><td>Artificial Intelligence</td><td><a href="http://dblp.uni-trier.de/db/conf/uai/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>ACCV</strong></td><td>Artificial Intelligence</td><td><a href="http://dblp.uni-trier.de/db/conf/accv/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>ACML</strong></td><td>Artificial Intelligence</td><td><a href="http://dblp.uni-trier.de/db/conf/acml/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>AISTATS</strong></td><td>Artificial Intelligence</td><td><a href="http://dblp.uni-trier.de/db/conf/aistats/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>ALT</strong></td><td>Artificial Intelligence</td><td><a href="http://dblp.uni-trier.de/db/conf/alt/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>BMVC</strong></td><td>Artificial Intelligence</td><td><a href="http://dblp.uni-trier.de/db/conf/bmvc/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>CoNLL</strong></td><td>Artificial Intelligence</td><td><a href="http://dblp.uni-trier.de/db/conf/conll">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>DAI</strong></td><td>Artificial Intelligence</td><td><a href="https://dblp.uni-trier.de/db/conf/dai2/index.html">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>FG</strong></td><td>Artificial Intelligence</td><td><a href="http://dblp.uni-trier.de/db/conf/fgr/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>GECCO</strong></td><td>Artificial Intelligence</td><td><a href="http://dblp.uni-trier.de/db/conf/gecco/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>ICANN</strong></td><td>Artificial Intelligence</td><td><a href="http://dblp.uni-trier.de/db/conf/icann/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>ICDAR</strong></td><td>Artificial Intelligence</td><td><a href="http://dblp.uni-trier.de/db/conf/icdar/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>ICONIP</strong></td><td>Artificial Intelligence</td><td><a href="http://dblp.uni-trier.de/db/conf/iconip/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>ICPR</strong></td><td>Artificial Intelligence</td><td><a href="http://dblp.uni-trier.de/db/conf/icpr/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>ICTAI</strong></td><td>Artificial Intelligence</td><td><a href="http://dblp.uni-trier.de/db/conf/ictai/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>IEEECEC</strong></td><td>Artificial Intelligence</td><td><a href="https://dblp.uni-trier.de/db/conf/cec/index.html">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>IJCB</strong></td><td>Artificial Intelligence</td><td><a href="http://dblp.uni-trier.de/db/conf/icb/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>IJCNN</strong></td><td>Artificial Intelligence</td><td><a href="http://dblp.uni-trier.de/db/conf/ijcnn/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>ILP</strong></td><td>Artificial Intelligence</td><td><a href="http://dblp.uni-trier.de/db/conf/ilp/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>IROS</strong></td><td>Artificial Intelligence</td><td><a href="http://dblp.uni-trier.de/db/conf/iros/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>KSEM</strong></td><td>Artificial Intelligence</td><td><a href="http://dblp.uni-trier.de/db/conf/ksem/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>NLPCC</strong></td><td>Artificial Intelligence</td><td><a href="https://dblp.uni-trier.de/db/conf/nlpcc/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>PRICAI</strong></td><td>Artificial Intelligence</td><td><a href="http://dblp.uni-trier.de/db/conf/pricai/">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>INFOCOM</strong></td><td>Computer Networks</td><td><a href="http://dblp.uni-trier.de/db/conf/infocom/">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>MobiCom</strong></td><td>Computer Networks</td><td><a href="http://dblp.uni-trier.de/db/conf/mobicom/">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>NSDI</strong></td><td>Computer Networks</td><td><a href="http://dblp.uni-trier.de/db/conf/nsdi/">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>SIGCOMM</strong></td><td>Computer Networks</td><td><a href="http://dblp.uni-trier.de/db/conf/sigcomm/index.html">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>CoNEXT</strong></td><td>Computer Networks</td><td><a href="http://dblp.uni-trier.de/db/conf/conext/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>ICNP</strong></td><td>Computer Networks</td><td><a href="http://dblp.uni-trier.de/db/conf/icnp/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>IMC</strong></td><td>Computer Networks</td><td><a href="http://dblp.uni-trier.de/db/conf/imc/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>IPSN</strong></td><td>Computer Networks</td><td><a href="http://dblp.uni-trier.de/db/conf/ipsn/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>IWQoS</strong></td><td>Computer Networks</td><td><a href="http://dblp.uni-trier.de/db/conf/iwqos/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>MobiHoc</strong></td><td>Computer Networks</td><td><a href="http://dblp.uni-trier.de/db/conf/mobihoc/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>MobiSys</strong></td><td>Computer Networks</td><td><a href="http://dblp.uni-trier.de/db/conf/mobisys/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>NOSSDAV</strong></td><td>Computer Networks</td><td><a href="http://dblp.uni-trier.de/db/conf/nossdav/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>SECON</strong></td><td>Computer Networks</td><td><a href="http://dblp.uni-trier.de/db/conf/secon/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>SenSys</strong></td><td>Computer Networks</td><td><a href="http://dblp.uni-trier.de/db/conf/sensys/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>ANCS</strong></td><td>Computer Networks</td><td><a href="http://dblp.uni-trier.de/db/conf/ancs/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>APNet</strong></td><td>Computer Networks</td><td><a href="https://dblp.org/db/conf/apnet/index.html">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>APNOMS</strong></td><td>Computer Networks</td><td><a href="http://dblp.uni-trier.de/db/conf/apnoms/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>FORTE</strong></td><td>Computer Networks</td><td><a href="http://dblp.uni-trier.de/db/conf/forte/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>GLOBECOM</strong></td><td>Computer Networks</td><td><a href="http://dblp.uni-trier.de/db/conf/globecom/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>HotNets</strong></td><td>Computer Networks</td><td><a href="http://dblp.uni-trier.de/db/conf/hotnets/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>ICC</strong></td><td>Computer Networks</td><td><a href="http://dblp.uni-trier.de/db/conf/icc/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>ICCCN</strong></td><td>Computer Networks</td><td><a href="http://dblp.uni-trier.de/db/conf/icccn/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>IM</strong></td><td>Computer Networks</td><td><a href="http://dblp.uni-trier.de/db/conf/im/index.html">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>IPCCC</strong></td><td>Computer Networks</td><td><a href="http://dblp.uni-trier.de/db/conf/ipccc/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>ISCC</strong></td><td>Computer Networks</td><td><a href="http://dblp.uni-trier.de/db/conf/iscc/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>LCN</strong></td><td>Computer Networks</td><td><a href="http://dblp.uni-trier.de/db/conf/lcn/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>MASS</strong></td><td>Computer Networks</td><td><a href="http://dblp.uni-trier.de/db/conf/mass/index.html">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>MSN</strong></td><td>Computer Networks</td><td><a href="https://dblp.uni-trier.de/db/conf/msn/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>MSWiM</strong></td><td>Computer Networks</td><td><a href="http://dblp.uni-trier.de/db/conf/mswim/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>Networking</strong></td><td>Computer Networks</td><td><a href="http://dblp.uni-trier.de/db/conf/networking/index.html">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>P2P</strong></td><td>Computer Networks</td><td><a href="http://dblp.uni-trier.de/db/conf/p2p/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>WASA</strong></td><td>Computer Networks</td><td><a href="http://dblp.uni-trier.de/db/conf/wasa/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>WCNC</strong></td><td>Computer Networks</td><td><a href="http://dblp.uni-trier.de/db/conf/wcnc/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>WoWMoM</strong></td><td>Computer Networks</td><td><a href="http://dblp.uni-trier.de/db/conf/wowmom/">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>ICDE</strong></td><td>Databases / Data Mining / Information Retrieval</td><td><a href="http://dblp.uni-trier.de/db/conf/icde/">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>SIGIR</strong></td><td>Databases / Data Mining / Information Retrieval</td><td><a href="http://dblp.uni-trier.de/db/conf/sigir/">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>SIGKDD</strong></td><td>Databases / Data Mining / Information Retrieval</td><td><a href="http://dblp.uni-trier.de/db/conf/kdd/">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>SIGMOD</strong></td><td>Databases / Data Mining / Information Retrieval</td><td><a href="http://dblp.uni-trier.de/db/conf/sigmod/">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>VLDB</strong></td><td>Databases / Data Mining / Information Retrieval</td><td><a href="http://dblp.uni-trier.de/db/conf/vldb/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>CIDR</strong></td><td>Databases / Data Mining / Information Retrieval</td><td><a href="http://dblp.uni-trier.de/db/journals/is/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>CIKM</strong></td><td>Databases / Data Mining / Information Retrieval</td><td><a href="http://dblp.uni-trier.de/db/journals/tkdd/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>DASFAA</strong></td><td>Databases / Data Mining / Information Retrieval</td><td><a href="http://dblp.uni-trier.de/db/journals/dke/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>ECML-PKDD</strong></td><td>Databases / Data Mining / Information Retrieval</td><td><a href="http://dblp.uni-trier.de/db/journals/datamine/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>EDBT</strong></td><td>Databases / Data Mining / Information Retrieval</td><td><a href="http://dblp.uni-trier.de/db/journals/isci/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>ICDM</strong></td><td>Databases / Data Mining / Information Retrieval</td><td><a href="http://dblp.uni-trier.de/db/journals/geoinformatica/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>ICDT</strong></td><td>Databases / Data Mining / Information Retrieval</td><td><a href="http://dblp.uni-trier.de/db/journals/ipm/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>ISWC</strong></td><td>Databases / Data Mining / Information Retrieval</td><td><a href="http://dblp.uni-trier.de/db/journals/ejis/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>PODS</strong></td><td>Databases / Data Mining / Information Retrieval</td><td><a href="http://dblp.uni-trier.de/db/journals/aei/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>RecSys</strong></td><td>Databases / Data Mining / Information Retrieval</td><td><a href="http://dblp.uni-trier.de/db/journals/ws/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>SDM</strong></td><td>Databases / Data Mining / Information Retrieval</td><td><a href="http://dblp.uni-trier.de/db/journals/jasis/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>WISE</strong></td><td>Databases / Data Mining / Information Retrieval</td><td><a href="http://dblp.uni-trier.de/db/conf/wise/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>WSDM</strong></td><td>Databases / Data Mining / Information Retrieval</td><td><a href="http://dblp.uni-trier.de/db/journals/tweb/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>ADMA</strong></td><td>Databases / Data Mining / Information Retrieval</td><td><a href="https://dblp.org/db/conf/adma/index.html">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>APWeb</strong></td><td>Databases / Data Mining / Information Retrieval</td><td><a href="http://dblp.uni-trier.de/db/conf/apweb/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>DEXA</strong></td><td>Databases / Data Mining / Information Retrieval</td><td><a href="http://dblp.uni-trier.de/db/conf/dexa/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>ECIR</strong></td><td>Databases / Data Mining / Information Retrieval</td><td><a href="http://dblp.uni-trier.de/db/conf/ecir/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>ER</strong></td><td>Databases / Data Mining / Information Retrieval</td><td><a href="http://dblp.uni-trier.de/db/conf/er/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>ESWC</strong></td><td>Databases / Data Mining / Information Retrieval</td><td><a href="http://dblp.uni-trier.de/db/conf/esws/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>MDM</strong></td><td>Databases / Data Mining / Information Retrieval</td><td><a href="http://dblp.uni-trier.de/db/conf/mdm/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>PAKDD</strong></td><td>Databases / Data Mining / Information Retrieval</td><td><a href="http://dblp.uni-trier.de/db/conf/pakdd/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>SSDBM</strong></td><td>Databases / Data Mining / Information Retrieval</td><td><a href="http://dblp.uni-trier.de/db/conf/ssdbm/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>SSTD</strong></td><td>Databases / Data Mining / Information Retrieval</td><td><a href="http://dblp.uni-trier.de/db/conf/ssd/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>WAIM</strong></td><td>Databases / Data Mining / Information Retrieval</td><td><a href="http://dblp.uni-trier.de/db/conf/waim/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>WebDB</strong></td><td>Databases / Data Mining / Information Retrieval</td><td><a href="http://dblp.uni-trier.de/db/conf/webdb/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>WISA</strong></td><td>Databases / Data Mining / Information Retrieval</td><td><a href="https://dblp.org/db/conf/wisa/index.html">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>ACMMM</strong></td><td>Computer Graphics and Multimedia</td><td><a href="http://dblp.uni-trier.de/db/conf/mm/">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>IEEEVIS</strong></td><td>Computer Graphics and Multimedia</td><td><a href="http://dblp.uni-trier.de/db/conf/visualization/index.html">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>SIGGRAPH</strong></td><td>Computer Graphics and Multimedia</td><td><a href="http://dblp.uni-trier.de/db/conf/siggraph/index.html">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>VR</strong></td><td>Computer Graphics and Multimedia</td><td><a href="http://dblp.uni-trier.de/db/conf/vr/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>DCC</strong></td><td>Computer Graphics and Multimedia</td><td><a href="http://dblp.uni-trier.de/db/conf/dcc/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>EGSR</strong></td><td>Computer Graphics and Multimedia</td><td><a href="http://dblp.uni-trier.de/db/conf/rt/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>Eurographics</strong></td><td>Computer Graphics and Multimedia</td><td><a href="http://dblp.uni-trier.de/db/conf/eurographics/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>EuroVis</strong></td><td>Computer Graphics and Multimedia</td><td><a href="http://dblp.uni-trier.de/db/conf/vissym/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>I3D</strong></td><td>Computer Graphics and Multimedia</td><td><a href="http://dblp.uni-trier.de/db/conf/si3d/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>ICASSP</strong></td><td>Computer Graphics and Multimedia</td><td><a href="http://dblp.uni-trier.de/db/conf/icassp/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>ICME</strong></td><td>Computer Graphics and Multimedia</td><td><a href="http://dblp.uni-trier.de/db/conf/icmcs/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>ICMR</strong></td><td>Computer Graphics and Multimedia</td><td><a href="http://dblp.uni-trier.de/db/conf/mir/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>INTERSPEECH</strong></td><td>Computer Graphics and Multimedia</td><td><a href="http://dblp.uni-trier.de/db/conf/interspeech/index.html">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>ISMAR</strong></td><td>Computer Graphics and Multimedia</td><td><a href="http://dblp.uni-trier.de/db/conf/ismar/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>PG</strong></td><td>Computer Graphics and Multimedia</td><td><a href="http://dblp.uni-trier.de/db/conf/pg/index.html">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>SCA</strong></td><td>Computer Graphics and Multimedia</td><td><a href="http://dblp.uni-trier.de/db/conf/sca/index.html">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>SGP</strong></td><td>Computer Graphics and Multimedia</td><td><a href="http://dblp.uni-trier.de/db/conf/sgp/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>SPM</strong></td><td>Computer Graphics and Multimedia</td><td><a href="http://dblp.uni-trier.de/db/conf/sma/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>3DV</strong></td><td>Computer Graphics and Multimedia</td><td><a href="https://dblp.uni-trier.de/db/conf/3dim/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>ASRU</strong></td><td>Computer Graphics and Multimedia</td><td><a href="https://dblp.uni-trier.de/db/conf/asru/index.html">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>CAD/Graphics</strong></td><td>Computer Graphics and Multimedia</td><td><a href="https://dblp.uni-trier.de/db/conf/cadgraphics/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>CASA</strong></td><td>Computer Graphics and Multimedia</td><td><a href="http://dblp.uni-trier.de/db/conf/ca/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>CGI</strong></td><td>Computer Graphics and Multimedia</td><td><a href="http://dblp.uni-trier.de/db/conf/cgi/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>CVM</strong></td><td>Computer Graphics and Multimedia</td><td><a href="https://dblp.org/db/conf/cvm/index.html">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>GMP</strong></td><td>Computer Graphics and Multimedia</td><td><a href="http://dblp.uni-trier.de/db/conf/gmp/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>ICIG</strong></td><td>Computer Graphics and Multimedia</td><td><a href="https://dblp.uni-trier.de/db/conf/icig/index.html">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>ICIP</strong></td><td>Computer Graphics and Multimedia</td><td><a href="http://dblp.uni-trier.de/db/conf/icip/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>ICVRV</strong></td><td>Computer Graphics and Multimedia</td><td><a href="https://www.computer.org/csdl/proceedings/1800579">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>MMAsia</strong></td><td>Computer Graphics and Multimedia</td><td><a href="https://dblp.uni-trier.de/db/conf/mmasia/index.html">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>MMM</strong></td><td>Computer Graphics and Multimedia</td><td><a href="http://dblp.uni-trier.de/db/conf/mmm/index.html">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>NCMMSC</strong></td><td>Computer Graphics and Multimedia</td><td><a href="https://dblp.uni-trier.de/search?q=NCMMSC">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>PacificVis</strong></td><td>Computer Graphics and Multimedia</td><td><a href="http://dblp.uni-trier.de/db/conf/apvis/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>PRCV</strong></td><td>Computer Graphics and Multimedia</td><td><a href="https://dblp.org/db/conf/prcv/index.html">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>SLT</strong></td><td>Computer Graphics and Multimedia</td><td><a href="https://dblp.uni-trier.de/db/conf/slt/index.html">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>SMI</strong></td><td>Computer Graphics and Multimedia</td><td><a href="http://dblp.uni-trier.de/db/conf/smi/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>VRST</strong></td><td>Computer Graphics and Multimedia</td><td><a href="http://dblp2.uni-trier.de/db/conf/vrst/">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>CHI</strong></td><td>Human-Computer Interaction and Ubiquitous Computing</td><td><a href="http://dblp.uni-trier.de/db/conf/chi">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>CSCW</strong></td><td>Human-Computer Interaction and Ubiquitous Computing</td><td><a href="http://dblp.uni-trier.de/db/conf/cscw">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>UbiComp</strong></td><td>Human-Computer Interaction and Ubiquitous Computing</td><td><a href="https://dblp.uni-trier.de/db/conf/huc/">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>UIST</strong></td><td>Human-Computer Interaction and Ubiquitous Computing</td><td><a href="http://dblp.uni-trier.de/db/conf/uist/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>ECSCW</strong></td><td>Human-Computer Interaction and Ubiquitous Computing</td><td><a href="http://dblp.uni-trier.de/db/conf/ecscw/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>GROUP</strong></td><td>Human-Computer Interaction and Ubiquitous Computing</td><td><a href="http://dblp.uni-trier.de/db/conf/group/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>ICWSM</strong></td><td>Human-Computer Interaction and Ubiquitous Computing</td><td><a href="https://dblp.org/db/conf/icwsm/index.html">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>ISS</strong></td><td>Human-Computer Interaction and Ubiquitous Computing</td><td><a href="http://dblp.uni-trier.de/db/conf/tabletop/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>IUI</strong></td><td>Human-Computer Interaction and Ubiquitous Computing</td><td><a href="http://dblp.uni-trier.de/db/conf/iui/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>MobileHCI</strong></td><td>Human-Computer Interaction and Ubiquitous Computing</td><td><a href="http://dblp.uni-trier.de/db/conf/mhci/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>PERCOM</strong></td><td>Human-Computer Interaction and Ubiquitous Computing</td><td><a href="http://dblp.uni-trier.de/db/conf/percom/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>ASSETS</strong></td><td>Human-Computer Interaction and Ubiquitous Computing</td><td><a href="http://dblp.uni-trier.de/db/conf/assets">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>AVI</strong></td><td>Human-Computer Interaction and Ubiquitous Computing</td><td><a href="http://dblp.uni-trier.de/db/conf/avi/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>CollaborateCom</strong></td><td>Human-Computer Interaction and Ubiquitous Computing</td><td><a href="https://dblp.uni-trier.de/db/conf/colcom/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>CoopIS</strong></td><td>Human-Computer Interaction and Ubiquitous Computing</td><td><a href="http://dblp.uni-trier.de/db/conf/coopis/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>CSCWD</strong></td><td>Human-Computer Interaction and Ubiquitous Computing</td><td><a href="http://dblp.uni-trier.de/db/conf/cscwd/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>DIS</strong></td><td>Human-Computer Interaction and Ubiquitous Computing</td><td><a href="http://dblp.uni-trier.de/db/conf/ACMdis">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>GI</strong></td><td>Human-Computer Interaction and Ubiquitous Computing</td><td><a href="http://dblp.uni-trier.de/db/conf/graphicsinterface/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>GPC</strong></td><td>Human-Computer Interaction and Ubiquitous Computing</td><td><a href="https://dblp.uni-trier.de/db/conf/gpc/index.html">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>ICMI</strong></td><td>Human-Computer Interaction and Ubiquitous Computing</td><td><a href="http://dblp.uni-trier.de/db/conf/icmi/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>ICXR</strong></td><td>Human-Computer Interaction and Ubiquitous Computing</td><td><a href="https://dblp.uni-trier.de/db/conf/icxr/index.html">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>IDC</strong></td><td>Human-Computer Interaction and Ubiquitous Computing</td><td><a href="http://dblp.uni-trier.de/db/conf/acmidc/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>INTERACT</strong></td><td>Human-Computer Interaction and Ubiquitous Computing</td><td><a href="http://dblp.uni-trier.de/db/conf/interact/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>MobiQuitous</strong></td><td>Human-Computer Interaction and Ubiquitous Computing</td><td><a href="http://dblp.uni-trier.de/db/conf/mobiquitous/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>UIC</strong></td><td>Human-Computer Interaction and Ubiquitous Computing</td><td><a href="http://dblp.uni-trier.de/db/conf/uic/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>World Haptics</strong></td><td>Human-Computer Interaction and Ubiquitous Computing</td><td><a href="http://dblp.uni-trier.de/db/conf/haptics/">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>RTSS</strong></td><td>Interdisciplinary / General / Emerging</td><td><a href="http://dblp.uni-trier.de/db/conf/rtss/">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>WWW</strong></td><td>Interdisciplinary / General / Emerging</td><td><a href="http://dblp.uni-trier.de/db/conf/www/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>BIBM</strong></td><td>Interdisciplinary / General / Emerging</td><td><a href="http://dblp.uni-trier.de/db/conf/bibm/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>CogSci</strong></td><td>Interdisciplinary / General / Emerging</td><td><a href="https://dblp.uni-trier.de/db/conf/cogsci/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>EMSOFT</strong></td><td>Interdisciplinary / General / Emerging</td><td><a href="http://dblp.uni-trier.de/db/conf/emsoft/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>ISMB</strong></td><td>Interdisciplinary / General / Emerging</td><td><a href="https://dblp.org/db/conf/ismb/index.html">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>MICCAI</strong></td><td>Interdisciplinary / General / Emerging</td><td><a href="https://dblp.org/db/conf/miccai/index.html">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>RECOMB</strong></td><td>Interdisciplinary / General / Emerging</td><td><a href="http://dblp.uni-trier.de/db/conf/recomb/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>WINE</strong></td><td>Interdisciplinary / General / Emerging</td><td><a href="https://dblp.org/db/conf/wine/index.html">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>AFT</strong></td><td>Interdisciplinary / General / Emerging</td><td><a href="https://dblp.uni-trier.de/db/conf/aft/index.html">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>AMIA</strong></td><td>Interdisciplinary / General / Emerging</td><td><a href="http://dblp.uni-trier.de/db/conf/amia/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>APBC</strong></td><td>Interdisciplinary / General / Emerging</td><td><a href="http://dblp.uni-trier.de/db/conf/apbc/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>COSIT</strong></td><td>Interdisciplinary / General / Emerging</td><td><a href="http://dblp.uni-trier.de/db/conf/cosit/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>ICIC</strong></td><td>Interdisciplinary / General / Emerging</td><td><a href="https://dblp.org/db/conf/icic/index.html">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>ICSS</strong></td><td>Interdisciplinary / General / Emerging</td><td><a href="https://dblp.uni-trier.de/db/conf/service/index.html">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>IEEEBigData</strong></td><td>Interdisciplinary / General / Emerging</td><td><a href="https://dblp.uni-trier.de/db/conf/bigdataconf/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>IEEECLOUD</strong></td><td>Interdisciplinary / General / Emerging</td><td><a href="http://dblp.uni-trier.de/db/conf/IEEEcloud/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>IJTCS-FAW</strong></td><td>Interdisciplinary / General / Emerging</td><td><a href="https://dblp.uni-trier.de/db/conf/faw/index.html">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>ISBRA</strong></td><td>Interdisciplinary / General / Emerging</td><td><a href="https://dblp.uni-trier.de/db/conf/isbra/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>SAGT</strong></td><td>Interdisciplinary / General / Emerging</td><td><a href="https://dblp.org/db/conf/sagt/index.html">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>SIGSPATIAL</strong></td><td>Interdisciplinary / General / Emerging</td><td><a href="https://dblp.org/db/journals/sigspatial/index.html">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>SMC</strong></td><td>Interdisciplinary / General / Emerging</td><td><a href="https://dblp.uni-trier.de/db/conf/smc/">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>CCS</strong></td><td>Network and Information Security</td><td><a href="http://dblp.uni-trier.de/db/conf/ccs/">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>CRYPTO</strong></td><td>Network and Information Security</td><td><a href="http://dblp.uni-trier.de/db/conf/crypto/">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>EUROCRYPT</strong></td><td>Network and Information Security</td><td><a href="http://dblp.uni-trier.de/db/conf/eurocrypt/">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>NDSS</strong></td><td>Network and Information Security</td><td><a href="http://dblp.uni-trier.de/db/conf/ndss/">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>S&amp;P</strong></td><td>Network and Information Security</td><td><a href="http://dblp.uni-trier.de/db/conf/sp/">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>USENIXSecurity</strong></td><td>Network and Information Security</td><td><a href="http://dblp.uni-trier.de/db/conf/uss/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>ACSAC</strong></td><td>Network and Information Security</td><td><a href="http://dblp.uni-trier.de/db/conf/ancs/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>ASIACRYPT</strong></td><td>Network and Information Security</td><td><a href="http://dblp.uni-trier.de/db/conf/apnoms/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>CHES</strong></td><td>Network and Information Security</td><td><a href="http://dblp.uni-trier.de/db/conf/icccn/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>CSFW</strong></td><td>Network and Information Security</td><td><a href="http://dblp.uni-trier.de/db/conf/globecom/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>DSN</strong></td><td>Network and Information Security</td><td><a href="http://dblp.uni-trier.de/db/conf/mass/index.html">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>ESORICS</strong></td><td>Network and Information Security</td><td><a href="http://dblp.uni-trier.de/db/conf/forte/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>FSE</strong></td><td>Network and Information Security</td><td><a href="http://dblp.uni-trier.de/db/conf/lcn/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>PKC</strong></td><td>Network and Information Security</td><td><a href="http://dblp.uni-trier.de/db/conf/ipccc/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>RAID</strong></td><td>Network and Information Security</td><td><a href="http://dblp.uni-trier.de/db/conf/p2p/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>SRDS</strong></td><td>Network and Information Security</td><td><a href="http://dblp.uni-trier.de/db/conf/icc/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>TCC</strong></td><td>Network and Information Security</td><td><a href="http://dblp.uni-trier.de/db/conf/wowmom/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>ACISP</strong></td><td>Network and Information Security</td><td><a href="http://dblp.uni-trier.de/db/conf/icccn/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>ACNS</strong></td><td>Network and Information Security</td><td><a href="http://dblp.uni-trier.de/db/conf/globecom/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>AsiaCCS</strong></td><td>Network and Information Security</td><td><a href="http://dblp.uni-trier.de/db/conf/icc/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>BlockSys</strong></td><td>Network and Information Security</td><td><a href="https://dblp.uni-trier.de/db/conf/blocksys/index.html">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>CODASPY</strong></td><td>Network and Information Security</td><td><a href="https://dblp.uni-trier.de/db/conf/codaspy/index.html">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>CSCloud</strong></td><td>Network and Information Security</td><td><a href="https://dblp.uni-trier.de/db/conf/cscloud/index.html">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>CT-RSA</strong></td><td>Network and Information Security</td><td><a href="http://dblp.uni-trier.de/db/conf/mass/index.html">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>DFRWS</strong></td><td>Network and Information Security</td><td><a href="http://dblp.uni-trier.de/db/conf/ipccc/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>DIMVA</strong></td><td>Network and Information Security</td><td><a href="http://dblp.uni-trier.de/db/conf/p2p/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>DRM</strong></td><td>Network and Information Security</td><td><a href="http://dblp.uni-trier.de/db/conf/forte/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>EuroS&amp;P</strong></td><td>Network and Information Security</td><td><a href="https://dblp.org/db/conf/eurosp/index.html">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>FC</strong></td><td>Network and Information Security</td><td><a href="http://dblp.uni-trier.de/db/conf/wowmom/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>HotSec</strong></td><td>Network and Information Security</td><td><a href="http://www.usenix.org/events/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>ICDF2C</strong></td><td>Network and Information Security</td><td><a href="http://dblp.uni-trier.de/db/conf/icdf2c/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>ICICS</strong></td><td>Network and Information Security</td><td><a href="http://dblp.uni-trier.de/db/conf/icics/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>IFIPWG11.9</strong></td><td>Network and Information Security</td><td><a href="https://dblp.org/db/conf/ifip11-9/index.html">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>IH&amp;MMSec</strong></td><td>Network and Information Security</td><td><a href="http://dblp.uni-trier.de/db/conf/lcn/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>Inscrypt</strong></td><td>Network and Information Security</td><td><a href="https://dblp.org/db/conf/cisc/index.html">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>ISC</strong></td><td>Network and Information Security</td><td><a href="http://dblp.uni-trier.de/db/conf/isw/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>NSPW</strong></td><td>Network and Information Security</td><td><a href="http://dblp.uni-trier.de/db/conf/nspw/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>PAM</strong></td><td>Network and Information Security</td><td><a href="http://dblp.uni-trier.de/db/conf/pam/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>PETS</strong></td><td>Network and Information Security</td><td><a href="http://dblp.uni-trier.de/db/conf/pet/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>SAC</strong></td><td>Network and Information Security</td><td><a href="http://dblp.uni-trier.de/db/conf/sacrypt/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>SACMAT</strong></td><td>Network and Information Security</td><td><a href="http://dblp.uni-trier.de/db/conf/apnoms/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>SEC</strong></td><td>Network and Information Security</td><td><a href="http://dblp.uni-trier.de/db/conf/sec/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>SecureComm</strong></td><td>Network and Information Security</td><td><a href="http://dblp.uni-trier.de/db/conf/securecomm/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>SOUPS</strong></td><td>Network and Information Security</td><td><a href="http://dblp.uni-trier.de/db/conf/soups/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>TrustCom</strong></td><td>Network and Information Security</td><td><a href="http://dblp.uni-trier.de/db/conf/iscc/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>WiSec</strong></td><td>Network and Information Security</td><td><a href="http://dblp.uni-trier.de/db/conf/ancs/">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>ASE</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="http://dblp.uni-trier.de/db/conf/kbse/">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>FM</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="http://dblp.uni-trier.de/db/conf/fm/">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>FSE</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="http://dblp.uni-trier.de/db/conf/sigsoft/">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>ICSE</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="http://dblp.uni-trier.de/db/conf/icse/">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>ISSTA</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="http://dblp.uni-trier.de/db/conf/issta/">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>OOPSLA</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="http://dblp.uni-trier.de/db/conf/oopsla/">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>OSDI</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="http://dblp.uni-trier.de/db/conf/osdi/">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>PLDI</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="http://dblp.uni-trier.de/db/conf/pldi/">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>POPL</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="http://dblp.uni-trier.de/db/conf/popl/">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>SOSP</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="http://dblp.uni-trier.de/db/conf/sosp/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>CAiSE</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="http://dblp.uni-trier.de/db/conf/oopsla/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>CC</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="https://dblp.uni-trier.de/db/conf/cc/index.html">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>CP</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="http://dblp.uni-trier.de/db/conf/osdi/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>CSOC</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="http://dblp.uni-trier.de/db/conf/fm/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>ECOOP</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="http://dblp.uni-trier.de/db/conf/pldi/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>ESEM</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="http://dblp.uni-trier.de/db/conf/esem/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>ETAPS</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="http://dblp.uni-trier.de/db/conf/popl/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>HotOS</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="http://dblp.uni-trier.de/db/conf/hotos/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>ICFP</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="http://dblp.uni-trier.de/db/conf/kbse/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>ICPC</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="http://dblp.uni-trier.de/db/conf/sigsoft/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>ICSME</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="http://dblp.uni-trier.de/db/conf/icsm/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>ICWS</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="http://dblp.uni-trier.de/db/conf/icws/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>ISSRE</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="http://dblp.uni-trier.de/db/conf/issre/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>LCTES</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="http://dblp.uni-trier.de/db/conf/icse/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>Middleware</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="http://dblp.uni-trier.de/db/conf/middleware/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>MoDELS</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="http://dblp.uni-trier.de/db/conf/issta/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>RE</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="http://dblp.uni-trier.de/db/conf/sosp/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>SANER</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="http://dblp.uni-trier.de/db/conf/wcre/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>SAS</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="http://dblp.uni-trier.de/db/conf/sas/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>VMCAI</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="http://dblp.uni-trier.de/db/conf/vmcai/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>APLAS</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="http://dblp.uni-trier.de/db/conf/aplas/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>APSEC</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="http://dblp.uni-trier.de/db/conf/apsec/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>ATVA</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="http://dblp.uni-trier.de/db/conf/atva/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>COMPSAC</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="http://dblp.uni-trier.de/db/conf/compsac/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>EASE</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="http://dblp.uni-trier.de/db/conf/ease/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>ICECCS</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="http://dblp.uni-trier.de/db/conf/iceccs/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>ICFEM</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="http://dblp.uni-trier.de/db/conf/icfem/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>ICSR</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="http://dblp.uni-trier.de/db/conf/icsr/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>ICSSP</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="http://dblp.uni-trier.de/db/conf/ispw/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>ICST</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="http://dblp.uni-trier.de/db/conf/icst/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>ICWE</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="http://dblp.uni-trier.de/db/conf/icwe/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>Internetware</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="https://dblp.org/db/conf/internetware/index.html">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>ISPASS</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="http://dblp.uni-trier.de/db/conf/ispass/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>LOPSTR</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="http://dblp.uni-trier.de/db/conf/lopstr/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>MEMOCODE</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="https://dblp.uni-trier.de/db/conf/memocode/index.html">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>MSR</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="http://dblp.uni-trier.de/db/conf/msr/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>PASTE</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="http://dblp.uni-trier.de/db/conf/paste/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>PEPM</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="http://dblp.uni-trier.de/db/conf/pepm/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>QRS</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="https://dblp.uni-trier.de/db/conf/qrs/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>REFSQ</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="http://dblp.uni-trier.de/db/conf/refsq/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>RV</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="https://dblp.org/db/conf/rv/index.html">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>SCAM</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="http://dblp.uni-trier.de/db/conf/scam/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>SEKE</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="http://dblp.uni-trier.de/db/conf/seke/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>SPIN</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="http://dblp.uni-trier.de/db/conf/spin/index.html">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>SSE</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="http://dblp.uni-trier.de/db/conf/IEEEscc/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>TASE</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="http://dblp.uni-trier.de/db/conf/tase/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>WICSA</strong></td><td>Software Engineering / System Software / Programming Languages</td><td><a href="http://dblp.uni-trier.de/db/conf/wicsa/">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>CAV</strong></td><td>Theoretical Computer Science</td><td><a href="http://dblp.uni-trier.de/db/conf/cav/">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>FOCS</strong></td><td>Theoretical Computer Science</td><td><a href="http://dblp.uni-trier.de/db/conf/focs/">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>LICS</strong></td><td>Theoretical Computer Science</td><td><a href="http://dblp.uni-trier.de/db/conf/lics/">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>SODA</strong></td><td>Theoretical Computer Science</td><td><a href="http://dblp.uni-trier.de/db/conf/soda/">DBLP</a></td></tr>
+<tr><td>A</td><td><strong>STOC</strong></td><td>Theoretical Computer Science</td><td><a href="http://dblp.uni-trier.de/db/conf/stoc/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>CADE</strong></td><td>Theoretical Computer Science</td><td><a href="http://dblp.uni-trier.de/db/conf/cade/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>CCC</strong></td><td>Theoretical Computer Science</td><td><a href="http://dblp.uni-trier.de/db/conf/coco/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>COCOON</strong></td><td>Theoretical Computer Science</td><td><a href="https://dblp.org/db/conf/cocoon/index.html">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>CONCUR</strong></td><td>Theoretical Computer Science</td><td><a href="http://dblp.uni-trier.de/db/conf/concur/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>ESA</strong></td><td>Theoretical Computer Science</td><td><a href="http://dblp.uni-trier.de/db/conf/esa/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>FMCAD</strong></td><td>Theoretical Computer Science</td><td><a href="http://dblp.uni-trier.de/db/journals/apal/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>HSCC</strong></td><td>Theoretical Computer Science</td><td><a href="http://dblp.uni-trier.de/db/conf/hybrid/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>ICALP</strong></td><td>Theoretical Computer Science</td><td><a href="http://dblp.uni-trier.de/db/conf/icalp/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>SAT</strong></td><td>Theoretical Computer Science</td><td><a href="http://dblp.uni-trier.de/db/conf/sat/">DBLP</a></td></tr>
+<tr><td>B</td><td><strong>SoCG</strong></td><td>Theoretical Computer Science</td><td><a href="http://dblp.uni-trier.de/db/conf/compgeom/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>CSL</strong></td><td>Theoretical Computer Science</td><td><a href="http://dblp.uni-trier.de/db/journals/acta/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>DSAA</strong></td><td>Theoretical Computer Science</td><td><a href="http://dblp.uni-trier.de/db/journals/fuin/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>FSCD</strong></td><td>Theoretical Computer Science</td><td><a href="http://dblp.uni-trier.de/db/journals/logcom/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>FSTTCS</strong></td><td>Theoretical Computer Science</td><td><a href="http://dblp.uni-trier.de/db/journals/dam/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>ICTAC</strong></td><td>Theoretical Computer Science</td><td><a href="http://dblp.uni-trier.de/db/journals/ipl/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>IPCO</strong></td><td>Theoretical Computer Science</td><td><a href="http://dblp.uni-trier.de/db/journals/jc/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>ISAAC</strong></td><td>Theoretical Computer Science</td><td><a href="http://dblp.uni-trier.de/db/journals/jsyml/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>MFCS</strong></td><td>Theoretical Computer Science</td><td><a href="http://dblp.uni-trier.de/db/journals/lmcs/">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>SETTA</strong></td><td>Theoretical Computer Science</td><td><a href="https://dblp.uni-trier.de/db/conf/setta/index.html">DBLP</a></td></tr>
+<tr><td>C</td><td><strong>STACS</strong></td><td>Theoretical Computer Science</td><td><a href="http://dblp.uni-trier.de/db/journals/siamdm/">DBLP</a></td></tr></tbody></table>
+<footer>SEER Radar is an academic research map. Public metadata is derived from venue and paper records; PDF entries should cite their original public source. Maintained with <a href="https://zhenyuzhang.cn">zhenyuzhang.cn</a> and <a href="https://lcs.ios.ac.cn/~zhangzy">lcs.ios.ac.cn/~zhangzy</a>.</footer>
+</main>
+</body>
+</html>

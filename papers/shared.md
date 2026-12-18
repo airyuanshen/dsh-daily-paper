@@ -9,3 +9,4 @@
 2026-12-16 | Why Does RL Generalize Better Than SFT? A Data-Centric Perspective on VLM Post-Training | CVPR 2026 | https://openaccess.thecvf.com/content/CVPR2026/html/Lu_Why_Does_RL_Generalize_Better_Than_SFT_A_Data-Centric_Perspective_CVPR_2026_paper.html
 2026-12-17 | Streaming Communication in Multi-Agent Reasoning | EMNLP 2026 | https://aclanthology.org/2026.emnlp-main.244/
 2026-12-18 | CURE: Critique-Driven Unified Reinforcement Learning for Test-Time Self-Improvement | ACL 2026 | https://aclanthology.org/2026.acl-long.1321/
+2026-12-19 | Reasoning Cache: Continual Improvement Over Long Horizons via Short-Horizon RL | ICML 2026 | https://proceedings.mlr.press/v306/wu26as.html

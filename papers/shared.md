@@ -10,3 +10,4 @@
 2026-12-17 | Streaming Communication in Multi-Agent Reasoning | EMNLP 2026 | https://aclanthology.org/2026.emnlp-main.244/
 2026-12-18 | CURE: Critique-Driven Unified Reinforcement Learning for Test-Time Self-Improvement | ACL 2026 | https://aclanthology.org/2026.acl-long.1321/
 2026-12-19 | Reasoning Cache: Continual Improvement Over Long Horizons via Short-Horizon RL | ICML 2026 | https://proceedings.mlr.press/v306/wu26as.html
+2026-12-20 | Agent World Model: Infinity Synthetic Environments for Agentic Reinforcement Learning | ICML 2026 | https://proceedings.mlr.press/v306/wang26jh.html

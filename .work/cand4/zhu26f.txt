@@ -1,0 +1,1738 @@
+Stratified GRPO: Handling Structural Heterogeneity in Reinforcement Learning
+of LLM Search Agents
+Mingkang Zhu 1 Xi Chen 2 Bei Yu 1 Hengshuang Zhao 2 Jiaya Jia 3
+Abstract
+Large language model (LLM) agents increasingly
+rely on external tools such as search engines to
+solve complex, multi-step problems, yet their roll-
+outs are structurally heterogeneous: variations in
+tool-call number, placement, and outcomes in-
+duce distinct behaviors and reward distributions.
+As a result, policy gradient methods with a sin-
+gle global baseline suffer from cross-stratum bias,
+an “apples-to-oranges” comparison that distorts
+credit assignment and impedes exploration. To
+address this issue, we propose Stratified GRPO.
+Its core component, Stratified Advantage Nor-
+malization (SAN), partitions trajectories into ho-
+mogeneous strata based on structural properties
+and computes advantages locally within each stra-
+tum, ensuring comparisons only among true peers.
+We show that SAN eliminates cross-stratum bias,
+yields conditionally unbiased unit-variance esti-
+mates within strata, and preserves the global unbi-
+asedness and unit-variance properties of standard
+normalization, resulting in a more reliable learn-
+ing signal. To improve robustness in finite-sample
+regimes, we further linearly blend SAN with the
+global estimator. Experiments on factual QA and
+deep-research agent benchmarks demonstrate that
+Stratified GRPO consistently outperforms GRPO
+by up to 12.6 points, achieving higher training
+rewards, improved training stability, and more ef-
+fective search policies. These results establish
+structure-aware advantage normalization as an ef-
+fective correction for RL of search agents with
+structurally heterogeneous rollouts.
+1The Chinese University of Hong Kong 2The Univer-
+sity of Hong Kong 3The Hong Kong University of Sci-
+ence and Technology. Correspondence to: Mingkang Zhu
+<mkzhu23@cse.cuhk.edu.hk>, Jiaya Jia <jia@cse.ust.hk>.
+Proceedings of the 43 rd International Conference on Machine
+Learning, Seoul, South Korea. PMLR 306, 2026. Copyright 2026
+by the author(s).
+1. Introduction
+Large Language Models (LLMs) (Achiam et al., 2023;
+DeepSeek-AI et al., 2025; Team, 2024) are increasingly
+augmented with external tools such as search engines, creat-
+ing agents to tackle complex tasks (Schick et al., 2023; Yao
+et al., 2023; Jin et al., 2025; 2024; Trivedi et al., 2023; Asai
+et al., 2023). Reinforcement learning (RL) has emerged
+as a powerful paradigm for training these agents, allowing
+them to learn sophisticated multi-turn reasoning and tool-
+use strategies directly from outcome rewards (Chen et al.,
+2025; Jin et al., 2025; Song et al., 2025; Zheng et al., 2025).
+A key, and often overlooked challenge for applying standard
+RL to search agents lies in the structural heterogeneity of
+their trajectories. Unlike conducting RL for conventional
+LLMs, where trajectories are sampled from the policy model
+and follow a relatively homogeneous pattern, the trajectories
+of search agents differ markedly in their structure due to
+the number, placement, and outcomes of search invocations.
+For instance, a trajectory with zero search calls relies solely
+on parametric memory and is qualitatively different from
+one that synthesizes information from multiple external doc-
+uments, as the retrieved information can substantially alter
+subsequent generations and induce distinct behavior modes
+and, consequently, different reward distributions. Standard
+policy gradient methods compute advantages using a sin-
+gle global baseline, implicitly assuming all trajectories are
+comparable. This creates a flawed “apples-to-oranges” com-
+parison for search agents. In this work, we identify and
+formalize this fundamental issue as cross-stratum bias. As
+we show, this structural flaw distorts credit assignment and
+hinders exploration of complex multi-step search strategies,
+leading to suboptimal policies.
+We propose Stratified GRPO to address this fundamental
+issue. Instead of using a single global baseline, Stratified
+GRPO uses Stratified Advantage Normalization (SAN), a
+principled advantage estimator designed for heterogeneous
+action spaces. The core idea is simple yet powerful: par-
+tition trajectories into homogeneous strata, based on their
+structural properties (i.e., the number of search calls), and
+then compute advantages within each stratum. By construc-
+tion, SAN is free from cross-stratum bias, ensuring that
+each trajectory is evaluated only against its true peers. Our
+1
+Stratified GRPO: Handling Structural Heterogeneity in Reinforcement Learning of LLM Search Agents
+theoretical analysis formalizes the benefits of this approach.
+We show that SAN removes the cross-stratum bias inherent
+in global baselines, ensuring fair credit assignment. We
+further prove that SAN is conditionally unbiased and has
+unit variance within each stratum, acting as a pure and scale-
+stable learning signal. Critically, we demonstrate that SAN
+achieves these superior conditional properties while match-
+ing the global unbiasedness and unit variance of standard
+normalization methods. To enhance practical stability in
+finite-sample regimes, we further introduce Blended Advan-
+tage that robustly combines SAN with the global estimator.
+We validate Stratified GRPO through comprehensive ex-
+periments on diverse factual QA and deep-research agent
+benchmarks. The results demonstrate the clear superiority
+of our method. Stratified GRPO consistently outperforms
+standard GRPO, achieving an improvement of up to 12.6
+points. Furthermore, Stratified GRPO also exhibits higher
+training rewards, greater training stability, and learns more
+effective search policies than standard GRPO. These find-
+ings provide empirical evidence that our approach mitigates
+cross-stratum bias in the evaluated search-agent settings.
+Our main contributions are as follows:
+• We identify and formalize cross-stratum bias, a funda-
+mental challenge in policy gradient methods for LLM
+search agents. We provide a theoretical decomposition
+that proves that this bias arises from using a global
+baseline across structurally heterogeneous trajectories.
+• We propose Stratified GRPO, a principled RL al-
+gorithm that eliminates this cross-stratum bias. Its
+core component, Stratified Advantage Normalization
+(SAN), partitions trajectories into homogeneous strata
+and computes advantages locally, ensuring a fair and
+stable credit assignment.
+• We provide a rigorous theoretical analysis of SAN,
+proving that it eliminates cross-stratum bias and is
+conditionally unbiased and has unit variance within
+each stratum. Crucially, SAN achieves these superior
+conditional properties while preserving the global un-
+biasedness and unit variance of standard normalization,
+yielding a more pure and scale-stable learning signal.
+• We demonstrate through extensive experiments on di-
+verse factual QA and deep-research agent benchmarks
+that Stratified GRPO substantially outperforms GRPO
+by up to 12.6 points. Our method achieves higher
+training rewards, improves training stability, and learns
+more effective search policies.
+2. Related Work
+Reinforcement Learning for Large Language Models.
+Reinforcement learning (RL) (Kaelbling et al., 1996; Sut-
+ton & Barto, 2018) has become a central component in
+post-training large language models (LLMs). The most
+widely adopted paradigm is Reinforcement Learning from
+Human Feedback (RLHF), which learns a reward model
+from human preferences and then optimizes a policy with
+RL algorithms, such as Proximal Policy Optimization (PPO)
+(Ouyang et al., 2022; Schulman et al., 2017). Although
+effective, RLHF can be computationally expensive and brit-
+tle due to reward model training and distribution shift. To
+reduce the cost and instability of explicit reward modeling,
+direct alignment methods like DPO optimize preference data
+without training a separate reward model (Rafailov et al.,
+2023; Zhu et al., 2025b;c; Meng et al., 2024). A complemen-
+tary line of work targets reasoning by exploiting verifiable
+outcomes using Reinforcement Learning with Verifiable Re-
+wards (RLVR) (DeepSeek-AI et al., 2025; Shao et al., 2024;
+Ahmadian et al., 2024; Yu et al., 2025; Chen et al., 2026). A
+prominent approach is Group Relative Policy Optimization
+(GRPO) (Shao et al., 2024), which removes PPO’s depen-
+dency on learning a value function by using group-based
+baselines. RLOO (Ahmadian et al., 2024) revisits REIN-
+FORCE (Williams, 1992) with simplifications tailored to
+LLM training. However, most of these advances target gen-
+eral conversational capabilities. By contrast, the systematic
+study of RL algorithms for LLM agents, especially search
+agents that interleave generation with search over external
+information and require long-horizon reasoning, remains
+underexplored. Our work addresses this gap by providing
+a systematic analysis of the LLM search agent setting and
+proposing RL algorithms tailored to its unique challenges.
+Large Language Model Search Agents. Large language
+models (LLMs) (Achiam et al., 2023; Team, 2024; Zhao
+et al., 2023; Yang et al., 2024; Zhu et al., 2025a; Yang et al.,
+2025; Dubey et al., 2024; DeepSeek-AI et al., 2025) exhibit
+strong reasoning capabilities (DeepSeek-AI et al., 2025).
+Building on this capacity, recent work has developed agentic
+workflows that equip LLMs with external tools for complex
+problem solving (Schick et al., 2023). A prominent instanti-
+ation is the LLM search agent, which treats a search engine
+as a callable tool at inference time (Schick et al., 2023): the
+model iteratively proposes queries, retrieves evidence, and
+updates its reasoning based on retrieved documents (Trivedi
+et al., 2023). Two main approaches have emerged. One
+line of work uses carefully designed prompts to instruct
+LLMs to interleave reasoning and retrieval (Trivedi et al.,
+2023; Yao et al., 2023). Another line curates trajectories
+that mix reasoning with search and then applies supervised
+fine-tuning (Schick et al., 2023; Asai et al., 2023). More
+recently, several studies (Chen et al., 2025; Jin et al., 2025;
+Song et al., 2025; Zheng et al., 2025) show that complex
+search-and-reasoning behaviors can be acquired directly
+from outcome-based rewards using RL algorithms such
+as PPO or GRPO. However, these RL applications typi-
+2
+Stratified GRPO: Handling Structural Heterogeneity in Reinforcement Learning of LLM Search Agents
+cally adopt general-purpose algorithms without addressing
+the specific intricacies of the search agent setting. Our
+work identifies and formalizes cross-stratum bias as a fun-
+damental challenge for LLM search agents, arising from
+heterogeneous sampled trajectories that use different search
+strategies. To overcome this, we propose Stratified GRPO,
+a principled algorithm designed to eliminate this bias and
+improve learning more effective search policies for LLM
+search agents.
+3. Methods
+In reinforcement learning (RL) for multi-turn search agents,
+an agent might choose different search strategies (e.g., vary-
+ing search counts, timing, and queries), thus trajectories
+sampled from the same policy can rely on different amount
+of external information, belong to distinct structural groups,
+and are not directly comparable. We show that the structural
+heterogeneity of trajectories induces a cross-stratum bias
+whenever advantages are computed with baselines that ig-
+nore the heterogeneity driver. We then introduce Stratified
+Advantage Normalization (SAN), an estimator that parti-
+tions trajectories into homogeneous strata and normalizes
+advantages therein, and analyze its statistical and structural
+properties.
+3.1. RL for Multi-Turn Search Agents
+Following Jin et al. (2025), we formulate multi-turn search
+agent training as an RL problem. The agent, parameterized
+by a policy πθ, interacts with a search engine by interleaving
+token generation with search queries. For a given prompt
+x ∼ D, the agent generates a trajectory τ ∼ πθ(· | x),
+which consists of a sequence of actions: generating tokens
+and issuing searches. Upon completion, the trajectory re-
+ceives a scalar reward R(τ) that reflects the quality of the
+final response. The objective is to maximize the expected
+reward:
+max
+θ
+J(θ) = Ex∼D,τ∼πθ(τ|x)[R(τ)], (1)
+which is usually optimized using policy gradient methods.
+3.2. Cross-Stratum Bias in Policy-Gradient Baselines
+Intuition. In search agents, two trajectories sampled from
+the same policy may not be comparable: e.g., a no-search
+rollout relies purely on parametric memory, whereas a multi-
+search rollout conditions on retrieved evidence and may ex-
+plore systematically different reasoning paths and have dif-
+ferent reward distributions. When we compute advantages
+using a single global baseline, trajectories from different
+structural regimes are compared against one another, intro-
+ducing a cross-stratum bias in the advantage. This bias
+distorts credit assignment and can suppress exploration of
+complex search behaviors. We formalize the cross-stratum
+bias by decomposing the global advantage below:
+Notation. Let B = {τ1, . . . , τK} denote a batch of K
+trajectories sampled i.i.d. from πθ for a fixed prompt x. The
+batch is partitioned into I non-empty strata B0, . . . , BI−1
+according to a predefined structure (i.e., search count), with
+|Bk| = nk. Each trajectory τi has reward Ri. Let ¯Rglobal =
+1
+K
+∑K
+j=1 R(τj) be the global mean reward of the batch, and
+define the stratum-specific mean ˆµk = 1 nk ∑ τi∈Bk Ri. This gives rise to two natural advantage estimators:
+ˆAG(τi) = Ri − ¯Rglobal (global),
+ˆAS(τi) = Ri − ˆµk (stratified, τi ∈ Bk).
+Advantage Bias. The following result shows how the
+global advantage differs systematically from the stratified
+advantage.
+Proposition 3.1 (Advantage Decomposition). For any tra-
+jectory τi ∈ Bk, the global advantage decomposes as
+ˆAG(τi) = ˆAS(τi) + (ˆµk − ¯Rglobal)| {z }
+cross-stratum bias
+.
+(Proof follows directly from definitions). This decomposi-
+tion highlights a structural flaw: the cross-stratum bias
+is a deterministic stratum-specific offset applied to every
+trajectory in that stratum, unfairly penalizing trajectories
+from low-reward strata (e.g., those attempting newly discov-
+ered complex search strategies may initially fail), thereby
+suppressing exploration of diverse search strategies.
+3.3. Stratified Advantage Normalization: Definition and
+Theoretical Guarantees
+To eliminate the cross-stratum bias, we propose Strati-
+fied Advantage Normalization (SAN). By partitioning the
+batch into homogeneous strata and computing advantages
+locally, SAN ensures that each trajectory is evaluated solely
+against its structural peers, yielding a conditionally unbiased
+and scale-stable signal.
+Definition 3.2. For a given prompt x, partition the batch of
+trajectories into strata {Bk(x)} based on a chosen partition-
+ing function (i.e., the search count for search agents). The
+SAN advantage for a trajectory τi ∈ Bk(x) is defined as
+ASAN(τi) = R(τi) − ˆµk(x) ˆσk(x) + ε , (2)
+where ˆµk(x) and ˆσk(x) are the empirical mean and standard
+deviation of rewards in stratum Bk(x), ε > 0 is a small
+constant for numerical stability.
+ASAN inherits the desirable scale invariance of standard
+normalization, making it robust to the scale and shift of
+rewards, a desirable property formalized in Appendix A.1.
+3
+Stratified GRPO: Handling Structural Heterogeneity in Reinforcement Learning of LLM Search Agents
+Comparison to Global Normalization. To appreciate the
+design of SAN, we contrast it with the standard Global
+Normalization (GN) used in GRPO (Shao et al., 2024). GN
+standardizes rewards globally, i.e.,
+AGN(τi) = R(τi) − ¯Rglobal ˆσglobal + ε ,
+where ˆσglobal is the global standard deviation of rewards.
+AGN(τi) ignores the structural heterogeneity of the search
+trajectories. This can be made precise by algebraically ex-
+pressing the GN advantage in terms of the SAN advantage.
+Proposition 3.3 (Exact Advantage Decomposition). For
+any fixed batch partition {Bk(x)}I−1 k=0 and any τi ∈ Bk(x),
+AGN(τi) =
+ˆσk(x) + ε
+ˆσglobal(x) + ε| {z }
+:=αk(x)
+ASAN(τi) + ˆµk(x) − ¯Rglobal(x) ˆσglobal(x) + ε| {z }
+:=∆k(x)
+. (3)
+(Proof in Appendix A.2). The decomposition in Proposition
+3.3 reveals that the GN advantage equals a rescaled SAN
+advantage plus a cross-stratum offset ∆k, which is the
+source of its systematic bias.
+The decomposition in Equation (3) carries over directly to
+the gradient estimators. The GN gradient, ˆgGN, decomposes
+into a SAN-like term and an additional bias-inducing term:
+ˆgGN(x) = 1 K ∑
+i
+AGN(τi)∇θ log πθ(τi | x)
+= 1 K ∑
+k
+∑
+τi∈Bk
+αk ASAN(τi)∇θ log πθ(τi | x)+
+1
+K
+∑
+k
+∑
+τi∈Bk
+∆k ∇θ log πθ(τi | x)
+| {z }
+Bias from Cross-Stratum Offset
+. (4)
+The decomposition in Equation (4) reveals a structural flaw
+in the GN gradient, driven by the cross-stratum offset ∆k.
+This term couples reward differences across strata with the
+policy’s score vectors ∇θ log πθ(τi | x), introducing a sys-
+tematic bias that persists whenever strata are heterogeneous.
+This fundamentally distorts the learning signal by forcing
+local credit assignment to depend on global statistics.
+Cross-Stratum Bias Hurts Exploration. The decompo-
+sition in Equation (3) makes the failure mode concrete.
+The cross-stratum offset ∆k has the same sign as the dif-
+ference between the stratum mean and the global mean
+(ˆµk(x)− Rglobal). When the policy begins to discover com-
+plex multi-search strategies, such trajectories often receive
+lower average rewards than shorter, low-risk trajectories the
+model has already mastered, due to retrieval errors and long-
+horizon compounding mistakes. This implies ˆµk < Rglobal.
+Consequently, ∆k becomes negative, effectively imposing a
+penalty that suppresses the gradients for these strata. This
+systematic suppression forces the policy to abandon com-
+plex search behaviors in favor of short, low-risk strata, mak-
+ing it hard for the policy to explore and improve complex
+search strategies that are potentially superior. This behavior
+is consistent with our empirical observation in Figure 1.
+Analysis of Advantage Signal Quality. Under trajectory
+heterogeneity, an ideal advantage signal should be unbiased
+and have a consistent scale within each stratum, so that
+different structural regimes receive comparable learning
+dynamics. The following theorem formalizes why SAN
+provides a more reliable learning signal.
+Theorem 3.4 (Conditional Properties of SAN and GN). Let
+ε = 0. Let µk(x), σ2 k(x) ̸= 0 be the population reward
+mean and variance of each stratum k, and µ(x), σ2(x) ̸=
+0 be the global statistics. In the large-sample limit, the
+conditional properties for any stratum k are:
+(a) Conditional Expectation:
+E[ASAN | k, x] = 0, E[AGN | k, x] = µk(x) − µ(x) σ(x) .
+(b) Conditional Variance:
+Var(ASAN | k, x) = 1, Var(AGN | k, x) = σ2 k(x) σ2(x).
+(Proof in Appendix A.3). Theorem 3.4 shows that SAN pro-
+vides a pure (zero-mean) and scale-stable (unit-variance)
+learning signal within every stratum. In contrast, GN intro-
+duces a systematic bias proportional to the cross-stratum
+mean difference and inversely proportional to a variance
+that fluctuates based on reward heterogeneity. By eliminat-
+ing this structural bias, SAN ensures that credit assignment
+depends solely on the relative quality of a trajectory among
+its structural peers, rather than global statistics.
+Despite these sharp conditional differences above, the fol-
+lowing theorem establishes that both estimators are mathe-
+matically constrained to have identical global moments:
+Theorem 3.5 (Global Moments of SAN and GN). Under
+the assumptions of Theorem 3.4, let ε = 0. The large-sample
+(population) advantages satisfy:
+(a) Global Mean: E[ASAN | x] = E[AGN | x] = 0.
+(b) Global Variance:
+Var(ASAN | x) = Var(AGN | x) = 1.
+(Proof in Appendix A.4).
+4
+Stratified GRPO: Handling Structural Heterogeneity in Reinforcement Learning of LLM Search Agents
+Population-Level Gradient Consistency. While SAN
+and GN share identical global moments, their conditional
+learning signals differ fundamentally, which governs the
+actual credit assignment. A potential concern is whether
+the stratification S introduces spurious gradient bias at the
+population level. The following theorem resolves this by
+proving that the expected SAN gradient admits a clean de-
+composition: it exactly targets the weighted sum of the true
+within-stratum policy gradients ∇θµk, scaled by their local
+stability. This confirms that SAN effectively eliminates the
+structural bias.
+Theorem 3.6 (Population SAN Expectation). For a given
+prompt x, let S = s(τ, x) be a discrete stratum assign-
+ment determined by a fixed mapping s. Consider the pop-
+ulation version of the SAN advantage ASAN(τ) defined in
+(2), where empirical moments are replaced by their cor-
+responding expectations µk(θ) = Eθ[R | S = k] and
+σ2 k(θ) = Varθ(R | S = k). Under some mild conditions,
+Eτ∼πθ
+[
+ASAN(τ)∇θ log πθ(τ)
+]
+=
+∑
+k
+pk(θ)
+σk(θ) + ε ∇θµk(θ),
+(5)
+where pk(θ) := Prθ(S = k). That is, the population SAN
+estimator targets a weighted sum of within-stratum gradi-
+ents, scaled by their local stability.
+(Detailed Proof in Appendix A.5). The proof depends on
+Lemma A.2 in Appendix A.5. Given stratum k, the term
+∇θµk(θ) is the gradient of the expected reward conditioned
+on stratum k, the lemma gives the advantage–score identity
+conditional on S = k as follows:
+∇θµk(θ) = ∇θ
+∑
+τ∈Bk
+R(τ) πθ(τ | S = k)
+=
+∑
+τ∈Bk
+R(τ) πθ(τ | S = k)∇θ log πθ(τ | S = k)
+= Eθ
+[
+R(τ)∇θ log πθ(τ | S = k)
+⏐⏐ S = k ] .
+And, by Eθ[∇θ log πθ(τ | S = k) | S = k] = 0,
+∇θµk(θ)
+= Eτ∼πθ
+[
+(R(τ) − µk(θ))∇θ log πθ(τ | S = k)
+]
+.
+This explicitly identifies ∇θµk(θ) as the true within-stratum
+policy gradient. Consequently, the SAN estimator targets a
+weighted sum of the true within-stratum policy gradients, ex-
+plicitly aligning the optimization direction with the reward
+landscape of each stratum.
+Overall, SAN standardizes rewards within each stratum
+(Equation (2)), producing peer-consistent learning signals (
+Theorem 3.4). It admits a clear population interpretation as
+a weighted sum of true per-stratum gradients (Theorem 3.6)
+and avoids the conditional bias induced by global normal-
+ization (Theorem 3.4). Thus, SAN is a principled and stable
+estimator for learning under heterogeneous trajectories.
+4. Blended Advantage for Finite-Sample
+Stability
+The analysis in Theorems 3.4 and 3.6 characterizes the pop-
+ulation and large-sample behavior of SAN, under which
+per-stratum normalization yields a pure and scale-stable
+learning signal. These guarantees, however, do not directly
+extend to finite-sample training, where some strata may be
+small or imbalanced, making advantage estimate noisy. To
+mitigate this effect, we introduce a linear blending of SAN
+with the global normalized (GN) estimator. This construc-
+tion preserves SAN’s local, peer-consistent structure while
+leveraging GN’s global signal to stabilize learning under
+limited samples.
+Definition 4.1 (Blended Advantage). For τ ∈Bk(x), define
+Ablend(τ) = α ASAN(τ) + (1 − α) AGN(τ), (6)
+where α ∈ [0, 1].
+The endpoints recover known estimators: α = 1 yields
+SAN, and α = 0 yields GN. Incorporating the blended
+advantage into SAN gives our practical method, Stratified
+GRPO (Algorithm 1)
+5. Experiments
+We evaluate our Stratified GRPO on factual QA tasks fol-
+lowing Search-R1 (Jin et al., 2025) and on challenging deep-
+research agent tasks following VerlTool (Jiang et al., 2025).
+Furthermore, we provide extensive ablation studies and em-
+pirical analysis of our proposed Stratified GRPO.
+5.1. Experiment Setup
+Models and Training. For factual QA tasks, we conduct
+experiments on the Qwen-2.5-3B Base and Instruct models
+(Yang et al., 2024). For retrieval, we use the 2018 Wikipedia
+dump (Karpukhin et al., 2020) as the knowledge source and
+E5 (Wang et al., 2022) as the retriever, fetching the top-3
+passages per query. Following the setup in Jin et al. (2025),
+we construct our training set by merging the training splits
+of Natural Questions (NQ) (Kwiatkowski et al., 2019) and
+HotpotQA (Yang et al., 2018). We use Exact Match (EM)
+as the training reward. For deep-research agent tasks, we
+follow the same settings in VerlTool (Jiang et al., 2025).
+Specifically, we use Qwen3-8B (Yang et al., 2025) as the
+base model and equip it with a Google search engine and
+a sandboxed Python executor as tools. We train the model
+using 1000 training samples from SimpleDeepSearcher (Sun
+et al., 2025) and Web-Sailor (Li et al., 2025a). Additional
+experiment details are in Appendix C.
+Stratification Criterion. In all experiments, we stratify
+trajectories within each prompt based on the number of tool
+5
+Stratified GRPO: Handling Structural Heterogeneity in Reinforcement Learning of LLM Search Agents
+Table 1. Experiment results on seven factual QA benchmarks. Bold denotes best results.
+Single-Hop QA Multi-Hop QA
+Methods NQ TriviaQA PopQA HotpotQA 2Wiki Musique Bamboogle Avg.
+Non-RL Baselines
+Direct Generation 10.6 28.8 10.8 14.9 24.4 2.0 2.4 13.4
+SFT 24.9 29.2 10.4 18.6 24.8 4.4 11.2 17.6
+RAG 34.8 54.4 38.7 25.5 22.6 4.7 8.0 27.0
+Search-o1 23.8 47.2 26.2 22.1 21.8 5.4 32.0 25.5
+IRCoT 11.1 31.2 20.0 16.4 17.1 6.7 24.0 18.1
+Qwen2.5-3B-Base
+Search-R1 40.6 58.7 43.5 28.4 27.3 4.9 8.8 30.3
+R1 22.6 45.5 17.3 20.1 26.8 5.5 22.4 22.9
+ReSearch 42.7 59.7 43.0 30.5 27.2 7.4 12.8 31.9
+GRPO 45.2 61.2 43.8 32.6 29.7 7.8 12.9 33.3
+Stratified GRPO 45.9 61.4 43.0 40.8 39.9 17.7 42.7 41.6
+Qwen2.5-3B-Instruct
+Search-R1 34.1 54.5 37.8 32.4 31.9 10.3 26.4 32.5
+R1 21.0 44.9 17.1 20.8 27.5 6.0 19.2 22.4
+ReSearch 36.5 57.1 39.5 35.1 27.2 9.5 26.6 33.1
+GRPO 33.4 52.9 36.7 26.5 27.4 6.4 21.0 29.2
+Stratified GRPO 44.5 60.9 44.3 41.0 37.3 16.9 38.7 40.5
+calls. This choice is motivated by our analysis of heterogene-
+ity drivers in Section 3.2, which identifies the number of tool
+calls as the primary factor distinguishing trajectory struc-
+tures and reward distributions. This stratification criterion
+ensures that the advantage is computed among structurally
+homogeneous peers.
+Evaluation Benchmarks. For factual QA tasks, we eval-
+uate performance on seven diverse question-answering
+datasets. These include three single-hop QA benchmarks:
+NQ (Kwiatkowski et al., 2019), TriviaQA (Joshi et al.,
+2017), and PopQA (Mallen et al., 2023); and four multi-hop
+QA benchmarks: HotpotQA (Yang et al., 2018), 2WikiMul-
+tiHopQA (Ho et al., 2020), MuSiQue (Trivedi et al., 2022),
+and Bamboogle (Press et al., 2023). Consistent with stan-
+dard practice (Yu et al., 2024; Jin et al., 2025), EM is used
+as the evaluation metric. For deep-research agent tasks, we
+evaluate on the General AI Assistant (GAIA) benchmark
+(Mialon et al., 2024).
+Baselines. For factual QA tasks, we compare Stratified
+GRPO against a comprehensive set of non-RL and RL meth-
+ods. Non-RL methods include Direct Generation, Super-
+vised Fine-Tuning (SFT), RAG (Lewis et al., 2020), Search-
+o1 (Li et al., 2025b), and IRCoT (Trivedi et al., 2023). RL
+Methods includes Search-R1 (Jin et al., 2025), RL without
+search (R1) (DeepSeek-AI et al., 2025), ReSearch (Chen
+et al., 2025), and GRPO (Shao et al., 2024). Most baseline
+results are cited from Jin et al. (2025), since their experiment
+setting is consistent with ours. For deep-research agent tasks,
+we compare Stratified GRPO against large models without
+tools, agents with tool integrated reasoning, and GRPO. For
+large models without tools, we include Qwen3-32B-thinking
+(Yang et al., 2025), DeepSeek-R1-32B, DeepSeek-R1-671B
+(DeepSeek-AI et al., 2025), QwQ-32B (Team, 2025), and
+GPT-4o (Achiam et al., 2023) as baselines. For agents with
+tool integrated reasoning, we include RAG, Search-o1, Web-
+Thinker (Li et al., 2025c), and ReAct (Yao et al., 2023).
+5.2. Main Results
+Results on Factual QA Tasks. The factual QA experi-
+ment results, summarized in Table 1, demonstrate that Strat-
+ified GRPO consistently outperforms all baseline methods
+across seven QA benchmarks. On average, our method im-
+proves upon GRPO by up to 11.3 points and surpasses the
+best-performing baseline by up to 8.3 points. The advantage
+is particularly pronounced on multi-hop benchmarks, where
+Stratified GRPO achieves an average performance gain of
+up to 14.5 points over the strongest baseline. We attribute
+this success to our method’s ability to eliminate systematic
+cross-stratum bias, enabling more effective learning from
+trajectories with varying search counts.
+Results on Deep-Research Agent Tasks. To evaluate the
+effectiveness of Stratified GRPO on real-world multi-step
+tool-use scenarios, we assess its performance on the General
+AI Assistant (GAIA) benchmark (Mialon et al., 2024), a
+rigorous suite designed to test comprehensive capabilities
+in reasoning, web browsing, code execution, and tool pro-
+6
+Stratified GRPO: Handling Structural Heterogeneity in Reinforcement Learning of LLM Search Agents
+Table 2. Performance on the GAIA benchmark. Stratified GRPO
+significantly outperforms baselines, particularly on complex tasks
+(Level 2 & 3), demonstrating superior performance in challenging
+real-world tool-use scenarios. Bold denotes best results.
+Method Level 1 Level 2 Level 3 Avg.
+Reasoning without Tool
+Qwen3-32B-thinking 26.2 12.1 0.0 14.9
+DeepSeek-R1-32B 21.5 13.6 0.0 14.2
+QwQ-32B 30.9 6.5 5.2 18.9
+GPT-4o 23.1 15.4 8.3 17.5
+DeepSeek-R1-671B 40.5 21.2 5.2 25.2
+Tool Integrated Reasoning (Qwen3-8B)
+Vanilla RAG 28.2 15.4 16.7 20.4
+Search-o1 35.9 15.4 0.0 21.4
+WebThinker 43.6 11.5 0.0 22.3
+ReAct 35.9 17.3 8.3 23.3
+RL-based Method
+Qwen3-8B 28.1 15.4 16.7 20.4
++ GRPO 48.7 32.7 16.7 36.9
++ Stratified GRPO 61.5 44.2 33.3 49.5
+ficiency. Concretely, we train a Qwen3-8B agent equipped
+with Google search engine and python interpreter as tools
+and compare against a comprehensive set of strong large
+models and agent baselines.
+Table 2 highlights the substantial gains achieved by Strati-
+fied GRPO, which outperforms the standard GRPO baseline
+by an average of 12.6 points. Notably, this performance
+gap widens on the most challenging tasks (Level 3), where
+Stratified GRPO yields a 2× relative improvement over
+GRPO (33.3 vs. 16.7). Overall, these results suggest that
+the benefits of mitigating cross-stratum comparisons are not
+limited to factual QA and can extend to a more complex
+multi-tool search-agent setting involving open-web search,
+code execution, and long-horizon reasoning.
+5.3. Analysis
+This section empirically validates the core mechanisms of
+our proposed Stratified GRPO. First, we conduct ablation
+studies to isolate the contribution of each component of
+Stratified GRPO. Next, we examine whether structure-aware
+stratification is necessary for the observed performance
+gains. We then assess the comparison and compatibility
+of Stratified GRPO with stronger RL training recipes. We
+further analyze the training dynamics of Stratified GRPO
+relative to GRPO, and how it enables the learning of ef-
+fective multi-step search policies. Finally, we study the
+robustness of the blending coefficient. These results provide
+a comprehensive empirical confirmation of the theoretical
+analysis in Section 3.3. Further analysis of our Stratified
+GRPO is provided in Appendix D.
+Table 3. Ablation study analyzing the components of Stratified
+GRPO, comparing the baseline GRPO, GRPO w/ SAN, and our
+full Stratified GRPO. TQA = TriviaQA, HP = HotpotQA, Mus =
+Musique, Bam = Bamboogle.
+Method NQ TQA PopQA HP 2Wiki Mus Bam Avg.
+Qwen2.5-3B-Base
+GRPO 45.2 61.2 43.8 32.6 29.7 7.8 12.9 33.3
+w/ SAN 43.7 59.3 41.1 36.6 38.4 12.6 25.0 36.7
+Stratified GRPO 45.9 61.4 43.0 40.8 39.9 17.7 42.7 41.6
+Qwen2.5-3B-Instruct
+GRPO 33.4 52.9 36.7 26.5 27.4 6.4 21.0 29.2
+w/ SAN 42.5 60.1 44.2 39.4 41.0 16.0 36.3 39.9
+Stratified GRPO 44.5 60.9 44.3 41.0 37.3 16.9 38.7 40.5
+Table 4. Validation of stratification criterion by comparing our
+stratification based on tool call numbers with random stratification.
+Method NQ TQA PopQA HP 2Wiki Mus Bam Avg.
+GRPO 45.2 61.2 43.8 32.6 29.7 7.8 12.9 33.3
+Random (2 strata) 43.9 60.7 43.9 31.6 29.4 7.8 14.5 33.1
+Random (3 strata) 44.1 61.4 43.6 32.5 28.0 7.7 15.3 33.2
+Stratified GRPO 45.9 61.4 43.0 40.8 39.9 17.7 42.7 41.6
+Ablation Study. We perform an ablation study to analyze
+the contribution of each component of our proposed Strati-
+fied GRPO. As shown in Table 3, each component provides
+a clear benefit. SAN alone yields significant gains over
+the baseline GRPO. The subsequent addition of advantage
+blending further enhances performance, establishing the ef-
+fectiveness of the full Stratified GRPO algorithm, which
+consistently outperforms the other variants, especially on
+complex multi-hop QA tasks.
+Validation of the Stratification Strategy. In Section 3.2,
+we identified the number of tool calls as the primary driver
+of heterogeneity in agents’ tool-use trajectories, motivating
+its use as our stratification criterion. To validate this design
+choice, we conduct a control experiment where sampled
+rollouts are randomly assigned to two or three strata (K = 2
+or 3), while keeping all other hyperparameters the same as
+our method. As shown in Table 4, random stratification
+yields performance nearly identical to the baseline GRPO
+(33.1–33.2 vs. 33.3 average). In contrast, our proposed
+Stratified GRPO improves the average by +8.3 points, with
+particularly significant gains on multi-hop datasets.
+This result confirms that the performance benefits stem from
+structure-aware stratification rather than simple trajectory
+partitioning. Furthermore, this empirical finding aligns with
+our theoretical framework: when trajectories are assigned
+to strata randomly, stratum means and standard deviations
+converge to the global mean and global standard deviation
+respectively (up to sampling noise). Subsequently, by Propo-
+sition 3.3, random stratification fails to mitigate the cross-
+stratum bias, and the SAN advantage ASAN with random
+stratification degenerates to the GN advantage AGN.
+7
+Stratified GRPO: Handling Structural Heterogeneity in Reinforcement Learning of LLM Search Agents
+0
+ 50
+ 100
+ 150
+ 200
+Training Steps
+0.0
+0.1
+0.2
+0.3
+0.4
+0.5Training Reward
+Qwen 2.5 3B Base
+Stratified GRPO
+GRPO
+0
+ 50
+ 100
+ 150
+ 200
+Training Steps
+0.0
+0.1
+0.2
+0.3
+0.4
+0.5
+Qwen 2.5 3B Instruct
+0
+ 50
+ 100
+ 150
+ 200
+Training Steps
+0.0
+0.5
+1.0
+1.5
+2.0
+2.5
+3.0# Search Calls
+Qwen 2.5 3B Base
+0
+ 50
+ 100
+ 150
+ 200
+Training Steps
+0.0
+0.5
+1.0
+1.5
+2.0
+2.5
+3.0
+Qwen 2.5 3B Instruct
+Figure 1. Training dynamics of Stratified GRPO and GRPO. The left plots show training rewards, and the right plots show the number of
+search calls per question over training steps.
+Table 5. Comparison and compatibility with DAPO (Yu et al.,
+2025) on Qwen-2.5-3B-Base under the factual-QA setup.
+Method NQ TQA PopQA HP 2Wiki Mus Bam Avg.
+GRPO 45.2 61.2 43.8 32.6 29.7 7.8 12.9 33.3
+Stratified GRPO 45.9 61.4 43.0 40.8 39.9 17.7 42.7 41.6
+DAPO 46.9 62.3 45.9 34.0 31.2 8.5 19.4 35.5
+DAPO w/ Ours 48.1 63.6 47.2 44.2 42.7 19.4 41.1 43.8
+Comparison and Compatibility with Stronger RL Base-
+lines. To assess whether the gains of Stratified GRPO per-
+sist beyond the vanilla GRPO baseline, we compare it with
+DAPO (Yu et al., 2025), a stronger RL training recipe, un-
+der the same factual-QA setting on Qwen-2.5-3B-Base. We
+further evaluate whether our method can be combined with
+DAPO to test its compatibility with stronger RL baselines.
+As shown in Table 5, DAPO improves GRPO from 33.3 to
+35.5 on average, while Stratified GRPO achieves a stronger
+average score of 41.6. Adding our method to DAPO further
+improves the average score to 43.8. These results suggest
+that Stratified GRPO addresses a complementary normaliza-
+tion issue and can be combined with stronger RL training
+recipes such as DAPO.
+Improved Training Reward and Stability. Figure 1 (left)
+illustrates the training reward curves. For the base model,
+Stratified GRPO consistently achieves higher rewards than
+the standard GRPO baseline. More notably, when applied
+to the instruct model, standard GRPO suffers from train-
+ing collapse, a known instability issue documented by prior
+works (Jin et al., 2025). In contrast, Stratified GRPO main-
+tains a stable and monotonically increasing reward signal,
+demonstrating its superior stability and learning efficiency.
+Learning an Effective Search Policy. A crucial ability for
+search agents is learning to identify knowledge gaps and is-
+sue search queries accordingly. We analyze this by tracking
+the average number of search calls per question during train-
+ing (Figure 1, right). Stratified GRPO successfully learns
+a policy that converges to approximately 2.5 search calls,
+indicating it has learned to perform iterative searches. Con-
+versely, the baseline GRPO stagnates at around one search
+call for the base model and causes training collapse for the
+Table 6. Sensitivity analysis of the blending coefficient α on Qwen-
+2.5-3B-Base. Our method shows robust improvements over a wide
+range of α, with the best performance achieved at α = 0.6.
+Value of α NQ TQA PopQA HP 2Wiki Mus Bam Avg.
+0.0 (GRPO) 45.2 61.2 43.8 32.6 29.7 7.8 12.9 33.3
+0.2 45.1 61.8 43.1 32.2 29.5 7.6 14.5 33.4
+0.4 44.6 59.8 43.2 39.6 36.5 15.6 39.5 39.8
+0.6 (Default) 45.9 61.4 43.0 40.8 39.9 17.7 42.7 41.6
+0.8 45.1 60.1 43.9 40.3 41.9 17.5 37.9 41.0
+1.0 (SAN-only) 43.7 59.3 41.1 36.6 38.4 12.6 25.0 36.7
+instruct model. This is because GRPO’s cross-stratum bias
+prevents it from exploring more complex and potentially
+better multi-step search policies. This result demonstrates
+that Stratified GRPO learns a more effective search pol-
+icy, which directly translates to its superior performance on
+multi-hop benchmarks that require sequential information
+retrieval, as shown in Table 1.
+Robustness of Blending Coefficient α. In Section 4, we
+introduced the blending coefficient α to leverage GN’s
+global signal to stabilize learning under limited samples.
+To verify the robustness of this hyperparameter, we conduct
+a sweep over α ∈ {0.0, 0.2, 0.4, 0.6, 0.8, 1.0} on Qwen-2.5-
+3B-Base. The results in Table 6 yield two key observations.
+(1) Robust Improvement: Stratified GRPO consistently
+outperforms the baseline GRPO (α = 0) across all non-zero
+values. A high-performance plateau exists between α = 0.4
+and α = 0.8, indicating that the method is not overly sensi-
+tive to the exact choice of α. (2) Benefit of Blending: While
+the pure SAN variant (α = 1.0) already achieves substantial
+gains over GRPO (36.7 vs. 33.3), the blended approach
+yields the best overall performance (41.6 at α = 0.6). This
+empirically validates our theoretical motivation: blending
+preserves SAN’s stratification while leveraging the global
+signal to stabilize finite-sample estimation.
+6. Conclusion
+In this work, we identify and formalize cross-stratum bias,
+a key obstacle for training LLM search agents with RL.
+It arises from improperly comparing structurally heteroge-
+neous trajectories using a global baseline. It causes distorted
+8
+Stratified GRPO: Handling Structural Heterogeneity in Reinforcement Learning of LLM Search Agents
+credit assignment and hampers exploration. To address this,
+we introduce Stratified GRPO, a principled algorithm that
+partitions trajectories into homogeneous strata and com-
+putes advantages locally. Our analysis proves this method
+eliminates cross-stratum bias and achieves conditional un-
+biasedness and unit variance within each stratum, while
+retaining these properties globally. Extensive experiments
+on diverse QA and deep-research benchmarks demonstrate
+that Stratified GRPO substantially outperforms GRPO by
+up to 12.6 points, achieving higher training rewards, greater
+training stability, and more effective search strategies. These
+results support structure-aware advantage normalization as
+an effective correction for GRPO-style training of search
+agents with structurally heterogeneous rollouts.
+Acknowledgements
+This work was supported in part by the Research Grants
+Council under the Areas of Excellence scheme grant AoE/E-
+601/22-R.
+Impact Statement
+This work aims to improve reinforcement learning for search
+and tool-use agents. While stronger search agents can help
+with complex information-seeking tasks, but they may also
+retrieve unreliable, or sensitive information and propagate
+such errors through multi-step reasoning. Practical deploy-
+ment should include source-quality checks, usage monitor-
+ing, and task-specific safety constraints.
+References
+Achiam, J., Adler, S., Agarwal, S., Ahmad, L., Akkaya, I.,
+Aleman, F. L., Almeida, D., Altenschmidt, J., Altman, S.,
+Anadkat, S., et al. GPT-4 technical report. arXiv preprint
+arXiv:2303.08774, 2023.
+Ahmadian, A., Cremer, C., Gall´e, M., Fadaee, M., Kreutzer,
+J., Pietquin, O., ¨Ust¨un, A., and Hooker, S. Back to basics:
+Revisiting REINFORCE-style optimization for learning
+from human feedback in LLMs. In Ku, L.-W., Martins, A.,
+and Srikumar, V. (eds.), Proceedings of the 62nd Annual
+Meeting of the Association for Computational Linguistics
+(Volume 1: Long Papers), pp. 12248–12267, 2024.
+Asai, A., Wu, Z., Wang, Y., Sil, A., and Hajishirzi, H. Self-
+RAG: Learning to retrieve, generate, and critique through
+self-reflection. In The Twelfth International Conference
+on Learning Representations, 2023.
+Chen, M., Sun, L., Li, T., sunhaoze, ZhouYijie, Zhu, C.,
+Wang, H., Pan, J. Z., Zhang, W., Chen, H., Yang, F.,
+Zhou, Z., and Chen, W. ReSearch: Learning to reason
+with search for LLMs via reinforcement learning. In The
+Thirty-ninth Annual Conference on Neural Information
+Processing Systems, 2025.
+Chen, X., Zhu, M., Liu, S., Wu, X., Xu, X., Liu, Y., Bai,
+X., and Zhao, H. Mico: Multi-image contrast for rein-
+forcement visual reasoning. In The Thirty-ninth Annual
+Conference on Neural Information Processing Systems,
+2026.
+DeepSeek-AI, Guo, D., Yang, D., Zhang, H., Song, J.,
+Zhang, R., Xu, R., Zhu, Q., Ma, S., Wang, P., Bi, X.,
+Zhang, X., Yu, X., Wu, Y., Wu, Z. F., Gou, Z., Shao, Z.,
+Li, Z., Gao, Z., Liu, A., Xue, B., Wang, B., Wu, B., Feng,
+B., Lu, C., Zhao, C., Deng, C., Zhang, C., Ruan, C., Dai,
+D., Chen, D., Ji, D., Li, E., Lin, F., Dai, F., Luo, F., Hao,
+G., Chen, G., Li, G., Zhang, H., Bao, H., Xu, H., Wang,
+H., Ding, H., Xin, H., Gao, H., Qu, H., Li, H., Guo, J.,
+Li, J., Wang, J., Chen, J., Yuan, J., Qiu, J., Li, J., Cai,
+J. L., Ni, J., Liang, J., Chen, J., Dong, K., Hu, K., Gao,
+K., Guan, K., Huang, K., Yu, K., Wang, L., Zhang, L.,
+Zhao, L., Wang, L., Zhang, L., Xu, L., Xia, L., Zhang,
+M., Zhang, M., Tang, M., Li, M., Wang, M., Li, M., Tian,
+N., Huang, P., Zhang, P., Wang, Q., Chen, Q., Du, Q., Ge,
+R., Zhang, R., Pan, R., Wang, R., Chen, R. J., Jin, R. L.,
+Chen, R., Lu, S., Zhou, S., Chen, S., Ye, S., Wang, S., Yu,
+S., Zhou, S., Pan, S., Li, S. S., Zhou, S., Wu, S., Ye, S.,
+Yun, T., Pei, T., Sun, T., Wang, T., Zeng, W., Zhao, W.,
+Liu, W., Liang, W., Gao, W., Yu, W., Zhang, W., Xiao,
+W. L., An, W., Liu, X., Wang, X., Chen, X., Nie, X.,
+Cheng, X., Liu, X., Xie, X., Liu, X., Yang, X., Li, X., Su,
+X., Lin, X., Li, X. Q., Jin, X., Shen, X., Chen, X., Sun,
+X., Wang, X., Song, X., Zhou, X., Wang, X., Shan, X.,
+Li, Y. K., Wang, Y. Q., Wei, Y. X., Zhang, Y., Xu, Y., Li,
+Y., Zhao, Y., Sun, Y., Wang, Y., Yu, Y., Zhang, Y., Shi,
+Y., Xiong, Y., He, Y., Piao, Y., Wang, Y., Tan, Y., Ma,
+Y., Liu, Y., Guo, Y., Ou, Y., Wang, Y., Gong, Y., Zou,
+Y., He, Y., Xiong, Y., Luo, Y., You, Y., Liu, Y., Zhou, Y.,
+Zhu, Y. X., Xu, Y., Huang, Y., Li, Y., Zheng, Y., Zhu,
+Y., Ma, Y., Tang, Y., Zha, Y., Yan, Y., Ren, Z. Z., Ren,
+Z., Sha, Z., Fu, Z., Xu, Z., Xie, Z., Zhang, Z., Hao, Z.,
+Ma, Z., Yan, Z., Wu, Z., Gu, Z., Zhu, Z., Liu, Z., Li, Z.,
+Xie, Z., Song, Z., Pan, Z., Huang, Z., Xu, Z., Zhang, Z.,
+and Zhang, Z. DeepSeek-R1: Incentivizing reasoning
+capability in LLMs via reinforcement learning. arXiv
+preprint arXiv:2501.12948, 2025.
+Dubey, A., Jauhri, A., Pandey, A., Kadian, A., Al-Dahle,
+A., Letman, A., Mathur, A., Schelten, A., Yang, A., Fan,
+A., et al. The llama 3 herd of models. arXiv preprint
+arXiv:2407.21783, 2024.
+Ho, X., Duong Nguyen, A.-K., Sugawara, S., and Aizawa, A.
+Constructing a multi-hop QA dataset for comprehensive
+evaluation of reasoning steps. In Proceedings of the 28th
+International Conference on Computational Linguistics,
+pp. 6609–6625, December 2020.
+9
+Stratified GRPO: Handling Structural Heterogeneity in Reinforcement Learning of LLM Search Agents
+Jiang, D., Lu, Y., Li, Z., Lyu, Z., Nie, P., Wang, H., Su,
+A., Chen, H., Zou, K., Du, C., Pang, T., and Chen, W.
+Verltool: Towards holistic agentic reinforcement learn-
+ing with tool use, 2025. URL https://arxiv.org/
+abs/2509.01055.
+Jin, B., Yoon, J., Han, J., and Arik, S. O. Long-context
+LLMs meet RAG: Overcoming challenges for long inputs
+in RAG. In The Thirteenth International Conference on
+Learning Representations, 2024.
+Jin, B., Zeng, H., Yue, Z., Yoon, J., Arik, S. O., Wang, D.,
+Zamani, H., and Han, J. Search-r1: Training LLMs to
+reason and leverage search engines with reinforcement
+learning. In Second Conference on Language Modeling,
+2025. URL https://openreview.net/forum?
+id=Rwhi91ideu.
+Joshi, M., Choi, E., Weld, D., and Zettlemoyer, L. Trivi-
+aQA: A large scale distantly supervised challenge dataset
+for reading comprehension. In Proceedings of the 55th
+Annual Meeting of the Association for Computational
+Linguistics (Volume 1: Long Papers), pp. 1601–1611,
+2017.
+Kaelbling, L. P., Littman, M. L., and Moore, A. W. Re-
+inforcement learning: A survey. Journal of Artificial
+Intelligence Research, 4:237–285, 1996.
+Karpukhin, V., Oguz, B., Min, S., Lewis, P. S., Wu, L.,
+Edunov, S., Chen, D., and Yih, W.-t. Dense passage
+retrieval for open-domain question answering. In EMNLP
+(1), pp. 6769–6781, 2020.
+Kwiatkowski, T., Palomaki, J., Redfield, O., Collins, M.,
+Parikh, A., Alberti, C., Epstein, D., Polosukhin, I., Devlin,
+J., Lee, K., et al. Natural questions: a benchmark for ques-
+tion answering research. Transactions of the Association
+for Computational Linguistics, 7:453–466, 2019.
+Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V.,
+Goyal, N., K¨uttler, H., Lewis, M., Yih, W.-t., Rockt¨aschel,
+T., et al. Retrieval-augmented generation for knowledge-
+intensive NLP tasks. Advances in Neural Information
+Processing Systems, 33:9459–9474, 2020.
+Li, K., Zhang, Z., Yin, H., Zhang, L., Ou, L., Wu, J., Yin,
+W., Li, B., Tao, Z., Wang, X., Shen, W., Zhang, J., Zhang,
+D., Wu, X., Jiang, Y., Yan, M., Xie, P., Huang, F., and
+Zhou, J. Websailor: Navigating super-human reasoning
+for web agent, 2025a. URL https://arxiv.org/
+abs/2507.02592.
+Li, X., Dong, G., Jin, J., Zhang, Y., Zhou, Y., Zhu, Y., Zhang,
+P., and Dou, Z. Search-o1: Agentic search-enhanced
+large reasoning models. arXiv preprint arXiv:2501.05366,
+2025b.
+Li, X., Jin, J., Dong, G., Qian, H., Wu, Y., Wen, J.-R.,
+Zhu, Y., and Dou, Z. WebThinker: Empowering large
+reasoning models with deep research capability. In The
+Thirty-ninth Annual Conference on Neural Information
+Processing Systems, 2025c.
+Mallen, A., Asai, A., Zhong, V., Das, R., Khashabi, D., and
+Hajishirzi, H. When not to trust language models: Inves-
+tigating effectiveness of parametric and non-parametric
+memories. In Proceedings of the 61st Annual Meeting of
+the Association for Computational Linguistics (Volume 1:
+Long Papers), pp. 9802–9822, 2023.
+Meng, Y., Xia, M., and Chen, D. Simpo: Simple preference
+optimization with a reference-free reward. Advances
+in Neural Information Processing Systems, 37:124198–
+124235, 2024.
+Mialon, G., Fourrier, C., Wolf, T., LeCun, Y., and Scialom,
+T. GAIA: a benchmark for general AI assistants. In The
+Twelfth International Conference on Learning Represen-
+tations, 2024. URL https://openreview.net/
+forum?id=fibxvahvs3.
+Ouyang, L., Wu, J., Jiang, X., Almeida, D., Wainwright, C.,
+Mishkin, P., Zhang, C., Agarwal, S., Slama, K., Ray, A.,
+et al. Training language models to follow instructions
+with human feedback. Advances in Neural Information
+Processing Systems, 35:27730–27744, 2022.
+Press, O., Zhang, M., Min, S., Schmidt, L., Smith, N., and
+Lewis, M. Measuring and narrowing the compositionality
+gap in language models. In Findings of the Association
+for Computational Linguistics: EMNLP 2023, pp. 5687–
+5711, 2023.
+Rafailov, R., Sharma, A., Mitchell, E., Ermon, S., Manning,
+C. D., and Finn, C. Direct preference optimization: Your
+language model is secretly a reward model. Advances in
+Neural Information Processing Systems, 36, 2023.
+Schick, T., Dwivedi-Yu, J., Dessi, R., Raileanu, R.,
+Lomeli, M., Hambro, E., Zettlemoyer, L., Cancedda,
+N., and Scialom, T. Toolformer: Language models
+can teach themselves to use tools. In Thirty-seventh
+Conference on Neural Information Processing Systems,
+2023. URL https://openreview.net/forum?
+id=Yacmpz84TH.
+Schulman, J., Wolski, F., Dhariwal, P., Radford, A.,
+and Klimov, O. Proximal policy optimization algo-
+rithms, 2017. URL https://arxiv.org/abs/
+1707.06347.
+Shao, Z., Wang, P., Zhu, Q., Xu, R., Song, J., Bi, X.,
+Zhang, H., Zhang, M., Li, Y. K., Wu, Y., and Guo,
+D. DeepSeekMath: Pushing the limits of mathemati-
+cal reasoning in open language models. arXiv preprint
+10
+Stratified GRPO: Handling Structural Heterogeneity in Reinforcement Learning of LLM Search Agents
+arXiv:2402.03300, 2024. URL https://arxiv.
+org/abs/2402.03300.
+Sheng, G., Zhang, C., Ye, Z., Wu, X., Zhang, W., Zhang,
+R., Peng, Y., Lin, H., and Wu, C. HybridFlow: A flexible
+and efficient RLHF framework. In Proceedings of the
+Twentieth European Conference on Computer Systems,
+EuroSys ’25, 2025. URL http://dx.doi.org/10.
+1145/3689031.3696075.
+Song, H., Jiang, J., Min, Y., Chen, J., Chen, Z., Zhao, W. X.,
+Fang, L., and Wen, J.-R. R1-Searcher: Incentivizing the
+search capability in LLMs via reinforcement learning.
+arXiv preprint arXiv:2503.05592, 2025.
+Sun, S., Song, H., Wang, Y., Ren, R., Jiang, J., Zhang, J.,
+Bai, F., Deng, J., Zhao, W. X., Liu, Z., Fang, L., Wang, Z.,
+and Wen, J.-R. SimpleDeepSearcher: Deep information
+seeking via web-powered reasoning trajectory synthesis.
+In Findings of the Association for Computational Linguis-
+tics: EMNLP 2025, pp. 13705–13720, Suzhou, China,
+November 2025.
+Sutton, R. S. and Barto, A. G. Reinforcement Learning: An
+Introduction. The MIT Press, second edition, 2018.
+Team, G. Gemini 1.5: Unlocking multimodal understand-
+ing across millions of tokens of context. arXiv preprint
+arXiv:2403.05530, 2024.
+Team, Q. QwQ-32B: Embracing the power of reinforce-
+ment learning, March 2025. URL https://qwenlm.
+github.io/blog/qwq-32b/.
+Trivedi, H., Balasubramanian, N., Khot, T., and Sabharwal,
+A. Musique: Multihop questions via single-hop ques-
+tion composition. Transactions of the Association for
+Computational Linguistics, 10:539–554, 2022.
+Trivedi, H., Balasubramanian, N., Khot, T., and Sabharwal,
+A. Interleaving retrieval with chain-of-thought reasoning
+for knowledge-intensive multi-step questions. In Proceed-
+ings of the 61st Annual Meeting of the Association for
+Computational Linguistics (Volume 1: Long Papers), pp.
+10014–10037, 2023.
+Wang, L., Yang, N., Huang, X., Jiao, B., Yang, L.,
+Jiang, D., Majumder, R., and Wei, F. Text embeddings
+by weakly-supervised contrastive pre-training. arXiv
+preprint arXiv:2212.03533, 2022.
+Williams, R. J. Simple statistical gradient-following algo-
+rithms for connectionist reinforcement learning. Machine
+Learning, 8(3-4):229–256, 1992.
+Yang, A., Yang, B., Zhang, B., Hui, B., Zheng, B., Yu,
+B., Li, C., Liu, D., Huang, F., Wei, H., et al. Qwen2. 5
+technical report. arXiv preprint arXiv:2412.15115, 2024.
+Yang, A., Li, A., Yang, B., Zhang, B., Hui, B., Zheng, B.,
+Yu, B., Gao, C., Huang, C., Lv, C., Zheng, C., Liu, D.,
+Zhou, F., Huang, F., Hu, F., Ge, H., Wei, H., Lin, H., Tang,
+J., Yang, J., Tu, J., Zhang, J., Yang, J., Yang, J., Zhou,
+J., Zhou, J., Lin, J., Dang, K., Bao, K., Yang, K., Yu, L.,
+Deng, L., Li, M., Xue, M., Li, M., Zhang, P., Wang, P.,
+Zhu, Q., Men, R., Gao, R., Liu, S., Luo, S., Li, T., Tang,
+T., Yin, W., Ren, X., Wang, X., Zhang, X., Ren, X., Fan,
+Y., Su, Y., Zhang, Y., Zhang, Y., Wan, Y., Liu, Y., Wang,
+Z., Cui, Z., Zhang, Z., Zhou, Z., and Qiu, Z. Qwen3
+technical report. arXiv preprint arXiv:2505.09388, 2025.
+Yang, Z., Qi, P., Zhang, S., Bengio, Y., Cohen, W., Salakhut-
+dinov, R., and Manning, C. D. HotpotQA: A dataset for
+diverse, explainable multi-hop question answering. In
+Proceedings of the 2018 Conference on Empirical Meth-
+ods in Natural Language Processing, pp. 2369–2380,
+2018.
+Yao, S., Zhao, J., Yu, D., Du, N., Shafran, I., Narasimhan,
+K., and Cao, Y. React: Synergizing reasoning and act-
+ing in language models. In International Conference on
+Learning Representations (ICLR), 2023.
+Yu, Q., Zhang, Z., Zhu, R., Yuan, Y., Zuo, X., Yue, Y., Dai,
+W., Fan, T., Liu, G., Liu, J., Liu, L., Liu, X., Lin, H.,
+Lin, Z., Ma, B., Sheng, G., Tong, Y., Zhang, C., Zhang,
+M., Zhang, R., Zhang, W., Zhu, H., Zhu, J., Chen, J.,
+Chen, J., Wang, C., Yu, H., Song, Y., Wei, X., Zhou, H.,
+Liu, J., Ma, W.-Y., Zhang, Y.-Q., Yan, L., Wu, Y., and
+Wang, M. DAPO: An open-source LLM reinforcement
+learning system at scale. In The Thirty-ninth Annual
+Conference on Neural Information Processing Systems,
+2025. URL https://openreview.net/forum?
+id=2a36EMSSTp.
+Yu, Y., Ping, W., Liu, Z., Wang, B., You, J., Zhang, C.,
+Shoeybi, M., and Catanzaro, B. RankRAG: Unifying
+context ranking with retrieval-augmented generation in
+LLMs. Advances in Neural Information Processing Sys-
+tems, 37:121156–121184, 2024.
+Zhao, W. X., Zhou, K., Li, J., Tang, T., Wang, X., Hou, Y.,
+Min, Y., Zhang, B., Zhang, J., Dong, Z., et al. A survey of
+large language models. arXiv preprint arXiv:2303.18223,
+1(2), 2023.
+Zheng, Y., Fu, D., Hu, X., Cai, X., Ye, L., Lu, P., and Liu,
+P. DeepResearcher: Scaling deep research via reinforce-
+ment learning in real-world environments. In Proceedings
+of the 2025 Conference on Empirical Methods in Natu-
+ral Language Processing, pp. 414–431, Suzhou, China,
+November 2025.
+Zhu, M., Chen, X., Wang, Z., Yu, B., Zhao, H., and Jia,
+J. Enhancing LLM knowledge learning through gen-
+eralization. In Findings of the Association for Com-
+11
+Stratified GRPO: Handling Structural Heterogeneity in Reinforcement Learning of LLM Search Agents
+putational Linguistics: EMNLP 2025, pp. 8842–8855,
+Suzhou, China, November 2025a.
+Zhu, M., Chen, X., Wang, Z., Yu, B., Zhao, H., and Jia,
+J. TGDPO: Harnessing token-level reward guidance
+for enhancing direct preference optimization. In Forty-
+second International Conference on Machine Learning,
+2025b. URL https://openreview.net/forum?
+id=TKHWvyzR1t.
+Zhu, M., Chen, X., Yu, B., Zhao, H., and Jia, J. From noisy
+traces to stable gradients: Bias-variance optimized pref-
+erence optimization for aligning large reasoning models.
+arXiv preprint arXiv:2510.05095, 2025c.
+12
+Stratified GRPO: Handling Structural Heterogeneity in Reinforcement Learning of LLM Search Agents
+Algorithm 1 Stratified GRPO
+Require: Policy πθ, batch B = {τ1, . . . , τK} with rewards {Ri}, blending α∈[0, 1], stabilizer ε>0.
+1: Compute global stats: ¯Rglobal ← 1 K ∑ i Ri ˆσglobal ← √ 1 K ∑ i(Ri − ¯Rglobal)2.
+2: For all i, set AGN(τi)←(Ri − ¯Rglobal)/(ˆσglobal + ε).
+3: Partition indices into per-prompt, per-stratum groups Ik(x) (e.g., by search count).
+4: for each prompt x do
+5: for each stratum k with index set Ik(x) do
+6: nk ←|Ik(x)|; ˆµk ← 1 nk ∑ i∈Ik(x)Ri; ˆσk ← √ 1 nk ∑ i∈Ik(x)(Ri − ˆµk)2.
+7: for i ∈ Ik(x) do
+8: ASAN(τi)←(Ri − ˆµk)/(ˆσk + ε).
+9: Ablend(τi)←α ASAN(τi) + (1 − α) AGN(τi).
+10: end for
+11: end for
+12: end for
+13: Return gradient estimate ˆgblend ← 1 K ∑K i=1 Ablend(τi)∇θ log πθ(τi | x).
+A. Proofs of Theoretical Results
+A.1. Invariance to Positive Affine Reward Transforms of ASAN
+Proposition A.1 (Invariance to Positive Affine Reward Transforms). Suppose ε = 0. The SAN advantage ASAN(τ) is
+invariant under any positive affine transformation of the rewards, R′(τ) = aR(τ) + b with a > 0. That is, A′ SAN(τ) =
+ASAN(τ).
+Proof. Let a stratum for a given prompt x be denoted by Bk(x), containing nk(x) trajectories with rewards
+{R1, . . . , Rnk(x)}. The empirical mean and standard deviation are
+ˆµk(x) = 1 nk(x)
+nk(x)∑
+i=1
+Ri
+and
+ˆσk(x) =
+vuu√ 1
+nk(x)
+nk(x)∑
+i=1
+(Ri − ˆµk(x))2.
+Without loss of generality, suppose that nk ≥ 2, and ˆσk(x) > 0.
+Consider the affine transformation R′ i = aRi + b for a > 0. We first compute the new empirical mean ˆµ′ k(x) and standard
+deviation ˆσ′ k(x) for the transformed rewards.
+The new mean is:
+ˆµ′ k(x) = 1 nk(x)
+nk(x)∑
+i=1
+R′ i = 1 nk(x)
+nk(x)∑
+i=1
+(aRi + b) = a
+
+ 1
+nk(x)
+nk(x)∑
+i=1
+Ri
+
+ + b = aˆµk(x) + b.
+The new variance is:
+(ˆσ′ k(x))2 = 1 nk(x)
+nk(x)∑
+i=1
+(R′ i − ˆµ′ k(x))2
+= 1 nk(x)
+nk(x)∑
+i=1
+(
+(aRi + b) − (aˆµk(x) + b)
+)2
+13
+Stratified GRPO: Handling Structural Heterogeneity in Reinforcement Learning of LLM Search Agents
+= 1 nk(x)
+nk(x)∑
+i=1
+(
+a(Ri − ˆµk(x))
+)2
+= a2
+
+ 1
+nk(x)
+nk(x)∑
+i=1
+(Ri − ˆµk(x))2
+
+ = a2(ˆσk(x))2.
+Since a > 0, the new standard deviation is ˆσ′ k(x) = √ a2(ˆσk(x))2 = aˆσk(x).
+Finally, we compute the new advantage A′ SAN for an arbitrary trajectory τi ∈ Bk(x):
+A′ SAN(τi) = R′ i − ˆµ′ k(x) ˆσ′ k(x)
+= (aRi + b) − (aˆµk(x) + b) aˆσk(x)
+= a(Ri − ˆµk(x)) aˆσk(x)
+= Ri − ˆµk(x) ˆσk(x) = ASAN(τi).
+This shows that the advantage computed from the transformed rewards is identical to the original, completing the proof.
+A.2. Proof of Proposition 3.3
+Proof. The proof follows from direct algebraic manipulation. We start from the right-hand side (RHS) of Equation (3) and
+substitute the definitions of αk(x), ASAN(τi), and ∆k(x):
+RHS = αk(x) · ASAN(τi) + ∆k(x)
+=
+( ˆσk(x) + ε
+ˆσglobal(x) + ε
+)
+·
+(R(τi) − ˆµk(x)
+ˆσk(x) + ε
+)
++
+(ˆµk(x) − ¯Rglobal(x)
+ˆσglobal(x) + ε
+)
+(by definition)
+= R(τi) − ˆµk(x) ˆσglobal(x) + ε + ˆµk(x) − ¯Rglobal(x) ˆσglobal(x) + ε (cancel (ˆσk(x) + ε))
+= (R(τi) − ˆµk(x)) + (ˆµk(x) − ¯Rglobal(x)) ˆσglobal(x) + ε (combine terms)
+= R(τi) − ¯Rglobal(x) ˆσglobal(x) + ε (cancel ˆµk(x))
+= AGN(τi). (definition of AGN)
+A.3. Proof of Theorem 3.4
+Proof. The proof proceeds by direct calculation of the conditional expectation and variance for each estimator in the
+large-sample limit. All quantities are conditioned on a fixed prompt x.
+First, we prove the results for ASAN. The SAN advantage for a trajectory τ in stratum k is defined as ASAN(τ) = R(τ)−µk σk
+(ignoring ε for clarity in the limit). By the linearity of expectation,
+E[ASAN(τ) | k, x] = E
+[R(τ) − µk
+σk
+⏐⏐⏐⏐ k, x ]
+= 1 σk ( E[R(τ) | k, x] − µk )
+14
+Stratified GRPO: Handling Structural Heterogeneity in Reinforcement Learning of LLM Search Agents
+= 1 σk (µk − µk) = 0.
+This shows that SAN is an unbiased signal carrier within each stratum. Next, by the properties of variance, Var(cX + d) =
+c2 Var(X),
+Var(ASAN(τ) | k, x) = Var
+(R(τ) − µk
+σk
+⏐⏐⏐⏐ k, x )
+= 1 σ2 k Var(R(τ) − µk | k, x)
+= 1 σ2 k Var(R(τ) | k, x)
+= σ2 k
+σ2 k = 1.
+This shows that SAN provides a consistently scaled (unit variance) carrier in every stratum.
+Second, we prove the results for AGN. The GN advantage is defined as AGN(τ) = R(τ)−µ σ . So
+E[AGN(τ) | k, x] = E
+[R(τ) − µ
+σ
+⏐⏐⏐⏐ k, x ]
+= 1 σ ( E[R(τ) | k, x] − µ )
+= µk − µ σ .
+This is generally non-zero whenever stratum means differ (µk ̸= µ), which confirms that GN is a biased carrier within the
+stratum. This non-zero expectation represents a spurious signal. Next,
+Var(AGN(τ) | k, x) = Var
+(R(τ) − µ
+σ
+⏐⏐⏐⏐ k, x )
+= 1 σ2 Var(R(τ) − µ | k, x)
+= 1 σ2 Var(R(τ) | k, x) = σ2 k σ2 .
+This shows that the variance of the GN carrier is not consistent across strata; it depends on the ratio of the stratum’s variance
+to the global variance.
+The analysis of the conditional statistics reveals the structural superiority of SAN. Within any given stratum, SAN provides
+a zero-mean, unit-variance signal carrier, which serves as a pure and consistent baseline for the policy gradient calculation.
+GN, in contrast, introduces a spurious signal (a non-zero mean) and has an inconsistent variance, making it a biased and less
+reliable signal carrier. This completes the proof.
+A.4. Proof of Theorem 3.5
+Proof. Fix a prompt x and let S ∈ {0, . . . , I − 1} denote the stratum index with mixing weights pk(x) = Pr(S = k | x).
+For (a), applying the law of total expectation,
+E[ASAN | x] =
+∑
+k
+pk(x) E
+[R − µk(x)
+σk(x)
+⏐⏐⏐ S=k, x ]
+=
+∑
+k
+pk(x) E[R − µk(x) | S=k, x] σk(x)
+= 0.
+15
+Stratified GRPO: Handling Structural Heterogeneity in Reinforcement Learning of LLM Search Agents
+E[AGN | x] = E[R | x] − µ(x) σ(x) = 0.
+For (b), by the law of total variance,
+Var(ASAN | x) = E[Var(ASAN | S, x)] + Var(E[ASAN | S, x]) .
+We now analyze each of the two terms in the right-hand side separately.
+From Theorem 3.4, we know that the idealized SAN advantage is conditionally unbiased in every stratum:
+E[ASAN | S = k, x] = 0, for all strata k.
+Since the conditional expectation is a constant (zero) regardless of the stratum S, its variance is zero:
+Var(E[ASAN | S, x]) = Var(0) = 0.
+Next, we evaluate the first term, which is the expected variance within strata. We start with the inner term, the variance
+conditional on a specific stratum k:
+Var(ASAN | S = k, x) = Var
+(
+R − µk(x)
+σk(x)
+⏐⏐⏐⏐⏐ k, x )
+= 1 σ2 k(x) Var(R | k, x)
+= σ2 k(x) σ2 k(x) = 1.
+Now, we take the expectation of this quantity over the random stratum S. This is equivalent to a weighted average over all
+strata, where the weights are the probabilities pk(x) := Pr(S = k | x):
+E[Var(ASAN | S, x)] =
+∑
+k
+pk(x) · Var(ASAN | S = k, x)
+=
+∑
+k
+pk(x)σ2 k(x) σ2 k(x) = ∑ k pk(x) = 1.
+Finally, we add the two components back together:
+Var(ASAN | x) = E[Var(ASAN | S, x)] + Var(E[ASAN | S, x]) = 1 + 0 = 1.
+For GN, since AGN = (R − µ(x))/σ(x),
+Var(AGN | x) = Var(R | x) σ2(x) = σ2(x) σ2(x) = 1.
+A.5. Proof of Theorem 3.6
+Fixed-Support Differentiation Regime. In our implementation, strata are defined by fixed, rule-based criteria (e.g.,
+the number of tool calls), and each trajectory τ is assigned to a stratum S = s(τ, x) deterministically. When computing
+policy gradients, we do not backpropagate through this assignment; gradients are taken only with respect to the trajectory
+likelihood, treating the stratum index as fixed. Consequently, this convention is adopted throughout the following theoretical
+analysis.
+For a fixed prompt x, the population statistics µk(x, θ) and σk(x, θ) are defined over the support of all potential trajectories
+τ induced by the policy πθ(· | x) within stratum k. Specifically, let Bk(x) = {τ : s(τ, x) = k} denote the set of trajectories
+16
+Stratified GRPO: Handling Structural Heterogeneity in Reinforcement Learning of LLM Search Agents
+assigned to stratum k. The population mean is thus the conditional expectation (suppose pk(x, θ) > 0 without loss of
+generality):
+µk(x, θ) = Eτ∼πθ(·|x)
+[
+R(τ) | τ ∈ Bk(x)
+]
+=
+∑
+τ∈Bk(x)
+R(τ) πθ(τ|x) pk(x, θ).
+To streamline the derivation, we consider a fixed prompt x and suppress it in the notation where the context is clear, and use
+the notation Eθ[·] to denote Eτ∼πθ(·|x)[·] which is dependent on the variable θ.
+Proving Theorem 3.6 relies on the following lemma:
+Lemma A.2 (Conditional Advantage–Score Identity). For any stratum k, the following identity holds:
+Eθ
+[
+(R(τ) − µk(θ))∇θ log πθ(τ | S = k)
+⏐⏐ S = k ] = ∇θµk(θ),
+where µk(θ) := Eθ[R(τ) | S = k] is the mean reward in stratum k. This identity is derived under the Fixed-Support
+Differentiation Regime, where the gradient is taken with respect to the conditional policy likelihood only, treating the stratum
+boundaries as fixed. Moreover, we assume that πθ(τ | x) is differentiable in θ, and that differentiation may be interchanged
+with summation/integration.
+Proof. By definition, the conditional reward mean can be written as (we assume pk(θ) > 0 without loss of generality):
+µk(θ) = Eθ[R(τ) | S = k] =
+∑
+τ∈Bk
+R(τ) πθ(τ) pk(θ) ,
+where Bk = {τ : S(τ) = k} and pk(θ) = Prθ(S = k). Equivalently, this defines the induced conditional policy
+πθ(τ | S = k) := πθ(τ) pk(θ) , τ ∈ Bk,
+under which the expectation may be written as
+µk(θ) =
+∑
+τ∈Bk
+πθ(τ | S = k) R(τ).
+Under the Fixed-Support Differentiation Regime, the stratum assignment is treated as fixed when differentiating with respect
+to θ. Differentiating the expression above yields
+∇θµk(θ) = ∇θ
+∑
+τ∈Bk
+πθ(τ | S = k)R(τ)
+=
+∑
+τ∈Bk
+R(τ)∇θπθ(τ | S = k)
+=
+∑
+τ∈Bk
+R(τ)πθ(τ | S = k)∇θ log πθ(τ | S = k)
+= Eθ[R(τ)∇θ log πθ(τ | S = k) | S = k] .
+Next, we decompose the reward as R(τ) = (R(τ) − µk(θ)) + µk(θ). Noting that µk(θ) is constant with respect to the
+conditional expectation over τ for a given stratum k, we can factor it out of the second term:
+∇θµk(θ) = Eθ[(R(τ) − µk(θ))∇θ log πθ(τ | S = k) | S = k]
++ µk(θ) Eθ[∇θ log πθ(τ | S = k) | S = k] . (7)
+Under the Fixed-Support Differentiation Regime, strata are defined by fixed, rule-based criteria, and each trajectory τ is
+deterministically assigned to a stratum S. Although the induced stratum probabilities pk(θ) = Prθ(S = k) generally depend
+17
+Stratified GRPO: Handling Structural Heterogeneity in Reinforcement Learning of LLM Search Agents
+on θ, gradients in the following analysis are taken without backpropagating through the stratum assignment. Consequently,
+the gradient operator acts only on the conditional trajectory likelihood, and the conditional score has zero mean:
+Eθ[∇θ log πθ(τ | S = k) | S = k] =
+∑
+τ∈Bk
+πθ(τ | S = k)∇θ log πθ(τ | S = k)
+=
+∑
+τ∈Bk
+∇θπθ(τ | S = k) (since π∇ log π = ∇π)
+= ∇θ
+∑
+τ∈Bk
+πθ(τ | S = k)
+= ∇θ
+∑
+τ∈Bk
+πθ(τ)
+pk(θ)
+= ∇θ(1)
+= 0.
+Substituting this into Equation (7) yields the stated identity.
+Next, we give a proof of Theorem 3.6 under the assumptions of Lemma A.2:
+Proof. We prove the identity by first applying the law of total expectation to decompose the total expectation over the strata
+k:
+Eθ
+[
+ASAN(τ)∇θ log πθ(τ)
+]
+= Eθ
+[
+ASAN(τ)∇θ log πθ(τ)
+∑
+k
+1S=k
+]
+(by
+∑
+k
+1S=k = 1)
+=
+∑
+k
+Eθ
+[
+ASAN(τ)∇θ log πθ(τ) 1S=k
+]
+=
+∑
+k
+Eθ
+[
+1S=k Eθ
+[
+ASAN(τ)∇θ log πθ(τ)
+⏐⏐ S = k ]]
+=
+∑
+k
+Eθ[1S=k]| {z }
+= pk(θ)
+Eθ
+[
+ASAN(τ)∇θ log πθ(τ)
+⏐⏐ S = k ]
+=
+∑
+k
+pk(θ) Eθ
+[
+ASAN(τ)∇θ log πθ(τ)
+⏐⏐ S = k ] . (8)
+Now, we analyze the conditional expectation for a single stratum k. The key is to decompose the score function using the
+chain rule of probability, πθ(τ) = πθ(τ | S = k) pk(θ). Taking the log-gradient gives the identity:
+∇θ log πθ(τ) = ∇θ log πθ(τ | S = k) + ∇θ log pk(θ).
+Substituting this into the conditional expectation allows us to split it into two terms by linearity:
+Eθ
+[
+ASAN(τ)∇θ log πθ(τ)
+⏐⏐ S = k ]
+= Eθ
+[
+ASAN(τ)∇θ log πθ(τ | S = k)
+⏐⏐ S = k ]
+| {z }
+Term 1: Conditional Score Part
++ Eθ
+[
+ASAN(τ)∇θ log pk(θ)
+⏐⏐ S = k ]
+| {z }
+Term 2: Marginal Score Part
+. (9)
+We analyze each term separately.
+Term 2 (Marginal Score Part). The term ∇θ log pk(θ) depends only on the stratum index k and the parameter θ, and is
+therefore constant with respect to the conditional expectation given S = k. We may thus factor it out:
+Eθ
+[
+ASAN(τ)∇θ log pk(θ)
+⏐⏐ S = k ] = (∇θ log pk(θ)) · Eθ[ASAN(τ) | S = k]
+18
+Stratified GRPO: Handling Structural Heterogeneity in Reinforcement Learning of LLM Search Agents
+= (∇θ log pk(θ)) · Eθ[R(τ) − µk(θ) | S = k] σk(θ) + ε
+= (∇θ log pk(θ)) · µk(θ) − µk(θ) σk(θ) + ε = 0.
+Thus, the second term vanishes exactly. This is the crucial step where the structural part of the gradient is eliminated.
+Term 1 (Conditional score part). For this term, we substitute the definition of ASAN(τ). Conditioned on S = k,
+Eθ
+[
+ASAN(τ)∇θ log πθ(τ | S = k)
+⏐⏐ S = k ]
+= Eθ
+[R(τ) − µk(θ)
+σk(θ) + ε ∇θ log πθ(τ | S = k)
+⏐⏐⏐⏐ S = k ]
+= 1 σk(θ) + ε Eθ [ (R(τ) − µk(θ))∇θ log πθ(τ | S = k) ⏐⏐ S = k ] .
+Under the Fixed-Support Differentiation Regime, in the above equation, gradients are taken only with respect to the
+conditional policy likelihood πθ(τ | S = k). Applying the Conditional Advantage–Score Identity (Lemma A.2), the
+remaining expectation equals ∇θµk(θ). Hence,
+Eθ
+[
+ASAN(τ)∇θ log πθ(τ | S = k)
+⏐⏐ S = k ] = 1 σk(θ) + ε ∇θµk(θ).
+Conclusion. Substituting the results for Term 1 and Term 2 back into Equation (9), and by the original sum over strata in
+Equation (8), we obtain the final result:
+Eθ
+[
+ASAN(τ)∇θ log πθ(τ)
+]
+=
+∑
+k
+pk(θ)
+( 1
+σk(θ) + ε ∇θµk(θ) + 0
+)
+=
+∑
+k
+pk(θ)
+σk(θ) + ε ∇θµk(θ).
+This completes the proof.
+B. Comparison of Local vs. Global Moments of SAN and GN Advantages
+Table 7. Local (conditional on stratum S=k) vs. global (marginal over S) moments of SAN and GN advantages. Here σ2 k = Var(R |
+S=k, x) and σ2 = Var(R | x). For ε = 0, SAN achieves joint standardization (local & global), whereas GN only standardizes globally.
+Local (given S=k) Global (marginal over S)
+SAN mean 0 0
+SAN variance 1 1
+GN mean µk−µ σ 0
+GN variance σ2 k σ2 1
+C. Experiment Details: Training Settings
+For factual QA tasks, we mainly follow the settings of Search-R1 (Jin et al., 2025). We train our models on 8 GPUs
+using a global batch size of 256 and a mini-batch size of 256. The maximum sequence length is set to 4096 tokens, with
+maximum response length and retrieved content length of 500 tokens in each interaction turn. For rollout sampling, we
+use a temperature of 1.0 and a top-p value of 1.0. We use a learning rate of 1e-6 with a warm-up ratio of 0.1. Training is
+conducted for 200 steps. We use a KL divergence coefficient β of 0.001 and a clipping ratio ϵ of 0.2. For both GRPO and
+Stratified GRPO, we sample 8 responses per prompt. Stratified GRPO uses α of 0.8 for Qwen 2.5 3B Instruct and 0.6 for
+Qwen 2.5 3B Base. The number of maximum interaction turns is set to 4, and we retrieve the top 3 passages for each search
+call. Our implementation is based on the Verl framework (Sheng et al., 2025). For deep-research agent tasks, we mainly
+follow the settings of VerlTool (Jiang et al., 2025) and base our implementation on the VerlTool framework. Specifically, we
+19
+Stratified GRPO: Handling Structural Heterogeneity in Reinforcement Learning of LLM Search Agents
+use a global batch size of 128 and a mini-batch size of 16. The maximum sequence length is set to 8192 tokens, and the
+number of maximum interaction turns is set to 5 during training. We use a learning rate of 1e-6 and sample 16 responses per
+prompt for GRPO and Stratified GRPO. Stratified GRPO uses α of 0.5. During evaluation, the maximum sequence length is
+set to 32768 tokens, and the number of maximum interaction turns is set to 10.
+D. Further Analysis of Stratified GRPO
+D.1. Multi-Seed Stability Analysis
+We evaluate the robustness and stability of Stratified GRPO by conducting the factual QA experiment on Qwen-2.5-3B Base
+using three random seeds. As shown in Table 8, Stratified GRPO yields consistent gains across all seeds, underscoring the
+method’s reliability.
+We visualize the training dynamics averaged across these independent runs in Figure 2. Figure 2 demonstrates that Stratified
+GRPO achieves consistently higher training rewards and effective multi-turn search policies, alongside lower and smoother
+gradient norms and KL divergence compared to GRPO. Furthermore, we observe that Stratified GRPO successfully expands
+the average rollout length, whereas GRPO collapses to short responses, aligning with the “Search Calls” plot and confirming
+that our method encourages long-horizon exploration. While entropy converges at a similar rate for both methods, Stratified
+GRPO converges to a higher-reward policy. Regarding advantage estimates, the global advantage shows unit variance
+for both methods, supporting Theorem 3.5. Crucially, the in-stratum advantage variance confirms that Stratified GRPO
+maintains unit variance within each stratum while GRPO does not, empirically validating Theorem 3.4. Furthermore,
+Stratified GRPO’s in-stratum advantage variance is consistently lower than GRPO, further demonstrating our method’s
+stability.
+Table 8. Stability analysis by training Qwen2.5-3B-Base using 3 random seeds for GRPO and our Stratified GRPO.
+Method NQ TriviaQA PopQA HotpotQA 2Wiki Musique Bamboogle Avg.
+GRPO 44.5 ± 1.0 60.9 ± 0.4 43.4 ± 0.4 32.1 ± 0.5 29.2 ± 0.4 8.0 ± 0.2 14.0 ± 0.9 33.2 ± 0.2
+Stratified GRPO 45.8 ± 0.2 61.6 ± 0.6 44.0 ± 0.9 41.1 ± 0.4 39.3 ± 1.4 17.4 ± 0.7 38.7 ± 3.5 41.1 ± 0.5
+0
+ 50
+ 100
+ 150
+ 200
+Training Steps
+0.0
+0.1
+0.2
+0.3
+0.4
+0.5Training Reward
+ Stratified GRPO
+GRPO
+0
+ 50
+ 100
+ 150
+ 200
+Training Steps
+0.0
+0.5
+1.0
+1.5
+2.0
+2.5
+3.0# Search Calls
+0
+ 50
+ 100
+ 150
+ 200
+Training Steps
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0Gradient Norm
+0
+ 50
+ 100
+ 150
+ 200
+Training Steps
+0.0
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6KL Divergence
+0
+ 50
+ 100
+ 150
+ 200
+Training Steps
+600
+800
+1000
+1200
+1400
+1600Rollout Length
+0
+ 50
+ 100
+ 150
+ 200
+Training Steps
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+1.2
+1.4Entropy
+0
+ 50
+ 100
+ 150
+ 200
+Training Steps
+0.8
+1.0
+1.2
+1.4
+1.6Global Advantage Variance
+ 0
+ 50
+ 100
+ 150
+ 200
+Training Steps
+1.0
+1.2
+1.4
+1.6
+1.8
+2.0
+2.2Stratum Advantage Variance
+Figure 2. Training dynamics comparing Stratified GRPO to GRPO on Qwen 2.5 3B Base, with results averaged across three individual
+runs. The eight plots show: (1) training reward, (2) search calls per question, (3) gradient norms, (4) KL divergence over training, (5)
+rollout length, (6) entropy, (7) global advantage variance, and (8) in-stratum advantage variance.
+D.2. Alternative Stratification Rule
+To further examine whether the proposed stratified normalization is tied to a single hand-designed stratifier, we test an
+alternative trajectory-length-based stratification rule on Qwen-2.5-3B-Base. Specifically, we split trajectories into two strata
+20
+Stratified GRPO: Handling Structural Heterogeneity in Reinforcement Learning of LLM Search Agents
+according to whether their length is larger than 1000 tokens. This rule is also structure-aware, but is less directly tied to
+external evidence acquisition than tool-call count.
+Table 9 shows that length-based stratification improves over GRPO, but remains weaker than tool-call-count stratification.
+This suggests two points. First, the benefit of SAN is not restricted to one hand-picked proxy, since another reasonable
+structural variable can also help. Second, the quality of the stratification rule matters: in the search-agent setting studied in
+this paper, tool-call count is a more direct and effective proxy for trajectory heterogeneity.
+Table 9. Alternative stratification based on trajectory length on Qwen-2.5-3B-Base. Length stratification uses two strata split by whether
+the trajectory length is larger than 1000 tokens.
+Method NQ TQA PopQA HP 2Wiki Mus Bam Avg.
+GRPO 45.2 61.2 43.8 32.6 29.7 7.8 12.9 33.3
+Length Stratification 45.8 61.3 41.9 40.2 33.8 14.5 31.5 38.4
+Search-Count Stratification 45.9 61.4 43.0 40.8 39.9 17.7 42.7 41.6
+D.3. Additional Sensitivity to the Blending Coefficient
+In the main paper, we report the sensitivity of the blending coefficient α on Qwen-2.5-3B-Base. To further examine whether
+the method relies on delicate tuning of α, we additionally sweep α on Qwen-2.5-3B-Instruct. As shown in Table 10,
+SAN-only already substantially improves over GRPO, and the blended estimator remains strong across a reasonable range
+of α. This supports the interpretation that α acts as a finite-sample stabilizer rather than a fragile task-specific knob.
+Table 10. Sensitivity of the blending coefficient α on Qwen-2.5-3B-Instruct.
+α NQ TQA PopQA HP 2Wiki Mus Bam Avg.
+0.0 (GRPO) 33.4 52.9 36.7 26.5 27.4 6.4 21.0 29.2
+0.7 43.2 57.4 39.9 36.9 32.7 16.1 33.1 37.0
+0.8 44.5 60.9 44.3 41.0 37.3 16.9 38.7 40.5
+0.9 42.5 59.3 42.5 40.1 37.4 16.9 36.3 39.3
+1.0 (SAN-only) 42.5 60.1 44.2 39.4 41.0 16.0 36.3 39.9
+E. Limitations
+This work focuses on GRPO-style training for search and tool-use agents whose trajectories exhibit structural heterogeneity.
+Our formulation of SAN applies to any fixed stratum mapping, and our experiments instantiate it with tool call count as a
+simple and effective stratifier. This design provides a controlled way to study structural normalization, while leaving richer
+sources of trajectory heterogeneity to future work. In addition, our theoretical analysis characterizes SAN at the population
+level, whereas the practical blended estimator bridges this analysis with finite-sample training by improving stability when
+realized strata are sparse or imbalanced.
+F. Reproducibility Statement
+To support the reproducibility of Stratified GRPO, we have discussed implementation details and key resources in the main
+text and appendix in detail. All algorithmic details are described in Section 3 and Algorithm 1. Full training and evaluation
+details are specified in Section 5 and Appendix C. All benchmarks (NQ, TriviaQA, PopQA, HotpotQA, 2WikiMultiHopQA,
+MuSiQue, Bamboogle, and GAIA) and base models (Qwen-2.5-3B Base/Instruct and Qwen3-8B) are publicly available. We
+report ablations, sensitivity analyses, and multi-seed stability experiments in Section 5.3 and Appendix D. Our code will be
+available at https://github.com/JIA-Lab-research/Stratified-GRPO
+21

@@ -1,0 +1,1096 @@
+Beyond Majority Voting:
+Self-Reflective Test-Time Reinforcement Learning for LLM Reasoning
+Sitong Wu 1 Haoru Tan 2 Xichen Zhang 3 Bin Xia 1 Shaofeng Zhang 4 Xiaojuan Qi 2 Bei Yu 1 Jiaya JiaB 1 3
+Figure 1. Comparison of SR-TTRL and standard TTRL (Zuo et al., 2025) (based on majority-voting). (left & middle) Design philosophy
+of pseudo-labeling mechanism. The trajectories with different final answers are distinguished by color. (right) Performance comparison.
+Abstract
+The core challenge of Test-Time Reinforcement
+Learning (TTRL) lies in estimating rewards with-
+out access to ground-truth supervision. Existing
+TTRL methods predominantly rely on majority
+voting to generate pseudo-labels, under the as-
+sumption that the most frequent answer among
+sampled trajectories is correct. However, we
+observe that this assumption frequently breaks
+down in complex reasoning tasks, where cor-
+rect solutions often constitute a logical minor-
+ity. As a result, rare yet correct trajectories are
+systematically undervalued by majority-voting-
+based approaches. To address this limitation,
+we propose Self-Reflective Test-Time Reinforce-
+ment Learning (SR-TTRL), a novel framework
+that leverages self-reflective verification to pro-
+duce high-fidelity pseudo-labels. Specifically,
+given multiple sampled trajectories for a prob-
+1Department of Computer Science and Engineering, the Chi-
+nese University of Hong Kong 2Department of Electrical and Com-
+puter Engineering, the University of Hong Kong 3Department of
+Computer Science and Engineering, the Hong Kong University of
+Science and Technology 4Shanghai Jiao Tong University. Corre-
+spondence to: Jiaya Jia <leojia@cse.cuhk.hk>.
+Proceedings of the 43 rd International Conference on Machine
+Learning, Seoul, South Korea. PMLR 306, 2026. Copyright 2026
+by the author(s).
+lem, SR-TTRL first groups trajectories accord-
+ing to their final answers and selects one rep-
+resentative from each group to form a candi-
+date pool. Each candidate trajectory is then
+summarized to preserve its core reasoning steps
+while reducing verbosity. Finally, the model per-
+forms self-reflection over the candidate pool, crit-
+ically evaluating and selecting the most plausi-
+ble trajectory as the pseudo-label. Empirically,
+SR-TTRL achieves substantially higher pseudo-
+label fidelity and sample efficiency than prior
+majority-voting-based TTRL methods. Exten-
+sive experiments across diverse benchmarks and
+model families demonstrate that SR-TTRL con-
+sistently outperforms majority-voting baselines
+and significantly improves generalization to novel
+problems. For example, SR-TTRL improves the
+Pass@1 accuracy of Qwen3-8B on AIME24 from
+29.1 to 55.8 (a gain of +26.7), exceeding stan-
+dard TTRL by an additional +9.1. The code
+will be released at: https://github.com/
+JIA-Lab-research/SR-TTRL.
+1. Introduction
+Recent advances in Large Language Models (LLMs) have
+revealed the immense potential of Reinforcement Learning
+(RL) for enhancing complex reasoning capabilities. Models
+1
+Self-Reflective TTRL for LLM Reasoning
+like OpenAI o1 (OpenAI, 2024) and DeepSeek-R1 (Guo
+et al., 2025) have demonstrated remarkable performance
+on challenging reasoning tasks through RL training (Guo
+et al., 2025; Liu et al., 2025; Yu et al., 2025b; Chu et al.,
+2025b; Shao et al., 2024a; Yu et al., 2025a; Hu et al., 2025a).
+However, these approaches predominantly rely on expensive
+human-annotated data or explicitly verifiable ground-truth
+labels, creating a fundamental generalization bottleneck,
+especially on challenging or unseen problems. This limi-
+tation has motivated the emerging paradigm of Test-Time
+Reinforcement Learning (TTRL), which enables LLMs to
+self-evolve through experience only on test data.
+The core challenge in TTRL lies in reward estimation with-
+out access to the ground-truth answer. To address this, exist-
+ing TTRL approaches leverage majority voting to generate
+pseudo-labels from multiple model responses (Zuo et al.,
+2025). Despite its intuitive appeal, majority voting consti-
+tutes a fundamental limitation: it operates on the assumption
+of “statistical consensus”, namely that the correct solution
+will dominate the sampling distribution, that is, the most
+frequent answer is the correct one. However, this assump-
+tion often breaks down on complex reasoning tasks where
+models struggle with uncertainty and exploration. We argue
+that for challenging problems, the truth is not necessarily
+held by the majority, but is frequently embodied by the
+logical minority (a correct yet underrepresented reasoning
+trajectory, even if it appears less frequently among sampled
+responses).
+Our empirical evidence in Sec. 3 strongly supports this view.
+As shown in Figure 2(a-b), a significant gap exists between
+the model’s potential (measured by Pass@k) and its statis-
+tical consensus (measured by Maj@k). For example, on
+the challenging AIME25 benchmark, Qwen3-8B achieves a
+Pass@64 of 63.3%, yet its Maj@64 is only 30.0%. This 33.3
+percent gap implies that for approximately 53% of problems
+within the model’s capability (i.e., those for which at least
+one correct response is generated), the correct answer fails to
+form a statistical majority and is consequently discarded by
+majority-voting based TTRL. These findings reveal a critical
+flaw in the current TTRL framework (Zuo et al., 2025): its
+reward mechanism, which relies on majority-voting pseudo-
+labels, is fundamentally constrained by the frequency of
+correct answers rather than the intrinsic correctness of the
+reasoning. As a result, high-quality responses from the log-
+ical minority are systematically suppressed, imposing an
+artificial ceiling on self-improvement.
+This observation leads us to a key insight: for complex rea-
+soning tasks, reliable pseudo-labeling demands validation
+through rigorous analysis of solution trajectories. The cor-
+rect answer is not necessarily the most common one, but
+rather the one supported by the most sound, coherent, and
+deductively valid reasoning process. This insight raises a
+fundamental question:
+Can we replace statistical consensus with logical
+consensus, where the model itself evaluates the
+quality of different reasoning paths?
+In this paper, we propose Self-Reflective Test-Time Rein-
+forcement Learning (SR-TTRL), a novel framework that
+constructs high-fidelity pseudo-labels using a logical self-
+reflective mechanism instead of statistical majority voting.
+The core idea is to leverage the model’s intrinsic reason-
+ing and reflection capability to analyze, critique, and select
+the most plausible one among diverse candidate responses.
+Specifically, our self-reflective pseudo-labeling mechanism
+consists of three key steps: (1) Candidate Trajectory Pool
+Construction. Given a problem, we first sample multiple
+reasoning trajectories from the current policy model. We
+then cluster the sampled trajectories by their final answers
+and randomly select one representative trajectory from each
+cluster to form a compact yet diverse candidate pool. (2)
+Trajectory Summarization. For each trajectory in the
+candidate pool, we prompt the model to condense it into
+a concise yet logically complete summary. The summa-
+rization preserves critical reasoning steps and intermediate
+conclusions while significantly reducing redundant tokens
+to fit within the model’s context window in the next step. (3)
+Self-Reflective Verification. We feed all the summarized
+trajectories back into the model itself under a structured
+reflection prompt, instructing it to compare, critique, and
+select the single most reliable reasoning path based on logi-
+cal correctness and reasoning quality. The final answer of
+the selected trajectory is then adopted as the pseudo-label,
+which further serves as the target for reward estimation.
+Our SR-TTRL offers three key advantages over the standard
+majority-voting based TTRL: (1) Higher Pseudo-Label
+Fidelity. SR-TTRL produces more accurate pseudo-labels
+than majority voting (Figure 4(a)), which stems from its
+reliance on the more robust logical self-reflection over rea-
+soning trajectories rather than unstable statistical frequency.
+This principled mechanism enables it to recover correct so-
+lutions from the logical minority, precisely the cases where
+majority voting fails. (2) Performance Superiority. Ex-
+tensive experiments demonstrate the consistent superiority
+of SR-TTRL across diverse benchmarks and model fami-
+lies (Table 1). For example, SR-TTRL improves Qwen3-
+8B’s accuracy from 29.1 to 55.8 (with a +26.7 gain) on the
+challenging AIME24 benchmark, surpassing the majority-
+voting baseline by +9.1. These improvements arise from
+the higher-fidelity pseudo-labels, which further contribute
+to more accurate reward signals and enable more effective
+and stable policy updates. (3) Higher Efficiency. Our
+SR-TTRL achieves comparable performance with only 8
+samples (Figure 4(b)). This 8× reduction in sampling cost
+dramatically lowers test-time compute overhead and latency,
+making continuous online self-improvement more practical.
+2
+Self-Reflective TTRL for LLM Reasoning
+2. Related Work
+Reinforcement Fine-Tuning for LLM Reasoning. Exten-
+sive empirical evidence (OpenAI, 2024; Guo et al., 2025;
+Yang et al., 2024) has demonstrated that Reinforcement Fine-
+Tuning (RFT) (Schulman et al., 2017; Shao et al., 2024a;
+Yu et al., 2025a; Hu et al., 2025a) is a critical phase in
+enhancing the reasoning capabilities of Large Language
+Models (LLMs). Unlike Supervised Fine-Tuning (SFT)
+(Chu et al., 2025a), RFT optimizes for the maximization of
+verifiable rewards, which can be as straightforward as binary
+correctness signals (Guo et al., 2025). Numerous studies
+have established that RFT is pivotal for strengthening a
+model’s generalizability (Chu et al., 2025a) and catalyz-
+ing its emergent self-reflection capabilities. (Gandhi et al.,
+2025; Guo et al., 2025). Current research on Reinforce-
+ment Fine-Tuning primarily focuses on three dimensions:
+(1) enhancing algorithmic efficiency and robustness (Liu
+et al., 2025; Yu et al., 2025b; Chu et al., 2025b; He et al.,
+2025), as exemplified by DAPO (Yu et al., 2025a) and RE-
+INFORCE++ citereinforce++; (2) curating core datasets (Li
+et al., 2025; Luo et al., 2025; Wang et al., 2025b) to opti-
+mize training efficiency and performance; and (3) designing
+advanced reward mechanisms (Wang et al., 2024; Zheng
+et al., 2023), such as fine-grained the process-level (Uesato
+et al., 2022; Li et al., 2023) and even token-levels (Cui et al.,
+2025; Lyu et al., 2025; Lee et al., 2024). .
+Test-Time Training (TTT). This technique has a long de-
+velopmental history. Its origins can be traced back to early
+efforts in image classification, in which researchers per-
+formed test-time adaptation by updating the statistics of
+normalization layers (Wang et al., 2021; Li et al., 2016) or
+by optimizing lightweight self-supervised auxiliary objec-
+tives during inference (Sun et al., 2020). Recent findings
+(Aky¨urek et al., 2025; H¨ubotter et al., 2025; Hardt & Sun,
+2024; Hu et al., 2025b) highlight TTT as a powerful ap-
+proach to mitigate distribution shifts in LLMs. The under-
+lying optimization targets are typically elegant and simple,
+such as self-supervised perplexity-based adaptation (Hu
+et al., 2025b). TTRL (Zuo et al., 2025) formulates test-time
+inference as a local RL problem, using majority voting over
+multiple rollouts to derive pseudo-labels as reward signals,
+enabling self-evolution on unlabeled data. Subsequent re-
+search has expanded upon these foundations, with emerging
+work exploring Test-Time Training in Agent-based environ-
+ments (Acikgoz et al., 2025; Xue et al., 2025) and seeking to
+optimize the training efficiency of TTRL-style frameworks
+(Yuksekgonul et al., 2026; Wang et al., 2025a).
+3. The Limits of Statistical Consensus
+In this section, we examine the reliability of majority vot-
+ing for pseudo-label generation in test-time reinforcement
+learning. Through pilot experiments, we identify two fun-
+damental bottlenecks, namely a performance ceiling and a
+scalability paradox, that limit pseudo-label quality under
+majority-voting-based mechanisms. These findings moti-
+vate our framework, which shifts the focus from frequency-
+based selection to qualitative logical verification.
+3.1. The Phenomenon of Logical Minority
+Our primary observation is that in complex reasoning tasks,
+the correct solution often fails to achieve a statistical major-
+ity, instead becoming a “logical minority”. As illustrated in
+Figure 2(a), we compare Pass@64 (reflecting the model’s
+potential) with Maj@64 (measuring the accuracy of statisti-
+cal consensus) for the Qwen3-8B model. When sampling 64
+trajectories per problem, a significant gap between Pass@64
+and Maj@64 exists across all benchmarks. For example,
+on AIME24, Pass@64 reaches 80.0, yet Maj@64 is only
+43.3, resulting in a staggering 36.7 absolute gap. Simi-
+larly, on AIME25, the gap remains as high as 33.3 (63.3
+vs. 30.0). More importantly, among the problems that the
+model has the capacity to solve, 45.9% of the problems in
+AIME24 and 52.6% in AIME25 fall into the category where
+the correct answer is not the majority. This implies that for
+approximately half of the solvable problems, the ground-
+truth resides in the logical minority, where it is statistically
+overshadowed by incorrect alternatives.
+This phenomenon indicates that while the model has the
+capability to solve the problem (it generates the correct
+answer at least once), the purely statistics-based Majority
+Voting mechanism is insufficient to identify the truth, as it
+lacks the capacity to scrutinize the underlying logic beyond
+simple frequency counts.
+Reason Analysis. This phenomenon can be largely at-
+tributed to the evolving distribution of sampled trajectories
+as task complexity increases. As illustrated in Figure 2(c-e),
+the answer frequency typically transitions from a unimodal
+state to a multimodal or even skewed distribution, which
+accounts for the failure of statistical consensus:
+• Unimodal (Dominant Truth): On simpler problems, the
+reasoning paths are relatively direct, allowing the correct
+answer to act as a strong attractor. In such cases, the
+distribution is unimodal, and statistical consensus serves
+as a reliable proxy for the ground-truth, as Figure 2(c).
+• Multimodal (Increased Uncertainty): As the reasoning
+depth increases, the model’s uncertainty may accumulate,
+causing the probability mass to disperse across several
+competing incorrect answers. This resulting multimodal
+distribution leads to a fragmented consensus where no
+single answer holds a clear majority, as Figure 2(d).
+• Skewed (Logical Traps): For some problems with subtle
+logical traps that mislead the model, the answer distribu-
+tion often becomes skewed, as Figure 2(e). Unlike ran-
+3
+Self-Reflective TTRL for LLM Reasoning
+Figure 2. Analysis of the unreliability of the majority voting pseudo-labeling mechanism. (a) Illustration of the “logical minority”
+phenomenon. Although the model can solve 63.3% test problems in AIME25 within the red bracket (Pass@64=1), the majority voting
+only identifies 30% instances in the dark blue segment. The significant proportion (33.3%) of the green segment quantifies the gap,
+solvable problems where the correct answer is a statistical minority. (b) Scaling behavior of Pass@N and Maj@N on AIME24 and
+AIME25 benchmarks as N increases. While Pass@N grows significantly with N, Maj@N stagnates or fluctuates, revealing the poor
+scalability of majority voting for improving pseudo-label quality. (c-e) Three typical answer frequency distributions. (c) Unimodal:
+Correct answer dominates. (d) Multimodal: Probability mass is scattered due to high uncertainty. (e) Skewed: A logical trap creates a
+false consensus on an incorrect answer, surpassing the correct one. All the results are derived from the Qwen3-8B model.
+dom errors that tend to disperse across the answer space,
+these systematic errors cluster around specific incorrect
+answers, creating a false consensus. In such scenarios, an
+erroneous trajectory can statistically outrank the correct
+one, relegating the truth to a logical minority.
+These observations underscore that as we move toward
+harder reasoning frontiers, the “wisdom of the crowd” be-
+comes increasingly deceptive. High-quality pseudo-labels
+can no longer be derived from quantitative counting; instead,
+they require a qualitative verification mechanism capable of
+recognizing the logical rigor of a minority solution.
+3.2. The Poor Scalability of Statistical Consensus
+Our empirical analysis reveals a striking scalability para-
+dox of majority voting: increasing N dramatically boosts
+Pass@N (model capability) but leaves Maj@N nearly un-
+changed. As illustrated in Figure 2(b), scaling N from 8
+to 64 boosts the Pass@N from 53.3 to 80.0 on AIME24,
+indicating that the model is indeed capable of uncovering
+correct solutions given more attempts. In stark contrast, the
+Maj@N remains completely flat at 43.3. A similar trend is
+observed on AIME25, where the potential increases by 26.6
+(from 36.7 to 63.3) while the consensus accuracy plateaus at
+30.0. These results confirm that majority voting has reached
+a scaling ceiling in complex reasoning tasks for test-time
+pseudo-labeling.
+This stagnation occurs because majority voting is a quantity-
+driven mechanism that cannot resolve quality gaps. In multi-
+modal or skewed distributions (Sec. 3.1), additional samples
+merely amplify existing noise without increasing the relative
+frequency of correct answers. Worse, in skewed regimes,
+more samples strengthen the dominance of logical traps,
+actively degrading pseudo-label quality.
+3.3. Implications for TTRL
+These two phenomena impose a dual bottleneck on conven-
+tional majority-voting-based TTRL:
+• Performance Ceiling: The reward signal quality is funda-
+mentally capped at Maj@N, far below the model’s true
+capability (Pass@N). On AIME24, this ceiling is 43.3
+despite a solvable rate of 80.0, preventing TTRL from
+learning from correct trajectories in the logical minority.
+• Scalability Failure: Increasing the number of samples
+N fails to improve pseudo-label accuracy, as Maj@N
+stagnates even when N grows eightfold (e.g., from 8 to
+64). This renders large-scale sampling computationally
+wasteful, as additional trajectories only amplify statistical
+noise without enhancing consensus quality.
+Together, these bottlenecks create a paradox: the more the
+model struggles with a problem, the less likely it is to learn
+from its own correct attempts. To break this cycle, we need a
+4
+Self-Reflective TTRL for LLM Reasoning
+quantitative to qualitative verification mechanism, that is, a
+shift from statistical counting to principled logical analysis.
+This insight directly motivates our Self-Reflective TTRL
+framework.
+4. Method
+In this section, we present the technical details of Self-
+Reflective Test-Time Reinforcement Learning (SR-TTRL).
+Building on the observation that logical truth often resides
+in the minority of sampled trajectories (as analyzed in Sec.
+3), SR-TTRL shifts the pseudo-labeling mechanism from
+statistical frequency to self-reflective logical verification.
+4.1. Framework Overview
+SR-TTRL operates as an iterative online learning loop over
+unlabeled test data. For each problem x, the framework
+executes three sequential phases (see Figure 3):
+• Exploration: We sample N diverse reasoning trajectories
+from the old policy model πθold:
+Y = {yi | yi ∼ πθold(· | x)}N i=1 (1)
+• Self-Reflective Pseudo-Labeling: Instead of majority
+voting, we prompt the model to perform structured self-
+reflection over the sampled trajectories, selecting the most
+logically sound trajectory ˆy from Y and treating its final
+answer ˆp as the pseudo-label (detailed in Sec. 4.2):
+ˆy, ˆp = F(x,Y) (2)
+• Policy Optimization: We qualify each trajectory in Y
+against the reflective pseudo-label ˆp to compute rewards,
+and then update the policy model πθ via policy optimiza-
+tion algorithms (Shao et al., 2024b) by maximizing the
+expected reward (detailed in Sec. 4.3):
+This iterative training cycle (exploration, self-reflective
+pseudo-labeling, and policy optimization) forms a virtuous
+cycle of self-improvement. As the model’s policy becomes
+more capable, the accuracy of both its reasoning trajecto-
+ries and its self-reflection ability increases, which in turn
+provides even higher-fidelity pseudo-labels for subsequent
+training steps.
+By replacing the statistical consensus with a self-reflective
+mechanism, SR-TTRL effectively utilizes the model’s latent
+reasoning potential (Pass@N) to guide its own improve-
+ment, even when the correct trajectory is not the most fre-
+quent.
+4.2. Self-Reflective Pseudo-Labeling
+The self-reflective pseudo-labeling mechanism F consists of
+three sequential steps designed to identify the most logically
+sound reasoning paths.
+Step 1: Candidate Trajectory Pool Construction
+Given N sampled trajectories Y = {y1, y2, . . . , yN} for
+problem x, we first group them by their final answers. Let
+A = {a1, a2, . . . , aG} denote the set of G distinct final
+answers extracted via the answer extractor function E(·).
+The trajectories are partitioned into G disjoint clusters:
+Cg = {yi ∈ Y | E(yi) = ag}, g = 1, . . . , G. (3)
+To eliminate redundancy and ensure computational effi-
+ciency for subsequent steps, we randomly select one repre-
+sentative trajectory ˜yg from each cluster Cg. The resulting
+candidate pool is:
+P = {˜y1, ˜y2, . . . , ˜yG}. (4)
+This construction guarantees that P contains exactly one
+trajectory per unique answer, preserving solution diversity
+while minimizing unnecessary repetition.
+Step 2: Trajectory Summarization
+Directly feeding multiple full-length trajectories from the
+candidate pool P into the model for comparative reflection is
+often impractical and ineffective. As reasoning trajectories
+for complex tasks can span thousands of tokens, present-
+ing several such responses simultaneously may exceed the
+model’s effective context window and introduce excessive
+stylistic noise that distracts from logical reflection.
+To address this, we introduce a summarization operation
+S to condense each representative trajectory into a logical
+summary:
+sg = S(˜yg, Psum), g = 1, . . . , G, (5)
+where S is implemented via prompt engineering without
+additional training. Psum is a specialized prompt designed
+to extract the core reasoning skeleton.
+To address this, we introduce a summarization operation
+S to condense each representative trajectory into a logical
+summary ˇyg:
+ˇyg = S(˜yg, Psum), g = 1, . . . , G, (6)
+where S is implemented via prompt engineering without
+additional training. Psum is a specialized prompt designed to
+extract the core reasoning skeleton (see Appendix A.1 for de-
+tails). These summarized trajectories collectively constitute
+a candidate summarized trajectory pool:
+ˇP = {ˇy1, ˇy2, . . . , ˇyG}. (7)
+This summarization process is instructed to retain critical
+mathematical derivations, key intermediate steps, decision
+points, and final answer, while systematically filtering out
+5
+Self-Reflective TTRL for LLM Reasoning
+Figure 3. Framework of our Self-Reflective Test-Time Reinforcement Learning (SR-TTRL). It consists of three sequential phases: (1)
+Exploration: We sample multiple trajectories for each problem. The trajectories with different final answers are distinguished by color
+in the figure. (2) Self-Reflective Pseudo-Labeling: We find the most likely correct trajectory via a self-reflection process, and the
+pseudo-label is defined as the final answer of such an optimal trajectory. This phase is the core innovation of our SR-TTRL, which we
+detail in Sec. 4.2. (3) Policy Optimization: Given the pseudo-label derived in the last phase, we calculate the reward and update the policy
+model via group-relative policy optimization algorithm.
+redundant information, such as auxiliary explanations, in-
+valid exploration paths, and erroneous steps that were sub-
+sequently self-corrected within the original trajectory. By
+reducing the total token count of the candidates while pre-
+serving their deductive integrity, this step ensures that the
+subsequent reflective selection can be conducted within a
+concise and focused reasoning trajectory.
+Step 3: Self-Reflective Verification
+This step leverages the policy model’s inherent capabili-
+ties to identify the optimal trajectory from the candidate
+summary pool ˇP via a self-reflection process.
+Specifically, we construct a self-reflection prompt Pref (refer
+to Appendix A.2 for details) that presents the original prob-
+lem x alongside all candidate summarized trajectories in ˇP.
+The policy model πθ is then instructed to perform a cross-
+comparison, examining each ˇyg for logical correctness. This
+process yields a selection decision ˆk:
+ˆk = Reflect(πθ, x, ˇP, Pref) ˆk ∈ {1, . . . , G}, (8)
+where ˆk represents the index of the summary deemed most
+reliable by the model. The final answer associated with
+the selected candidate, aˆk, is subsequently adopted as the
+pseudo-label ˆp for the problem x.
+By evaluating trajectories qualitatively rather than quanti-
+tatively, this step enables SR-TTRL to pinpoint the logical
+minority, i.e., correct reasoning paths that are underrepre-
+sented in the sampling distribution.
+4.3. Policy Optimization with Pseudo-Labels
+With the pseudo-label ˆp derived from self-reflective selec-
+tion, we compute rewards for all sampled trajectories in Y
+and update the policy via on-policy reinforcement learning.
+Specifically, for each trajectory yi in the original sampled
+set Y = {y1, y2, . . . , yN}, we first assign a binary reward
+ri based on the consistency of its final answer E(yi) with
+the reflective pseudo-label ˆp: ri = I [E(yi) = ˆp], where I[·]
+is the indicator function and E(·) extracts the final answer.
+This allows the model to receive positive reinforcement even
+for trajectories that belong to a logical minority, provided
+they are verified as correct by the self-reflection process.
+Then, the policy model πθ is optimized by the objective
+function as follows:
+J =
+N∑
+i=1
+1
+N|yi|
+|yi|∑
+t=1
+Ai min
+(
+ρi,t(θ),clip (ρi,t(θ), 1 − ϵ, 1 + ϵ)
+)
+,
+(9)
+where |yi| is the length of trajectory yi. The importance sam-
+pling ratio ρi,t(θ) = πθ(yi,t|yi,<t,x) πθold (yi,t|yi,<t,x) is designed to correct the distributional shift between old policy πθold that sampled
+trajectories and current policy πθ being optimized. The clip
+6
+Self-Reflective TTRL for LLM Reasoning
+Table 1. Comparison of TTRL (Zuo et al., 2025) and our SR-TTRL on various models and complex reasoning benchmarks.
+Model AIME24 AIME25 AMC23 MATH-500 Avg.
+Qwen3-1.7B 13.4 9.8 49.3 73.0 36.4
++ TTRL 19.8 (+6.4) 15.6 (+5.8) 50.2 (+0.9) 84.9 (+11.9) 42.6 (+6.2)
++ SR-TTRL (ours) 26.3 (+12.9) 20.4 (+10.6) 66.5 (+17.2) 89.3 (+16.3) 50.6 (+14.2)
+∆ (ours - TTRL) +6.5 +4.8 +16.3 +4.4 +8.0
+Qwen3-4B 25.0 19.1 68.3 84.8 49.3
++ TTRL 35.8 (+10.8) 27.0 (+7.9) 78.4 (+10.1) 85.5 (+0.7) 56.7 (+7.4)
++ SR-TTRL (ours) 48.5 (+23.5) 32.0 (+12.9) 92.0 (+23.7) 90.4 (+5.6) 65.7 (+16.4)
+∆ (ours - TTRL) +12.7 +5.0 +13.6 +4.9 +9.0
+Qwen3-8B 29.1 20.9 70.7 87.4 52.0
++ TTRL 46.7 (+17.6) 27.3 (+6.4) 80.6 (+9.9) 89.3 (+1.9) 61.0 (+9.0)
++ SR-TTRL (ours) 55.8 (+26.7) 32.9 (+12.0) 95.0 (+24.3) 91.9 (+4.5) 68.9 (+16.9)
+∆ (ours - TTRL) +9.1 +5.6 +14.4 +2.6 +7.9
+LLaMA3.2-3B-Instruct 3.8 0.3 20.5 43.9 17.1
++ TTRL 13.3 (+9.5) 0.3 (+0.0) 31.3 (+10.8) 61.6 (+17.7) 26.6 (+9.5)
++ SR-TTRL (ours) 20.0 (+16.2) 3.3 (+3.0) 47.5 (+27.0) 67.5 (+23.6) 34.9 (+17.8)
+∆ (ours - TTRL) +6.7 +3.0 +16.2 +5.9 +8.3
+LLaMA3.1-8B-Instruct 4.6 1.3 23.3 48.6 19.4
++ TTRL 10.0 (+5.4) 3.3 (+2.0) 32.3 (+9.0) 63.7 (+15.1) 27.3 (+7.9)
++ SR-TTRL (ours) 24.2 (+19.6) 6.7 (+5.4) 51.5 (+28.2) 72.8 (+24.2) 38.5 (+19.1)
+∆ (ours - TTRL) +14.2 +3.4 +19.2 +8.1 +11.2
+operation clip(·, 1 − ϵ, 1 + ϵ) constrains the magnitude of
+policy update for training stability, with ϵ as the clipping
+threshold. Following GRPO (Shao et al., 2024b), the advan-
+tage term Ai is computed relative to the group of trajectories
+for the same problem: Ai =
+ri−mean
+(
+{r1,r2,...,rN}
+)
+std
+(
+{r1,r2,...,rN}
+) .
+5. Experiments
+The experiment settings and implementation details are pro-
+vided in Sec. 5.1. Sec. 5.2 analyzes the main results, and
+Sec. 5.4 provides more discussions. Key designs are ablated
+in Sec. 5.3.
+5.1. Experiment Settings
+Baseline Models. To ensure comprehensive evaluation, we
+conduct experiments across different scale variants of two
+prominent open-source model families: Qwen and LLaMA.
+For the Qwen family, we select the latest Qwen3 series
+(Yang et al., 2025), including Qwen3-1.7B, Qwen3-4B, and
+Qwen3-8B. For the LLaMA family (Dubey et al., 2024), we
+use the most recent instruction-tuned models: LLaMA3.2-
+3B-Instruct and LLaMA3.1-8B-Instruct.
+Training. We adopt the AdamW optimizer with a weight
+decay of 0.01 and a peak learning rate of 5 × 10−7, warmed
+up over the first 10 steps, followed by a cosine decay sched-
+ule. By default, for both standard TTRL and our SR-TTRL,
+we sample N = 32 reasoning trajectories per problem, with
+a maximum generation length of 8,192 tokens. The number
+of episodes is set according to task difficulty: 10 for MATH-
+500, 30 for AMC23, and 80 for AIME24 and AIME25.
+Each training batch consists of a single problem instance
+(batch size = 1). All experiments are conducted on 8 ×
+A100 GPUs.
+Evaluation. We evaluate our method on four widely used
+mathematical reasoning benchmarks: AIME24 (AIME,
+2024), AIME25 (AIME, 2025), AMC23 (AMC, 2023),
+and MATH-500 (Hendrycks et al., 2021). Among these,
+AIME24 and AIME25 are particularly challenging, featur-
+ing competition-level problems that require deep multi-step
+reasoning. In Table 1, the Qwen3 models are evaluated in
+non-thinking mode. We report Pass@1 accuracy, computed
+as the average success rate over 8 independent samples per
+problem for all models. Sampling configurations follow
+model-specific best practices: for LLaMA models, we use
+temperature = 0.6, top-p = 0.95, and top-k = −1; for Qwen3
+models, we adopt the official recommended settings with
+temperature = 0.7, top-p = 0.8, and top-k = 20. All genera-
+tions are capped at a maximum length of 8,192 tokens.
+5.2. Main Results
+Significant Self-Improvement Effect. Our SR-TTRL
+demonstrates remarkable capability in enhancing baseline
+models, validating the necessity of test-time learning for
+unlocking reasoning potential on unseen problems. As
+shown in Table 1, shifting from static inference to test-
+time adaptation yields dramatic gains. For instance, on
+AIME24, Qwen3-4B nearly doubles its accuracy from 25.0
+to 48.5 with SR-TTRL. Even for the weaker LLaMA3.2-3B-
+Instruct, our method unlocks a 5-fold improvement (3.8 →
+20.0). These results confirm that static inference is far from
+optimal, and exploring the solution space at test time is a
+7
+Self-Reflective TTRL for LLM Reasoning
+critical pathway to solving complex reasoning problems.
+Consistent Superiority over Standard TTRL. When com-
+paring our method against the strong baseline TTRL (Zuo
+et al., 2025) based on majority voting, SR-TTRL demon-
+strates consistently superior performance across all five mod-
+els and four benchmarks. On average, our method provides
+an additional performance boost (“∆” in Table 1) ranging
+from +7.9 to +11.2 over the standard TTRL. Specifically,
+the gain compared with TTRL on individual benchmark
+frequently exceeds +10.0, such as the substantial +19.2
+advancements observed on the AMC23 for LLaMA3.1-8B-
+Instruct. These results prove that shifting from quantitative
+statistical consensus to qualitative logical verification sig-
+nificantly and universally enhances the self-improvement
+effect, establishing a much higher performance floor for
+test-time reinforcement learning.
+In addition, we conclude the following five phenomena:
+(1) Superior Gains on Challenging Benchmarks. We ob-
+serve striking improvements on the challenging benchmarks
+that require deep and multi-step reasoning. On AIME, our
+SR-TTRL consistently surpasses standard TTRL by substan-
+tial margins. For example, SR-TTRL achieves a +12.7 gain
+over TTRL for Qwen3-4B model on AIME24, while on
+LLaMA3.1-8B-Instruct, the margin reaches +14.2. These
+results demonstrate that when reasoning tasks become suf-
+ficiently complex, traditional majority-based TTRL hits a
+performance bottleneck that can be breached by our method
+driven by logical verification.
+(2) Thriving in “Logical Minority” Problems. The perfor-
+mance gap between our SR-TTRL and the standard TTRL
+is highly correlated with the prevalence of the “logical mi-
+nority” phenomenon. As illustrated in Appendix Figure
+5, on benchmarks like MATH-500 where the gap between
+Pass@N and Maj@N is relatively small, the correct an-
+swer usually occupies the majority, leaving less room for
+SR-TTRL to differentiate itself from standard TTRL (with
+gains ranging from +2.6 to +8.1). In contrast, on AIME
+benchmarks where nearly half of the solvable problems fall
+into the logical minority category, SR-TTRL thrives by suc-
+cessfully identifying correct solutions that are statistically
+overshadowed, with gains ranging from +6.5 to +14.2. This
+alignment confirms that SR-TTRL specifically addresses the
+limitation of majority voting in scenarios where correct solu-
+tions are statistically rare but logically sound. The strength
+of our method lies in its ability to resolve the distribution
+shift from unimodal consensus to skewed false-consensus.
+(3) Better Exploitation of Model Capability. SR-TTRL
+is more effective at exploiting the inherent capabilities of
+models. A compelling case is observed in the comparison be-
+tween LLaMA3.2-3B-Instruct and LLaMA3.1-8B-Instruct.
+Despite having similar static baseline performance, standard
+TTRL provides diminishing returns as the model scales from
+Figure 4. (a) The evolution of pseudo-label accuracy (vs. ground-
+truth) during training. (b) The effect of sampled trajectory number
+N. All the results are from Qwen3-8B on AIME24.
+3B to 8B, with average gains dropping from +9.5 to +7.9
+(and from +9.5 to +5.4 on AIME24). This anomaly arises be-
+cause standard TTRL is strictly bottlenecked by the majority
+statistical consensus. As shown in Appendix Figure 5, while
+scaling from 3B to 8B increases the Pass@64 on AIME24
+by a substantial +10.0, the Maj@64 only improves by a
+marginal +3.3. Because TTRL cannot learn from correct
+trajectories within the logical minority, it fails to capitalize
+on the 8B model’s expanded search space. In contrast, SR-
+TTRL flourishes by leveraging both the higher generative
+potential and the enhanced self-reflective depth of the larger
+8B model. Consequently, our method yields clearly larger
+gains for the 8B variant than the 3B variant (+19.1 vs. +17.8
+on average; +19.6 vs. +16.2 on AIME24). This confirms
+that SR-TTRL effectively breaks the statistical ceiling, trans-
+lating a model’s intrinsic reasoning potential into effective
+test-time learning signals, whereas standard TTRL remains
+bottlenecked by statistical frequency.
+(4) Superior Sample Efficiency (Quality over Quantity).
+Figure 4(b) investigates the impact of the sampled trajecto-
+ries number N during test-time RL. Surprisingly, SR-TTRL
+with N = 8 achieves comparable performance to TTRL
+with N = 64, indicating the high sample efficiency of our
+method. For standard TTRL, increasing N from 8 to 64
+primarily provides more training samples rather than im-
+proving pseudo-label accuracy (since Maj@N stabilizes
+with N). In contrast, SR-TTRL compensates for the smaller
+sample size with higher pseudo-label precision derived from
+logical verification. This indicates that improving the qual-
+ity of pseudo-label is a more sample-efficient strategy for
+test-time RL than merely increasing the trajectory quantity.
+(5) Higher-Quality Pseudo-Labels. As shown in Figure
+4(a), SR-TTRL consistently generates pseudo-labels with
+substantially higher accuracy than standard TTRL through-
+out training. The red curve (SR-TTRL) maintains an average
+pseudo-label accuracy of ∼0.65, with frequent peaks above
+0.7 and even reaching near-perfect accuracy (more than
+0.9) at several steps. In contrast, the blue curve (standard
+8
+Self-Reflective TTRL for LLM Reasoning
+Table 2. Ablation on the effect of each step in Self-Reflective
+Pseudo-Labeling Mechanism (in Sec. 4.2).
+Candidate Trajectory
+Pool Construction
+Trajectory
+Summarization
+Self-Reflective
+Verification AIME24
+✓ ✓ ✓ 55.8
+- ✓ ✓ 54.3
+✓ - ✓ 50.4
+- - ✓ 48.8
+TTRL) exhibits lower quality and larger fluctuations, fre-
+quently dropping below 0.3. Crucially, SR-TTRL achieves
+its advantage from the very first step. This demonstrates
+that self-reflection enables robust pseudo-labeling, while
+majority voting remains fragile and unstable due to its de-
+pendence on statistical dominance. The sustained quality
+gap directly explains SR-TTRL’s superior final performance:
+high-fidelity rewards from early stages accelerate learning
+and prevent policy collapse during adaptation.
+5.3. Ablation Study
+Effect of Key Components. Table 2 ablates the two
+core steps in our self-reflective pseudo-labeling mechanism.
+When “Candidate Trajectory Pool Construction” is not used,
+we explicitly add the instruction “Focus solely on the logical
+rigor of the skeletons, disregarding the frequency of any spe-
+cific answer” to the self-reflective verification prompt. This
+ensures a fair comparison by preventing the model from be-
+ing biased toward frequent answers due to input redundancy.
+Despite this safeguard, performance still drops from 55.8
+to 54.3, indicating that redundant trajectories, even when
+frequency is ignored, dilute the reflection process and im-
+pair selection quality. Disabling “Trajectory Summarization”
+(i.e., using full-length trajectories) causes a larger drop to
+50.4, due to context overflow and increased noise. The full
+degradation to 48.8 when both components are removed
+confirms that candidate selection and concise reasoning rep-
+resentation are essential for effective self-reflection.
+Impact of Sample Size N. As Figure 4(b), the performance
+of SR-TTRL increases rapidly with the number of sampled
+trajectories N and then saturates after N = 32, thus we set
+N = 32 by default.
+5.4. Further Analysis
+Proximity to the Performance Upper Bound. To fur-
+ther evaluate the effectiveness of our self-reflective pseudo-
+labeling, we compare SR-TTRL against an Oracle training
+scenario (using ground-truth labels for all sampled trajecto-
+ries) and the standard Majority Voting baseline. The Oracle
+performance represents the upper bound for test-time rein-
+forcement learning, as it assumes a perfect reward signal
+that identifies every correct solution within the sample pool.
+As shown in Table 3, SR-TTRL significantly narrows the
+gap between statistical consensus and the theoretical perfor-
+Table 3. Comparison of different pseudo-labeling signals on
+AIME24 using Qwen3-8B. “Ground-truth” represents the upper
+bound of test-time reinforcement learning.
+Pseudo-Label Signal Pass@1
+Ground-truth 65.4
+Self-Reflective (in our SR-TTRL) 55.8
+Majority-Voted (in standard TTRL Baseline) 46.7
+Table 4. Speed comparison between the standard TTRL and our
+SR-TTRL. The results are tested on Qwen3-8B trained on the
+AIME24 benchmark.
+Method Time per step Pass@1
+TTRL 160 seconds 46.7
+SR-TTRL 205 seconds 55.8
+mance ceiling. While majority voting achieves 46.7, leaving
+an 18.7 gap to the Oracle, SR-TTRL reaches 55.8, effec-
+tively reducing this gap to only 9.6. This means that our
+method recovers nearly half of the “lost potential” that sta-
+tistical methods fail to capture. The results demonstrate
+that the primary bottleneck in conventional TTRL is not the
+model’s inability to learn, but rather the noise and unrelia-
+bility of the reward signal. By providing a higher-fidelity
+signal, SR-TTRL allows the model to approach its true rea-
+soning limit more closely than any frequency-based method.
+Speed Analysis. We measure the average time per training
+step and final Pass@1 accuracy on AIME24 using Qwen3-
+8B. As shown in Table 4, standard TTRL takes 160 seconds
+per step and achieves 46.7 Pass@1, while SR-TTRL re-
+quires 205 seconds per step (a 28 increase in latency) but
+attains a substantially higher 55.8 Pass@1, with +9.1 gain.
+This demonstrates that the additional computational cost of
+self-reflective pseudo-labeling is well justified by the sig-
+nificant improvement in reasoning ability on challenging
+problems.
+6. Conclusion
+In this paper, we introduced Self-Reflective Test-Time Re-
+inforcement Learning (SR-TTRL), a novel framework that
+addresses the fundamental limitation of majority voting in
+complex reasoning tasks. By shifting from statistical con-
+sensus to logical self-reflection, SR-TTRL groups, summa-
+rizes, and critically evaluates diverse reasoning trajectories
+to generate high-fidelity pseudo-labels without ground-truth
+supervision. Extensive experiments across various model
+families and benchmarks validate the effectiveness of our
+approach. Notably, SR-TTRL boosts the Pass@1 accuracy
+of Qwen3-8B on the challenging AIME24 benchmark by
++26.7%, outperforming standard TTRL by a wide margin.
+Our findings demonstrate that internal verification is a pow-
+erful alternative to majority-driven heuristics, paving a new
+way for self-evolving autonomous agents at test time.
+9
+Self-Reflective TTRL for LLM Reasoning
+Acknowledgements
+This work was supported in part by the Research Grants
+Council under the Areas of Excellence scheme grant AoE/E-
+601/22-R. The work has been supported by Hong Kong
+Research Grant Council-General Research Fund Scheme
+(Grant No. 17202422, 17212923, 17215025), Theme-based
+Research (Grant No. T45-701/22-R), and Strategic Topics
+Grant (Grant No. STG3/E-605/25-N). Part of the described
+research work is conducted in the JC STEM Lab of Robotics
+for Soft Materials, funded by The Hong Kong Jockey Club
+Charities Trust.
+Impact Statement
+This work aims to improve the self-improvement capabil-
+ity of large language models on complex reasoning tasks
+through test-time adaptation. By enhancing a model’s ability
+to reflect on and learn from its own reasoning processes, our
+method could contribute to more reliable and autonomous
+AI systems for domains such as education, scientific explo-
+ration, and decision support. However, like any advance-
+ment in AI reasoning, it should be deployed with appropriate
+safeguards to ensure outputs are verified by human experts
+in high-stakes applications.
+References
+Acikgoz, E. C., Qian, C., Ji, H., Hakkani-T¨ur, D., and Tur,
+G. Self-improving llm agents at test-time, 2025. URL
+https://arxiv.org/abs/2510.07841.
+AIME. American invitational mathematics examination,
+2024. URL https://artofproblemsolving.
+com/wiki/index.php/AIME_Problems_and_
+Solutions.
+AIME. American invitational mathematics examination,
+2025. URL https://artofproblemsolving.
+com/wiki/index.php/AIME_Problems_and_
+Solutions.
+Aky¨urek, E., Damani, M., Zweiger, A., Qiu, L., Guo, H.,
+Pari, J., Kim, Y., and Andreas, J. The surprising effective-
+ness of test-time training for few-shot learning. In Forty-
+second International Conference on Machine Learning,
+2025. URL https://openreview.net/forum?
+id=asgBo3FNdg.
+AMC. American mathematics competitions, 2023. URL
+https://artofproblemsolving.com/wiki/
+index.php/2023_AMC_12A.
+Chu, T., Zhai, Y., Yang, J., Tong, S., Xie, S., Schuurmans,
+D., Le, Q. V., Levine, S., and Ma, Y. Sft memorizes, rl
+generalizes: A comparative study of foundation model
+post-training. arXiv preprint arXiv:2501.17161, 2025a.
+Chu, X., Huang, H., Zhang, X., Wei, F., and Wang, Y.
+Gpg: A simple and strong reinforcement learning baseline
+for model reasoning, 2025b. URL https://arxiv.
+org/abs/2504.02546.
+Cui, G., Yuan, L., Wang, Z., Wang, H., Zhang, Y., Chen,
+J., Li, W., He, B., Fan, Y., Yu, T., et al. Process re-
+inforcement through implicit rewards. arXiv preprint
+arXiv:2502.01456, 2025.
+Dubey, A., Jauhri, A., Pandey, A., Kadian, A., Al-Dahle,
+A., Letman, A., Mathur, A., Schelten, A., Yang, A., Fan,
+A., et al. The llama 3 herd of models. arXiv e-prints, pp.
+arXiv–2407, 2024.
+Gandhi, K., Chakravarthy, A., Singh, A., Lile, N., and
+Goodman, N. D. Cognitive behaviors that enable self-
+improving reasoners, or, four habits of highly effective
+stars. arXiv preprint arXiv:2503.01307, 2025.
+Guo, D., Yang, D., Zhang, H., Song, J., Zhang, R., Xu, R.,
+Zhu, Q., Ma, S., Wang, P., Bi, X., et al. Deepseek-r1: In-
+centivizing reasoning capability in llms via reinforcement
+learning. arXiv preprint arXiv:2501.12948, 2025.
+Hardt, M. and Sun, Y. Test-time training on nearest neigh-
+bors for large language models, 2024. URL https:
+//arxiv.org/abs/2305.18466.
+He, B., Qu, Z., Liu, Z., Chen, Y., Zuo, Y., Qian, C., Zhang,
+K., Chen, W., Xiao, C., Cui, G., et al. Justrl: Scal-
+ing a 1.5 b llm with a simple rl recipe. arXiv preprint
+arXiv:2512.16649, 2025.
+Hendrycks, D., Burns, C., Kadavath, S., Arora, A., Basart,
+S., Tang, E., Song, D., and Steinhardt, J. Measuring math-
+ematical problem solving with the math dataset. arXiv
+preprint arXiv:2103.03874, 2021.
+Hu, J., Liu, J. K., Xu, H., and Shen, W. Reinforce++:
+Stabilizing critic-free policy optimization with global ad-
+vantage normalization, 2025a. URL https://arxiv.
+org/abs/2501.03262.
+Hu, J., Zhang, Z., Chen, G., Wen, X., Shuai, C., Luo, W.,
+Xiao, B., Li, Y., and Tan, M. Test-time learning for
+large language models. In Forty-second International
+Conference on Machine Learning, 2025b. URL https:
+//openreview.net/forum?id=iCYbIaGKSR.
+H¨ubotter, J., Bongni, S., Hakimi, I., and Krause, A.
+Efficiently learning at test-time: Active fine-tuning
+of llms, 2025. URL https://arxiv.org/abs/
+2410.08020.
+Lee, J. H., Yang, J. Y., Heo, B., Han, D., Kim, K., Yang,
+E., and Yoo, K. M. Token-supervised value models for
+enhancing mathematical problem-solving capabilities of
+10
+Self-Reflective TTRL for LLM Reasoning
+large language models. arXiv preprint arXiv:2407.12863,
+2024.
+Li, X., Zou, H., and Liu, P. Limr: Less is more for rl scaling.
+arXiv preprint arXiv:2502.11886, 2025.
+Li, Y., Wang, N., Shi, J., Liu, J., and Hou, X. Revis-
+iting batch normalization for practical domain adapta-
+tion, 2016. URL https://arxiv.org/abs/1603.
+04779.
+Li, Y., Lin, Z., Zhang, S., Fu, Q., Chen, B., Lou, J.-G., and
+Chen, W. Making large language models better reasoners
+with step-aware verifier, 2023. URL https://arxiv.
+org/abs/2206.02336.
+Liu, Z., Chen, C., Li, W., Qi, P., Pang, T., Du, C., Lee,
+W. S., and Lin, M. Understanding r1-zero-like training:
+A critical perspective. arXiv preprint arXiv:2503.20783,
+2025.
+Luo, M., Tan, S., Wong, J., Shi, X., Tang, W. Y.,
+Roongta, M., Cai, C., Luo, J., Li, L. E., Popa, R. A.,
+and Stoica, I. Deepscaler: Surpassing o1-preview
+with a 1.5b model by scaling rl. https://pretty-
+radio-b75.notion.site/DeepScaleR-Surpassing-
+O1-Preview-with-a-1-5B-Model-by-Scaling-RL-
+19681902c1468005bed8ca303013a4e2, 2025. Notion
+Blog.
+Lyu, C., Gao, S., Gu, Y., Zhang, W., Gao, J., Liu, K., Wang,
+Z., Li, S., Zhao, Q., Huang, H., et al. Exploring the limit
+of outcome reward for learning mathematical reasoning.
+arXiv preprint arXiv:2502.06781, 2025.
+OpenAI. Learning to reason with llms, 2024.
+URL https://openai.com/index/
+learning-to-reason-with-llms/.
+Schulman, J., Wolski, F., Dhariwal, P., Radford, A., and
+Klimov, O. Proximal policy optimization algorithms.
+arXiv preprint arXiv:1707.06347, 2017.
+Shao, Z., Wang, P., Zhu, Q., Xu, R., Song, J., Bi, X., Zhang,
+H., Zhang, M., Li, Y., Wu, Y., et al. Deepseekmath: Push-
+ing the limits of mathematical reasoning in open language
+models. arXiv preprint arXiv:2402.03300, 2024a.
+Shao, Z., Wang, P., Zhu, Q., Xu, R., Song, J., Bi, X., Zhang,
+H., Zhang, M., Li, Y., Wu, Y., et al. Deepseekmath: Push-
+ing the limits of mathematical reasoning in open language
+models. arXiv preprint arXiv:2402.03300, 2024b.
+Sun, Y., Wang, X., Liu, Z., Miller, J., Efros, A. A., and
+Hardt, M. Test-time training with self-supervision for
+generalization under distribution shifts, 2020. URL
+https://arxiv.org/abs/1909.13231.
+Uesato, J., Kushman, N., Kumar, R., Song, F., Siegel, N.,
+Wang, L., Creswell, A., Irving, G., and Higgins, I. Solv-
+ing math word problems with process- and outcome-
+based feedback, 2022. URL https://arxiv.org/
+abs/2211.14275.
+Wang, D., Shelhamer, E., Liu, S., Olshausen, B., and Darrell,
+T. Tent: Fully test-time adaptation by entropy minimiza-
+tion, 2021. URL https://arxiv.org/abs/2006.
+10726.
+Wang, T., Kulikov, I., Golovneva, O., Yu, P., Yuan, W.,
+Dwivedi-Yu, J., Pang, R. Y., Fazel-Zarandi, M., Weston,
+J., and Li, X. Self-taught evaluators, 2024. URL https:
+//arxiv.org/abs/2408.02666.
+Wang, Y., Wang, J., Chen, R., Zeng, T., Wei, X.-Y., and
+Li, Q. Optpo: Optimal rollout allocation for test-time
+policy optimization, 2025a. URL https://arxiv.
+org/abs/2512.02882.
+Wang, Y., Yang, Q., Zeng, Z., Ren, L., Liu, L., Peng, B.,
+Cheng, H., He, X., Wang, K., Gao, J., Chen, W., Wang,
+S., Du, S. S., and Shen, Y. Reinforcement learning for
+reasoning in large language models with one training
+example. arXiv preprint arXiv:2504.20571, 2025b.
+Xue, X., Zhou, Y., Zhang, G., Zhang, Z., Li, Y., Zhang,
+C., Yin, Z., Torr, P., Ouyang, W., and Bai, L. Co-
+mas: Co-evolving multi-agent systems via interaction
+rewards, 2025. URL https://arxiv.org/abs/
+2510.08529.
+Yang, A., Yang, B., Zhang, B., Hui, B., Zheng, B., Yu,
+B., Li, C., Liu, D., Huang, F., Wei, H., et al. Qwen2. 5
+technical report. arXiv preprint arXiv:2412.15115, 2024.
+Yang, A., Li, A., Yang, B., Zhang, B., Hui, B., Zheng, B.,
+Yu, B., Gao, C., Huang, C., Lv, C., et al. Qwen3 technical
+report. arXiv preprint arXiv:2505.09388, 2025.
+Yu, Q., Zhang, Z., Zhu, R., Yuan, Y., Zuo, X., Yue, Y., Dai,
+W., Fan, T., Liu, G., Liu, L., et al. Dapo: An open-source
+llm reinforcement learning system at scale. arXiv preprint
+arXiv:2503.14476, 2025a.
+Yu, Q., Zhang, Z., Zhu, R., Yuan, Y., Zuo, X., Yue, Y., Fan,
+T., Liu, G., Liu, L., Liu, X., et al. Dapo: An open-source
+llm reinforcement learning system at scale. arXiv preprint
+arXiv:2503.14476, 2025b.
+Yuksekgonul, M., Koceja, D., Li, X., Bianchi, F., McCaleb,
+J., Wang, X., Kautz, J., Choi, Y., Zou, J., Guestrin, C., and
+Sun, Y. Learning to discover at test time. arXiv preprint,
+2026.
+Zheng, L., Chiang, W.-L., Sheng, Y., Zhuang, S., Wu, Z.,
+Zhuang, Y., Lin, Z., Li, Z., Li, D., Xing, E. P., Zhang,
+11
+Self-Reflective TTRL for LLM Reasoning
+H., Gonzalez, J. E., and Stoica, I. Judging llm-as-a-judge
+with mt-bench and chatbot arena, 2023. URL https:
+//arxiv.org/abs/2306.05685.
+Zuo, Y., Zhang, K., Sheng, L., Qu, S., Cui, G., Zhu, X., Li,
+H., Zhang, Y., Long, X., Hua, E., et al. Ttrl: Test-time
+reinforcement learning. arXiv preprint arXiv:2504.16084,
+2025.
+12
+Self-Reflective TTRL for LLM Reasoning
+Limitations
+While our approach has demonstrated significant progress in math reasoning tasks, this study is subject to certain limitations
+due to constraints in computational resources and time. Specifically, we have yet to conduct extensive experimental
+validation in broader scenarios such as Agentic learning and Multimodal learning. We plan to extend our evaluation to these
+domains in future work to further verify the generalizability and effectiveness of our methods.
+LLM-Usage Statements
+The authors confirm that AI tools were utilized solely for identifying typographical errors and performing minor linguistic
+polishing to improve readability. No part of the core research, data analysis, or substantive writing was generated by a Large
+Language Model (LLM).
+A. Prompt Templates
+We provide the exact prompt templates used in our Self-Reflective Pseudo-Labeling mechanism (Sec. 4.2). The prompts
+are carefully designed to guide the model toward precise, logic-focused behaviors while avoiding common pitfalls such
+as verbosity, redundancy, or frequency bias. Both prompts avoid open-ended instructions and instead provide concrete,
+actionable criteria. This specificity is crucial for eliciting consistent, high-quality self-reflection from the model.
+A.1. Prompt for Trajectory Summarization
+Prompt for Trajectory Summarization
+Given a problem and its corresponding solution, your task is to condense the long reasoning trajectory into
+a concise reasoning skeleton while preserving its deductive integrity.
+To achieve this, please distill the content according to the following requirements:
+1. Retain all key mathematical derivations, equations, and intermediate numerical results that are essential
+to the logical flow.
+2. Retain critical decision points and logical transitions.
+3. Remove all auxiliary explanations, conversational fillers, and stylistic verbiage.
+4. Remove invalid exploration paths, erroneous steps that were later self-corrected, and unimportant
+intermediate details (e.g., overly granular algebraic expansions or repetitive computations).
+5. Express the retained content using the most concise yet precise language possible, avoiding redundancy
+without sacrificing clarity.
+6. Do not correct or modify any part of the original reasoning, even if you detect errors. Your role is to
+summarize faithfully, not to fix.
+Problem:
+{problem}
+Original Trajectory:
+{trajectory}
+Summarized Reasoning Skeleton:
+The “Trajectory Summarization” prompt instructs the model to distill a full-length reasoning trajectory into a minimal yet
+logically complete “reasoning skeleton.” Key design choices include:
+• Preserve Core Logic: Explicitly requiring retention of “key mathematical derivations and intermediate results” to
+preserve deductive integrity;
+• Prune Irrelevant Exploration: Mandating removal of “self-corrected errors, invalid or unimportant exploration paths”,
+which are common in raw LLM outputs but irrelevant to final correctness;
+• Standardize Output Format: Enforcing a standardized output format with the final answer enclosed in \\boxed{} to
+ensure compatibility with downstream processing;
+• No Explicit Length Constrain: Avoiding a hard token limit, as the compressible length varies significantly with problem
+complexity, imposing a fixed bound could truncate essential steps in harder problems or force unnecessary padding in
+simpler ones.
+This flexible compression strategy enables efficient comparison within context window constraints while preserving critical
+reasoning content across diverse problem difficulties.
+13
+Self-Reflective TTRL for LLM Reasoning
+In addition, we provide the following explanation for the items in “Requirement 3” for clarity:
+• Auxiliary explanations: Redundant justifications or restatements that reiterate already-established facts (e.g., “As we
+saw earlier...” or “This is because...”) without advancing the core logic;
+• Conversational fillers: Phrases that mimic human dialogue but add no mathematical value (e.g., “Let’s think step by
+step,” “Hmm, I wonder...,” or “Okay, so...”);
+• Stylistic verbiage: Decorative language, rhetorical questions, or overly verbose phrasing intended to sound fluent rather
+than precise (e.g., “It is worth noting that...” or “A careful observer might realize...”).
+By targeting these specific sources of noise, the summarization process focuses exclusively on the logical backbone of the
+solution, ensuring that the resulting skeleton is both compact and faithful to the original reasoning.
+A.2. Prompt for Self-Reflective Verification
+Prompt for Self-Reflective Verification
+Given a problem and {G} distinct candidate reasoning skeletons, your task is to verify the logical soundness
+of each candidate and identify the one most likely to be correct.
+Some candidates may contain subtle calculation errors or logical fallacies. Please perform the verification
+based on the following requirements:
+1. Compare the different reasoning skeletons side-by-side to identify the most robust logical path.
+2. Verify each derivation step for consistency, mathematical accuracy, and soundness.
+3. Confirm that the final answer enclosed in \\boxed{} is correctly and necessarily derived from its
+preceding steps.
+4. Focus solely on the logical rigor of the skeletons.
+5. Select the index of the best candidate.
+Output Format:
+Please first analyze the candidates and output your rationale, and then put your final choice in the format:
+``The most reliable candidate is [Candidate k]''.
+Problem:
+{problem}
+Candidates:
+[Candidate 1]:
+{summared_trajectory_1}
+[Candidate 2]:
+{summared_trajectory_2}
+...
+[Candidate {G}]:
+{summared_trajectory_{G}}
+The “Self-Reflective Verification” prompt directs the model to act as an impartial evaluator, comparing multiple candidate
+solutions. Its core features are:
+• Joint comparative evaluation: Candidates must be analyzed together, not in isolation, to enable direct cross-examination
+of reasoning paths and identification of subtle logical discrepancies.
+• Step-by-step logical verification: The model is instructed to scrutinize each derivation for mathematical accuracy,
+internal consistency, and soundness, rather than making a holistic or intuition-based judgment.
+• Structured output with explicit rationale: The response format requires a clear justification followed by a definitive
+selection (e.g., “The most reliable candidate is [Candidate k]”), which discourages arbitrary choices and promotes
+deliberate, traceable reasoning.
+By avoiding vague directives and instead providing concrete, actionable criteria, this prompt ensures that self-reflection is
+systematic, reproducible, and focused on logical rigor, key prerequisites for high-fidelity pseudo-labeling.
+14
+Self-Reflective TTRL for LLM Reasoning
+B. Comprehensive Performance Comparison of Pass@64 vs. Maj@64
+To provide a detailed landscape of model capabilities and the limitations of statistical consensus, we report the Pass@64
+(generative potential) and Maj@64 (consensus accuracy) across four benchmarks for all evaluated models. As shown in
+Figure 5, we observe three main phenomena:
+(1) Task-Specific Gap Variance. The experimental results reveal that the gap between Pass@N and Maj@N is highly
+sensitive to task difficulty.
+• On Hard Benchmarks (AIME24, AIME25), the gaps are consistently massive across all models. For instance, Qwen3-8B
+achieves an 80.0 Pass@64 on AIME24 but only 43.3 Maj@64, a gap of 36.7.
+• On Simpler Benchmarks (MATH-500), the gaps for Qwen models narrow significantly as performance approaches
+saturation (e.g., Qwen3-8B: 98.4 vs 92.4). However, for LLaMA3.2-3B-Instruct, even on MATH-500, a significant gap
+of 29.8 (88.2 vs 58.4) persists, indicating that statistical consensus remains a bottleneck for these models even on easier
+tasks.
+(2) Scaling Divergence in Potential vs. Consensus. A crucial observation from the LLaMA series results is the divergence
+between potential and realized performance during scaling. On AIME24, as we scale from LLaMA3.2-3B-Instruct to
+LLaMA3.1-8B-Instruct:
+• The Pass@64 increases by +10.0 (30.0 → 40.0), showing a clear expansion of the model’s search space and generative
+capacity.
+• The Maj@64, however, only improves by a marginal +3.3 (10.0 → 13.3).
+This quantitative evidence supports our argument in that larger models generate a higher volume of correct solutions that are
+likely trapped in the “logical minority”. While standard TTRL is limited by the stagnant Maj@N signal, our SR-TTRL
+successfully capitalizes on the 10.0 potential growth, explaining its superior scalability.
+(3) Consistency Across Model Families. The “Logical Minority” phenomenon is not unique to a specific architecture. Both
+the Qwen and LLaMA families exhibit the same pattern: high-quality solutions are present in the sampling pool but are
+frequently outvoted by systematic errors. This universality underscores the fundamental need for qualitative verification
+mechanisms like SR-TTRL in the test-time training paradigm.
+Figure 5. The Pass@64 and Maj@64 performance across four benchmarks for five models.
+15

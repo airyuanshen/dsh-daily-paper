@@ -1,0 +1,1709 @@
+The Optimal Token Baseline: Variance Reduction for Long-Horizon LLM-RL
+Yingru Li * Jiawei Xu * 1 Ziniu Li * 1 Jiacai Liu 2 Wei Liu 3 Yuxuan Tong 4 Longtao Zheng 5 Zhenghai Xue 5
+Yaxiang Zhang 6 Tianle Cai 4 Ge Zhang 4 Qian Liu Baoxiang Wang 1 7
+Abstract
+Reinforcement Learning (RL) for Large Lan-
+guage Models (LLMs) often suffers from training
+collapse in long-horizon tasks due to exploding
+gradient variance. To mitigate this, a baseline is
+commonly introduced for advantage computation;
+however, traditional value models remain difficult
+to optimize, and standard group-based baselines
+overlook sequence heterogeneity. Although clas-
+sic optimal baseline theory can achieve global
+variance reduction, it neglects token heterogeneity
+and requires prohibitive gradient-based computa-
+tion. In this work, we derive the Optimal Token
+Baseline (OTB) from first principles, proving that
+gradient updates should be weighted inversely
+to their cumulative gradient norm. To ensure ef-
+ficiency, we propose the Logit-Gradient Proxy
+that approximates the gradient norm using only
+forward-pass probabilities. Our method achieves
+training stability and matches the performance of
+large group sizes (N = 32) with only N = 4,
+reducing token consumption by over 65% across
+single-turn and tool-integrated reasoning tasks.
+1 Introduction
+Reinforcement Learning (RL) has become the standard
+paradigm for aligning Large Language Models (LLMs) in
+complex reasoning (Guo et al., 2025; Zeng et al., 2025) and
+agentic tasks (Jin et al., 2025; Xue et al., 2025). However, as
+tasks grow in complexity and generation horizons expand,
+practitioners frequently observe Training Collapse in RL
+training, where the gradient norm suddenly surges, causing
+model performance to crater. As shown in Figure 1, models
+often learn effectively for hundreds of steps before expe-
+1The Chinese University of Hong Kong, Shenzhen 2Fudan
+University 3Hong Kong University of Science and Technology
+4ByteDance 5Nanyang Technological University 6National Univer-
+sity of Singapore 7Vector Institute. Correspondence to: Yingru Li
+<szrlee@gmail.com>.
+Proceedings of the 43 rd International Conference on Machine
+Learning, Seoul, South Korea. PMLR 306, 2026. Copyright 2026
+by the author(s).
+0 250 500 750 1000 1250 1500 1750
+Training Step
+10 1
+100
+Gradient Norm (log scale)
+0 250 500 750 1000 1250 1500 1750
+Training Step
+0.05
+0.10
+0.15
+0.20
+0.25
+0.30AIME25 Score
+GRPO LOO Mean Baseline Optimal Token Baseline
+Figure 1. Gradient Norm and AIME25 Score under Single-Turn
+Reasoning. We adopt full on-policy training on the Qwen3-8B-
+Base. The vertical dotted line indicates the point at which the
+compared methods collapse, coinciding with a sudden surge in
+gradient norm. Notably, our Optimal Token Baseline yields a stable
+gradient norm, resulting in stable training and a higher score.
+riencing an unexpected gradient spike, leading to a severe
+degradation in scores.
+A key reason for such gradient norm surges is the variance
+in gradient estimation during policy update (Weaver & Tao,
+2013). To reduce gradient variance, introducing a baseline
+for advantage computation is a common strategy. While
+actor-critic methods employ a separate value model to es-
+timate this baseline, training such an auxiliary model is
+notoriously difficult in LLM-RL (Li et al., 2023). Therefore,
+recent methods have favored simpler REINFORCE-style
+baselines. For instance, ReMax (Li et al., 2023) uses the
+greedy response as its baseline, while GRPO (Shao et al.,
+2024) and RLOO (Ahmadian et al., 2024) calculate the
+baseline from the average reward of multiple sequences.
+However, these methods assume every sequence in a group
+is equally informative and overlook the sequence hetero-
+geneity. Prior work (Dayan, 1991; Greensmith et al., 2004;
+Weaver & Tao, 2013) derives the Optimal Global Baseline
+which weights reward expectations by the total gradient mag-
+nitude of each sequence. However, it requires prohibitive
+gradient-based computations and critically neglects token
+heterogeneity: tokens at the same generation step exhibit
+varying gradient magnitudes across different sequences. It
+is also acausal, as the total gradient magnitude cannot be
+known during intermediate token generation steps.
+1
+Optimal Token Baseline
+In this work, we project the global variance-minimization
+objective into a causal form to derive the Optimal Token
+Baseline (OTB). The key to OTB lies in its use of accu-
+mulated gradient magnitude as the weights for each token.
+Since the gradient variance of a specific token is not an iso-
+lated value but rather an accumulation of stochasticity from
+the start of the sequence, OTB explicitly accounts for this
+accumulated noise to achieve effective variance reduction.
+Our contributions are summarized as follows:
+• Establish the Optimal Token Baseline: We propose
+OTB to ensure stable training and extreme sampling ef-
+ficiency, achieving high performance with smaller group
+sizes (N = 4) and reducing the total token budget.
+• Propose the Logit-Gradient Proxy: We introduce a com-
+putationally “free” proxy that estimates the gradient norm
+using only forward-pass probabilities without requiring
+additional backward passes.
+• Provide Theoretical Guarantees: We conduct rigorous
+analysis on the unbiasedness and variance reduction ef-
+fects of our OTB, which provide solid theoretical support
+beyond the empirical demonstration.
+2 Related Works
+Training stability is a critical cornerstone of reliable RL
+algorithms for LLMs. Two main factors that cause training
+instability are the bias and variance inherent in gradient esti-
+mates used for policy updates. Importance sampling (Yao
+et al., 2025; Liu et al., 2025) and trust region mask (Li et al.,
+2025) are widely adopted techniques to mitigate policies
+mismatch bias—a common source of instability arising from
+discrepancies between behavior and training policies—thus
+improving the stability of RL training.
+Variance reduction represents another key avenue for en-
+hancing training stability. Applying the learning rate decay
+scheduler (Yaxiang et al., 2025) can mitigate the signal-to-
+noise ratio, thereby facilitating variance reduction. Another
+prevalent strategy is to apply a baseline for advantage esti-
+mation, which helps dampen the stochasticity of gradient
+signals. Value functions (Schulman et al., 2015; 2017) are
+widely used for variance reduction in traditional RL; how-
+ever, learning a value model is notoriously challenging in
+LLM-RL, due to the high dimensionality of token vocabu-
+laries. As an alternative, group-based baselines (Shao et al.,
+2024; Ahmadian et al., 2024; Zheng et al., 2025) have been
+proposed, which compute a baseline from the average re-
+ward of a group of sequences. A critical limitation of these
+methods lies in their neglect of sequence heterogeneity: they
+treat all sequences within a group as equally informative,
+failing to account for the varying gradient variance contri-
+butions of individual sequences.
+To address sequence heterogeneity, prior work (Dayan,
+1991; Greensmith et al., 2004; Weaver & Tao, 2013) has
+formalized the Optimal Global Baseline (OGB). It weights
+reward expectations by the total gradient magnitude of in-
+dividual sequences, theoretically achieving global variance
+reduction. Nevertheless, OGB relies on expensive gradient-
+based calculations, which hinders its practical deployment.
+Optimal Reward Baseline (OPO) (Hao et al., 2025) attempts
+to address this inefficiency by using sequence length as a
+proxy for gradient approximation. Another critical flaw of
+OGB is the neglect of token heterogeneity: tokens generated
+at the same step often exhibit different gradient magnitudes
+across distinct sequences. Additionally, OGB is inherently
+acausal as the total gradient magnitude of a sequence can
+only be computed after full sequence generation.
+To address these limitations, we derive the causal Optimal
+Token Baseline, a dynamic mechanism for variance reduc-
+tion. Using our Logit-Gradient Proxy, we efficiently esti-
+mate accumulated gradient variance of each token, enabling
+inverse weighting of updates.
+3 Gradient Variance for Training Instability
+This instability of RL in long-horizon LLM alignment is
+not merely a tuning issue, but a structural consequence of
+how gradient variance scales with trajectory length and
+reward sparsity. This can be analyzed from the lens of the
+standard REINFORCE (Williams, 1992) gradient estimator:
+ˆg(τ) = R(τ) · S(τ), where τ = (x, y) is the trajectory
+comprising the prompt x and the generated response y =
+(y1, y2, . . . , yT ). The horizon length T = |y| is a random
+variable. R(τ) is the total reward and S(τ) = ∑T t=1 st is
+the total trajectory score, where st = ∇θ log πθ(yt | x, y<t).
+The noise in the gradient is mainly driven by two factors:
+• Long Horizons Accumulate Noise: S(τ) is a sum of
+random variables. As the horizon T grows, the variance
+of this sum increases like a random walk.
+• Sparse Rewards Amplify Noise: R(τ) is observed at
+the very end, resulting in every step t being scaled by the
+same, potentially high-variance, final outcome.
+0 100 200 300 400 500 600
+Training Step
+0.00
+0.02
+0.04
+0.06
+0.08Gradient Variance
+0 100 200 300 400 500 600
+Training Step
+10 1
+Gradient Norm (log scale)
+GRPO Optimal Token Baseline
+Figure 2. High gradient variance triggers a sudden surge in the
+gradient norm, leading to an eventual training collapse. The calcu-
+lation of gradient variance is introduced in Appendix E.
+2
+Optimal Token Baseline
+A common approach to reduce gradient variance is to intro-
+duce a baseline B(x), yielding ˜g(τ) = (R(τ)−B(x))·S(τ).
+Group-mean baselines are widely adopted for LLM-RL,
+which apply the empirical estimator of the expected reward
+as the baseline: B(x) = Eτ[R(τ)], aiming to normalize
+rewards across sequences. These methods operate on the
+assumption that every sequence within a group is equally
+informative. However, they still suffer from large gradient
+variance and training collapse, as shown in Figure 2.
+The key reason for the failure of group-mean baselines stems
+from their neglect of sequence heterogeneity. Specifically,
+sequences in the same group exhibit varying levels of Total
+Energy, which we define as ∥S(τ)∥2, as shown in Figure 3.
+0 1 2 3 4 5 6 7 8 9 101112131415
+Sequence Index
+0
+50
+100
+150
+200Total Energy
+score = 1
+score = 0
+Figure 3. Different sequences in the same group exhibit distinct en-
+ergy. The calculation of total energy is provided in Appendix A.2.
+To address sequence heterogeneity, previous work (Dayan,
+1991; Greensmith et al., 2004; Weaver & Tao, 2013; Li et al.,
+2023) has applied the principle of variance reduction and
+derived the Optimal Global Baseline (OGB). It is the reward
+expectation weighted by the total energy ∥S(τ)∥2:
+B∗ global(x) = Eτ
+[
+R(τ) · ∥S(τ)∥2]
+Eτ [∥S(τ)∥2] . (1)
+It points out that sequences with total score S(τ) contribute
+quadratically more to the variance. The baseline B∗ global(x)
+must fit these high-energy sequences most accurately to
+prevent instability. We provide the detailed analysis on OGB
+for trajectory-level variance reduction in Appendix A.1.
+However, OGB remains suboptimal as it overlooks token
+heterogeneity. Specifically, tokens at the same generation
+step t contribute varying levels of energy across different
+sequences. Therefore, the total energy fails to accurately
+represent the impact of individual tokens. To quantify the
+energy cumulation effect up to time step t, we define the
+Realized Energy as follows:
+Definition 3.1 (Realized Energy).
+Wt ≡
+t∑
+j=1
+∥sj∥2 =
+t∑
+j=1
+∥∇θ log πθ(yj | x, y<t)∥2. (2)
+This realized energy serves as a stable proxy for the se-
+quence’s accumulated instability, effectively measuring the
+total gradient magnitude expended up to the current step.
+As illustrated in Figure 4, the energy profile of a sequence
+is not static; sequences that appear low energy at step t
+may surge in energy by step t + k. Since the rankings of
+realized energy across sequences frequently intersect over
+time, the total energy of each sequence cannot adequately
+characterize the impact of each token.
+0 200 400 600 800 1000
+Token Position
+0
+20
+40
+60
+80
+100
+120Realized Energy
+Seq Index 4 10 13 14
+Figure 4. Individual tokens contribute varying energy. Within a
+single generation step t, sequences exhibit distinct energy profiles.
+For instance, at t = 100, the realized energy ranks from lowest
+to highest as Seq 10 < 4 < 13 < 14. However, this ranking
+shifts significantly by t = 600: the order becomes Seq 14 < 4 <
+10 < 13, with further re-ranking occurring by t = 1000. The
+calculation of realized energy is provided in Section 4.1.
+Another flaw of OGB is inherent acausality. Namely, we
+cannot know the total energy ∥S(τ)∥2 at the intermediate
+token generation step t.
+4 The Optimal Token Baseline
+To address these limitations and achieve further gradient
+variance reduction, we first switch to the causal policy gra-
+dient (Williams, 1992) (see details in Appendix B). Specifi-
+cally, we introduce the reward-to-go Gt = ∑T k=t rk, and a
+time-dependent baseline sequence {Bt}T t=1. This yields the
+causal gradient estimator ˜gc(τ) = ∑T t=1 st(Gt − Bt).
+Our main goal is to minimize the gradient variance:
+V[˜gc(τ)] ≜ Eτ
+[
+∥˜gc(τ) − Eτ[˜gc(τ)]∥2] (3)
+= Eτ
+[
+∥˜gc(τ)∥2] − ∥Eτ[˜gc(τ)]∥2
+= Eτ
+[
+∥˜gc(τ)∥2] − ∥∇θJ (θ)∥2,
+3
+Optimal Token Baseline
+where ∇θJ (θ) is the true gradient and is independent of the
+baselines. Thus minimizing the gradient variance is math-
+ematically equivalent to minimizing the expected squared
+norm of the gradient estimator Eτ[∥˜gc(τ)∥2].
+To derive each optimal time-dependent baseline Bt, we
+apply the realized energy Wt from Definition 3.1 and for-
+mulate the following per-time-step optimization objective:
+min
+Bt
+J (Bt) = Ey≤t∼πθ(·|x)
+
+
+t∑
+j=1
+∥sj∥2(Gt − Bt)2
+
+ (4)
+= Ey≤t∼πθ(·|x)
+[
+Wt(Gt − Bt)2] ,
+where the full derivation and its connection to the compu-
+tationally intractable objective are deferred to Appendix C.
+By solving this objective, we obtain the Optimal Token
+Baseline under specific structural conditions:
+Theorem 4.1 (Optimal Token Baseline). The Optimal Token
+Baseline (OTB) at step t is the weighted centroid of the
+reward-to-go, weighted by the realized energy:
+B∗ t (x) = Ey≤t∼πθ(·|x)[Gt · Wt] Ey≤t∼πθ(·|x)[Wt] . (5)
+The key to OTB lies in using realized energy as the weights
+for each token, as the gradient variance of a specific token is
+not an isolated value but rather an accumulation of stochas-
+ticity from the start of the sequence. OTB accounts for this
+accumulated noise for variance reduction.
+4.1 Logit-Gradient Proxy
+Computing the squared norm of the true parameter gradient,
+∥st∥2, requires a separate backward pass for each generated
+token, which is computationally prohibitive for LLMs. To
+implement OTB efficiently, we introduce the Logit Gradi-
+ent Norm as a computable proxy to approximate the full
+parameter gradient norm. We assume the norm of the up-
+date to the whole parameters θ is proportional to the norm
+of the update to the logits zt and provide the justification
+in Section 5.3. Formally, the gradient of the log-likelihood
+with respect to the logits zt ∈ R|V| is given by:
+δt ≡ ∇zt log πθ(yt|x, y<t) = eyt − πt, (6)
+where πt ∈ ∆|V| represent the probability distribution vec-
+tor over the vocabulary V, and eyt is the one-hot encoding
+of the token yt sampled at step t. Based on this, we propose
+the Logit-Gradient Proxy as the squared norm of δt:
+Proposition 4.2 (Logit-Gradient Proxy). We use the Logit
+Gradient Norm as a proxy and derive a closed-form:
+ˆwt = ∥δt∥2 ≡ (eyt − πt)⊤(eyt − πt) (7)
+= e⊤ yteyt − 2e⊤ ytπt + π⊤ t πt
+= 1 − 2πθ(yt | x, y<t) + ∥πt∥2 2.
+The ∥πt∥2 2 = ∑
+v∈V
+π2 θ(v | x, y<t) denotes the sum of squared
+token probabilities.
+This proxy requires zero additional backward-pass and only
+depends on the forward-pass output probabilities. It can
+effectively capture model confidence, as shown in Figure 5.
+The high-confidence tokens where πθ(yt | x, y<t) → 1
+have ˆwt ≈ 0 corresponding to low weights, and vice versa.
+0.0 0.2 0.4 0.6 0.8 1.0
+Token Probability
+0.00
+0.25
+0.50
+0.75
+1.00
+1.25
+1.50
+1.75
+2.00Logit Gradient Norm
+Figure 5. The relationship between Token Probability (Model
+Confidence) and Logit Gradient Norm (Uncertainty Measure).
+Leveraging the Logit-Gradient Proxy, we can efficiently
+compute the practical OTB with a group of N responses
+using the approximated realized energy ˆWt = ∑t j=1 ˆwj:
+ˆBt =
+∑N
+i=1 G(i) t · ˆW (i) t
+∑N
+i=1 ˆW (i) t . (8)
+We demonstrate the workflow for calculating the OTB in Fig-
+ure 6. Unlike standard group-mean baselines, which average
+over the padding EOS token ineffectively, OTB handles this
+naturally by computing baselines only over valid tokens.
+Figure 6. An overview of the Optimal Token Baseline.
+4
+Optimal Token Baseline
+Thus, OTB can dynamically assign distinct advantages to
+each token in the sequence through a value-model-free ap-
+proach, as shown in Figure 7. This tracks the reward struc-
+ture for different tokens, which cannot be achieved by Opti-
+mal Global Baseline or other group-mean baselines.
+0 200 400 600 800 1000
+Token Index
+0.75
+0.80
+0.85
+0.90
+0.95
+1.00Advantage
+Sequence with Positive Score
+0 500 1000 1500 2000 2500
+Token Index
+0.25
+0.20
+0.15
+0.10
+0.05
+0.00
+Advantage
+Sequence with Negative Score
+Optimal Global Baseline Optimal Token Baseline
+Figure 7. Advantage distribution comparison on positive and nega-
+tive sequences from the same group. The Optimal Token Baseline
+dynamically adjusts the advantage for each token, in contrast to
+the OGB, which assigns an equivalent advantage across all tokens.
+5 Theoretical Analysis
+We now analyze the unbiasedness of the OTB, discuss its
+effectiveness in variance reduction, and present the justifica-
+tion of our Logit-Gradient Proxy.
+5.1 Unbiasedness of the OTB
+A fundamental requirement for any baseline is that it must
+not introduce bias into the policy gradient estimate. To
+ensure unbiasedness, the baseline at step t must be indepen-
+dent of the sampled action yt, meaning it can only depend
+on the trajectory history y<t and the prompt x. Our pro-
+posed OTB satisfies this condition because B∗ t relies strictly
+on the prompt x, the current timestep t, and expectations
+taken over the policy distribution, as established in Theo-
+rem 4.1. Consequently, it remains completely independent
+of the specific realization of the token yt being evaluated in
+the current trajectory.
+Mathematically, because B∗ t is a scalar constant with respect
+to the token distribution at step t, then we have:
+Eyt[˜gc(yt) | x, y<t] (9)
+=Eyt[st(Gt − B∗ t ) | x, y<t]
+=Eyt[st · Gt | x, y<t] − Eyt[st · B∗ t | x, y<t]
+=∇θJ (θ) − B∗ t · Eyt[st | x, y<t]| {z }
+0
+= ∇θJ (θ).
+Similarly, the approximation ˆBt is computed by using group
+statistics. While group-dependent baselines (like the group
+mean in GRPO) introduce a negligible finite-sample bias of
+order O(1/N), they remain asymptotically unbiased and are
+standard practice in RL. OTB adheres to this same standard,
+ensuring the optimization landscape remains valid.
+Since B∗ t+1 is independent of the current action yt, it tech-
+nically remains a valid, unbiased candidate for the current
+step; however, it fails to minimize variance due to structural
+discrepancies. The primary limitation is a target mismatch,
+where B∗ t+1 approximates the future return Gt+1 rather than
+the target return Gt, leaving the immediate reward rt un-
+normalized and inflating variance in dense reward settings.
+Crucially, this is compounded by a causal weighting mis-
+match regarding the realized energy weights: while B∗ t is
+specifically derived to minimize variance with respect to
+the cumulative weights Wt observed up to step t, B∗ t+1 is
+optimized for the subsequent weights Wt+1, rendering it
+suboptimal for the current gradient estimate.
+Consider a trajectory that is confident at step t (low Wt) but
+becomes highly chaotic at step t+1 (high Wt+1). If we used
+B∗ t+1 at step t, we would be allowing the future instability at
+t + 1 to distort the baseline at step t. This violates the causal
+structure of variance reduction. We must normalize the
+gradient at step t based only on the accumulated uncertainty
+that has effectively “caused” the current variance. Using
+future weights would solve the wrong optimization problem,
+leading to a suboptimal baseline.
+5.2 Variance Reduction of the OTB
+In Section 4, we reformulate the gradient variance V[˜gc(τ)]
+minimization problem as minimizing the expected squared
+norm of the gradient estimator Eτ[∥˜gc(τ)∥2], and formalize
+the objective J (Bt) in Eq. (4) to identify the optimal Bt.
+To derive this optimal value, we take the derivative of J (B)
+with respect to Bt and set the resulting expression to zero:
+dJ (Bt)
+dBt
+= −2Ey≤t∼πθ(·|x) [Wt(Gt − Bt)] = 0. (10)
+Solving Eq. (10) yields the optimal baseline B∗ t , which
+matches exactly the result presented in Theorem 4.1. This
+confirms that B∗ t is the exact solution to the gradient vari-
+ance minimization problem. It effectively “dampens” the
+noise from high-uncertainty trajectories by centering the
+gradient estimate more aggressively on them.
+We then analyze the superiority of the Optimal Token Base-
+line over OGB by comparing the objective value J of the
+static B∗ global (omitting x in B∗ global(x) for brevity) against
+the dynamic OTB process B∗ = {B∗ t }T t=1:
+J (B∗ global) = ∑
+t
+E
+[
+Wt(Gt − B∗ global)2] (11)
+=
+∑
+t
+E
+[
+Wt
+(
+(Gt − B∗ t ) + (B∗ t − B∗ global) )2]
+= J (B∗) + Term A + Term B.
+5
+Optimal Token Baseline
+The Term A = 2 ∑ t E[Wt(Gt − B∗ t )(B∗ t − B∗ global)] is the
+cross-term, which vanishes due because E[Wt(Gt−B∗ t )] =
+0 by the definition of B∗ t from Eq. (10).
+The Term B = ∑ t E[Wt(B∗ t −B∗ global)2] orresponds to the
+variance gap. This gap is strictly positive as the B∗ t evolves
+dynamically over time as show in Figure 7. In long-horizon
+tasks, B∗ t changes drastically as the agent generates key
+reasoning steps, which a static baseline B∗ global is inherently
+unable to track. Therefore, the dynamic OTB consistently
+achieves lower gradient variance than the static OGB.
+5.3 Justification for Logit-Gradient Proxy
+We justify that the square norm of logit gradient ∥δt∥2 is
+a valid substitute for the square norm of the true param-
+eter gradient ∥∇θ∥2 by showing they are mathematically
+proportional for modern Transformer architectures.
+Consider the final linear layer (Unembedding Head) zt =
+W ht, where W is the weight matrix and ht is the hidden
+state. The gradient of the objective J with respect to W
+is given by the outer product of the logit error δt and the
+input ht: ∇W J = δth⊤ t . The Frobenius norm of this rank-1
+matrix decomposes into the product of the vector norms:
+∥∇W J∥F =
+√
+Tr(δth⊤ t htδ⊤ t ) = ∥δt∥2 · ∥ht∥2. (12)
+In modern LLMs (Grattafiori et al., 2024; Bai et al., 2023),
+the hidden state ht is the output of an RMSNorm layer.
+RMSNorm normalizes the input vector x such that its root
+mean square is constant:
+ht = RMSNorm(x) =⇒ ∥ht∥2 ≈
+√
+dmodel. (13)
+Since ∥ht∥2 is approximately constant across all time steps,
+the gradient norm of the last layer is strictly proportional to
+the logit gradient norm: ∥∇W J∥F ∝ ∥δt∥2. To extend this
+justification to the full parameter gradient st, we adopt the
+standard assumption that the backbone network propagates
+gradients isotropically. Under this assumption, the propor-
+tionality observed in the final layer is preserved throughout
+the backward pass, implying ∥st∥2 ∝ ∥δt∥2.
+Since the Optimal Token Baseline is a weighted centroid (a
+ratio), any constant scalar factor cancels out. Thus, using the
+logit gradient proxy is mathematically equivalent to using
+the true gradient norm of the final layer.
+6 Empirical Studies
+We conduct comprehensive experiments to evaluate Optimal
+Token Baseline across two distinct paradigms for mathe-
+matical tasks with rule-based reward signals: Single-Turn
+Reasoning and Multi-Turn Tool-Integrated Reasoning (TIR).
+For the TIR setting, we adhere to the setup from Simple-
+TIR (Xue et al., 2025), requiring LLM generates Python
+code throughout a maximum of 5 turns. For both paradigms,
+we adopt full on-policy training on the unaligned Qwen se-
+ries base models, using the deduplicated DAPO-MATH-17k
+as the training dataset. We remain hyperparameters remain
+consistent across both paradigms, including the batch size
+of 128, the maximum response length of 8192 and the group
+size of 16. For evaluation, we set the Top-p to 0.95 and
+report avg@32 scores to ensure statistically robust results.
+Further detailed settings are provided in Appendix F.1.
+6.1 Comparative Results on Performance Metrics
+We compare Optimal Token Baseline against several com-
+petitive methods, including GRPO (Shao et al., 2024),
+RLOO (Ahmadian et al., 2024), OPO (Hao et al., 2025),
+and OGB. The OPO is also derived from optimal baseline
+theory, yet it uses sequence length as a proxy to estimate
+gradient norm for trajectory-level variance reduction. We
+will discuss the limitations of this approximation strategy
+in Section 6.4. The implementation details of OGB are pro-
+vided in Appendix A.2. For the TIR setting, we incorporate
+SimpleTIR (Xue et al., 2025)—a strong method that filters
+invalid trajectories for training stability.
+Table 1. Comparative performance results on mathematical rea-
+soning benchmarks. All scores represent the peak performance
+achieved by each method during the full training process.
+Method AIME25 AIME24 AMC23 MATH500
+Single-Turn Reasoning on Qwen3-8b-Base
+GRPO 25.31 31.35 80.86 90.50
+RLOO 24.38 28.96 74.53 90.56
+OPO 27.29 35.31 84.53 93.31
+OGB 30.10 33.13 80.55 90.75
+OTB 30.31 37.29 85.08 93.43
+TIR on Qwen2.5-7B
+GRPO 18.54 27.60 59.45 76.88
+RLOO 20.10 25.00 62.42 76.06
+OPO 20.83 29.90 64.84 76.94
+OGB 21.15 30.63 62.50 75.69
+SimpleTIR 26.67 37.91 71.25 82.25
+OTB 28.13 41.46 79.45 84.69
+As shown in Table 1, our OTB achieves the best performance
+consistently across all settings. These findings indicate
+that training stability is the key factor to unlocking the full
+potential of LLM-RL. We further provide training curves
+for all methods in Appendix F.2, which demonstrate that
+OTB achieves notable stable training.
+6
+Optimal Token Baseline
+6.2 Eliminating Training Collapse
+We have demonstrated that Optimal Token Baseline can
+effectively reduce gradient variance, leading to stable gra-
+dient norms and training dynamics, as shown in Figures 1
+and 2. A secondary benefit of this stability is the mitigation
+of “Training-Rollout Mismatch”—a prevalent challenge in
+LLM-RL characterized by the drift between the policy being
+trained and the policy collecting rollout data. This mismatch
+introduces gradient bias, thereby degrading policy optimiza-
+tion and causing training collapse. As illustrated in Figure 8,
+OTB maintains minimal KL divergence between the training
+and rollout policies and preserves a steady response length,
+thereby extending the stable training window. Additionally,
+we provide supplementary metrics (e.g., policy entropy) in
+the Appendix F.3 to further validate the stability of OTB.
+0 250 500 750 1000 1250 1500 1750
+Training Step
+0.0005
+0.0010
+0.0015
+0.0020
+0.0025
+0.0030Training-Rollout KL
+0 250 500 750 1000 1250 1500 1750
+Training Step
+1000
+2000
+3000
+4000
+5000
+6000
+7000Response Length
+GRPO Optimal Global Baseline Optimal Token Baseline
+Figure 8. Training-Rollout KL Divergence and Response Length
+under Single-Turn Reasoning.
+Other widely adopted strategies for enhancing training sta-
+bility are Truncated Importance Sampling (TIS) (Yao et al.,
+2025) and Masked Importance Sampling (MIS) (Liu et al.,
+2025). These methods are designed to mitigate the mismatch
+bias induced by the discrepancies between the training pol-
+icy and the behavior policy. To evaluate the efficacy of our
+Optimal Token Baseline, we compare it against these estab-
+lished techniques. We implement token-level TIS and MIS
+within the GRPO. As illustrated in Figure 9, our empirical
+findings suggest that while TIS and MIS alleviate instability
+in Single-Turn Reasoning tasks, they fundamentally struggle
+in TIR scenarios. In contrast, our OTB achieves consistent
+stability across all scenarios.
+This finding suggests that instability in LLM-RL is not
+driven solely by policy divergence, but also by fundamental
+optimization challenges related to variance. By explicitly re-
+ducing gradient variance, OTB stabilizes parameter updates
+and drives the model toward a robust equilibrium. This
+effectively minimizes policies mismatch without the infor-
+mation loss associated with masking, a conclusion further
+corroborated by the empirical findings in Figure 8.
+0 250 500 750 1000 1250 1500 1750
+Training Step
+0.05
+0.10
+0.15
+0.20
+0.25
+0.30AIME25 Score
+Single-Turn Reasoning
+0 100 200 300 400 500 600
+Training Step
+0.00
+0.05
+0.10
+0.15
+0.20
+0.25
+0.30
+TIR Training
+GRPO w. TIS GRPO w. MIS Optimal Token Baseline
+Figure 9. The Optimal Token Baseline demonstrates superior
+training stability compared to TIS and MIS.
+6.3 Breaking the Sample Efficiency Barrier
+Sample efficiency is the primary bottleneck of on-policy
+RL. Standard methods rely on large group size to average
+out noise and will suffer from early training collapse with a
+smaller group size. Because OTB assigns credit precisely
+by downweighting “noisy” tokens via the realized energy, it
+extracts significantly more signal per sample. As shown
+in Figure 10, OTB maintains training stability even un-
+der high-gradient-variance conditions (small group size N),
+proving that its variance reduction is sufficient to prevent
+training callospe. Specifically, OTB achieves comparable
+performance with a small group size of N = 4 as with
+a substantially larger group size of N = 32. This break-
+through enables stable training while reducing total token
+consumption by 66.03% for Single-Turn Reasoning and
+68.32% for TIR training.
+(a) Results under Single-Turn Reasoning.
+(b) Results under TIR.
+Figure 10. Ablation study of group size N. Evaluated under the
+training step (Left) and total token budget (Right), OTB maintains
+high performance even with a minimal group size of N = 4.
+7
+Optimal Token Baseline
+6.4 The Logit-Gradient Proxy Matters
+Another approach based on optimal baseline theory, OPO
+(Hao et al., 2025), operates on the assumption that longer
+sequences inherently entail higher variance (represented as
+larger energy) and should therefore be downweighted.
+0 1000 2000 3000 4000 5000 6000
+Response Length
+0
+50
+100
+150
+200
+250
+300
+350
+400Total Energy
+(a)
+6 7 9 13 4 5 1 10 2 11 14 3 12 15 8 0
+Sequence Index
+0
+50
+100
+150
+200
+250Total Energy
+score = 0
+0
+0
+0 1
+0
+0
+0
+0
+0 0 0 0
+0
+0
+0
+0
+250
+500
+750
+1000
+1250
+1500
+1750
+2000
+Response Length
+Total Energy
+Response Length (b)
+Figure 11. Total energy and response length per sequence under
+(a) global batch distribution and (b) local intra-group distribution.
+However, our empirical analysis in Figure 11 refutes this
+simplification. From a batch-wide perspective, we observe
+that sequences of identical response length exhibit widely
+varying levels of total energy. More critically, at the intra-
+group level, longer sequences also possess lower energy.
+This indicates that length-based approximations fail to cap-
+ture the actual gradient variance inherent in each sequence.
+Additionally, this Length Proxy fails to address token het-
+erogeneity. Since the sequence length is identical for all
+sequences at any given generation step t, this metric assigns
+uniform importance to every token. This prevents the assign-
+ment of distinct per-token advantages, except in cases where
+sequences terminate early as shown in Figure 12. There-
+fore, the method is inherently unable to capture fine-grained,
+token-level energy differences.
+0 200 400 600 800 1000
+Token Index
+0.75
+0.80
+0.85
+0.90
+0.95
+1.00Advantage
+Sequence with Positive Score
+0 500 1000 1500 2000 2500
+Token Index
+0.25
+0.20
+0.15
+0.10
+0.05
+0.00
+Advantage
+Sequence with Negative Score
+Optimal Token Baseline w. Length Proxy Optimal Token Baseline
+Figure 12. Advantage distribution comparison on positive and
+negative sequences from the same group. The Length Proxy cannot
+dynamically assign distinct per-token advantages unless certain
+sequences terminate generation with padded tokens.
+We further evaluate the effectiveness of our Logit-Gradient
+Proxy by comparing it against the Length Proxy within both
+the Optimal Global Baseline and Optimal Token Baseline.
+As shown in Figure 13, relying on the Length Proxy causes
+both OGB and OTB to suffer from early training collapse.
+While integrating OGB with our Logit-Gradient Proxy ex-
+tends the stable training duration, it eventually succumbs
+to collapse due to its inability to account for token hetero-
+geneity. In contrast, OTB equipped with the Logit-Gradient
+Proxy effectively tracks the realized energy of each token
+generation step, ensuring sustained training stability.
+Figure 13. These results further confirm that Logit-Gradient Proxy
+is critical for training stability.
+6.5 Robustness under Longer Contexts
+We stress-test OTB in highly challenging scenarios by scal-
+ing the response length (from 8k to 16k tokens) and increas-
+ing the interaction turns (from 5 to 10 turns) within the TIR
+setting. As shown in Figure 14, OTB maintains consistent
+training stability across these demanding conditions. In the
+TIR setting, response lengths often exhibit substantial vari-
+ance within a single group, rendering standard group mean
+baselines ineffective. OTB naturally accommodates this
+variability by dynamically computing baselines exclusively
+over valid tokens as shown in Figure 6.
+Figure 14. OTB consistently demonstrates stability under longer
+response length and larger maximum turn.
+We additionally evaluate OTB on a large-scale model (14B)
+in Appendix F.4. Furthermore, we conduct a comparative
+analysis of an alternative variant of OTB that employs ap-
+proximated isolated energy ˆwt to weight the reward-to-go
+in Appendix F.5. Experimental results demonstrate that
+our OTB consistently yields superior training stability and
+attains higher scores across all settings.
+8
+Optimal Token Baseline
+7 Conclusion and Discussion
+We propose Optimal Token Baseline, which shifts from
+existing heuristic tricks to rigorous derivations in variance
+reduction for LLM-RL. We identify that not all tokens are
+created equal, while their contribution to the update must
+be weighted by their specific uncertainty, as quantified by
+the realized energy. This enables precise reward structure
+tracking by downweighting noisy tokens through a value-
+model-free approach. OTB achieves extreme sample effi-
+ciency: high performance is attained even with group sizes
+as small as N = 4. Crucially, we bridge the gap between
+theory and practice with the Logit-Gradient Proxy. This
+allows practitioners to estimate the true parameter gradient
+norm using only the logits from the forward pass, offering a
+free lunch for stability estimation.
+In future work, we will explore the stability of OTB on
+more tasks such as search engines. As reasoning chains
+grow longer and agents become more autonomous, variance
+control becomes the defining challenge. We believe OTB
+provides the foundational stability required to scale LLM
+reasoning and agent to the next level of complexity.
+Acknowledgements
+Baoxiang Wang and Jiawei Xu are partially supported by the
+National Natural Science Foundation of China (72394361)
+and the Shenzhen Science and Technology Program
+(JCYJ20250604141218024, JCYJ20250604141032005).
+Impact Statement
+This work advances the RL training for LLM with a token-
+level advantage estimator, focusing on stable training and
+sample efficiency. There are many potential societal conse-
+quences of our work, none which we feel must be specifi-
+cally highlighted here.
+References
+Ahmadian, A., Cremer, C., Gall´e, M., Fadaee, M., Kreutzer,
+J., Pietquin, O., ¨Ust¨un, A., and Hooker, S. Back
+to basics: Revisiting reinforce style optimization for
+learning from human feedback in llms. arXiv preprint
+arXiv:2402.14740, 2024.
+Bai, J., Bai, S., Chu, Y., Cui, Z., Dang, K., Deng, X., Fan,
+Y., Ge, W., Han, Y., Huang, F., et al. Qwen technical
+report. arXiv preprint arXiv:2309.16609, 2023.
+Dayan, P. Reinforcement comparison. In Touretzky, D. S.,
+Elman, J. L., Sejnowski, T. J., and Hinton, G. E. (eds.),
+Connectionist Models, pp. 45–51. Morgan Kaufmann,
+1991. ISBN 978-1-4832-1448-1. doi: https://doi.org/
+10.1016/B978-1-4832-1448-1.50011-1. URL https:
+//www.sciencedirect.com/science/
+article/pii/B9781483214481500111.
+Grattafiori, A., Dubey, A., Jauhri, A., Pandey, A., Kadian,
+A., Al-Dahle, A., Letman, A., Mathur, A., Schelten, A.,
+Vaughan, A., et al. The llama 3 herd of models. arXiv
+preprint arXiv:2407.21783, 2024.
+Greensmith, E., Bartlett, P. L., and Baxter, J. Variance reduc-
+tion techniques for gradient estimates in reinforcement
+learning. Journal of Machine Learning Research, 5(Nov):
+1471–1530, 2004.
+Guo, D., Yang, D., Zhang, H., Song, J., Zhang, R., Xu, R.,
+Zhu, Q., Ma, S., Wang, P., Bi, X., et al. Deepseek-r1: In-
+centivizing reasoning capability in llms via reinforcement
+learning. arXiv preprint arXiv:2501.12948, 2025.
+Gur-Ari, G., Roberts, D. A., and Dyer, E. Gradient de-
+scent happens in a tiny subspace, 2018. URL https:
+//arxiv.org/abs/1812.04754.
+Hao, Y., Dong, L., Wu, X., Huang, S., Chi, Z., and Wei, F.
+On-policy rl with optimal reward baseline. arXiv preprint
+arXiv:2505.23585, 2025.
+Jin, B., Zeng, H., Yue, Z., Yoon, J., Arik, S., Wang, D.,
+Zamani, H., and Han, J. Search-r1: Training llms to
+reason and leverage search engines with reinforcement
+learning. arXiv preprint arXiv:2503.09516, 2025.
+Li, Y., Liu, J., Xu, J., Tong, Y., Li, Z., and Wang, B. Trust
+region masking for long-horizon llm reinforcement learn-
+ing. arXiv preprint arXiv:2512.23075, 2025.
+Li, Z., Xu, T., Zhang, Y., Lin, Z., Yu, Y., Sun, R., and Luo,
+Z.-Q. Remax: A simple, effective, and efficient reinforce-
+ment learning method for aligning large language models.
+arXiv preprint arXiv:2310.10505, 2023.
+Liu, J., Li, Y., Fu, Y., Wang, J., Liu, Q., and Shen, Y. When
+speed kills stability: Demystifying RL collapse from
+the training-inference mismatch, September 2025. URL
+https://richardli.xyz/rl-collapse.
+Peters, J. and Schaal, S. Reinforcement learning of motor
+skills with policy gradients. Neural networks, 21(4):682–
+697, 2008.
+Schulman, J., Moritz, P., Levine, S., Jordan, M., and Abbeel,
+P. High-dimensional continuous control using generalized
+advantage estimation. arXiv preprint arXiv:1506.02438,
+2015.
+Schulman, J., Wolski, F., Dhariwal, P., Radford, A., and
+Klimov, O. Proximal policy optimization algorithms.
+arXiv preprint arXiv:1707.06347, 2017.
+9
+Optimal Token Baseline
+Shao, Z., Wang, P., Zhu, Q., Xu, R., Song, J., Bi, X., Zhang,
+H., Zhang, M., Li, Y., et al. Deepseekmath: Pushing
+the limits of mathematical reasoning in open language
+models. arXiv preprint arXiv:2402.03300, 2024.
+Weaver, L. and Tao, N. The optimal reward baseline for
+gradient-based reinforcement learning. arXiv preprint
+arXiv:1301.2315, 2013.
+Williams, R. J. Simple statistical gradient-following algo-
+rithms for connectionist reinforcement learning. Machine
+learning, 8(3):229–256, 1992.
+Xue, Z., Zheng, L., Liu, Q., Li, Y., Zheng, X., Ma, Z., and
+An, B. Simpletir: End-to-end reinforcement learning
+for multi-turn tool-integrated reasoning. arXiv preprint
+arXiv:2509.02479, 2025.
+Yao, F., Liu, L., Zhang, D., Dong, C., Shang, J., and Gao, J.
+Your efficient rl framework secretly brings you off-policy
+rl training, August 2025. URL https://fengyao.
+notion.site/off-policy-rl.
+Yaxiang, Z., Yingru, L., Jiacai, L., Ziniu, L., Jiawei, X.,
+and Qian, L. Beyond precision: Why training-inference
+mismatch is an optimization problem and how simple
+lr scheduling fixes it, December 2025. URL https:
+//richardli.xyz/mismatch-lr-schedule.
+Zeng, W., Huang, Y., Liu, Q., Liu, W., He, K., Ma, Z.,
+and He, J. Simplerl-zoo: Investigating and taming zero
+reinforcement learning for open base models in the wild.
+arXiv preprint arXiv:2503.18892, 2025.
+Zheng, C., Liu, S., Li, M., Chen, X.-H., Yu, B., Gao,
+C., Dang, K., Liu, Y., Men, R., Yang, A., et al.
+Group sequence policy optimization. arXiv preprint
+arXiv:2507.18071, 2025.
+10
+Optimal Token Baseline
+A Detailed Analysis on The Optimal Gloabl Baseline
+In this section, we present a detailed derivation of the Optimal Global Baseline, demonstrate its trajectory-level variance
+reduction property, and then introduce our partial implementation.
+A.1 Trajectory-level Variance Reduction
+In policy optimization, we often use a baseline B(x)—a function of the prompt x—to reduce the variance of the gradient
+estimate. The gradient estimator is defined as:
+˜g(τ) = (R(τ) − B(x)) · S(τ). (14)
+This estimator remains unbiased for any choice of B(x) because the expectation of the baseline term is zero:
+Eτ[B(x) · S(τ)] = B(x) · Eτ[S(τ)] = 0. (15)
+Thus, Eτ[˜g(τ)] = Eτ[R(τ) · S(τ)] = ∇θJ (θ), confirming that the estimator remains centered on the true gradient for any
+choice of B(x).
+The goal of Optimal Global Baseline is to choose a baseline B(x) to minimize the variance of this gradient estimator. The
+variance of the random vector ˜g(τ) is the expected squared distance from its mean:
+Var(˜g(τ)) = Eτ[∥˜g(τ) − ∇θJ (θ)∥2. (16)
+By expanding this expression, we get Var(˜g(τ)) = Eτ[∥˜g(τ)∥2] − ∥∇θJ (θ)∥2. Since the true gradient ∇θJ (θ) is
+independent of the baseline, minimizing variance is mathematically equivalent to minimizing the expected squared norm of
+the estimator. This leads to the following optimization objective to obtain the variance-minimizing:
+min
+B
+J (B) = Eτ[∥˜g(τ)∥2] = Eτ[∥(R(τ) − B) · S(τ)∥2]. (17)
+Expanding J (B) as a quadratic function of B (using B for B(x) for brevity):
+J (B) = Eτ[(R(τ) − B)2 · ∥S(τ)∥2]
+= Eτ[R(τ)2 · ∥S(τ)∥2] − 2BEτ[R(τ)∥S(τ)∥2] + B2Eτ[∥S(τ)∥2]. (18)
+To find the minimum, we differentiate with respect to B and set the result to zero:
+dJ (B)
+dB = −2Eτ[R(τ)∥S(τ)∥2] + 2BEτ[∥S(τ)∥2] = 0. (19)
+Solving for B yields the Optimal Global Baseline:
+B∗(x) = Eτ
+[
+R(τ) · ∥S(τ)∥2]
+Eτ [∥S(τ)∥2] . (20)
+The positivity of Eτ[∥S(τ)∥2] confirms J (B∗(x)) is a minimum. This result proves that to achieve minimum variance, the
+baseline must be a weighted average of rewards, where the weights are determined by the total energy ∥S(τ)∥2.
+11
+Optimal Token Baseline
+A.2 Practical Implementation
+We use the Realized Energy (Definition 3.1) to define the total energy of a trajectory as W (τ). By applying our Logit-
+Gradient Proxy, we can efficiently approximate the total energy as ˆW (τ) = ∑T j=1 ˆwj. The Optimal Global Baseline is then
+computed efficiently as:
+ˆBglobal(x) =
+∑N
+i=1 R(i)(τ) · ˆW (i)(τ) ∑N
+i=1 ˆW (i)(τ) . (21)
+B Derivation of the Causal Policy Gradient
+We provide a detailed derivation of the causal policy gradient estimator (Williams, 1992). We demonstrate how the transition
+from a total trajectory reward R(τ) to a reward-to-go Gt formulation reduces variance without introducing bias.
+The objective in LLM alignment is to maximize the expected return J (θ) = Eτ∼πθ[R(τ)]. The standard REINFORCE
+gradient is given by:
+∇θJ (θ) = Eτ∼πθ
+[
+R(τ)
+T∑
+t=1
+∇θ log πθ(yt | x, y<t)
+]
+. (22)
+While unbiased, this estimator suffers from high variance because the total score function ∑T t=1 st = ∑T t=1 ∇θ log πθ(yt |
+x, y<t) acts as a single scalar multiplier for the total reward R(τ), ignoring the temporal structure of the generation.
+In the context of autoregressive generation, a token yt at time t can only affect subsequent rewards {rt, rt+1, . . . , rT}. It
+cannot physically influence rewards received at k < t. Mathematically, we can leverage the property that the expectation of
+the score function is zero: Eyt∼πθ[st] = 0. Using the law of iterated expectations, we can show that:
+Eτ[strk] = 0 for k < t. (23)
+By removing these acausal terms from the summation, we arrive at the causal policy gradient estimator:
+∇θJ (θ) = Eτ
+[ T∑
+t=1
+st
+( T∑
+k=t
+rk
+)]
+= Eτ
+[ T∑
+t=1
+stGt
+]
+. (24)
+The variance reduction in the causal policy gradient stems from the removal of acausal terms that contribute noise without
+providing useful signal. In the standard REINFORCE estimator, every score function st is scaled by the total reward R(τ),
+meaning a token generated at the end of a sequence is erroneously scaled by rewards that occurred before it was even
+sampled. By substituting the total reward R(τ) with the reward-to-go Gt = ∑T k=t rk, we effectively decouple each action
+from past rewards, which are mathematically equivalent to constants with respect to the current action. This is particularly
+critical for long-horizon LLM tasks; while the global estimator scales every step by a sum of T random variables, the causal
+estimator scales the t-th step by only T − t + 1 variables.
+Mathematically, if we consider rewards rt as random variables with variance σ2 r, the variance of the reward term in
+REINFORCE remains at approximately T σ2 r for every token in the trajectory. In contrast, the causal estimator’s reward
+variance decreases linearly as t increases, effectively halving the total reward-related noise across the trajectory on average.
+C The Derivation of Optimal Token Baseline
+In this section, we derive the Optimal Token Baseline by minimizing the variance of the causal policy gradient estimator. We
+define the time-dependent baseline sequence as {Bt}T t=1, yielding the causal gradient estimator ˜gc(τ) = ∑T t=1 st(Gt − Bt).
+12
+Optimal Token Baseline
+C.1 Variance Minimization Objective
+Our goal is to minimize the gradient variance:
+V[˜gc(τ)] ≜ Eτ
+[
+∥˜gc(τ) − Eτ[˜gc(τ)]∥2]
+= Eτ
+[
+∥˜gc(τ)∥2] − ∥Eτ[˜gc(τ)]∥2
+= Eτ
+[
+∥˜gc(τ)∥2] − ∥∇θJ (θ)∥2. (25)
+Since the true policy gradient ∇θJ (θ) is independent of the baseline Bt, minimizing the variance is equivalent to minimizing
+the expected squared norm Eτ[∥˜gc(τ)∥2].
+C.2 First-Order Optimality Condition
+We determine the optimal baseline by setting the derivative with respect to Bt to zero:
+∇BtEτ[∥˜gc∥2] = ∇BtEτ
+
+
+‖‖‖‖‖ T∑ k=1 sk(Gk − Bk) ‖‖‖‖‖ 2 
+= Eτ
+[
+2
+⟨ T∑
+k=1
+sk(Gk − Bk), ∂ ∂Bt (st(Gt − Bt))
+⟩]
+= −2Eτ [⟨˜gc, st⟩] . (26)
+Setting this to zero requires Eτ[⟨˜gc, st⟩] = 0. Expanding the inner product:
+Eτ[⟨˜gc, st⟩] =
+T∑
+k=1
+Eτ [(Gk − Bk)⟨sk, st⟩] = 0. (27)
+Separating the diagonal term (k = t) from the cross-temporal terms (k ̸= t):
+Eτ
+[
+(Gt − Bt)∥st∥2] + ∑
+k̸=t
+Eτ [(Gk − Bk)⟨sk, st⟩] = 0. (28)
+Solving for Bt yields the theoretical optimal baseline:
+B∗ t = Eτ[Gt∥st∥2] + ∑ k̸=t Eτ[(Gk − Bk)⟨sk, st⟩] Eτ[∥st∥2] . (29)
+Remark C.1 (Role of Bk Terms). Under the causal constraint Bk = Bk(y≤k), the baseline terms in the cross-correlations
+satisfy Eτ[Bk⟨sk, st⟩] = 0 for k ̸= t, since the score function has zero conditional mean: E[sj | y<j] = 0. Thus, Eq. (29)
+simplifies to:
+B∗ t = Eτ[Gt∥st∥2] + ∑ k̸=t Eτ[Gk⟨sk, st⟩] Eτ[∥st∥2] . (30)
+However, we retain the (Gk − Bk) form in our derivation because: (i) it directly mirrors the advantage terms in the gradient
+estimator ˜gc = ∑ k sk(Gk − Bk), and (ii) it provides clearer motivation for the Gradient Consistency approximation, which
+posits that advantage-weighted cross-correlations can be consolidated through cumulative energy.
+This exact solution is computationally intractable: each score vector st = ∇θ log πθ(yt | y<t) has dimension equal to the
+parameter count d, and estimating the cross-correlations E[Gk⟨sk, st⟩] requires storing all T score vectors. We therefore
+develop a tractable approximation.
+C.3 Gradient Consistency Approximation
+To obtain a tractable baseline, we invoke the Gradient Consistency assumption (Gur-Ari et al., 2018), which is empirically
+well-supported in deep Transformer optimization. This assumption posits that gradient directions exhibit positive correlation
+across tokens within a sequence:
+⟨sk, st⟩ ≈ αk,t∥sk∥∥st∥, with αk,t > 0. (31)
+13
+Optimal Token Baseline
+We further observe that advantage terms (Gk − Bk) tend to be positively correlated within a trajectory: tokens along
+high-return trajectories collectively exhibit positive advantages, while tokens along low-return trajectories collectively
+exhibit negative advantages. This occurs because trajectory-level return variation typically dominates token-level variation
+in LLM-RL settings with sparse terminal rewards.
+Under these conditions, the cross-temporal terms reinforce the diagonal term coherently. This motivates the approximation:
+∑
+k̸=t
+(Gk − Bk)⟨sk, st⟩ ≈ (Gt − Bt)
+∑
+k̸=t
+∥sk∥2. (32)
+The intuition is that gradients at different positions push in similar directions, and the cumulative effect of cross-temporal
+correlations can be captured by the current advantage scaled by the total energy at other positions.
+Substituting this approximation into Eq. (28):
+Eτ
+[
+(Gt − Bt)∥st∥2] + Eτ
+
+(Gt − Bt) ∑
+k̸=t
+∥sk∥2
+
+ ≈ 0
+Eτ
+[
+(Gt − Bt)
+T∑
+k=1
+∥sk∥2
+]
+= 0
+Eτ [(Gt − Bt) · WT ] = 0, (33)
+where WT = ∑T k=1 ∥sk∥2 denotes the total gradient energy over the trajectory.
+Solving for Bt:
+B∗ t = Eτ[Gt · WT ] Eτ[WT ] . (34)
+C.4 Causal Approximation
+The baseline in Eq. (34) requires the full trajectory energy WT , which depends on future gradient norms {∥sk∥2}k>t
+unavailable at decision time t. We now develop a causal surrogate using only Wt = ∑t k=1 ∥sk∥2.
+Decompose the total energy as WT = Wt + W>t, where W>t = ∑ k>t ∥sk∥2 is the future energy. We invoke the following
+assumption:
+Assumption C.2 (Future Energy Homogeneity). For trajectories sampled from the same prompt, the future energy W>t
+exhibits low variance:
+W (i) >t ≈ ¯W>t for all samples i ∈ {1, . . . , N}. (35)
+This assumption is reasonable because W>t aggregates gradient magnitudes over future tokens, which depend primarily on
+the remaining sequence length and model architecture. While the directions of future gradients vary with trajectory content,
+their magnitudes are largely determined by structural factors that are shared across trajectories from the same prompt.
+Under Assumption C.2, we can characterize the relationship between the full-trajectory baseline and its causal counterpart.
+Define:
+ˆBWt t =
+∑N
+i=1 G(i) t W (i) t
+∑N
+i=1 W (i) t , ¯Gt = 1 N
+N∑
+i=1
+G(i) t . (36)
+Here ˆBWt t is the causal energy-weighted baseline and ¯Gt is the sample mean return (analogous to a value function baseline).
+Proposition C.3 (Convex Decomposition). Under Assumption C.2, the full-trajectory baseline decomposes as:
+ˆBWT t = αt · ˆBWt t + (1 − αt) · ¯Gt, (37)
+where the mixing coefficient is:
+αt =
+¯Wt
+¯Wt + ¯W>t , ¯Wt = 1 N
+N∑
+i=1
+W (i) t . (38)
+14
+Optimal Token Baseline
+Proof. Under the assumption W (i) >t ≈ ¯W>t for all i:
+ˆBWT t =
+∑N
+i=1 G(i) t W (i) T
+∑N
+i=1 W (i) T =
+∑N
+i=1 G(i) t (W (i) t + ¯W>t) ∑N
+i=1(W (i) t + ¯W>t)
+=
+∑N
+i=1 G(i) t W (i) t + ¯W>t ∑N i=1 G(i) t
+∑N
+i=1 W (i) t + N ¯W>t . (39)
+Let SW = ∑N i=1 W (i) t and SG = ∑N i=1 G(i) t . Then:
+ˆBWT t = SW SW + N ¯W>t · ∑N i=1 G(i) t W (i) t SW + N ¯W>t SW + N ¯W>t · SG N
+= αt · ˆBWt t + (1 − αt) · ¯Gt, (40)
+where αt = SW SW +N ¯W>t = ¯Wt ¯Wt+ ¯W>t .
+Interpretation. Proposition C.3 reveals that the optimal baseline interpolates between two components:
+• ˆBWt t : the energy-weighted baseline, which leverages the correlation between cumulative gradient energy and returns to
+achieve variance reduction;
+• ¯Gt: the simple mean baseline, corresponding to the classical value function approach.
+The mixing coefficient αt =
+¯Wt
+¯Wt+ ¯W>t increases monotonically with t, reflecting that more of the trajectory’s discriminative
+information becomes available as generation progresses.
+For our practical implementation, we adopt the causal energy-weighted baseline:
+ˆBt = ˆBWt t =
+∑N
+i=1 G(i) t · W (i) t
+∑N
+i=1 W (i) t . (41)
+This corresponds to emphasizing the energy-weighted component of Eq. (37). The choice is motivated by two considerations:
+1. Causality: The baseline uses only information available at decision time t.
+2. Discriminative power: Unlike the mean baseline ¯Gt, the energy-weighted baseline assigns higher importance to
+high-gradient trajectories, directly addressing the variance structure identified by our analysis.
+C.5 Empirical Estimator
+To compute the OTB efficiently, we apply the Gradient-Norm Proxy developed in Section 4.1. We approximate the
+cumulative energy as ˆWt = ∑t j=1 ˆwj, where ˆwj is a computationally efficient proxy for ∥sj∥2. This yields the final
+empirical estimator:
+ˆBt =
+∑N
+i=1 G(i) t · ˆW (i) t
+∑N
+i=1 ˆW (i) t . (42)
+This matches the expression in Theorem 4.1.
+C.6 Extension: Logit-Gradient Proxy for Cross Terms
+In Section 4.1, we introduced the Logit-Gradient Proxy ˆwt = ∥δt∥2 to approximate the parameter gradient norm ∥st∥2,
+where δt = eyt − πt is the logit-space gradient. A natural question is whether a similar approach can approximate the
+cross-correlation terms ⟨sk, st⟩ that appear in the theoretical optimal baseline.
+15
+Optimal Token Baseline
+Decomposition of Cross Terms. Recall that the parameter-space score function can be written as:
+st = J ⊤ t δt, (43)
+where Jt = ∇θzt ∈ R|V |×d is the Jacobian of logits with respect to parameters. The cross-correlation between score
+functions at positions k and t is:
+⟨sk, st⟩ = δ⊤ k JkJ ⊤ t δt = δ⊤ k Mk,tδt, (44)
+where Mk,t = JkJ ⊤ t ∈ R|V |×|V |.
+For the diagonal case (k = t), our Logit-Gradient Proxy assumes Mt,t = JtJ ⊤ t ∝ I, yielding ∥st∥2 ≈ c · ∥δt∥2. Extending
+this to the off-diagonal case, if we assume Mk,t ≈ λk,tI for some scalar λk,t, then:
+⟨sk, st⟩ ≈ λk,t · ⟨δk, δt⟩. (45)
+Logit-Space Cross-Correlation. The logit-space inner product ⟨δk, δt⟩ admits a closed-form expression:
+⟨δk, δt⟩ = (eyk − πk)⊤(eyt − πt)
+= e⊤ ykeyt − e⊤ ykπt − π⊤ k eyt + π⊤ k πt
+= 1[yk = yt] − πt(yk) − πk(yt) + ⟨πk, πt⟩, (46)
+where 1[yk = yt] is the indicator for token equality, πt(yk) denotes the probability assigned to token yk at position t,
+and ⟨πk, πt⟩ = ∑ v∈V πk(v)πt(v) is the dot product of probability distributions. Notably, this expression requires only
+forward-pass quantities.
+Challenges for Direct Application. Unlike the diagonal term ∥δt∥2 ≥ 0, the cross term ⟨δk, δt⟩ can be negative. For
+instance, when yk ̸= yt and the model assigns significant probability to yk at position t (i.e., πt(yk) is large), the cross term
+becomes negative. This sign variability complicates direct substitution into the gradient consistency framework, which relies
+on positive reinforcement across time steps.
+Furthermore, the scaling factor λk,t in the approximation Mk,t ≈ λk,tI may vary significantly across position pairs, unlike
+the diagonal case where a single constant suffices. Estimating these factors would require additional computation that
+undermines the efficiency gains of the proxy approach.
+Justification for Cumulative Energy Approach. These considerations provide additional motivation for our gradient
+consistency approximation (Eq. 32), which sidesteps direct computation of cross terms by consolidating their effect through
+cumulative energy weighting. The approximation:
+∑
+k̸=t
+(Gk − Bk)⟨sk, st⟩ ≈ (Gt − Bt)
+∑
+k̸=t
+∥sk∥2 (47)
+effectively assumes that the net contribution of cross-temporal correlations is positive and proportional to the total energy at
+other positions. This is a stronger but more tractable assumption than modeling each ⟨sk, st⟩ individually.
+Potential Extensions. An alternative baseline variant could directly incorporate logit-space cross terms:
+˜Wt =
+t∑
+k=1
+⟨δk, δt⟩+, (48)
+where (·)+ = max(0,·) clips negative values to maintain non-negative weights. We leave empirical investigation of such
+variants to future work, noting that our current approach using cumulative energy ˆWt = ∑t k=1 ˆwk already achieves strong
+performance while maintaining computational simplicity.
+C.7 Connections with Prior Work
+Our derivation provides a unified view of existing baselines as special cases of the optimal baseline under progressively
+stronger assumptions.
+16
+Optimal Token Baseline
+Value Function Baseline. Starting from the theoretical optimal baseline (Eq. 29):
+B∗ t = Eτ[Gt∥st∥2] + ∑ k̸=t Eτ[(Gk − Bk)⟨sk, st⟩] Eτ[∥st∥2] , (49)
+the classical value function baseline emerges under two simplifying assumptions:
+1. No cross-temporal correlation: ⟨sk, st⟩ = 0 for k ̸= t, which eliminates the second term;
+2. Deterministic score norm given prefix: ∥st∥2 = ct(y<t) depends only on the prefix, not on the choice of yt or future
+tokens.
+Under these assumptions, the optimal baseline conditioned on prefix y<t becomes:
+B∗ t (y<t) = E[Gt∥st∥2 | y<t] E[∥st∥2 | y<t] = ct(y<t) · E[Gt | y<t] ct(y<t) = E[Gt | y<t] = V (x, y<t), (50)
+recovering the value function. Note that conditioning on the prefix y<t is essential for this reduction; without it, we would
+obtain Eτ[Gt] = Ey<t[V (x, y<t)], the expected value function averaged over all prefixes, rather than the state-dependent
+value function itself. This reveals that traditional actor-critic methods implicitly assume both gradient independence across
+time and homogeneous gradient magnitudes at each state—assumptions that are violated in deep Transformer architectures.
+Isolated Energy Baseline. Relaxing only the second assumption (allowing ∥st∥2 to vary) while maintaining cross-temporal
+independence yields:
+Bisolated t = Eτ[Gt · ∥st∥2] Eτ[∥st∥2] . (51)
+This baseline, studied in classical variance reduction literature (Greensmith et al., 2004; Peters & Schaal, 2008), accounts
+for heterogeneous gradient magnitudes but ignores cross-temporal correlations. With our Gradient-Norm Proxy:
+ˆBisolated t =
+∑N
+i=1 G(i) t · ˆw(i) t
+∑N
+i=1 ˆw(i) t . (52)
+Optimal Token Baseline (This Work). Our OTB relaxes both assumptions by incorporating cross-temporal correlations
+through the Gradient Consistency approximation:
+ˆBOTB t =
+∑N
+i=1 G(i) t · ˆW (i) t
+∑N
+i=1 ˆW (i) t , (53)
+where ˆWt = ∑t j=1 ˆwj is the cumulative energy. The progression from value function to isolated energy to OTB reflects
+increasingly realistic modeling of gradient structure in deep networks.
+Table 2. Hierarchy of baselines as relaxations of simplifying assumptions.
+Baseline Cross-correlation Score norm
+Value function Vt ⟨sk, st⟩ = 0 Constant
+Isolated energy Bisolated t ⟨sk, st⟩ = 0 Varies
+OTB BOTB t Gradient Consistency Varies
+In Appendix F.5, we empirically compare OTB with the variant using isolated energy. The consistent performance gap
+(OTB > Isolated) validates that both cross-temporal correlations and heterogeneous gradient magnitudes are significant in
+Transformer-based LLM-RL, justifying our more complete modeling approach.
+17
+Optimal Token Baseline
+D Optimal Token Baseline for Off-Policy Policy Gradient
+We extend the derivation of the OTB to the off-policy setting. Let πβ denote the behavior policy that generated the
+trajectories, and πθ denote the target policy we wish to optimize. The importance sampling ratio at step t is defined as:
+ρt = πθ(yt | x, y<t) πβ(yt | x, y<t). (54)
+To mitigate instability, we employ Truncated Importance Sampling (TIS) (Yao et al., 2025) with a clipped ratio ¯ρt =
+min(c, ρt). The off-policy estimator is defined as:
+˜gTIS(τ) =
+T∑
+t=1
+¯ρtst(Gt − Bt). (55)
+However, the use of clipped weights ¯ρt introduces bias, meaning E[˜gTIS] ̸= ∇J(θ). Therefore, minimizing variance alone is
+insufficient; we must minimize the Mean Squared Error (MSE).
+First, we establish the decomposition of the MSE by adding and subtracting the expectation E[˜gTIS] inside the norm:
+MSE(˜gTIS) = E
+[
+∥(˜gTIS − E[˜gTIS]) + (E[˜gTIS] − ∇J)∥2]
+= E[∥˜gTIS − E[˜gTIS]∥2]| {z }
+Variance
++∥E[˜gTIS] − ∇J∥2 | {z }
+Bias2
++ 2E [⟨˜gTIS − E[˜gTIS], E[˜gTIS] − ∇J⟩]| {z }
+Cross-Term
+. (56)
+The Cross-Term vanishes as the expected deviation from the mean, E[˜gTIS −E[˜gTIS]], is zero. Thus, MSE = Variance+Bias2.
+We can then simplify the MSE as follows:
+MSE(˜gTIS) = E[∥˜gTIS − E[˜gTIS]∥2] + ∥E[˜gTIS] − ∇J∥2
+= E[∥˜gTIS∥2] − ∥E[˜gTIS]∥2 + ∥E[˜gTIS]∥2 − 2⟨E[˜gTIS],∇J⟩ + ∥∇J∥2
+= E[∥˜gTIS∥2] − 2⟨E[˜gTIS],∇J⟩ + ∥∇J∥2. (57)
+To find the optimal baseline, we differentiate with respect to Bt. While the third term ∥∇J∥2 is constant, the interaction
+term −2⟨E[˜gTIS],∇J⟩ depends on the unknown true gradient. To proceed, we rely on the small bias approximation.
+We observe that the baseline Bt primarily acts as a variance reduction control variate, rather than a bias correction term.
+• If the truncation is moderate, E[˜gTIS] ≈ ∇J, making the interaction term approximately constant (−2∥∇J∥2).
+• Even with significant truncation, the sensitivity of the expected direction E[˜gTIS] to changes in Bt is negligible compared
+to the sensitivity of the variance E[∥˜gTIS∥2].
+Under this assumption, ∇Bt⟨E[˜gTIS],∇J⟩ ≈ 0. Consequently, minimizing the MSE is asymptotically equivalent to
+minimizing the Expected Squared Norm E[∥˜gTIS∥2].
+Incorporating TIS into the policy gradient, we define the modified realized energy as:
+W TIS t =
+t∑
+j=1
+¯ρ2 t wt. (58)
+Base on the analysis in Appendix C (approximating cross-terms with realized energy), we minimize this norm yielding
+optimal baseline :
+min
+Bt
+Eτ∼πβ
+[
+(Gt − Bt)2W TIS t ] =⇒ BTIS t = Ey≤t∼πβ[Gt · W TIS t ] Ey≤t∼πβ[W TIS t ] . (59)
+18
+Optimal Token Baseline
+Finally, we apply our Logit-Gradient Proxy to approximate the modified realized energy as ˆW TIS t = ∑t j=1 ¯ρ2 j ˆwj, resulting
+in the practical off-policy Optimal Token Baseline:
+ˆBTIS t =
+∑N
+i=1 G(i) t · ˆW (i)TIS t
+∑N
+i=1 ˆW (i)TIS t . (60)
+E Gradient Variance Proxy
+All gradient variance analysis in this work relies on the standard decomposition of the variance for a stochastic gradient
+vector. For a stochastic gradient ˆg with expectation gtrue = E[ˆg], the total variance is defined as the expected squared
+deviation from the mean:
+V[ˆg] ≜ E
+[
+∥ˆg − E[ˆg]∥2] . (61)
+Expanding this quadratic form yields the well-known variance decomposition identity:
+V[ˆg] = E
+[
+∥ˆg∥2] − ∥E[ˆg]∥2. (62)
+This identity decomposes the variance into the difference between the expected squared norm (total energy) and the squared
+norm of the expected gradient (signal energy).
+In the context of policy optimization, the gradient estimator for a trajectory τ with a baseline B is given by ˆg(τ) =
+∇θ log πθ(τ) · A(τ), where A(τ) is the approximated advantage. The squared Euclidean norm of this estimator is:
+∥ˆg(τ)∥2 = ∥∇θ log πθ(τ)∥2 · A(τ)2. (63)
+To evaluate this efficiently without performing a full backward pass for every sample, we employ our Logit-Gradient
+Proxy, denoted as ˆW (τ), to approximate the squared norm of the score function: ˆW (τ) ≈ ∥∇θ log πθ(τ)∥2. This yields a
+computationally efficient estimator for the gradient energy of a single trajectory:
+∥ˆg(τ)∥2 ≈ ˆW (τ) · A(τ)2. (64)
+Base on this, we decompose the statistics for a mini-batch of size N into three components to monitor training dynamics:
+• Mean Squared Magnitude (Total Power, Ptotal): This estimates the second moment of the gradient distribution,
+representing the total energy (Signal + Noise) averaged over the batch.
+Ptotal = 1 N
+N∑
+i=1
+ˆW (τi) · A(τi)2. (65)
+• Squared Norm of the Empirical Mean (Signal Strength, S): This measures the magnitude of the empirical mean
+gradient vector. It serves as a proxy for the strength of the consensus update direction.
+S =
+‖‖‖‖‖ 1 N N∑ i=1 ˆg(τi) ‖‖‖‖‖ 2 . (66)
+• Estimated Variance of the Mean (ˆV[¯g]): We estimate the variance of the batch mean gradient. High values indicate
+significant disagreement among trajectories, signaling potential training instability. Using the unbiased estimator for
+the variance of the mean derived from the batch statistics Ptotal and S:
+ˆV[¯g] = 1 N − 1 (Ptotal − S) . (67)
+We utilize these proxies throughout our experiments to demonstrate that the Optimal Token Baseline minimizes ˆV[¯g], thereby
+improving training stability.
+19
+Optimal Token Baseline
+F Detailed Experimental Results
+In this section, we present the detailed experimental settings and additional empirical results to demonstrate the superior
+training stability of the Optimal Token Baseline.
+F.1 Detailed Settings
+We implement Optimal Token Baseline on top of the VeRL1 framework. Our experiments cover two distinct paradigms:
+Single-Turn Reasoning (math) and Multi-Turn Tool-Integrated Reasoning (TIR), as shown in Figure 15. For TIR training,
+we follow the setup from SimpleTIR (Xue et al., 2025), requiring the LLM to generate Python code during the reasoning
+process and using Sandbox Fusion as an interpreter to execute the generated code. We utilize rule-based reward signal to
+optimize the policy for both paradigms.
+(a) Single-Turn Reasoning Training
+ (b) Multi-Turn TIR Training
+Figure 15. Overview of Single-Turn Reasoning and Multi-Turn TIR training in our experimental settings.
+For training, we employ unaligned base models from the Qwen series and use the deduplicated DAPO-MATH-17k as the
+training dataset. We adopt a full on-policy RL paradigm, where the update batch size is equivalent to the rollout batch size.
+We fix all hyperparameters uniformly, including a batch size of 128, a maximum response sequence length of 8192, a group
+size of 16, and a learning rate of 10−6. Our training objective only optimizes the policy loss, with no KL divergence loss or
+entropy regularization term incorporated. During the rollout phase, both the sampling temperature and the Top-p are set to
+1.0. For TIR settings, we set the maximum number of interaction turns to 5. These standardized training configurations are
+formalized in Table 3.
+Table 3. Hyperparameter Training Settings
+Hyperparameter Value
+Learning Rate 1 × 10−6
+Optimizer AdamW
+Update Batch Size 128
+Rollout Batch Size 128
+Group Size (N) 16 (4 for ablation)
+Max Sequence Length 8192
+KL Coefficient 0.0
+Entropy Bonus 0.0
+Rollout Temperature 1.0
+Rollout Top-p 1.0
+Maximum Turns 5 (for TIR)
+For evaluation, we conduct a comparison on a suite of widely-used benchmarks: MATH500, AMC23, AIME24, and
+AIME25. We set the generation temperature to 1.0 and the Top-p to 0.95, and report the avg@32 scores.
+F.2 Detailed Training Curves
+We first establish the superior performance of the Optimal Token Baseline across all benchmarks, as presented in Table 1.
+To further substantiate the notable training stability of OTB—a key advantage over competing approaches—we visualize the
+full training dynamics of all methods in Figure 16. Specifically, we report the training curves for the AIME24 and AIME25,
+as we logged the real-time training performance of these two datasets.
+1https://github.com/volcengine/verl
+20
+Optimal Token Baseline
+0 250 500 750 1000 1250 1500 1750
+Training Step
+0.05
+0.10
+0.15
+0.20
+0.25
+0.30
+0.35AIME24 Score
+0 250 500 750 1000 1250 1500 1750
+Training Step
+0.00
+0.05
+0.10
+0.15
+0.20
+0.25
+0.30AIME25 Score
+GRPO RLOO OPO OGB OTB
+(a) Single-Turn Reasoning Training
+0 100 200 300 400 500 600
+Training Step
+0.0
+0.1
+0.2
+0.3
+0.4AIME24 Score
+0 100 200 300 400 500 600
+Training Step
+0.00
+0.05
+0.10
+0.15
+0.20
+0.25
+0.30AIME25 Score
+GRPO RLOO OPO OGB SimpleTIR OTB (b) Multi-Turn TIR Training
+Figure 16. Training curves for all methods.
+As observed in the visualization, all comparative methods are susceptible to training collapse, with this phenomenon
+being exacerbated under TIR setting. With the exception of SimpleTIR, competing approaches exhibit premature training
+collapse within approximately 100 training steps. Even SimpleTIR, however, is unable to evade training collapse, which
+fundamentally prevents it from achieving higher scores. In contrast, OTB attains the highest performance across all evaluated
+benchmarks by maintaining stable training dynamics throughout the entire optimization process. This finding underscores
+that RL training stability is a critical prerequisite for unlocking the advanced reasoning potential of LLM.
+F.3 Training Stability of OTB
+RL training instability stems from bias and variance in gradient estimation during policy updates. To quantitatively
+characterize training stability, we monitor a suite of critical metrics spanning both bias and variance perspectives.
+For the bias metrics, we measure the Training-Rollout Mismatch between the training policy πθ and the behavioral policy
+πβ. Given that our experiments are conducted on dense models with full on-policy updates, the mismatch can only be
+attributed to the engine discrepancies between the training (FSDP) and the rollout (vLLM). In addition to logging the KL
+divergence between the two policies, we also record the log absolute perplexity (PPL) gap as follows:
+1
+N
+⏐⏐⏐⏐⏐ 1 T T∑ t=1 log πθ(yt | x, y<t) − 1 T T∑ t=1 log πβ(yt | x, y<t) ⏐⏐⏐⏐⏐ , (68)
+where N denotes the batch size and T denotes the response length. For the variance metrics, we track two core proxies:
+the gradient variance calculated via the method detailed in Appendix E, and the gradient norm. Beyond these bias and
+variance metrics, we also observe additional key indicators for assessing overall training stability, including the average
+policy entropy and the response length.
+As illustrated in Figures 17 and 18, the Optimal Token Baseline maintains consistent stability across all monitored
+metrics throughout the training process, enabling sustained optimization over extended training steps without experiencing
+catastrophic collapse. Notably, under the TIR settings—where response lengths exhibit substantial variability within a
+single group, introducing additional noise and optimization challenges—OTB demonstrates significantly superior stability
+compared to all competing methods. This empirical observation underscores that OTB’s stability advantages are not only
+consistent across tasks but also amplified in high-variance training regimes, validating its robustness as a general-purpose
+baseline for LLM-RL.
+F.4 Results on Larger Model
+To further demonstrate the superiority of the Optimal Token Baseline, we conduct extensive experiments on larger-size
+models, specifically employing Qwen3-8B-Base for Multi-Turn TIR and Qwen3-14B-Base for Single-Turn Reasoning.
+As illustrated in Figure 19, OTB consistently maintains stable training evidenced by the smooth gradient norm, even as
+model size expands and optimization complexity escalates. Critically, this sustained training stability directly translates to
+substantially higher scores relative to competing methods. These results underscore that OTB’s stability generalize robustly
+to larger-scale architectures, validating its practical utility for LLM-RL.
+21
+Optimal Token Baseline
+Training Step
+0.000
+0.005
+0.010
+0.015
+0.020Training-Rollout KL
+Training Step
+0.0000
+0.0025
+0.0050
+0.0075
+0.0100
+0.0125
+0.0150
+0.0175
+0.0200Training-Rollout Log Abs PPL GAP
+Training Step
+0.00
+0.02
+0.04
+0.06
+0.08
+0.10Gradient Variance
+0 250 500 750 1000 1250 1500 1750
+Training Step
+10 1
+100
+101
+Gradient Norm (log scale)
+0 250 500 750 1000 1250 1500 1750
+Training Step
+0.00
+0.25
+0.50
+0.75
+1.00
+1.25
+1.50
+1.75Average Entropy
+0 250 500 750 1000 1250 1500 1750
+Training Step
+1000
+2000
+3000
+4000
+5000
+6000
+7000Response Length
+GRPO RLOO OPO OGB OTB
+Figure 17. Training metrics for all methods under Single-Turn Reasoning.
+Training Step
+0.01
+0.00
+0.01
+0.02
+0.03
+0.04
+0.05
+0.06
+Training-Rollout KL
+Training Step
+0.000
+0.005
+0.010
+0.015
+0.020Training-Rollout Log Abs PPL GAP
+Training Step
+0.00
+0.02
+0.04
+0.06
+0.08
+0.10Gradient Variance
+0 100 200 300 400 500 600
+Training Step
+10 4
+10 3
+10 2
+10 1
+100
+Gradient Norm (log scale)
+0 100 200 300 400 500 600
+Training Step
+0.0
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6Average Entropy
+0 100 200 300 400 500 600
+Training Step
+0
+200
+400
+600
+800Response Length
+GRPO RLOO OPO OGB SimpleTIR OTB
+Figure 18. Training metrics for all methods under Multi-Turn TIR Training.
+22
+Optimal Token Baseline
+0 100 200 300 400 500 600
+Training Step
+10 1
+100
+Gradient Norm (log scale)
+0 100 200 300 400 500 600
+Training Step
+0.10
+0.15
+0.20
+0.25
+0.30
+0.35AIME25 Score
+RLOO OGB
+(a) Single-Turn Reasoning on Qwen3-14B-Base
+0 100 200 300 400 500 600
+Training Step
+10 3
+10 2
+Gradient Norm (log scale)
+0 100 200 300 400 500 600
+Training Step
+0.05
+0.10
+0.15
+0.20
+0.25
+0.30
+0.35AIME25 Score
+RLOO OGB Optimal Token Baseline (b) Multi-Turn TIR on Qwen3-8B-Base
+Figure 19. Results under larger model.
+F.5 Comparison with OTB Variants
+In Appendix C.7, we analyze a variant of the Optimal Token Baseline that employs isolated energy rather than realized
+energy as the weighting mechanism. This simplified variant relies on the assumption that the current score function st is
+independent of past score functions sk<t. Figure 20 presents an empirical comparison between this “OTB w. Isolated Energy”
+variant and our proposed OTB (which utilizes realized energy). As illustrated, the isolated energy variant consistently fails
+to match the performance of the proposed OTB across both the Single-Turn Reasoning and TIR settings. It suggests that
+the current score function is significantly correlated with past scores, thereby invalidating the independence assumption.
+Conversely, this evidence validates the gradient consistency assumption central to our derivation. It underscores that the
+efficacy of OTB stems from its ability to account for accumulated noise and historical dependencies via the realized energy,
+rather than treating each token’s gradient contribution in isolation.
+0 250 500 750 1000 1250 1500 1750
+Training Step
+0.00
+0.05
+0.10
+0.15
+0.20
+0.25
+0.30AIME25 Score
+Single-Turn Reasoning
+0 100 200 300 400 500 600
+Training Step
+0.05
+0.10
+0.15
+0.20
+0.25
+0.30
+TIR Training
+Optimal Token Baseline w. Isolated Energy Optimal Token Baseline
+(a) Results on AIME25.
+0 250 500 750 1000 1250 1500 1750
+Training Step
+0.00
+0.05
+0.10
+0.15
+0.20
+0.25
+0.30
+0.35AIME24 Score
+Single-Turn Reasoning
+0 100 200 300 400 500 600
+Training Step
+0.05
+0.10
+0.15
+0.20
+0.25
+0.30
+0.35
+0.40
+TIR Training
+Optimal Token Baseline w. Isolated Energy Optimal Token Baseline (b) Results on AIME24.
+Figure 20. Comparison between the proposed Optimal Token Baseline and the variant using isolated energy.
+23

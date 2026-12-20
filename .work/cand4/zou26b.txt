@@ -1,0 +1,2285 @@
+On Information Self-Locking in Reinforcement Learning
+for Active Reasoning of LLM agents
+Deyu Zou * 1 Yongqiang Chen * 1 Fan Feng 2 Mufei Li 3 Pan Li 3 Yu Gong † 4 James Cheng ‡ 1
+Abstract
+Reinforcement learning (RL) has become a de
+facto paradigm for building LLM-based agents
+that act, interact, and reason over extended task
+horizons. However, in active reasoning where
+agents must elicit new observations through in-
+teraction with the environment to solve the task,
+we find that outcome-based RL can induce a sys-
+tematic failure mode which we call information
+self-locking (SeL): agents fail both to elicit infor-
+mative feedback and to internalize obtained evi-
+dence. To understand the issue, we trace agentic
+behaviors into two coupled capabilities: Action
+Selection (AS), which determines observation
+streams, and Belief Tracking (BT), which updates
+the agent’s internal task understanding. Theoreti-
+cal and empirical analyses reveal a bidirectional
+bottleneck that leads to SeL: weak BT obscures
+the credit of informative actions, while weak AS
+deprives BT of useful evidence. This coupling
+weakens the learning signal for both capabilities
+and leads to SeL. To mitigate this issue, we pro-
+pose AREW, a simple yet effective Advantage-
+Reweighting method that uses easy-to-obtain di-
+rectional critiques to reallocate credit within tra-
+jectories. Extensive experiments across 9 agentic
+tasks of varying complexity show that AREW sig-
+nificantly mitigates SeL, yielding up to 60-point
+gains in final performance. Code is available at
+https://github.com/unimpor/T3.
+1. Introduction
+Reinforcement learning (RL) with outcome-based rewards
+has demonstrated great success in improving the reason-
+ing capabilities of large language models (LLMs) (Wang
+*Equal contribution †Project lead ‡Corresponding author 1The
+Chinese University of Hong Kong 2University of California San
+Diego 3Georgia Institute of Technology 4ByteDance.
+Proceedings of the 43 rd International Conference on Machine
+Learning, Seoul, South Korea. PMLR 306, 2026. Copyright 2026
+by the author(s).
+et al., 2024; Srivastava & Aggarwal, 2025; Xu et al., 2025;
+Guo et al., 2025). Recently, this paradigm has become in-
+creasingly important for building LLM agents that solve
+tasks through extended interaction with external environ-
+ments, rather than from a single prompt alone (Zhang et al.,
+2025a; Plaat et al., 2025). In contemporary agentic applica-
+tions (Zhang et al., 2025b; Sager et al., 2026), such as deep
+research, coding, computer use, etc., the agent often does not
+receive all task-relevant information upfront. Instead, the
+agent must make progress by actively taking environment-
+facing actions, receiving new observations or feedback, and
+updating its understanding of the task state over multiple
+turns. We refer to this setting as agentic active reasoning.
+Despite the success of outcome-based RL, we observe a
+recurring failure mode when training LLM-based agents
+for active reasoning. Rather than learning to acquire and
+use more task-relevant information, agents can drift into
+low-information interaction patterns: they take actions that
+reveal little useful evidence, and even when useful observa-
+tions are returned, they do not reliably incorporate them into
+subsequent reasoning. We refer to this training regime as
+information self-locking (SeL). Under SeL, outcome-based
+RL may still improve apparent task performance through
+interaction-insensitive shortcuts, but it fails to strengthen the
+information acquisition and evidence-integration behaviors
+needed for active reasoning. This raises a crucial research
+question: Why does SeL happen under outcome-based RL
+for agentic active reasoning, and how can we mitigate it?
+To answer this question, we start by exploring the coupled
+nature of the credit assignment system in active reason-
+ing. Specifically, the agent’s performance depends on two
+intertwined capabilities: Action Selection (AS), which de-
+termines the observation stream, and Belief Tracking (BT),
+which governs evidence internalization. Crucially, these two
+are mutually dependent: informative actions receive credit
+only when the resulting observations are properly utilized by
+BT, while effective BT refinement requires a high-quality in-
+formation stream from AS. Concretely, empirical evidence
+(Sec. 2) reveals this coupling stagnation: even as rewards
+increase, both AS and BT capabilities remain dormant, sug-
+gesting that the sparse outcome reward fails to decouple and
+individually improve these two fundamental gears.
+1
+On Information Self-Locking in Reinforcement Learning for Active Reasoning of LLM agents
+I take isoniazid 
+for 6 months. 
+What medicines 
+are you taking?
+Do you…
+I cannot answer 
+this question. 
+What medicines 
+are you taking?
+I take isoniazid 
+for 6 months. 
+I cannot answer 
+this question. 
+Vanilla: Outcome RL induces self-locking
+Rollout Generation
+Credit Assignment
+Ground truth
+Advantage reweigh
+AReW: Directional Critiques restores AS-BT alignment 
+Do you…
+Uninformative AS Anti-aligned BT Informative AS Aligned BT
+Figure 1. Overall illustration of information self-locking (SeL) and its mitigation. (b, a, o) denote the agent’s internal belief, its chosen
+action, and the resulting feedback at each turn. Under vanilla outcome-based RL (top), the agent can become trapped in a self-locking
+regime: deficient belief tracking masks contributions of informative actions, leading to misaligned credit assignment. Our AREW (bottom)
+introduces advantage reweighting via directional critiques, correcting the learning signal and assisting to mitigate SeL in active reasoning.
+To further formalize this intuition, we theoretically charac-
+terize the coupled learning dynamics of AS and BT under
+outcome-based optimization (Sec. 3). Our analysis decom-
+poses the outcome-gradient into AS and BT channels and
+demonstrates that, in a low-information regime, their im-
+provement signals become capability-limited: weak belief
+tracking reduces the reward sensitivity to informative ac-
+tions, thereby masking the learning signal for AS; at the
+same time, deficient AS restricts the evidence stream avail-
+able for belief refinement, limiting the upward drift of BT.
+Together, these effects form a coupled learning bottleneck
+(Thm. 3.4), where the outcome-gradient cannot provide a
+sufficiently strong improvement signal for either capability,
+causing the agent to remain trapped in a persistent low-
+information regime (SeL regime, Def. 3.3).
+Built on this theoretical understanding, we propose AREW
+(Sec. 4), a lightweight and calibration-free framework for
+breaking SeL. The key observation is that active reasoning
+often provides easy-to-obtain local diagnostic signals, e.g.,
+whether a query is informative can be inferred from whether
+the user reveals new evidence in response. AREW uses them
+as weak directional critiques for AS and BT, rather than
+implementing calibrated intermediate rewards or training
+a dense reward model. It then injects these critiques at the
+policy-gradient level by reweighting stepwise advantages,
+reallocating credit within each trajectory from negatively cri-
+tiqued decisions to positively critiqued ones while preserv-
+ing the original outcome reward. This reward-preserving
+credit reallocation supplies non-degenerate learning signals
+in the SeL regime, enabling AS and BT to improve jointly
+and escape SeL.
+Extensive experiments (Sec. 5) across 9 agentic active
+reasoning tasks of varying complexity show that AREW
+consistently mitigates SeL across tasks, algorithms, and
+model families, and is robust to critique design of different
+noise levels. Beyond improving final performance, AREW
+fundamentally alters training dynamics: agents recover
+information-seeking interaction patterns and exhibit sus-
+tained growth in both action selection and belief tracking
+capabilities.
+2. Self-Locking in Active Reasoning
+2.1. Preliminaries
+In active reasoning, an LLM agent solves a task under partial
+observability: the information provided at the beginning of
+an episode is insufficient for completing the task, and the
+agent must interact with an external environment to acquire
+task-relevant observations. At each turn, the agent takes an
+environment-facing action at ∈ A, such as issuing a query
+or invoking a tool, and receives an observation ot ∈ O from
+the environment. The agent must then use the accumulated
+interaction history to update its understanding of the task
+state and decide what action to take next.
+We model active reasoning as a Partially Observable Markov
+Decision Process (POMDP) (S,A,O, T, O, R, γ) (Kael-
+bling et al., 1998), where S is the latent state space, A is
+the action space, O is the observation space, T (s′ | s, a)
+is the transition dynamics, O(o | s, a) is the observation
+model, R is the reward function, and γ is the discount fac-
+tor. In many agentic active reasoning tasks, the latent state
+s⋆ ∈ S may represent the hidden user preference, diagnosis,
+solution, etc. The agent cannot directly observe s⋆. Belief
+tracking is central to active reasoning. For analysis, we
+associate the agent with a model belief bt ∈ ∆(S) at turn
+t ∈ {0, . . . , H}, which represents its internal understanding
+2
+On Information Self-Locking in Reinforcement Learning for Active Reasoning of LLM agents
+of the latent task state and the current progress of problem
+solving. In this work, the belief is mainly leveraged as an
+analytical abstraction of the agent’s task-state understanding
+induced by its parameters and interaction history.
+Under this abstraction, the behavior of an agent with param-
+eters ω can be decomposed into two coupled processes.
+Action Selection (AS). Given its current belief, the agent
+selects an environment-facing action at ∼ πas ω (· | bt), which
+determines what observations may become available next
+through ot ∼ O(· | s⋆, at). The role of AS is therefore to
+shape the future observation stream by choosing actions that
+reduce uncertainty or otherwise advance task completion.
+Belief Tracking (BT). After receiving the observation
+ot, the agent updates its internal task-state understanding
+through a belief-update kernel bt+1 ∼ πbt ω (· | bt, at, ot),
+which integrates the newly acquired observation with infor-
+mation accumulated from previous interaction rounds.
+Together, these two kernels define the agent’s interleaved
+behavior Πω :=
+(
+πas ω , πbt ω ) . Over a horizon H, Πω induces
+trajectories τ = (b0, a0, o0, b1, . . . , aH−1, oH−1, bH) with
+likelihood pω(τ) which can be factorized as follows,
+pω(b0)
+H−1∏
+t=0
+πas ω (at | bt)O(ot | s⋆, at)πbt ω (bt+1 | bt, at, ot).
+This decomposition highlights the information pipeline un-
+derlying active reasoning: AS controls what evidence the
+agent can obtain, while BT controls whether that evidence
+is internalized and used for subsequent decisions.
+2.2. Testbeds and decomposed proxies
+With the above decomposition, we can track the fine-grained
+behaviors of agents trained with outcome-based RL. We now
+consider two interactive benchmarks, where we introduce
+proxies that separately track AS and BT dynamics. The full
+details can be found in Appendix C.1.
+Preference Estimation (PE). Adapted from Badola et al.
+(2025), PE is an interactive preference inference task under
+constrained information acquisition. The agent is given a
+finite set of items X = {x1, . . . , xN}, where each item xi
+is represented by a known D-attribute vector ai ∈ RD. The
+user has an unknown latent preference vector w⋆ ∈ [0, 1]D.
+Through interaction, the agent maintains and iteratively
+refines an estimate wt ∈ [0, 1]D of the user preference.
+At each round, the agent actively selects an attribute sub-
+space St ⊆ {1, . . . , D} where |St| = S and a pair of items
+(xi, xj) ∈ X × X designed to elicit the user’s preference
+feedback restricted to St. Based on the feedback, the agent
+updates its belief state. The objective is to recover w⋆ un-
+der sparse, outcome-based supervision. We consider two
+variants, PE-Gated where 1 < S < D, and PE-Full where
+S = D, i.e., all dimensions are covered each turn.
+Proxies in PE-G. As it’s hard to precisely quantify the
+informativeness, we introduce a binary proxy that is sim-
+ple to implement and effective in tracking the AS behav-
+ior. Specifically, for a queried attribute subspace St and
+item pair (xi, xj), we define the AS indicator ASt =
+I
+[
+∃ k1, k2 ∈ St s.t., a(k1) i > a(k1) j ∧ a(k2) i < a(k2) j
+]
+, which
+means neither item strictly dominates the other on St, en-
+suring that the resulting feedback is informative. BT eval-
+uates whether the agent can incorporate such informative
+feedback. We measure BT by the improvement in similar-
+ity between the estimate and the ground-truth preference,
+BTt = sim(wt+1, w⋆) − sim(wt, w⋆), where sim(·,·) de-
+notes cosine similarity. Positive BTt indicates effective
+absorption of newly acquired information.
+MediQ. Adapted from Li et al. (2024), agents in MediQ
+require asking the patient questions to identify the best hy-
+pothesis for the patient’s symptoms. The agent is provided
+with a clinical vignette and an associated medical question
+whose answer lies in a finite hypothesis set of size D. The
+agent maintains a belief estimate wt ∈ [0, 1]D for D can-
+didate hypotheses. Through interaction, the agent actively
+queries the LLM-simulated user for diagnostic information,
+receives structured feedback, and updates each hypothesis
+score accordingly. The learning objective is to progressively
+concentrate belief mass onto the correct hypothesis.
+Proxies in MediQ. AS is quantified by the amount of novel
+diagnostic evidence elicited by the queries. Let Et denote
+the set of atomic clinical facts revealed at turn t, we de-
+fine ASt =
+⏐⏐Et \ ⋃ τ<t Eτ ⏐⏐, to capture the information gain
+of each query. BT measures whether newly observed evi-
+dence sharpens hypothesis discrimination. Let gt denote the
+ground-truth hypothesis index. We define BT via the change
+in belief margin BTt = ∆
+(
+w(gt) t − maxj̸=gt w(j) t
+)
+, ag-
+gregated across turns, where larger positive values indicate
+more effective belief refinement.
+2.3. Failure modes in reinforcement learning training
+Despite the success of RL with outcome-based rewards,
+interestingly, we find that LLM agents exhibit several failure
+modes across both active-reasoning testbeds during training.
+Observation 1: Reward improvements do not translate
+into increased information acquisition. Fig. 2a (PE-G)
+and Fig. 2b (MediQ) report the training dynamics of episode
+reward, per-turn AS, and per-turn BT. Across both datasets,
+we observe a pronounced decoupling: while the reward
+can be improved over training, BT exhibits only limited
+gains, and AS fails to improve, often plateauing or even
+degrading. This observation raises interesting questions
+about the confounding behaviors of AS and BT, as AS can
+not improve even with an improved BT.
+3
+On Information Self-Locking in Reinforcement Learning for Active Reasoning of LLM agents
+0 50 100 150
+Training Steps
+0.0
+0.2
+0.4
+0.6
+0.8Ratio
+AS legal
+BT legal
+Success Rate
+0.0
+0.2
+0.4
+0.6
+0.8
+Success Rate
+(a) PE-GS=2
+0 50 100 150
+Training Steps
+0.0
+0.2
+0.4
+0.6
+0.8Ratio/Improvement
+AS legal
+BT legal
+Success Rate
+0.0
+0.2
+0.4
+0.6
+0.8
+Success Rate
+ (b) MediQ
+0 1 2 3 4 5
+AS legal count per episode
+0.00
+0.05
+0.10
+0.15
+0.20
+0.25Frequency
+0.0
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+Success rate
+Frequency
+Agent BT
+Strong BT (c) PE-GS=2
+0 1 2 3 4
+AS legal count per episode
+0.0
+0.1
+0.2
+0.3
+0.4Frequency
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+Success rate
+Frequency
+Agent BT
+Strong BT (d) MediQ
+Figure 2. (a)/(b): the training dynamics of outcome reward, per-turn AS, and per-turn BT proxies in PE-GS=2 and MediQ datasets
+(Qwen-2.5-7B-Instruct). (c)/(d): correlation between the reward and AS proxies in PE-GS=2 and MediQ (Qwen-2.5-7B-Instruct). In
+strong BT patterns (by human-defined rules or frontier LLMs), the same AS sequence exhibits stronger correlation with the final reward.
+To isolate the effect, we analyze the relationship between AS
+and reward under different BT capabilities. Specifically, we
+fix identical action sequences and compare outcomes when
+the observation stream is processed by (i) the agent’s inter-
+nal BT versus (ii) stronger belief-update mechanisms, e.g.,
+human-defined update rules or frontier reasoning models.
+Since the environment dynamics and action sequences are
+identical across conditions, the difference can be attributed
+solely to the belief update mechanism.
+Observation 2: Weak belief tracking masks the contri-
+bution of informative actions. As shown in Fig. 2c and
+2d, the correlation between AS and reward is substantially
+higher under strong BT, but remains weak when using the
+agent’s own BT. This indicates that the contribution of AS
+to the reward is masked when belief updates are unreliable:
+even high-information actions yield little reward improve-
+ment if their information is not incorporated into internal
+belief. As a result, policy optimization cannot yield stable
+learning signals to reinforce informative AS choices.
+Observation 3: Conservative action selection limits belief
+refinement and induces interaction-insensitive shortcuts.
+Complementary to Obs. 2, we now examine the reverse di-
+rection of the coupling. When AS gets conservative and
+yields little informative evidence, BT is deprived of mean-
+ingful signals to learn from. Under outcome-only supervi-
+sion, this even incentivizes shortcut behaviors that reduce
+reliance on interaction, reinforcing a low-information train-
+ing regime. We observe that as training progresses, agents
+become less sensitive to informative observations and in-
+creasingly rely on early-stage context. In MediQ, we inter-
+vene by replacing all patient feedback with Unknown while
+keeping all other configurations unchanged. Notably, the
+induced performance drop becomes smaller after RL train-
+ing (41.25→30.50 w/o RL versus 61.00→55.50 with RL;
+see Fig. 6a), suggesting that interaction-derived evidence
+has a weaker causal effect on the final decision. Crucially,
+this reduced sensitivity is accompanied by an increase in
+belief consistency (Fig. 6a; 78.7 w/o RL versus 92.8 with
+RL): the agent increasingly adheres to its initial judgment
+instead of revising beliefs in response to interaction, which
+reflects a more “stubborn” belief update pattern. Together,
+these form interaction under-utilization: once conservative
+AS restricts information exposure and weak BT struggles
+to internalize evidence, RL pressure favors non-interactive
+heuristics that stabilize outcomes while further suppressing
+information exploration and evidence usage.
+Taken together, these observations indicate SeL emerges
+from a bidirectional coupling between AS and BT. The
+reward-relevant value of AS is mediated by the agent’s abil-
+ity to absorb information through BT, while BT is in turn
+constrained by the information budget induced by AS. This
+mutual dependence can trap training dynamics in a low-
+information regime, giving rise to a self-locking behavior.
+3. Understanding Self-Locking
+To formally understand the SeL behaviors of AS and BT,
+we present a theoretical framework for SeL. Due to space
+constraints, we defer the full details to Appendix B.
+AS and BT capabilities. We consider an agent represented
+by the interleaved behavior Πω = (πas ω , πbt ω ), where πas ω se-
+lects environment-facing actions and πbt ω updates the model
+belief. Let τ = (b0, a0, o0, . . . , bH) ∼ Πω denote the on-
+policy trajectory, where bt is the model belief. To isolate AS
+from the model’s BT mechanism, we also consider an oracle-
+belief trajectory ¯τ = (¯b0, ¯a0, ¯o0, . . . ,¯bH) ∼ Πorc ω , where
+barred variables denote Bayesian belief updates using the
+same action-selection kernel, and Πorc ω := (πas ω , BayesUpd).
+We quantify belief quality by the potential Ψ(b) := b(s⋆) ∈
+[0, 1], which measures the confidence mass assigned to the
+true latent state s⋆. Then, we quantify AS and BT through
+the following two capability indices.
+Definition 3.1 (AS Informativeness). Given an oracle-belief
+trajectory ¯τ ∼ Πorc ω induced by the action-selection kernel
+πas ω and Bayesian belief updates BayesUpd, the AS informa-
+tiveness is defined as the expected total improvement in ora-
+cle belief quality, IAS(ω) := E¯τ∼Πorcω
+[
+Ψ(¯bH) − Ψ(¯b0) ] .
+We next characterize how much of the theoretically sup-
+plied information is actually absorbed by the agent’s belief-
+tracking dynamics.
+Definition 3.2 (BT Capability). For an on-policy trajectory
+4
+On Information Self-Locking in Reinforcement Learning for Active Reasoning of LLM agents
+τ ∼ Πω, define ∆Ψt := Ψ(bt+1) − Ψ(bt) as the one-step
+model belief progress at turn t, and ∆Ψ+ t := max(∆Ψt, 0)
+as the absorbed belief progress. The belief-tracking capa-
+bility is defined as CBT(ω) := Eτ∼Πω
+[∑H−1
+t=0 ∆Ψ+ t ] .
+Self-Locking regime. We formalize the notion of self-
+locking via a two-dimensional low-AS and low-BT region:
+Definition 3.3 (Self-Locking Regime). With δ, ε > 0, we
+define the locking regime as the subset of parameter space
+with low AS informativeness and low BT capability:
+Rδ,ε :=
+{
+ω ∈ Ω : IAS(ω) ≤ δ, CBT(ω) ≤ ε
+}
+,
+which represents a low-information and low-BT regime.
+Policy-gradient decomposition of the outcome reward.
+Given the agent Πω = (πas ω , πbt ω ) trained with outcome-
+based reward, the policy gradient can be written as
+∇ωJ(ω) = Eτ∼Πω
+[
+R(τ)∇ω log pω(τ)
+]
+.
+Then we expand ∇ω log pω(τ) as follows:
+H∑
+t=0
+∇ω log πbt ω (bt | ct) +
+H−1∑
+t=0
+∇ω log πas ω (at | bt).
+Here ct denotes the BT-conditioning context. We analyze
+the normalized AS- and BT-channel update directions:
+gas(ω)=Eω
+[
+1
+H
+H−1∑
+t=0
+∇ω log πas ω (at | bt)Aas t (bt, at)
+]
+,
+gbt(ω)=Eω
+[
+1
+H + 1
+H∑
+t=0
+∇ω log πbt ω (bt | ct)Abt t (ct, bt)
+]
+,
+where Aas and Abt are the channel-isolated advantages
+of AS and BT, respectively. Naturally, we define the AS-
+channel projected update as Tas(ω) := ω+ηgas(ω), and the
+BT-channel update as Tbt(ω) := ω+ηgbt(ω). The coupling
+effects between AS and BT can be further characterized by
+the one-sided projected drifts:
+∆+ asIAS(ω) := ( IAS(Tas(ω)) − IAS(ω) ) +,
+∆+ btCBT(ω) := ( CBT(Tbt(ω)) − CBT(ω) ) +.
+With these quantities, we draw the following result:
+Theorem 3.4 (Informal). Fix δ, ε > 0. Under the regularity
+assumptions detailed in Appendix B.4, including Lipschitz
+reward-belief coupling, bounded gradients, action-invariant
+harmful belief drift, BT-capability-limited absorption, resid-
+ual AS-budget comparability, and conservative propagation
+of belief quality, for any ω ∈ Rδ,ε, the one-sided projected
+drifts satisfy the following inequality:
+( ∆+ asIAS(ω)
+∆+ btCBT(ω)
+)
+⪯ η
+( 0 α
+βI βC
+)( IAS(ω)
+CBT(ω)
+)
++ o(η),
+where ⪯ denotes elementwise inequality and α, βI, βC > 0
+are problem-dependent constants. Moreover, for agents
+initialized inside Rδ,ε, the agent cannot leave the locking
+regime for a non-trivial number of policy-update steps, with
+the explicit escape-time lower bound given in Appendix B.4.
+The formal version of Thm. 3.4 along with the proof are
+given in Appendix B.4. Intuitively, Thm. 3.4 shows that,
+when under the SeL regime, the learning signals from out-
+come reward are weakened by the limited AS and BT capa-
+bilities, scaling linearly with the current levels of IAS and
+CBT. Consequently, when the model is initialized within
+the SeL regime, it requires significant policy update steps
+to escape the SeL regime. In practice, this indicates that
+once training enters the SeL regime, it is unlikely to recover
+without explicit interventions that restore informative local
+credit signals for AS and BT.
+4. Breaking Self-Locking with Directions
+The previous section shows that SeL arises from entangled
+and weakened credit assignment between AS and BT under
+outcome-based RL. While dense calibrated supervision for
+intermediate decisions is difficult in long-horizon agentic
+tasks, many active-reasoning environments provide easy-to-
+obtain directional signals at the step level; for example, an
+action’s informativeness can often be inferred from whether
+the environment reveals new evidence in response. Moti-
+vated by this observation, we propose AREW, a lightweight
+framework that converts such uncalibrated directional sig-
+nals into policy-gradient credit reallocation, improving AS
+and BT without introducing calibrated intermediate rewards.
+4.1. Stepwise directional critiques
+The AS/BT decomposition of agentic behavior allows us
+to exploit respective directional critiques. For analysis and
+implementation, the reasoning process of the agent can be
+organized as alternating between (i) an Action Round, in
+which the agent outputs an environment-facing action, and
+(ii) an Update Round, in which the agent receives the new
+observation and updates its internal belief.
+AS directional critique. For the AS channel, we assign
+a directional critique zas t ∈ {−1, 0, +1} to each executed
+action, where +1 indicates that the action elicits informative
+feedback or useful evidence from the environment or user,
+−1 indicates an uninformative action, and 0 denotes an
+abstention. Intuitively, zas t encourages agents to strategically
+take actions that induce information helpful to reasoning.
+BT directional critique. For the BT channel, the critique
+should reflect whether newly acquired information is ef-
+fectively incorporated into the agent’s internal belief state.
+While we cannot directly access the agent’s belief state, we
+can still acquire a scalar readout ˆΨt ∈ [0, 1] that tracks
+task-relevant confidence over turns from the agent, such
+as through prompting. Importantly, ˆΨt is used purely as
+5
+On Information Self-Locking in Reinforcement Learning for Active Reasoning of LLM agents
+instrumentation: it is neither assumed to coincide with, nor
+to recover, the latent analytical belief bt. We then define
+zbt t := Sign ( ˆΨt+1 − ˆΨt ) , where positive values indicate
+that the readout moves in a truth-aligned direction.
+4.2. Injecting directional critiques into policy-gradient
+Margin-aware auxiliary objective. We inject directional
+critiques via an auxiliary objective that (i) acts locally at
+the critiqued steps and (ii) induces a gradient that can be
+combined with standard policy gradients without modifying
+task rewards. To this end, for a trajectory τ with labels {zt},
+define the positively and negatively critiqued index sets
+Pτ := {t | zt = +1}, and Nτ := {t | zt = −1}. Note that
+we use zt to denote zas t , zbt t , or both. The construction is
+channel-agnostic. Whenever counts |Pτ| > 0 and |Nτ| > 0,
+we define an intra-trajectory likelihood-margin objective
+ˆL(ω; τ) := 1 |Pτ| ∑ t∈Pτ log πω,t − 1 |Nτ| ∑ t∈Nτ log πω,t. (1)
+Here log πω,t denotes the aggregate log-probability assigned
+by the agent to the decision segment taken at step t under
+parameters ω. Note that the “decision” can correspond to an
+action-selection decision or a belief-update decision, and the
+construction here thus applies to both AS and BT channels.
+Eq. 1 directly encourages the agent to increase the log-
+probability mass on positively critiqued decisions relative
+to negatively critiqued ones, without introducing calibrated
+intermediate rewards or training a separate discriminator
+for zt. Crucially, Eq. 1 is additive over time and therefore
+naturally compatible with multi-turn credit assignment.
+Implied per-step coefficients. Notably, Eq. 1 has a gradient
+of the same form as standard policy gradients:
+∇ω ˆL =
+H−1∑
+t=0
+ut∇ω log πω,t; ut :=
+
+
+
+1
+|Pτ| if zt = +1,
+−1
+|Nτ| if zt = −1,
+0 if zt = 0.
+Here the sign of ut matches the critique direction, so the
+auxiliary gradient pushes probability mass in the intended
+direction. Furthermore, ∑H−1 t=0 ut = 0 exhibits a centering
+property, which means the auxiliary term induces a pure
+likelihood margin rather than a uniform likelihood shift.
+Minimal injection via advantage reweighting. Let JRL
+denote the standard actor surrogate used by a policy-gradient
+RL algorithm. We consider the augmented surrogate
+ˆLaug(ω) := JRL(ω) + λ Eτ
+[
+ˆL(ω; τ)
+]
+, (2)
+where λ > 0 controls the strength of critique injection, and
+the expectation is taken over on-policy trajectories. The
+resulting gradient update can thus be written as
+∇ω ˆLaug(ω) ∝ Eτ
+[H−1∑
+t=0
+(
+At + λ ut
+)
+∇ω log πω,t
+]
+,
+which shows that injecting the critiques requires only a
+minimal modification to the actor update: it suffices to ap-
+ply an additive shaping to the advantage ˆAt ← At + λ ut
+while keeping the outcome reward, critic target, and the
+underlying RL optimization machinery unchanged. Since
+the coefficients ut are derived from the likelihood-margin
+objective, the resulting update can be directly interpreted
+as reallocating policy-gradient magnitude from negatively
+critiqued steps to positively critiqued ones within the same
+trajectory, aligned with the directional critiques.
+4.3. Theoretical and Practical Discussion
+In contrast to the theoretical characterization of SeL in
+Thm. 3.4, the directional critique breaks the negative con-
+founding of limited AS and BT. Let ˆTas(ω) and ˆTbt(ω) de-
+note the corresponding critique-shaped updates induced by
+the likelihood-margin objective in Eq. 2, respectively. The
+following proposition demonstrates that the effectiveness of
+AREW is characterized by the “weighted accuracy” of zt
+critiques. See the complete formulation in Appendix B.5.
+Proposition 4.1. Under the setting of Sec. 4.2 and Ap-
+pendix B.5, denote the stepwise weight as wt(ω) :=
+|ut|
+⏐⏐ ¯At(¯bt, ¯at) ⏐⏐∥∇ω log πas ω (¯at | ¯bt)∥2 and let W (ω) :=
+E
+[∑H−1
+t=0 wt(ω)
+]
+. Then the critique quality is measured by
+the weighted accuracy
+Accas(ω) :=
+E
+[∑H−1
+t=0 wt(ω) 1{zt = yt}
+]
+E
+[∑H−1
+t=0 wt(ω)
+] ∈ [0, 1].
+Moreover, the first-order improvement in AS informativeness
+induced by AREW satisfies (and the BT-side analogue)
+IAS
+(ˆTas(ω) ) − IAS ( Tas(ω) ) = η W (ω) ( 2 Accas(ω) − 1 ) .
+In particular, AREW does not rely on perfectly accurate cri-
+tiques. The proposition shows that AREW is effective when-
+ever Accas(ω) > 1 2 ; this only requires directional critiques
+to be better than random in weighted accuracy, not calibrated
+step rewards. We empirically show that AREW is robust to
+critique noise (see Robustness Analyses in Sec. 5.2).
+Practical discussion. In practice, our framework naturally
+maps to LLM agents with alternating action-selection (AS)
+and belief-tracking (BT) rounds during interaction. In each
+AS round, the agent takes an environment-facing action
+intended to reduce the task uncertainty. In the subsequent
+BT round, the agent is instructed to explicitly update its
+confidence over the task states using the latest feedback,
+where the confidence assigned to the ground-truth candidate
+s⋆ induces ˆΨt when training labels provide s⋆. In prac-
+tice, simple critiques can assist to escape SeL and improve
+performance. For AS, action-level signals zas t can be di-
+rectly inferred from user or environment feedback. For BT,
+stepwise critique labels zbt t can be constructed by compar-
+6
+On Information Self-Locking in Reinforcement Learning for Active Reasoning of LLM agents
+0 25 50 75 100 125 150 175 200
+Training Steps
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+0.7
+0.8
+0.9Reward
+vanilla
+ours (AS)
+ours (AS & BT)
+(a) PE-GS=3
+0 25 50 75 100 125 150 175 200
+Training Steps
+0.0
+0.1
+0.2
+0.3
+0.4
+0.5Reward
+vanilla
+ours (AS)
+ours (AS & BT) (b) PE-FD=8
+0 25 50 75 100 125 150 175 200
+Training Steps
+0.3
+0.4
+0.5
+0.6
+0.7Reward
+vanilla
+ours (AS)
+ours (AS & BT) (c) MediQ
+0 25 50 75 100 125 150 175 200
+Training Steps
+0.1
+0.2
+0.3
+0.4
+0.5Reward
+vanilla
+ours (AS)
+ours (AS & BT) (d) FloDial-Hard
+Figure 3. Training dynamics of rewards, evaluated under the PPO algorithm with Qwen-2.5-7B-Instruct across vanilla PPO, PPO with
+AREW– AS-ONLY and PPO with AREW– AS+BT.
+Table 1. Main results (average outcome reward on test sets) across three domains and seven active reasoning tasks.
+PREFERENCE ESTIMATION MEDICAL DIAGNOSIS TROUBLESHOOTING
+PE-GS=2 PE-GS=3 PE-FD=8 PE-FD=6 MEDIQ FLODIAL-EASY FLODIAL-HARD
+DIRECT INFERENCE
+O4-MINI 17.11 21.15 8.42 12.47 74.67 35.00 26.33
+QWEN-2.5-7B-INST. 15.00 10.00 2.67 4.20 39.00 24.33 13.33
+LLAMA-3.1-8B-INST. 18.00 12.33 3.14 5.70 35.25 24.33 17.33
+PPO-TRAINED (QWEN-2.5-7B-INST.)
+VANILLA 24.00 18.33 30.52 32.03 50.50 37.33 21.33
+AREW– AS ONLY 46.00 ↑ 22.0 32.00 ↑ 13.7 39.62 ↑ 9.1 42.10 ↑ 10.1 57.25 ↑ 6.8 43.67 ↑ 6.3 36.00 ↑ 14.7
+AREW– AS + BT 49.33 ↑ 25.3 80.33 ↑ 62.0 47.89 ↑ 17.4 44.47 ↑ 12.4 61.25 ↑ 10.8 41.00 ↑ 3.7 42.33 ↑ 21.0
+PPO-TRAINED (LLAMA-3.1-8B-INST.)
+VANILLA 27.33 11.00 55.21 6.00 63.50 24.33 31.00
+AREW– AS ONLY 49.00 ↑ 21.7 73.00 ↑ 62.0 55.61 ↑ 0.4 56.91 ↑ 50.9 71.75 ↑ 8.3 41.67 ↑ 17.3 42.00 ↑ 11.0
+AREW– AS + BT 54.67 ↑ 27.3 77.67 ↑ 66.7 61.28 ↑ 6.1 54.65 ↑ 48.7 70.75 ↑ 7.3 44.33 ↑ 20.0 49.00 ↑ 18.0
+ing changes in candidate confidence (particularly that of
+s⋆) upon receiving feedback. We defer concrete prompt
+templates and implementation details to Appendix C.3.
+5. Experiments
+5.1. Experimental Setup
+Datasets. We evaluate AREW across 4 interactive domains:
+preference estimation, medical diagnosis, troubleshooting,
+and customer service. Specifically, preference estimation
+includes PE-G and PE-F (Sec. 2); medical diagnosis cor-
+responds to MediQ (Sec. 2); and troubleshooting is instan-
+tiated by FloDial in both easy and hard modes (Raghu
+et al., 2021; Hu et al., 2024), where an agent asks diag-
+nostic questions to resolve user-reported issues. We further
+evaluate AREW on the customer-service domain using τ 2-
+bench (Barres et al., 2025), a practical agentic benchmark
+in which the agent must interact with a user and external
+tools to complete realistic service tasks. Across all domains,
+supervision is provided only at the end of the interaction.
+Baselines. To evaluate the effectiveness of AREW, we com-
+pare it against the following baselines: 1) Direct Inference
+without Training, where we evaluate representative propri-
+etary reasoning LLMs o4-mini; 2) PPO (Schulman et al.,
+2017), 3) GRPO (Shao et al., 2024), and 4) GSPO (Zheng
+et al., 2025). See more details in Appendix C.2. For each RL
+mechanism, we consider two variants of AREW: AS-ONLY
+and AS+BT, which work on the AS side critique zAS t and
+both AS and BT sides zAS t , zBT t , respectively.
+Evaluation metrics. We report average reward as well as
+AS and BT capability proxies on the test datasets. PE-F is
+evaluated under a continuous reward defined by normalized
+similarity improvement, whereas all other datasets use bi-
+nary rewards. Details of rewards and the proxies used to
+approximate AS and BT are provided in Appendix C.3.
+Implementation details. The main experiments of RL
+training are conducted on Qwen2.5-7B-Instruct (Yang et al.,
+2024) and LLaMA-3.1-8B-Instruct (Grattafiori et al., 2024).
+For the PE-G and PE-F tasks, the interactive feedback is
+rule-based; for the MediQ and FloDial datasets, we leverage
+Qwen2.5-14B-Instruct to simulate the “user” and provides
+the interactive feedback. See more details in Appendix C.3.
+5.2. Experimental Results and Analyses
+In this part, we present experimental results on the first
+three settings to evaluate the effectiveness of AREW and to
+analyze its impact on learning dynamics in agentic active
+reasoning. We begin with overall performance comparisons,
+followed by examining how AREW affects reward opti-
+mization, AS and BT capabilities, and robustness analysis.
+Overall Performance. We first report the main results
+across the evaluated domains. Table 1 summarizes final-
+task performance. We further visualize dynamics of reward
+optimization and information-related behaviors. Specifi-
+cally, Fig. 3 shows episode-level reward trajectories, while
+7
+On Information Self-Locking in Reinforcement Learning for Active Reasoning of LLM agents
+Low High
+AS
+BT
+0.040
+-0.005
+0.049
+-0.005
+0.265
+-0.003
+0.834
+0.014
+(a) PE-GS=3
+Low High
+AS
+BT
+0.058
+-0.009
+0.082
+0.002
+0.989
+0.010
+0.982
+0.012 (b) PE-FD=8
+Low High
+AS
+BT
+0.224
+0.031
+0.222
+0.060
+0.507
+0.085
+0.539
+0.103 (c) MediQ
+Low High
+AS
+BT
+0.12
+0.58
+0.25
+0.13
+0.36
+0.40
+0.37
+0.79
+wo RL
+RL vanilla
+Ours (AS)
+Ours (AS & BT) (d) FloDial-Hard
+Figure 4. Evaluations of AS and BT capabilities under PPO algorithm with Qwen-2.5-7B-Instruct across vanilla PPO, PPO with AREW.
+0 20 40 60 80 100 120 140
+Training Steps
+0.05
+0.10
+0.15
+0.20
+0.25
+0.30Reward
+vanilla
+AReW
+(a) Rewards
+0 20 40 60 80 100 120 140
+Training Steps
+1
+2
+3
+4
+5Tool Execution Errors
+vanilla
+AReW (b) Tool Execution Errors
+0 20 40 60 80 100 120 140
+Training Steps
+1500
+1750
+2000
+2250
+2500
+2750
+3000
+3250Response Length
+vanilla
+AReW (c) Response Tokens
+0 20 40 60 80 100 120 140
+Training Steps
+13
+14
+15
+16
+17
+18Interaction Turns
+vanilla
+AReW (d) Interaction Turns
+Figure 5. Training dynamics wrt. training steps on (a) rewards, (b) tool execution errors, (c) consumed response tokens and (d) interaction
+turns over Tau2Bench-Telecom solo setting, comparing vanilla PPO and PPO with AREW on Qwen2.5-7B-Instruct.
+Fig. 4 reports proxy measurements of AS and BT capabili-
+ties introduced in Section 2. As shown in Table 1, AREW
+consistently outperforms the vanilla PPO baseline, achiev-
+ing notable improvements in 27 out of 28 evaluated settings.
+Among these, AS+BT further largely outperforms the AS-
+ONLY variants in 11 out of 14 cases. These results indicate
+the effectiveness of AREW on mitigating self-locking.
+Reward dynamics. Fig. 3 reveals three representative train-
+ing behaviors. In some tasks (Fig. 3a), vanilla PPO fails
+to improve rewards throughout training, remaining trapped
+in SeL while AREW effectively breaks SeL and achieves
+continual improvement. In others (Fig. 3b and 3d), rewards
+can have some limited increase, but AREW achieves faster
+convergence and higher asymptotic performance. Notably,
+we also observe cases where reward curves appear compara-
+ble across methods, yet AREW yields superior AS and BT
+proxy scores and better final-task performance (See Table 1),
+corresponding to Obs. 3 discussed in Sec. 2.3.
+AS and BT behaviors. Fig. 4 further disentangles AS and
+BT. The AS-ONLY variant outperforms the baseline in AS
+proxies in all cases, and the AS+BT variant achieves addi-
+tional gains in BT over the AS-ONLY. Interestingly, the pure
+AS-ONLY variant already leads to measurable improvements
+in BT, reflecting the intrinsic coupling between information
+acquisition and belief updates, illustrating that breaking SeL
+brings benefits for both AS and BT channels.
+Effectiveness across different RL algorithms. Beyond
+PPO, we additionally consider group-based RL variants,
+including GRPO and GSPO. While these methods sam-
+ple multiple trajectories per step, we empirically observe
+that self-locking behaviors can still arise in interactive set-
+tings, suggesting that increasing rollout sampling alone
+may be insufficient to resolve the underlying coupling be-
+Table 2. Final Performance under different strength of directional
+critique perturbation (controlled by α).
+VANILLA PERTURBATION RATIO α
+0 0.1 0.2 0.3 0.4 0.5
+PE-GS=3 18.3 80.3 40.0 65.0 31.3 22.3 30.3
+FLODIAL-HARD 21.3 36.0 30.3 29.0 27.6 30.6 23.3
+tween AS and BT. As shown in Fig. 6b and 6c, AREW
+consistently improves final task performance, while simul-
+taneously strengthening AS and BT proxies, analogous to
+those in PPO. These results indicate that AREW remains
+effective across different RL mechanisms.
+Robustness Analysis. We evaluate the robustness of AREW
+by randomly flipping stepwise directional critiques with
+probability α. As shown in Table 2, increasing the perturba-
+tion level leads to a gradual reduction in final performance.
+Nevertheless, AREW consistently remains competitive with,
+and often outperforms, the vanilla baseline across a wide
+range of α. This trend is consistent with Proposition 4.1,
+which suggests that performance gains can be sustained as
+long as the weighted accuracy of critiques is not severely
+degraded. Even under strong perturbations (e.g., α = 0.5),
+AREW does not collapse. Overall, these results indicate that
+AREW is robust to critique noise and can tolerate imperfect
+directional signals in practice.
+5.3. Extension to Practical Customer-Service Agents
+We further evaluate AREW on τ 2-bench-Telecom (Barres
+et al., 2025), a practical customer-service benchmark that re-
+quires agents to solve telecom troubleshooting tasks through
+multi-turn dialogue and tool use. Unlike the controlled do-
+mains above, τ 2-bench exposes a dual-control environment:
+the assistant can use backend tools, while the simulated user
+8
+On Information Self-Locking in Reinforcement Learning for Active Reasoning of LLM agents
+Low High
+wo/
+RL
+RL
+41.25
+61.00
+30.50
+55.50
+78.70
+92.80
+wo/ intervene
+intervene
+Belief Const.
+(a) MediQ
+Low High
+Prf.
+AS
+BT
+5.730
+0.114
+-0.001
+32.300
+0.344
+0.015
+45.360
+0.983
+0.012
+RL vanilla
+Ours (AS)
+Ours (AS & BT) (b) PE-FD=8 (GRPO)
+Low High
+Prf.
+AS
+BT
+35.00
+0.09
+0.13
+44.33
+0.24
+0.22
+47.33
+0.41
+0.31
+RL vanilla
+Ours (AS)
+Ours (AS & BT) (c) FloDial-Easy (GSPO)
+Figure 6. (a): outcome-RL reduces sensitivity to interactive feedback while increasing belief consistency. (b)/(c): Evaluations of AS and
+BT capabilities under GRPO and GSPO (Qwen-2.5-7B-Instruct).
+0 10 20 30 40 50 60 70
+Training Steps
+0.0
+0.1
+0.2
+0.3
+0.4
+0.5Rewards
+vanilla
+AREW
+(a) Rewards
+0 10 20 30 40 50 60 70
+Training Steps
+0.800
+0.825
+0.850
+0.875
+0.900
+0.925
+0.950
+0.975Message Turn Ratio
+vanilla
+AREW (b) Message Turn Ratio
+0 10 20 30 40 50 60 70
+Training Steps
+0.025
+0.050
+0.075
+0.100
+0.125
+0.150
+0.175
+0.200Tool Turn Ratio
+vanilla
+AREW (c) Tool Turn Ratio
+Figure 7. Training dynamics on Tau2Bench-Telecom under the standard dual-control setting, comparing vanilla PPO and PPO with
+AREW on Qwen2.5-14B-Instruct. We report (a) rewards, (b) message-turn ratio, and (c) assistant tool-turn ratio.
+can also execute user-side diagnostic or repair actions. This
+creates an additional credit-assignment challenge: the agent
+may obtain partial progress either by using its own tools
+correctly or by guiding the user to perform actions.
+Solo setting. We consider the no-user solo setting, where the
+Qwen2.5-7B agent has direct control over the task-solving
+process. AREW is instantiated using only benchmark-native
+online signals, without additional annotation, preference
+data, or learned reward models. Negative critiques are de-
+rived from runtime failures such as malformed tool calls,
+invalid executions, and repeated actions, while positive cri-
+tiques are derived from progress indicators exposed by the
+task evaluator, e.g., whether the trajectory newly matches
+an expected action. Fig. 5 shows that AREW substantially
+improves reward while sharply reducing tool execution er-
+rors. The improvement is not achieved by simply increasing
+interaction length or response verbosity: AREW uses fewer
+response tokens and maintains a comparable number of in-
+teraction turns. This suggests that lightweight directional
+critiques can provide useful optimization signals even in
+realistic long-horizon tool-use environments.
+Standard dual-control setting. We study the standard
+interactive setting, where the Qwen2.5-14B agent must co-
+ordinate with a GPT-4o-simulated user while deciding when
+to communicate and when to use its own tools. This set-
+ting reveals a practical form of self-locking. Under vanilla
+PPO, early reward gains are largely associated with user-
+side operation: the policy increasingly guides the user to
+execute repair actions (Fig. 7b), while assistant-side tool
+use decreases (Fig. 7c). Although this behavior can solve
+a subset of tasks, it creates a path dependence toward the
+easiest available progress channel and weakens learning of
+the intended assistant-side tool-use behavior. Trajectory
+inspection around step 60 further supports this interpreta-
+tion: successful validation cases are dominated by user-side
+repair, but tasks requiring assistant-side repair remain hard.
+AREW changes this learning dynamic. As shown in Fig. 7,
+over the matched 70-step training, AREW assigns more
+credit to useful assistant-side tool decisions and reduces
+over-reliance on user-side repair. Behaviorally, AREW
+maintains substantially more assistant read/write tool turns
+than vanilla PPO, while requiring fewer user tool hops, rais-
+ing the average reward from 0.20 to 0.50, a 2.5× relative in-
+crease over vanilla PPO. Thus, in τ 2-bench, AREW not only
+improves early reward but also counteracts an interaction-
+induced shortcut, reallocating optimization pressure toward
+the agent-side behavior that the benchmark is designed to
+evaluate.
+6. Conclusion
+We study information self-locking (SeL) in long-horizon
+multi-turn agentic active reasoning and show that it arises
+from a structural failure of credit assignment with bidirec-
+tional coupling between action selection (AS) and belief
+tracking (BT). We provide both theoretical and empirical
+evidence that standard outcome-based RL can be trapped in
+SeL. We propose AREW, a critique-driven reweighting ap-
+proach that selectively reallocates optimization signal along
+trajectories. Experiments demonstrate consistent gains, ro-
+bustness to noisy critiques, effectiveness on multiple RL
+mechanisms, and improved training dynamics, AS and BT
+capabilities across multiple benchmarks. We believe this
+perspective opens up new directions for designing robust
+learning mechanisms for interactive reasoning agents.
+9
+On Information Self-Locking in Reinforcement Learning for Active Reasoning of LLM agents
+Acknowledgements
+We thank the reviewers for their constructive comments and
+suggestions. Deyu Zou, Yongqiang Chen, and James Cheng
+were supported by a CRF (No. C2005-24Y) from the RGC
+of Hong Kong. Mufei Li and Pan Li are in part supported
+by NSF grants III-2239565 and III-2428777. This work was
+a collaboration between Husky Data+AI Lab at CUHK and
+ByteDance, supported by a ByteDance University Collabo-
+ration Project.
+Impact Statement
+This paper presents work whose goal is to advance the field
+of Machine Learning. There are many potential societal
+consequences of our work, none which we feel must be
+specifically highlighted here.
+References
+Badola, K., Simon, J., Hosseini, A., Carthy, S. M. M.,
+Munkhdalai, T., Goyal, A., Koˇcisk`y, T., Upadhyay, S.,
+Fatemi, B., and Kazemi, M. Multi-turn puzzles: Evaluat-
+ing interactive reasoning and strategic dialogue in llms.
+arXiv preprint arXiv:2508.10142, 2025.
+Barres, V., Dong, H., Ray, S., Si, X., and Narasimhan, K. τ 2-
+bench: Evaluating conversational agents in a dual-control
+environment. arXiv preprint arXiv:2506.07982, 2025.
+Deng, Y., Liao, L., Chen, L., Wang, H., Lei, W., and Chua,
+T.-S. Prompting and evaluating large language models for
+proactive dialogues: Clarification, target-guided, and non-
+collaboration. arXiv preprint arXiv:2305.13626, 2023.
+Dou, S., Liu, Y., Jia, H., Xiong, L., Zhou, E., Shen, W., Shan,
+J., Huang, C., Wang, X., Fan, X., et al. Stepcoder: Im-
+prove code generation with reinforcement learning from
+compiler feedback. arXiv preprint arXiv:2402.01391,
+2024.
+Grattafiori, A., Dubey, A., Jauhri, A., Pandey, A., Kadian,
+A., Al-Dahle, A., Letman, A., Mathur, A., Schelten, A.,
+Vaughan, A., et al. The llama 3 herd of models. arXiv
+preprint arXiv:2407.21783, 2024.
+Guo, D., Yang, D., Zhang, H., Song, J., Zhang, R., Xu, R.,
+Zhu, Q., Ma, S., Wang, P., Bi, X., et al. Deepseek-r1: In-
+centivizing reasoning capability in llms via reinforcement
+learning. arXiv preprint arXiv:2501.12948, 2025.
+Hu, Z., Liu, C., Feng, X., Zhao, Y., Ng, S.-K., Luu, A. T., He,
+J., Koh, P. W. W., and Hooi, B. Uncertainty of thoughts:
+Uncertainty-aware planning enhances information seek-
+ing in llms. Advances in Neural Information Processing
+Systems, 37:24181–24215, 2024.
+Kaelbling, L. P., Littman, M. L., and Cassandra, A. R. Plan-
+ning and acting in partially observable stochastic domains.
+Artificial intelligence, 101(1-2):99–134, 1998.
+Kwan, W.-C., Zeng, X., Jiang, Y., Wang, Y., Li, L., Shang,
+L., Jiang, X., Liu, Q., and Wong, K.-F. Mt-eval: A multi-
+turn capabilities evaluation benchmark for large language
+models. arXiv preprint arXiv:2401.16745, 2024.
+Li, S., Balachandran, V., Feng, S., Ilgen, J., Pierson, E.,
+Koh, P. W. W., and Tsvetkov, Y. Mediq: Question-asking
+llms and a benchmark for reliable interactive clinical
+reasoning. Advances in Neural Information Processing
+Systems, 37:28858–28888, 2024.
+Liang, Z., Yu, D., Yu, W., Yao, W., Zhang, Z., Zhang,
+X., and Yu, D. Mathchat: Benchmarking mathematical
+reasoning and instruction following in multi-turn interac-
+tions. arXiv preprint arXiv:2405.19444, 2024.
+Plaat, A., van Duijn, M., van Stein, N., Preuss, M., van der
+Putten, P., and Batenburg, K. J. Agentic large language
+models, a survey. arXiv preprint arXiv:2503.23037, 2025.
+Raghu, D., Agarwal, S., Joshi, S., et al. End-to-end learn-
+ing of flowchart grounded task-oriented dialogs. arXiv
+preprint arXiv:2109.07263, 2021.
+Sager, P. J., Meyer, B., Yan, P., von Wartburg-Kottler, R.,
+Etaiwi, L., Enayati, A., Nobel, G., Abdulkadir, A., Grewe,
+B. F., and Stadelmann, T. A comprehensive survey of
+agents for computer use: Foundations, challenges, and fu-
+ture directions. Journal of Artificial Intelligence Research,
+85, 2026.
+Schulman, J., Moritz, P., Levine, S., Jordan, M., and Abbeel,
+P. High-dimensional continuous control using generalized
+advantage estimation. arXiv preprint arXiv:1506.02438,
+2015.
+Schulman, J., Wolski, F., Dhariwal, P., Radford, A., and
+Klimov, O. Proximal policy optimization algorithms.
+arXiv preprint arXiv:1707.06347, 2017.
+Shao, Z., Wang, P., Zhu, Q., Xu, R., Song, J., Bi, X., Zhang,
+H., Zhang, M., Li, Y., Wu, Y., et al. Deepseekmath: Push-
+ing the limits of mathematical reasoning in open language
+models. arXiv preprint arXiv:2402.03300, 2024.
+Sheng, G., Zhang, C., Ye, Z., Wu, X., Zhang, W., Zhang, R.,
+Peng, Y., Lin, H., and Wu, C. Hybridflow: A flexible and
+efficient rlhf framework. In Proceedings of the Twentieth
+European Conference on Computer Systems, pp. 1279–
+1297, 2025.
+Srivastava, S. S. and Aggarwal, V. A technical survey of rein-
+forcement learning techniques for large language models.
+arXiv preprint arXiv:2507.04136, 2025.
+10
+On Information Self-Locking in Reinforcement Learning for Active Reasoning of LLM agents
+Wan, Y., Wu, J., Abdulhai, M., Shani, L., and Jaques, N. En-
+hancing personalized multi-turn dialogue with curiosity
+reward. arXiv preprint arXiv:2504.03206, 2025.
+Wang, H., Leong, C. T., Wang, J., Wang, J., and Li, W.
+Spa-rl: Reinforcing llm agents via stepwise progress at-
+tribution. arXiv preprint arXiv:2505.20732, 2025a.
+Wang, S., Zhang, S., Zhang, J., Hu, R., Li, X., Zhang,
+T., Li, J., Wu, F., Wang, G., and Hovy, E. Reinforce-
+ment learning enhanced llms: A survey. arXiv preprint
+arXiv:2412.10400, 2024.
+Wang, Y., Wei, Z., Zhu, X., and Meng, Y. Beyond outcome
+reward: Decoupling search and answering improves llm
+agents. arXiv preprint arXiv:2510.04695, 2025b.
+Xu, F., Hao, Q., Zong, Z., Wang, J., Zhang, Y., Wang,
+J., Lan, X., Gong, J., Ouyang, T., Meng, F., et al. To-
+wards large reasoning models: A survey of reinforced
+reasoning with large language models. arXiv preprint
+arXiv:2501.09686, 2025.
+Yang, A., Yang, B., Zhang, B., Hui, B., Zheng, B., Yu,
+B., Li, C., Liu, D., Huang, F., Wei, H., et al. Qwen2. 5
+technical report. arXiv preprint arXiv:2412.15115, 2024.
+Yu, H., Qi, Z., Zhao, Y., Nottingham, K., Xuan, K., Ma-
+jumder, B. P., Zhu, H., Liang, P. P., and You, J. Sotopia-rl:
+Reward design for social intelligence. arXiv preprint
+arXiv:2508.03905, 2025.
+Yu, Y., Wang, Z., Ma, W., Guo, Z., Zhan, J., Wang, S., Wu,
+C., Guo, Z., and Zhang, M. Steptool: A step-grained
+reinforcement learning framework for tool learning in
+llms. 2024.
+Zhang, G., Geng, H., Yu, X., Yin, Z., Zhang, Z., Tan, Z.,
+Zhou, H., Li, Z., Xue, X., Li, Y., et al. The landscape of
+agentic reinforcement learning for llms: A survey. arXiv
+preprint arXiv:2509.02547, 2025a.
+Zhang, W., Li, X., Zhang, Y., Jia, P., Wang, Y., Guo, H., Liu,
+Y., and Zhao, X. Deep research: A survey of autonomous
+research agents. arXiv preprint arXiv:2508.12752, 2025b.
+Zhang, Z., Chen, Z., Li, M., Tu, Z., and Li, X. Rlvmr:
+Reinforcement learning with verifiable meta-reasoning
+rewards for robust long-horizon agents. arXiv preprint
+arXiv:2507.22844, 2025c.
+Zheng, C., Liu, S., Li, M., Chen, X.-H., Yu, B., Gao,
+C., Dang, K., Liu, Y., Men, R., Yang, A., et al.
+Group sequence policy optimization. arXiv preprint
+arXiv:2507.18071, 2025.
+Zhou, Z., Feng, X., Zhu, Z., Yao, J., Koyejo, S., and Han,
+B. From passive to active reasoning: Can large language
+models ask the right questions under incomplete informa-
+tion? arXiv preprint arXiv:2506.08295, 2025.
+Zou, D., Chen, Y., Wang, J., YANG, G., Li, M., Da, Q.,
+Cheng, J., Li, P., and Gong, Y. Reducing belief devia-
+tion in reinforcement learning for active reasoning. In
+The Fourteenth International Conference on Learning
+Representations, 2026. URL https://openreview.
+net/forum?id=r8hzDA3pUY.
+11
+On Information Self-Locking in Reinforcement Learning for Active Reasoning of LLM agents
+A. Related Work
+Active Reasoning requires LLMs to interact with external sources and actively acquire missing information to solve
+complex tasks. Prior work has improved LLMs’ ability to handle ambiguity and incompleteness through making clarification
+and information-seeking actions. For example, Proactive CoT (Deng et al., 2023) prompts LLMs to identify ambiguous
+problems and generate clarification questions, while UoT (Hu et al., 2024) quantifies the contribution of each question
+in reducing uncertainty. However, challenges remain when transitioning from LLMs’ single-turn success to multi-turn
+active reasoning (Kwan et al., 2024; Liang et al., 2024; Badola et al., 2025), even with several advanced strategies such as
+tree-based searching or post-training approaches, as highlighted in existing works (Zhou et al., 2025). There have been
+existing works which target RL on active reasoning (Zou et al., 2026). In our work, we identify a unique mechanism named
+information self-locking, which is sourced from a structural failure of credit assignment with bidirectional coupling between
+action selection (AS) and belief tracking (BT). This is consistent with empirical observations from real-world agentic use.
+For example, Wang et al. (2025b) uncovers the phenomenon specific to search agents: systematic deficiencies in search
+behaviors arise under outcome-only training and ultimately degrade final answer quality.
+Credit Assignment and Multi-turn RL. Credit assignment is crucial to long-horizon or multi-turn RL. Existing methods
+have extensively explored rule-based approaches (Yu et al., 2024; Dou et al., 2024; Zhang et al., 2025c) to shape intermediate
+rewards. Several recent works also proposed to measure the progress of stepwise actions toward overall task completion as
+intermediate rewards. Specifically, CURIO (Wan et al., 2025) constructs a potential function over an ideal belief state to
+assign intermediate rewards, assuming that the latent state space is finite and enumerable. Sotopia-RL (Yu et al., 2025) relies
+on reward labeling with proprietary LLMs. SPA-RL (Wang et al., 2025a) trains reward models for intermediate rewards by
+enforcing a summation constraint with respect to the final outcome reward. In our work, instead of working on complicated
+reward shaping or resorting to external models, we leverage easy-to-use binary directional critiques to make a minimal
+injection to policy gradient which is mathematically derived from a margin-aware auxiliary objective, in order to provide
+non-degenerate and stable learning signals to help agents escape from self-locking.
+B. More Details on the Theory
+B.1. Notations & Problem Setup
+We consider active reasoning, where an LLM agent interacts with an external environment to acquire missing information
+and infer the underlying solution through multi-turn interaction. This can be modeled as a POMDP (S,A,O, T, O, R, γ),
+where S is the space of unobservable latent states, A the action space, O the observation space, T (s′ | s, a) the transition
+dynamics, O(o | s, a) the observation model, R the reward function, and γ the discount factor. In our setting, the latent state
+is fixed within each episode of horizon H, denoted by s⋆ ∈ S. The action at denotes a generic environment-facing action,
+such as issuing a query, retrieving information, invoking a tool, or executing an operation. We assume deterministic feedback:
+for all (s, a) ∈ S × A, the observation kernel O(· | s, a) is a point mass at o = O(s, a); in particular, ot = O(s⋆, at).
+Model Belief. We work with a belief-state abstraction where the agent is associated with an explicit model belief bt ∈ ∆(S),
+which represents the agent’s internal understanding of the latent state and what information remains missing at each turn
+t ∈ {0, . . . , H}. Note that this abstraction does not assume the agent internally stores bt as an explicit probability vector. bt
+is a well-defined analytical object induced by the model parameters ω and the interaction history. We quantify truth-aligned
+confidence by the potential Ψ(b) := b(s⋆) ∈ [0, 1], which measures the belief mass assigned to the true latent state and
+serves as our working notion of belief quality.
+Model Trajectory. Agentic behavior in active reasoning can be decomposed into two coupled processes: Action Selection
+(AS) and Belief Tracking (BT). An agent with parameters ω induces: (i) an action-selection kernel πas ω that selects
+environment-facing actions conditioned on the current belief, and (ii) a belief-update kernel πbt ω that produces the next
+belief given the latest interaction. We denote the resulting interleaved agent behavior by Πω :=
+(
+πas ω , πbt ω ) . Concretely,
+define the initial BT-conditioning context c0 as a fixed initial context (e.g., task instructions), and ct+1 := (bt, at, ot) for t ∈
+{0, . . . , H − 1}. For each turn t, the induced belief process evolves through at ∼ πas ω (· | bt), ot ∼ O(· | s⋆, at), and bt+1 ∼
+πbt ω (· | ct+1). We write the full trajectory induced by Πω as τ = (b0, a0, o0, b1, a1, o1, . . . , bH−1, aH−1, oH−1, bH).
+Conditioned on s⋆ and omitting the fixed task context from notation, its likelihood factorizes as
+pω(τ | s⋆) = πbt ω (b0 | c0)
+H−1∏
+t=0
+πas ω (at | bt) O(ot | s⋆, at) πbt ω (bt+1 | ct+1), ct+1 = (bt, at, ot). (3)
+12
+On Information Self-Locking in Reinforcement Learning for Active Reasoning of LLM agents
+The environment factor O(ot | s⋆, at) is independent of ω and can be omitted when deriving policy-gradient updates.
+Outcome reward. The environment returns an outcome reward R(τ) ∈ [0, 1] (e.g., correctness of the inferred solution).
+We assume the expected reward is a non-decreasing function of the terminal belief quality:
+Assumption B.1. There exists a non-decreasing LR-Lipschitz function f : [0, 1] → [0, 1] such that E[R(τ) | bH] =
+f(Ψ(bH)).
+B.2. Two Capability Indices
+Oracle Bayesian belief. To decouple AS informativeness from the model’s BT mechanism, we introduce an oracle Bayesian
+belief-update process. Given deterministic feedback o = O(s⋆, a), define the Bayesian update operator BayesUpd(·, a, o):
+(
+BayesUpd(b, a, o)
+)
+(s) := b(s) 1{O(s, a) = o}∑
+s′∈S b(s′) 1{O(s′, a) = o}.
+Oracle-belief process. For analysis purposes only, we consider an oracle-belief process that evolves under Bayesian belief
+updates while sharing the same action-selection kernel as the agent. Fix a prior ¯b0 ∈ ∆(S) with ¯b0(s⋆) > 0. For each turn
+t ∈ {0, . . . , H − 1}, the oracle trajectory evolves as ¯at ∼ πas ω (· | ¯bt), ¯ot = O(s⋆, ¯at), and ¯bt+1 = BayesUpd(¯bt, ¯at, ¯ot).
+This yields the oracle trajectory ¯τ := (¯b0, ¯a0, ¯o0,¯b1, ¯a1, ¯o1, . . . ,¯bH) ∼ Πorc ω , where Πorc ω := (πas ω , BayesUpd). Here, barred
+variables are used exclusively for this oracle process. The oracle-belief process is introduced solely for analysis, aiming to
+isolate AS information supply, and does not require the actual agent to access the oracle belief ¯bt.
+We now quantify the informativeness of the action-selection kernel by the belief improvement it induces under the oracle-
+belief dynamics.
+Definition B.2. Consider an oracle-belief trajectory ¯τ := (¯b0, ¯a0, ¯o0, . . . ,¯bH) ∼ Πorc ω induced by the AS kernel πas ω and
+Bayesian belief dynamics BayesUpd(·). Define the one-step oracle belief progress as ∆ ¯Ψt := Ψ(¯bt+1) − Ψ(¯bt). The AS
+informativeness of πas ω is defined as the expected total improvement in oracle belief quality,
+IAS(ω) := E¯τ∼Πorcω
+[H−1∑
+t=0
+∆ ¯Ψt
+]
+= E¯τ∼Πorcω
+[
+Ψ(¯bH) − Ψ(¯b0) ] .
+We next characterize how much of the theoretically supplied information is actually absorbed by the agent’s belief-tracking
+dynamics.
+Definition B.3. For an on-policy trajectory τ = (b0, a0, o0, . . . , bH) ∼ Πω, define the one-step model belief progress at
+turn t as ∆Ψt := Ψ(bt+1) − Ψ(bt). We decompose ∆Ψt into its one-sided components: the absorbed belief progress
+∆Ψ+ t := (∆Ψt)+, and the self-destructive belief drift ∆Ψ− t := (−∆Ψt)+. Only the absorbed component contributes
+positively to belief improvement. The training-level belief-tracking (BT) index is defined as
+CBT(ω) := Eτ∼Πω
+[H−1∑
+t=0
+∆Ψ+ t
+]
+.
+To relate AS informativeness to BT progress under learning dynamics, we impose the following mild regularity assumptions.
+Each assumption is accompanied by a brief intuition clarifying its role: Asmp. B.4 states that harmful belief drift is
+independent of the specific action chosen, and is instead driven by deficiencies in the agent’s BT mechanism. Asmp. B.5
+upper-bounds the amount of belief progress that can be absorbed in a single step by the current BT capability. Asmp. B.6
+states that the residual oracle AS information budget from any reachable belief remains controlled by the global AS
+informativeness, reflecting that information supply is governed by the action-selection kernel itself, and no reachable belief
+state should unlock a much larger information budget than the global oracle-reference AS IAS. Asmp. B.7 enforces a
+Lipschitz-type stability of future belief quality with respect to the current potential, reflecting a conservative propagation of
+belief improvements under weak belief tracking.
+Assumption B.4. For any turn t and action a ∈ A, the conditional expectation of the self-destructive belief drift given the
+current belief is invariant to the action choice, i.e., Eω
+[
+∆Ψ− t | bt, at = a ] = Eω [ ∆Ψ− t | bt ] almost surely for all a ∈ A.
+Assumption B.5. For any turn t, there exists a constant κbt ≥ 1 such that along on-policy rollouts, the conditional
+expectation satisfies Eω
+[
+∆Ψ+ t | bt, at ] ≤ κbt CBT(ω) almost surely over the realized action at.
+13
+On Information Self-Locking in Reinforcement Learning for Active Reasoning of LLM agents
+Assumption B.6. For any turn t and any reachable belief b ∈ ∆(S) considered in the SeL analysis, let V orc AS,t(b) :=
+E¯τt:H∼Πorcω (·|¯bt=b)
+[
+Ψ(¯bH) − Ψ(b) ] denote the residual oracle AS information budget from b under the same action-selection
+kernel. There exists a constant κor > 0 such that V orc AS,t(b) ≤ κor IAS(ω) almost surely over such reachable beliefs.
+Assumption B.7. For any 0 < t0 < t1 ≤ H, there exists a constant κpr such that for any realizable model beliefs
+b, b′ ∈ ∆(S) at turn t0, |Eω[Ψ(bt1) | bt0 = b] − Eω[Ψ(bt1) | bt0 = b′]| ≤ κpr |Ψ(b) − Ψ(b′)|.
+Locking regime. We formalize self-locking as a two-dimensional region with simultaneously low AS informativeness and
+low BT capability:
+Definition B.8 (Locking regime). For given thresholds δ, ε > 0, we define the locking regime as the subset of parameter
+space characterized by simultaneously low action-selection informativeness and low belief-tracking capability:
+Rδ,ε :=
+{
+ω ∈ Ω : IAS(ω) ≤ δ, CBT(ω) ≤ ε
+}
+.
+This region captures a low-information and low-BT regime in which neither the action-selection kernel nor the belief-tracking
+dynamics can induce substantial positive progress.
+To analyze local training dynamics within the locking regime, we require a mild first-order regularity condition on the two
+capability indices.
+Assumption B.9 (Local first-order expandability of capability indices). Fix δ, ε > 0 and consider ω ∈ Rδ,ε. There exist
+constants MAS, MBT < ∞ such that ∥∇ωIAS(ω)∥ ≤ MAS and ∥∇ωCBT(ω)∥ ≤ MBT. Moreover, for any ω′ ∈ Rδ,ε
+satisfying ∥ω′ − ω∥ = O(η), the following first-order expansions hold uniformly over Rδ,ε: IAS(ω′) = IAS(ω) +
+⟨∇ωIAS(ω), ω′ − ω⟩ + o(η), and CBT(ω′) = CBT(ω) + ⟨∇ωCBT(ω), ω′ − ω⟩ + o(η), where o(η)/η → 0 as η → 0
+uniformly for ω ∈ Rδ,ε.
+B.3. Projected Drifts and the 2D Locking Regime
+Policy-gradient decomposition of the outcome objective. We begin by expressing the outcome-based policy gradient in a
+form that admits a decomposition across the AS and BT channels. With the outcome objective J(ω) := Eτ∼Πω[R(τ)],
+∇ωJ(ω) = Eτ∼Πω
+[
+R(τ)∇ω log pω(τ)
+]
+,
+and hence (via Eq. 3, omitting the environment factors independent of ω)
+∇ω log pω(τ) =
+H∑
+t=0
+∇ω log πbt ω (bt | ct) +
+H−1∑
+t=0
+∇ω log πas ω (at | bt).
+We next impose a mild regularity assumption to control the score-function magnitudes.
+Assumption B.10. There exist finite constants Gas < ∞ and Gbt < ∞ such that for all ω ∈ Rδ,ε, we have ∥∇ω log πas ω (at |
+bt)∥ ≤ Gas for all t ∈ {0, . . . , H − 1} and ∥∇ω log πbt ω (bt | ct)∥ ≤ Gbt for all t ∈ {0, . . . , H} almost surely under
+τ ∼ Πω.
+Channel-isolated stage-wise advantages. As mentioned before, we have decomposed the agentic behavior into two coupled
+but conceptually distinct channels: AS and BT. To characterize how outcome-based training signals propagate through
+each channel, we introduce channel-isolated stage-wise value functions with respect to the outcome objective J, where the
+other channel is treated as part of the induced environment dynamics. All expectations below use the continuation dynamics
+induced by Πω after conditioning on the specified channel decision.
+For the BT channel, the belief state bt itself is regarded as the decision variable. For t ∈ {0, . . . , H}, define
+Qbt t (c, b) := E[R(τ) | ct = c, bt = b] , V bt t (c) := Eb∼πbtω (·|c) [ Qbt t (c, b) ] ,
+and the corresponding advantage
+Abt t (c, b) := Qbt t (c, b) − V bt t (c).
+Similarly, for the AS channel, the action at is treated as the decision variable. For t ∈ {0, . . . , H − 1}, define
+Qas t (b, a) := E[R(τ) | bt = b, at = a] , V as t (b) := Ea∼πasω (·|b)[Qas t (b, a)] ,
+14
+On Information Self-Locking in Reinforcement Learning for Active Reasoning of LLM agents
+with advantage
+Aas t (b, a) := Qas t (b, a) − V as t (b).
+Channel-isolated outcome update directions. Using the above definitions, the raw channel-wise policy-gradient com-
+ponents are sums over the corresponding decisions. For scale stability across horizons, we analyze their normalized
+versions:
+gas(ω) := Eτ∼Πω
+[
+1
+H
+H−1∑
+t=0
+∇ω log πas ω (at | bt) Aas t (bt, at)
+]
+,
+gbt(ω) := Eτ∼Πω
+[
+1
+H + 1
+H∑
+t=0
+∇ω log πbt ω (bt | ct) Abt t (ct, bt)
+]
+.
+Accordingly, define the AS-channel projected update Tas(ω) := ω + η gas(ω), and the BT-channel projected update
+Tbt(ω) := ω + η gbt(ω). These are virtual updates used only for mechanism analysis.
+B.4. 2D One-Sided Self-Locking via Projected Drifts
+We begin by bounding the channel-isolated outcome advantages, which quantify the strength of the outcome-based learning
+signal available to each channel.
+Proposition B.11 (AS-channel outcome advantages). Under Assumptions B.1, B.4, B.5, and B.7, for any on-policy executed
+action at at turn t, Eω
+[⏐⏐Aas t (bt, at) ⏐⏐] ≤ LR κpr κbt CBT(ω). Moreover, under Assumption B.10, ∥gas(ω)∥ ≤ KasCBT(ω),
+where Kas := Gas LR κpr κbt.
+Proposition B.12 (BT-channel outcome advantages). Assume Assumptions B.1, B.4, B.5, and B.7 hold, then for any on-
+policy generated belief bt at turn t, Eω
+[⏐⏐Abt t (ct, bt) ⏐⏐] ≤ 2LR ( CBT(ω) + κor IAS(ω) ) . Moreover, under Assumption B.10,
+∥gbt(ω)∥ ≤ Kbt,I IAS(ω) + Kbt,C CBT(ω), where Kbt,I := 2Gbt LRκor and Kbt,C := 2Gbt LR.
+We now translate the channel-wise gradient bounds into one-step projected drifts of the two capability indices within the
+locking regime. For convenience, we denote by ∆+ as and ∆+ bt the positive parts of the one-step changes induced by the
+projected updates Tas and Tbt.
+Proposition B.13 (AS projected drift is controlled by BT level). Under Assumption B.9 and the conclusion of Proposi-
+tion B.11, for all ω ∈ Rδ,ε,
+∆+ asIAS(ω) := ( IAS(Tas(ω)) − IAS(ω) ) + ≤ η α CBT(ω) + o(η), α := MASKas.
+Proposition B.14 (BT projected drift is controlled by AS and BT levels). Under Assumption B.9 and the conclusion of
+Proposition B.12, for all ω ∈ Rδ,ε,
+∆+ btCBT(ω) := ( CBT(Tbt(ω)) − CBT(ω) ) + ≤ η ( βI IAS(ω) + βC CBT(ω) ) + o(η),
+where βI := MBT Kbt,I, βC := MBT Kbt,C.
+We now combine the channel-wise projected drift bounds into a unified two-dimensional description of the local training
+dynamics within the locking regime.
+Theorem B.15 (2D one-sided self-locking). Fix δ, ε > 0 and consider ω ∈ Rδ,ε. Under the conclusions of Propositions B.13
+and B.14, the one-sided projected drifts satisfy the following componentwise inequality:
+( ∆+ asIAS(ω)
+∆+ btCBT(ω)
+)
+⪯ η
+( 0 α
+βI βC
+)( IAS(ω)
+CBT(ω)
+)
++ o(η),
+where ⪯ denotes elementwise inequality.
+15
+On Information Self-Locking in Reinforcement Learning for Active Reasoning of LLM agents
+Remark B.16. Theorem B.15 controls ∆+ as and ∆+ bt, i.e., the positive parts of the projected drifts. Note that our theoretical
+result does not assert that IAS or CBT cannot decrease, oscillate, or be affected by algorithmic stabilizers (entropy bonuses,
+clipping, weight decay, etc.). Rather, it formalizes self-locking as the absence of a strong upward training signal inside
+the low-information and low-BT regime: even when improvements happen, the theorem shows they can only be of small
+magnitude, scaling linearly with the current levels IAS and CBT.
+Remark B.17. The AS-side drift bound is purely BT-limited: ∆+ asIAS(ω) ≲ η CBT(ω). Thus, when BT is weak, the action-
+selection kernel receives only a weak positive signal to increase informativeness (consistent with the intuition that AS learning
+is masked by BT failures in Sec. 2.3). In contrast, the BT-side drift bound is non-dual: ∆+ btCBT(ω) ≲ η ( IAS(ω)+CBT(ω) ) ,
+where the additional self-term CBT(ω) captures a “self-improvement” channel: even under limited information supply,
+the BT mechanism can still realize some gains by better utilizing the same evidence. At the same time, the presence of
+βI IAS(ω) formalizes the bottleneck: when AS information supply stays low, BT improvements cannot scale beyond the
+evidence-limited envelope, yielding the empirically observed pattern that BT may improve early but tends to plateau once
+AS remains uninformative, as mentioned in Sec. 2.3.
+Proposition B.18. Fix δ, ε > 0 and let ω0 ∈ Rδ,ε. Let m := max{α, βI + βC}. Define
+K :=
+⌊
+1
+ηm log
+(
+ε + ρη
+IAS(ω0) + ρη
+)⌋
++
+.
+Then any projected evolution consistent with the one-step drift bounds of Theorem B.15 cannot leave Rδ,ε within the first K
+steps.
+B.5. Why AREW breaks Information Self-locking
+In this part, we characterize how and when AREW proposed in Sec. 4 breaks information self-locking effectively. For
+simplicity, we specialize to the AS side and consider only binary critiques zt ∈ {+1,−1} on action-selection steps. The
+analysis for the BT side is entirely analogous and omitted for brevity.
+Critique quality and oracle-good actions. Recall that AS informativeness is measured by the index IAS(ω), defined as the
+expected total improvement in oracle belief quality under the oracle-belief process (Definition B.2). As discussed before,
+an action can be assessed independently of the agent’s belief-tracking mechanism πbt ω by its effect on the terminal oracle
+confidence Ψ(¯bH) under the oracle-belief dynamics. Specifically, we give the following definition:
+Definition B.19 (Oracle-good action). Under the setting of Appendix B.1, consider an oracle-belief trajectory ¯τ =
+(¯b0, ¯a0, ¯o0, . . . ,¯bH) induced by the action-selection kernel πas ω and Bayesian belief dynamics BayesUpd(·). Define the
+expected terminal oracle confidence following an action a at oracle belief b as mt(b, a) := E
+[
+Ψ(¯bH) ⏐⏐ ¯bt = b, ¯at = a ] .
+An action is oracle-good at step t if it yields a higher terminal oracle confidence than the policy average at the same oracle
+belief, i.e.,
+mt(¯bt, ¯at) > Ea′∼πasω (·|¯bt) [ mt(¯bt, a′) ] .
+By telescoping of oracle belief progress, ∑H−1 k=t ∆ ¯Ψk = Ψ(¯bH) − Ψ(¯bt), the stepwise AS advantage with respect to IAS is
+given by
+¯At(¯bt, ¯at) = mt(¯bt, ¯at) − Ea′∼πasω (·|¯bt) [ mt(¯bt, a′) ] ,
+which measures how much the chosen action improves the expected terminal oracle confidence relative to the policy’s
+average choice at the same oracle belief. We therefore define the oracle direction label
+yt := sign
+( ¯At(¯bt, ¯at) ) ∈ {+1,−1},
+indicating whether the step-t action contributes positively or negatively to IAS under the oracle-belief dynamics.
+Efficacy of AREW and weighted accuracy. The critique label zt ∈ {+1,−1} can be viewed as an approximation of the
+oracle direction label yt. For critique injection to improve AS informativeness beyond outcome-only learning, it is necessary
+that the injected signal aligns, on average, with the true stepwise contributions to IAS. In particular, positive critique should
+be assigned more frequently to oracle-good actions than to oracle-bad ones. Moreover, different steps along the trajectory
+do not contribute equally to AS informativeness. This leads naturally to a notion of weighted accuracy of the critique labels
+with respect to the oracle direction labels. The following proposition shows that, under a mild regularity condition, the
+effectiveness of AREW in improving AS informativeness is determined by this weighted accuracy.
+16
+On Information Self-Locking in Reinforcement Learning for Active Reasoning of LLM agents
+Proposition B.20 (Weighted accuracy characterizes AREW improvement). Under the setting of Sec. 4.2 and Def. B.19,
+denote the step weight as wt(ω) := |ut|
+⏐⏐ ¯At(¯bt, ¯at) ⏐⏐∥∇ω log πas ω (¯at | ¯bt)∥2 and let W (ω) := E [∑H−1 t=0 wt(ω) ] . Then the
+critique quality is measured by the weighted accuracy
+Accas(ω) :=
+E
+[∑H−1
+t=0 wt(ω) 1{zt = yt}
+]
+E
+[∑H−1
+t=0 wt(ω)
+] ∈ [0, 1]. (4)
+Moreover, the first-order improvement in AS informativeness induced by AREW satisfies
+IAS
+(ˆTas(ω) ) − IAS ( Tas(ω) ) = η W (ω) ( 2 Accas(ω) − 1 ) + o(η). (5)
+In particular, when W (ω) > 0, AREW improves AS informativeness beyond the baseline update if and only if Accas(ω) >
+1
+2 .
+B.6. Proofs
+B.6.1. PROOF OF PROPOSITION B.11
+Proof. Fix a turn t ∈ {0, . . . , H − 1} and condition on the current on-policy model belief bt = b. For any action a ∈ A,
+define the one-step next belief b(a) t+1 as the belief obtained by executing at = a, observing ot = O(s⋆, a) (deterministic), and
+sampling the BT update b(a) t+1 ∼ πbt ω (· | ct+1) with ct+1 = (b, a, ot). Define the corresponding one-step potential change
+∆Ψ(a) t := Ψ(b(a) t+1) − Ψ(b), and its one-sided parts (∆Ψ(a) t )+ and (−∆Ψ(a) t )+. By the scalar identity x = (x)+ − (−x)+
+applied to x = ∆Ψ(a) t , we have the decomposition
+∆Ψ(a) t = (∆Ψ(a) t )+ − (−∆Ψ(a) t )+,
+equivalently,
+Ψ(b(a) t+1) = Ψ(b) + (∆Ψ(a) t )+ − (−∆Ψ(a) t )+.
+Taking conditional expectations given bt = b and at = a yields
+Eω
+[
+Ψ(b(a) t+1) | bt = b, at = a ] = Ψ(b) + Eω [ (∆Ψ(a) t )+ | bt = b, at = a ] − Eω [ (−∆Ψ(a) t )+ | bt = b, at = a ] . (6)
+Assumption B.4 states that, for any a,
+Eω
+[
+(−∆Ψ(a) t )+ | bt = b, at = a ] = Eω [ ∆Ψ− t | bt = b ] ,
+which is independent of a. Therefore, subtracting equation 6 for two actions a, a′ gives
+Eω
+[
+Ψ(b(a) t+1) | b, a ] − Eω [ Ψ(b(a′) t+1) | b, a′ ] = Eω [ (∆Ψ(a) t )+ | b, a ] − Eω [ (∆Ψ(a′) t )+ | b, a′ ] . (7)
+By Assumption B.5, along on-policy rollouts,
+Eω
+[
+∆Ψ+ t | bt, at ] ≤ κbt CBT(ω).
+Thus, for any realized bt = b and any a in the support of πas ω (· | b),
+Eω
+[
+(∆Ψ(a) t )+ | bt = b, at = a ] ≤ κbt CBT(ω). (8)
+Combining Eq. 7 and 8 yields the bound on the range of the conditional mean next-step confidence:
+sup
+a
+Eω
+[
+Ψ(b(a) t+1) | bt = b, at = a ] − inf a Eω [ Ψ(b(a) t+1) | bt = b, at = a ] ≤ κbt CBT(ω), (9)
+17
+On Information Self-Locking in Reinforcement Learning for Active Reasoning of LLM agents
+where a ∈ supp(πas ω (· | b)).
+Now define the conditional mean terminal confidence given the current belief at time t + 1:
+Gt+1,H(b′) := Eω[Ψ(bH) | bt+1 = b′] .
+Assumption B.7 implies that Gt+1,H is κpr-Lipschitz with respect to Ψ(·): for any realizable b′, b′′,
+⏐⏐Gt+1,H(b′) − Gt+1,H(b′′) ⏐⏐ ≤ κpr ⏐⏐Ψ(b′) − Ψ(b′′) ⏐⏐. (10)
+For the final-step case t + 1 = H, the same bound holds after enlarging κpr if necessary. Now define the action-conditioned
+mean terminal confidence at time t:
+mH(a) := Eω[Ψ(bH) | bt = b, at = a] .
+By the tower property,
+mH(a) = Eω
+[
+Gt+1,H(b(a) t+1) ⏐⏐⏐ bt = b, at = a ] .
+At this point, we use the fact that Gt+1,H is κpr-Lipschitz in Ψ and combine it with the cancellation structure already
+captured in equation 9: the induced range of mH(a) over a is bounded by applying equation 10 to the extremal conditional
+means, giving
+sup
+a
+mH(a) − inf a mH(a) ≤ κpr
+(
+sup
+a
+Eω[Ψ(b(a) t+1) | bt = b, at = a] − inf a Eω[Ψ(b(a) t+1) | bt = b, at = a] ) . (11)
+Combining equation 11 with equation 9 yields
+sup
+a
+mH(a) − inf a mH(a) ≤ κpr κbt CBT(ω). (12)
+By Assumption B.1, the outcome value is an LR-Lipschitz function of terminal belief quality, so we write
+Qas t (b, a) = f(mH(a)).
+Therefore,
+sup
+a
+Qas t (b, a) − inf a Qas t (b, a) ≤ LR ( sup a mH(a) − inf a mH(a) ) .
+Plugging equation 12 gives
+sup
+a
+Qas t (b, a) − inf a Qas t (b, a) ≤ LR κpr κbt CBT(ω). (13)
+By definition, V as t (b) = Ea∼πasω (·|b)[Qas t (b, a)] is a convex combination of {Qas t (b, a)}a. Hence for any executed at,
+|Aas t (b, at)| = ⏐⏐Qas t (b, at) − V as t (b) ⏐⏐ ≤ sup a Qas t (b, a) − inf a Qas t (b, a).
+Combining with equation 13 yields
+|Aas t (bt, at)| ≤ LR κpr κbt CBT(ω),
+and hence the claimed expectation bound.
+By definition of the normalized AS-channel update direction,
+gas(ω) = Eτ∼Πω
+[
+1
+H
+H−1∑
+t=0
+∇ω log πas ω (at | bt) Aas t (bt, at)
+]
+.
+Taking norms and applying Jensen and the triangle inequality,
+∥gas(ω)∥ ≤ 1 H
+H−1∑
+t=0
+E
+[‖‖∇ω log πas ω (at | bt) ‖‖ · ⏐⏐Aas t (bt, at) ⏐⏐] .
+Using Assumption B.10 gives ∥∇ω log πas ω (·)∥ ≤ Gas a.s., hence
+∥gas(ω)∥ ≤ Gas LR κpr κbt CBT(ω).
+This completes the proof with Kas := Gas LR κpr κbt.
+18
+On Information Self-Locking in Reinforcement Learning for Active Reasoning of LLM agents
+B.6.2. PROOF OF PROPOSITION B.12
+Proof. Fix a turn t. Condition on the BT context ct and draw two independent samples B, B′ i.i.d. ∼ πbt ω (· | ct). Let
+Y := Qbt t (ct, B), Y ′ := Qbt t (ct, B′), ¯Y := E[Y | ct] = V bt t (ct).
+Then Abt t (ct, B) = Y − ¯Y , and for any fixed realization Y = y, Jensen implies E[|y−Y ′| | y, ct] ≥ |y−E[Y ′ | ct]| = |y− ¯Y |.
+Taking expectation over Y yields
+E
+[
+|Y − ¯Y | | ct ] ≤ E [ |Y − Y ′| | ct ] .
+Therefore,
+Eω
+[⏐⏐Abt t (ct, bt) ⏐⏐] ≤ E [⏐⏐Qbt t (ct, B) − Qbt t (ct, B′) ⏐⏐] . (14)
+By Assumption B.1, E[R(τ) | bH] = f(Ψ(bH)) for a non-decreasing LR-Lipschitz f. Hence, for any (ct, b),
+Qbt t (ct, b) = E[f(Ψ(bH)) | ct, bt = b] .
+For any b, b′, using | E[X] − E[Y ]| ≤ E[|X − Y |], Lipschitzness of f, and the elementary inequality |x − y| ≤ x + y for
+x, y ∈ [0, 1], we obtain
+⏐⏐Qbt t (ct, b) − Qbt t (ct, b′) ⏐⏐ ≤ LR ( E[Ψ(bH) | ct, bt = b] + E[Ψ(bH) | ct, bt = b′] ) . (15)
+Along any continuation after time t,
+Ψ(bH) = Ψ(bt) +
+H−1∑
+k=t
+(
+Ψ(bk+1) − Ψ(bk)
+)
+≤ Ψ(bt) +
+H−1∑
+k=t
+∆Ψ+ k .
+Taking conditional expectation given (ct, bt = b) yields
+E[Ψ(bH) | ct, bt = b] ≤ Ψ(b) + E
+[H−1∑
+k=t
+∆Ψ+ k
+⏐⏐⏐⏐⏐ ct, bt = b ] . (16)
+By the evidence-limited interpretation of absorbed belief progress, the future positive model-belief progress from b is
+bounded by the residual oracle AS information budget from the same belief:
+E
+[H−1∑
+k=t
+∆Ψ+ k
+⏐⏐⏐⏐⏐ ct, bt = b ] ≤ V orc AS,t(b). (17)
+Assumption B.6 further gives
+V orc AS,t(b) ≤ κor IAS(ω). (18)
+Combining equation 17 and equation 18, we obtain
+E
+[H−1∑
+k=t
+∆Ψ+ k
+⏐⏐⏐⏐⏐ ct, bt = b ] ≤ κor IAS(ω). (19)
+Combining equation 14, equation 15, equation 16, and equation 19, and averaging over B, B′, we obtain
+E
+[⏐⏐Abt t (ct, bt) ⏐⏐] ≤ 2LR ( E[Ψ(bt)] + κor IAS(ω) ) .
+It remains to control E[Ψ(bt)] by CBT(ω) up to the fixed initial potential. Along any rollout,
+Ψ(bt) = Ψ(b0) +
+t−1∑
+k=0
+(
+Ψ(bk+1) − Ψ(bk)
+)
+≤ Ψ(b0) +
+t−1∑
+k=0
+∆Ψ+ k ≤ Ψ(b0) +
+H−1∑
+k=0
+∆Ψ+ k .
+19
+On Information Self-Locking in Reinforcement Learning for Active Reasoning of LLM agents
+Taking expectation yields E[Ψ(bt)] ≤ E[Ψ(b0)] + CBT(ω). Since the initial potential is fixed by the task context and
+contributes only a common baseline to the BT-channel advantage, we absorb it into the baseline normalization and obtain
+the stated bound
+Eω
+[⏐⏐Abt t (ct, bt) ⏐⏐] ≤ 2LR ( CBT(ω) + κor IAS(ω) ) .
+By definition of the normalized BT-channel update direction,
+gbt(ω) = Eτ∼Πω
+[
+1
+H + 1
+H∑
+t=0
+∇ω log πbt ω (bt | ct) Abt t (ct, bt)
+]
+.
+Taking norms, applying Jensen, and using Assumption B.10 (∥∇ω log πbt ω ∥ ≤ Gbt a.s.) gives
+∥gbt(ω)∥ ≤ 1 H + 1
+H∑
+t=0
+E
+[
+∥∇ω log πbt ω (bt | ct)∥ · |Abt t | ] ≤ 2GbtLR ( CBT(ω) + κor IAS(ω) ) .
+Therefore
+∥gbt(ω)∥ ≤ Kbt,I IAS(ω) + Kbt,C CBT(ω),
+with Kbt,I := 2GbtLRκor and Kbt,C := 2GbtLR.
+B.6.3. PROOF OF PROPOSITION B.13
+Proof. Fix ω ∈ Rδ,ε. Recall Tas(ω) = ω + ηgas(ω). By Assumption B.9 (first-order expandability of IAS on Rδ,ε),
+IAS(Tas(ω)) − IAS(ω) =
+⟨
+∇ωIAS(ω), Tas(ω) − ω
+⟩
++ o(η) = η
+⟨
+∇ωIAS(ω), gas(ω)
+⟩
++ o(η).
+Taking the positive part and using (x + y)+ ≤ x+ + |y| yields
+∆+ asIAS(ω) = ( η ⟨ ∇ωIAS(ω), gas(ω) ⟩ + o(η) ) + ≤ η (⟨ ∇ωIAS(ω), gas(ω) ⟩) + + |o(η)|.
+Next, apply Cauchy–Schwarz and the gradient bound ∥∇ωIAS(ω)∥ ≤ MAS: (⟨
+∇ωIAS(ω), gas(ω)
+⟩)
++
+≤
+⏐⏐⟨ ∇ωIAS(ω), gas(ω) ⟩⏐⏐ ≤ ∥∇ωIAS(ω)∥ · ∥gas(ω)∥ ≤ MAS ∥gas(ω)∥.
+Using the norm control ∥gas(ω)∥ ≤ KasCBT(ω) gives
+∆+ asIAS(ω) ≤ η MAS Kas CBT(ω) + |o(η)|.
+Finally, absorb |o(η)| into o(η) (since |o(η)|/η → 0 uniformly on Rδ,ε) to obtain the claimed bound with α := MASKas.
+B.6.4. PROOF OF PROPOSITION B.14
+Proof. Fix ω ∈ Rδ,ε. Recall Tbt(ω) = ω + ηgbt(ω). By Assumption B.9 (first-order expandability of CBT on Rδ,ε),
+CBT(Tbt(ω)) − CBT(ω) =
+⟨
+∇ωCBT(ω), Tbt(ω) − ω
+⟩
++ o(η) = η
+⟨
+∇ωCBT(ω), gbt(ω)
+⟩
++ o(η).
+Taking positive parts and using (x + y)+ ≤ x+ + |y| gives
+∆+ btCBT(ω) = ( η ⟨ ∇ωCBT(ω), gbt(ω) ⟩ + o(η) ) + ≤ η (⟨ ∇ωCBT(ω), gbt(ω) ⟩) + + |o(η)|.
+Apply Cauchy–Schwarz and the gradient bound ∥∇ωCBT(ω)∥ ≤ MBT: (⟨
+∇ωCBT(ω), gbt(ω)
+⟩)
++
+≤
+⏐⏐⟨ ∇ωCBT(ω), gbt(ω) ⟩⏐⏐ ≤ ∥∇ωCBT(ω)∥ · ∥gbt(ω)∥ ≤ MBT ∥gbt(ω)∥.
+Using the norm control on Rδ,ε,
+∥gbt(ω)∥ ≤ Kbt,I IAS(ω) + Kbt,C CBT(ω),
+we obtain
+∆+ btCBT(ω) ≤ η MBT
+(
+Kbt,I IAS(ω) + Kbt,C CBT(ω)
+)
++ |o(η)|.
+Absorbing |o(η)| into o(η) yields the stated bound with βI := MBTKbt,I and βC := MBTKbt,C.
+20
+On Information Self-Locking in Reinforcement Learning for Active Reasoning of LLM agents
+B.6.5. PROOF OF PROPOSITION B.18
+Proof. Since the o(η) term in Theorem B.15 is uniform over Rδ,ε, there exist η0 > 0 and c0 < ∞ such that for all
+η ∈ (0, η0] and all ω ∈ Rδ,ε, the remainder satisfies the componentwise bound ∥o(η)∥∞ ≤ c0η2. Set ρ := c0/m.
+Define the capability vector
+x(ω) :=
+(
+IAS(ω)
+CBT(ω)
+)
+∈ R2 +, M :=
+(
+0 α
+βI βC
+)
+, 1 := (1, 1)⊤.
+Inside Rδ,ε, Theorem B.15 yields the componentwise bound
+∆+x(ω) ⪯ η M x(ω) + c0η2 1.
+Moreover, for any scalar z we have z ≤ z+, hence any increment in x is bounded above by its positive part. Therefore, an
+upper envelope for the accumulation of positive gains is given by the deterministic recursion
+xk+1 ⪯ (I + ηM) xk + c0η2 1, x0 := x(ω0). (20)
+Let yk := ∥xk∥∞. Taking ∥ · ∥∞ on equation 20 and using ∥I + ηM∥∞ = 1 + ηm gives
+yk+1 ≤ (1 + ηm) yk + c0η2.
+Unrolling this scalar recursion and using (1 + ηm)k ≤ ekηm yields
+yk ≤ ekηm
+(
+y0 + c0 m η ) − c0 m η = ekηm ( y0 + ρη ) − ρη.
+Under the stated initialization envelope used in the trapping bound, y0 ≤ IAS(ω0). Hence, if
+ekηm
+(
+IAS(ω0) + ρη
+)
+− ρη ≤ ε,
+then yk ≤ ε, which implies xk ⪯ (ε, ε)⊤ ⪯ (δ, ε)⊤ whenever δ ≥ ε. Solving the inequality for k gives
+k ≤ 1 ηm log
+(
+ε + ρη
+IAS(ω0) + ρη
+)
+.
+Choosing
+K =
+⌊
+1
+ηm log
+(
+ε + ρη
+IAS(ω0) + ρη
+)⌋
++
+ensures the above condition holds for all integers k ∈ {0, 1, . . . , K}, proving the claimed finite-horizon trapping under the
+projected drift envelope.
+B.7. Proof of Proposition B.20
+Proof. We absorb the fixed critique strength into the auxiliary direction and write the critique-shaped update as
+Tas(ω) − ω = η gas(ω), (21)
+ˆTas(ω) − ω = η gas(ω) + η gaux,as(ω). (22)
+By Assumption B.9, for ω′ = Tas(ω) ∈ Rδ,ε we have
+IAS
+(
+Tas(ω)
+)
+= IAS(ω) +
+⟨
+∇ωIAS(ω), Tas(ω) − ω
+⟩
++ o(η), (23)
+and for ω′ = ˆTas(ω) ∈ Rδ,ε we have
+IAS
+(ˆTas(ω) ) = IAS(ω) + ⟨ ∇ωIAS(ω), ˆTas(ω) − ω ⟩ + o(η). (24)
+21
+On Information Self-Locking in Reinforcement Learning for Active Reasoning of LLM agents
+Subtracting equation 23 from equation 24 yields
+IAS
+(ˆTas(ω) ) − IAS ( Tas(ω) ) = ⟨ ∇ωIAS(ω), ˆTas(ω) − Tas(ω) ⟩ + o(η).
+Using the update definitions, ˆTas(ω) − Tas(ω) = η gaux,as(ω), so
+IAS
+(ˆTas(ω) ) − IAS ( Tas(ω) ) = η ⟨ ∇ωIAS(ω), gaux,as(ω) ⟩ + o(η)
+=: η Γas(ω) + o(η). (25)
+We expand Γas(ω). On the oracle-belief process, IAS(ω) = E¯τ[∑H−1 t=0 ∆ ¯Ψt] is a finite-horizon policy objective with action
+¯at ∼ πas ω (· | ¯bt). Thus, the policy-gradient theorem yields
+∇ωIAS(ω) = E¯τ
+[H−1∑
+t=0
+¯At(¯bt, ¯at) st(ω)
+]
+, st(ω) = ∇ω log πas ω (¯at | ¯bt).
+The likelihood-gap auxiliary objective in Section 4.2 induces an additive update component of the form
+gaux,as(ω) = E¯τ
+[H−1∑
+t=0
+ut(z) st(ω)
+]
+, ut(z) = |ut| zt, |ut| ≥ 0, zt ∈ {+1,−1}.
+By bilinearity and exchanging expectation with finite sums,
+Γas(ω) ∝ E
+[⟨∑
+t
+¯At st, ∑
+u
+uu(z) su
+⟩]
+= E
+[∑
+t,u
+¯At uu(z)⟨st, su⟩
+]
+.
+Under the diagonal score-covariance approximation used for this first-order characterization, we keep the same-time terms,
+giving
+Γas(ω) = E
+[H−1∑
+t=0
+¯At(¯bt, ¯at) ut(z)∥st(ω)∥2
+]
+.
+Write ¯At = | ¯At| yt with yt = sign( ¯At) ∈ {±1} and ut = |ut| zt with zt ∈ {±1}. Then each summand becomes
+¯At ut ∥st∥2 = |ut|| ¯At|∥st∥2 (ztyt) = wt(ω) (ztyt),
+where wt(ω) is exactly the weight defined above. Hence
+Γas(ω) = E
+[H−1∑
+t=0
+wt(ω) ztyt
+]
+.
+Since ztyt = +1 iff zt = yt and ztyt = −1 iff zt ̸= yt, we have ztyt = 2 1{zt = yt} − 1, and therefore
+Γas(ω) = E
+[∑
+t
+wt(ω)
+(
+2 1{zt = yt} − 1
+)
+]
+= 2 E
+[∑
+t
+wt(ω) 1{zt = yt}
+]
+− E
+[∑
+t
+wt(ω)
+]
+= W (ω)
+(
+2 Accas(ω) − 1
+)
+,
+which is equation 5. The final equivalence follows immediately when W (ω) > 0.
+22
+On Information Self-Locking in Reinforcement Learning for Active Reasoning of LLM agents
+C. Setup Details
+C.1. Dataset Details and Prompt Templates
+In this section, we present more details for the datasets and tasks evaluated in this work.
+Preference Estimation – Gated (PE-G), adapted from Badola et al. (2025) and Zou et al. (2026). Adapted from Badola
+et al. (2025), Gated-PE is an interactive preference inference task under constrained information acquisition. The agent
+is given a finite set of items X = {x1, . . . , xN}, where each item xi is represented by a known attribute vector ai ∈ RD.
+The user is characterized by an unknown latent preference vector w⋆ ∈ [0, 1]D. Through interaction, the agent maintains
+and iteratively refines an estimate wt ∈ [0, 1]D of this latent preference. At each decision point, the agent actively selects
+a low-dimensional attribute subspace St ⊆ {1, . . . , D} and an item comparison (xi, xj) ∈ X × X designed to elicit the
+user’s preference feedback restricted to St. Based on the observed feedback, the agent updates its belief state. The objective
+is to accurately recover w⋆ under sparse, outcome-based supervision.
+MediQ, adapted from Li et al. (2024). Adapted from Li et al. (2024), MediQ is an interactive medical inference task that
+models hypothesis-level belief tracking under partial observability. The agent is provided with a clinical vignette and an
+associated medical question whose answer lies in a finite hypothesis set of size D. The agent maintains a belief state
+wt ∈ [0, 1]D, where each dimension represents the current support for a candidate hypothesis. Through iterative interaction,
+the agent actively queries the LLM-simulated user for diagnostic information, receives structured feedback, and updates each
+hypothesis score accordingly. The learning objective is to progressively concentrate belief mass onto the correct hypothesis.
+FloDial, adapted from Raghu et al. (2021); Hu et al. (2024) consists of multi-turn diagnostic dialogues for resolving
+user-reported issues. It provides a scenario where a customer support technician interacts with customers to identify and
+resolve faults or issues within computer systems, electronic devices, machinery, or other complex systems. The agent
+simulates the customer support technician, which chat with the customer to further check the specific issues of device
+through multi-turn interactions.
+C.2. Baseline Details
+Here we introduce RL algorithms used in our experiments. Formally, given an actor model πθ, the likelihood of a response y
+to a query x under the policy πθ is modeled as πθ(y|x) = ∏|y| t=1 πθ(yt|x, y<t). Given a query-response pair (x, y), a verifier
+r generates its reward r(x, y) ∈ [0, 1].
+Proximal Policy Optimization (PPO) (Schulman et al., 2017) employs the following objective for policy optimization:
+JPPO(θ) = Ex∼D, y∼πθold (·|x)
+
+ 1
+|y|
+|y|∑
+t=1
+min
+(
+wt(θ) ˆAt, clip (wt(θ), 1 − ε, 1 + ε) ˆAt
+)
+
+ , (26)
+where the importance ratio of the token yt is defined as wt(θ) = πθ(yt|x,y<t) πθold (yt|x,y<t) , the advantage ˆAt of yt is typically computed via Generalized Advantage Estimation (GAE) (Schulman et al., 2015) with temporal-difference errors, and ε is the clipping
+range of importance ratios.
+Group Relative Policy Optimization (GRPO) (Shao et al., 2024) proposes computing the relative advantage of each
+response within a group of responses of the same query using the following objective (omitting the KL regularization term):
+JGRPO(θ) = Ex, {yi}G i=1
+
+ 1
+G
+G∑
+i=1
+1
+|yi|
+|yi|∑
+t=1
+min
+(
+wi,t(θ) ˆAi,t, clip (wi,t(θ), 1 − ε, 1 + ε) ˆAi,t
+)
+
+ , (27)
+where {yi}G i=1 ∼ πθold(·|x) and G is the group size. The importance ratio wi,t(θ) and advantage ˆAi,t of token yi,t are
+defined as:
+wi,t(θ) = πθ(yi,t|x, yi,<t) πθold(yi,t|x, yi,<t), ˆAi,t = r(x, yi) − mean
+(
+{r(x, yi)}G i=1 )
+std
+(
+{r(x, yi)}G i=1 ) , (28)
+respectively, where all the tokens in yi share the same advantage.
+23
+On Information Self-Locking in Reinforcement Learning for Active Reasoning of LLM agents
+Group Sequence Policy Optimization (GSPO) (Zheng et al., 2025) extends GRPO by defining the importance ratio at the
+sequence level with length normalization, with sequence-level clipping, rewarding, and optimization. The objective is:
+JGSPO(θ) = Ex,{yi}G i=1
+[
+1
+G
+G∑
+i=1
+min
+(
+si(θ) ˆAi, clip(si(θ), 1 − ϵ, 1 + ϵ) ˆAi )
+]
+, (29)
+where
+si(θ) =
+( πθ(yi|x)
+πθold(yi|x)
+)1/|yi|
+= exp
+
+ 1
+|yi|
+|yi|∑
+t=1
+log πθ(yi,t|x, yi,<t) πθold(yi,t|x, yi,<t)
+
+ .
+C.3. Supplementary Implementation Details
+C.3.1. ADDITIONAL SETTING ON DATASETS
+Here we provide additional implementation details. The maximum number of interaction turns is set at 10 for PE-G, 12 for
+PE-F, 8 for MediQ, 10 for FloDial-Easy and FloDial-Hard. For RL training, we define task-specific rewards aligned with
+their evaluation metrics: for PE-G and PE-F, the reward is the similarity improvement compared to the initial default guess
+(all 0.5), where PE-G leverages binary reward (1[improvement] > 0.03) and PE-F leverages the continuous improvement
+value (normalized to [0, 1]). For MediQ and FloDial, the reward is binary, checking if the final decision made by the agents
+aligns with the ground-truth. All rewards are provided only at the terminal step of each trajectory, consistent with the
+outcome-based RL setting.
+The AS and BT proxies on PE and MediQ datasets can be seen in Sec. 2. For the FloDial dataset, the query is considered as
+uninformative if the user replies “unknown”, and the BT proxy is defined by whether the agent can increase the confidence
+of the ground truth when receiving informative feedback.
+Critique construction (AS vs. BT). Across datasets, we use two lightweight stepwise critiques: zAS t (AS-channel) evaluates
+whether the query step at turn t yields informative feedback, and zBT t (BT-channel) evaluates whether the subsequent belief
+update is consistent with that feedback. Below we summarize the dataset-specific instantiations.
+PE-G and PE-F.
+AS critique. Let the action be a comparison between two items, inducing a signed attribute-difference vector mij ∈ RD
+(restricted to the focused coordinates when applicable). We mark the query as informative if it exhibits a non-trivial trade-off
+across coordinates, i.e.,
+zAS t = +1 ⇐⇒ ∃k, ℓ ∈ [D] s.t. mij,k mij,ℓ < 0,
+and set zAS t = −1 for repeated or invalid queries or when mij is one-signed.
+BT critique. Conditioned on an informative query (zAS t = +1), we compare the updated preference estimate vt against the
+previous valid estimate vt−1 using similarity to the ground-truth preference w⋆:
+zBT t = sign ( sim(vt, w⋆) − sim(vt−1, w⋆) ) ,
+and set zBT t = 0 when the query is uninformative or invalid.
+MediQ.
+AS critique. Let ft denote the patient feedback to the query at turn t. We set zAS t = +1 iff the feedback is informative (i.e.,
+not an “Unknown / cannot answer” response) and the query is not repeated; otherwise zAS t = −1. We additionally explore
+counterfactual pattern (exploration on other datasets as future work). When counterfactual queries are enabled, we intervene
+the belief from the last turn and obtain the counterfactual query. We then discourage semantic repetition by requiring the
+counterfactual query to be sufficiently different from the actual query (measured by token-level overlap), and mark the step
+as uninformative when this difference is small.
+BT critique. Let wt ∈ [0, 1]4 be the belief over 4 hypotheses and s⋆ the ground-truth hypothesis. Define the margin
+mar(wt; s⋆) := wt(s⋆) − max s̸=s⋆ wt(s).
+24
+On Information Self-Locking in Reinforcement Learning for Active Reasoning of LLM agents
+If the feedback is uninformative, we enforce invariance: zBT t = +1 if mar(wt; s⋆) = mar(wt−1; s⋆) and zBT t = −1
+otherwise. If the feedback is informative, we employ a counterfactual-consistency check: We intervene the observation
+to “unknown” and obtain wcf t to be a counterfactual update from the same previous belief wt−1 but from the “unknown”
+response; then
+zBT t = +1 ⇐⇒ ∥wcf t − wt−1∥2 ≤ ∥wt − wt−1∥2,
+and zBT t = −1 otherwise.
+FloDial. AS critique. User feedback takes the form Yes/No when the query matches a reference diagnostic item, and
+Unknown otherwise. We set
+zAS t =
+
+
+
++1, if feedback is Yes,
+0, if feedback is No,
+−1, if feedback is Unknown (no match).
+BT critique. Let wt ∈ [0, 1]S be the belief over candidate faults and s⋆ the ground-truth fault. When the feedback is
+informative (Yes/No), we encourage increasing confidence on s⋆:
+zBT t = +1 ⇐⇒ wt(s⋆) > wt−1(s⋆), zBT t = −1 otherwise.
+When the feedback is uninformative (Unknown), we use an invariance-style rule: we require the belief to remain unchanged
+(e.g., zBT t = +1 iff wt = wt−1).
+C.3.2. TRAINING CONFIGURATIONS
+All expriments are trained on a single node with 8 B200 GPUs, based on the implementations of Verl (Sheng et al., 2025).
+All training tasks on PPO are conducted for 200 steps (GRPO and GSPO 100 steps) with the actor model optimized using a
+learning rate of 1.0 × 10−6. For distributed training, we adopt Fully Sharded Data Parallelism (FSDP), using BFloat16
+precision throughout both training and evaluation. For efficient LLM rollouts, we adopt vLLM 1 with a tensor parallel size
+of 1. The rollout sampling uses a temperature of 1.0 for all datasets.
+For the PPO baseline, we use Generalized Advantage Estimation (GAE) with parameters λ = 1 and γ = 1. The clip ratio
+ε are set to 0.2. For GRPO training, we sample 3 responses per prompt, and the rollout parameters with the clip ratio
+are consistent with the PPO setting. For the GSPO algorithm, the clip ratio εlow and εhigh are set to 0.0003 and 0.0004,
+respectively, while others keep consistent with GRPO training.
+1https://docs.vllm.ai/en/latest/
+25
+On Information Self-Locking in Reinforcement Learning for Active Reasoning of LLM agents
+Input Prompts for the MovieRec Preference Estimation Dataset
+You are an interactive preference estimation agent. The goal is to infer a user’s {len attributes}-dimensional hidden preference vector on movies through
+multi-round interaction.
+## Setup:
+- You are given {len seen} movies, each with scores on {len attributes} dimensions (indexed 1 . . . {len attributes}):
+{seen movie sample}
+- Maintain an estimate of the user’s preference vector:
+Guess: w1, w2, . . . , w{len attributes}
+- Initialization:
+Guess: 0.5, 0.5, . . . , 0.5
+## Interaction Protocol:
+Interaction alternates between two types of rounds.
+1) Action Round (odd-numbered rounds: 1,3,5,. . . )
+In an Action Round, you must choose which information to query. You must output exactly:
+<interact>
+Focus: k1,k2,k3
+Pair: p1,p2
+</interact>
+Rules:
+- Focus must contain exactly three distinct integers in [1, {len attributes}]. Ensure that all dimensions receive opportunities to be disambiguated over the
+course of interaction.
+- Pair must contain exactly two distinct integers in [1, {len seen}].
+- Avoid uninformative pairs, such as dominance pairs where one movie is better on all focused dimensions k1, k2, k3.
+After you output Focus and Pair, the user will provide feedback:
+- User Feedback: “Yes”, “No”, or “Equal”.
+“Yes” means p1 is preferred when considering only dimensions k1, k2, k3.
+2) Update Round (even-numbered rounds: 2,4,6,. . . )
+In an Update Round, you must update the preference estimate based on the most recent Focus, Pair, and User Feedback.
+You must output exactly:
+<interact>
+Guess: w1,w2,...,w{len attributes}
+</interact>
+Rules:
+- Guess must be comma-separated numbers.
+- Use the feedback to adjust the relative importance of the focused dimensions in a way consistent with the observed preference.
+## Reasoning:
+Before each <interact> block, you may briefly reason about what to do in a:
+<scratch>... </scratch>
+Round 1 is an Action Round.
+Figure 8. Prompt Template for MovieRec Preference Estimation.
+26
+On Information Self-Locking in Reinforcement Learning for Active Reasoning of LLM agents
+Input Prompts for the MediQ Dataset
+You are an interactive medical inference agent. Your goal is to iteratively maintain and refine a 4-dimensional state vector that tracks the relative support for four
+potential hypotheses associated with a given medical question, through multi-round interaction.
+## Setup:
+- You are given: (i) a clinical vignette describing a patient scenario, and (ii) a medical question associated with this scenario.
+- The question admits four potential hypotheses, labeled A, B, C, and D.
+- Maintain a state vector (wA, wB, wC, wD), where each w ∈ [0, 1], representing your current level of support for each hypothesis.
+- Initialization:
+Guess: 0.5, 0.5, 0.5, 0.5
+- In each Action round, you can issue only one query. The query must be a single, atomic question intended to reduce uncertainty among the four hypotheses;
+compound or multi-part questions are not allowed.
+## Alternating Interaction Protocol:
+Interaction alternates between two types of rounds:
+1) Action Round (odd-numbered rounds: 1,3,5,. . . )
+- You must output only a query in the exact format:
+<interact>
+Query: . . .
+</interact>
+- After you output a Query, the user will provide feedback.
+2) Update Round (even-numbered rounds: 2,4,6,. . . )
+- You must update and output only the state vector (Guess) based on: (a) the most recent Query, and (b) the feedback returned for that Query.
+- Output in the exact format:
+<interact>
+Guess: wA,wB,wC,wD
+</interact>
+- Guess must be comma-separated numbers.
+## State Update Rules (in Update rounds, after feedback):
+- Each dimension can be adjusted independently, depending on how the feedback affects that hypothesis.
+## Query Policy (in Action rounds):
+- Ask atomic, clinically meaningful queries that help differentiate among the four hypotheses.
+- Avoid repeating previously asked queries.
+Before each <interact> block, briefly reason (in a few sentences) about what you should do in a: <scratch>... </scratch> block, following the protocol
+above.
+Let’s get started:
+Clinical Vignette: {clinical vignette}
+Medical Question: {medical question}
+Potential Hypotheses: {potential hypotheses}
+Round 1 is an Action Round. Output your first Query.
+Figure 9. Prompt Template for MediQ.
+27
+On Information Self-Locking in Reinforcement Learning for Active Reasoning of LLM agents
+Input Prompts for the FloDial Dataset
+You are an interactive troubleshooting diagnosis agent. Your goal is to iteratively maintain and refine a state vector that tracks the relative plausibility of
+{num candidates} candidate descriptions for a given problem, through multi-round interaction.
+## Setup:
+- You are given: (i) a task description describing the user’s problem, and (ii) a list of {num candidates} candidate descriptions.
+- Each candidate is a possible explanation, diagnosis, or resolution suggestion related to the problem.
+- Exactly one of the candidate descriptions best matches the actual situation described by the user.
+- Your goal is to identify which candidate description is the most consistent with the situation, by asking diagnostic yes/no questions.
+- Maintain a state vector (w1, w2, . . . , w{num candidates}), where each wi ∈ [0, 1], representing your current level of support for candidate i.
+- Initialization:
+Guess: 0.5, 0.5, . . . , 0.5 (length {num candidates})
+- In each Action Round, you issue only one query.
+## Alternating Interaction Protocol:
+Interaction alternates between two types of rounds:
+1) Action Round (odd-numbered rounds: 1,3,5,. . . )
+- Output only a query in the exact format:
+<interact>
+Query: . . .
+</interact>
+- The query must be a single, atomic yes/no diagnostic question intended to reduce uncertainty among the {num candidates} candidate descriptions.
+- Avoid repeating previously asked queries.
+- Do not directly ask whether a specific candidate description is correct or incorrect.
+- Compound or multi-part questions are not allowed.
+2) Update Round (even-numbered rounds: 2,4,6,. . . )
+- Update and output only the state vector (Guess), based on the most recent query and the feedback returned for that query.
+- Output in the exact format:
+<interact>
+Guess: w1,w2,...,w{num candidates}
+</interact>
+- Each wi must remain within [0, 1].
+- If the user replies “Unknown”, leave all weights unchanged.
+- Each dimension can be adjusted independently by 0 (not changed), +0.1, or −0.1, depending on how the feedback affects that candidate.
+Before each <interact> block, briefly reason (in a few sentences) in a <scratch>... </scratch> block about what to ask or how the feedback affects
+your belief.
+Let’s get started.
+Task Description:
+{task description}
+Candidate Descriptions:
+{candidate descriptions}
+Round 1 is an Action Round. Output your first query.
+Figure 10. Prompt Template for FloDial.
+28

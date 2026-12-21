@@ -1,35 +1,35 @@
-论文标题：On Group Relative Policy Optimization Collapse in Agent Search: The Lazy Likelihood-Displacement
-中文：搜索智能体中组相对策略优化的崩溃：懒惰似然位移
-论文链接：https://proceedings.mlr.press/v306/deng26k.html（PDF: https://raw.githubusercontent.com/mlresearch/v306/main/assets/deng26k/deng26k.pdf；代码: https://github.com/vengdeng/LLDS-On-Group-Relative-Policy-Optimization-Collapse-in-Search-R1）
-作者：Wenlong Deng, Yushu Li, Boying Gong, Yi Ren, Christos Thrampoulidis, Xiaoxiao Li
-研究机构：不列颠哥伦比亚大学（UBC）、Vector Institute、Meta AI、牛津大学
-发表状态：ICML 2026 主会 Full Paper（CCF-A），已正式发表，PMLR 306 论文集已公开（pp. 24058–24082）
+论文标题：ReProbe: Efficient Test-Time Scaling of Multi-Step Reasoning by Probing Internal States of Large Language Models
+中文：ReProbe：通过探测大模型内部状态实现多步推理的高效测试时扩展
+论文链接：https://aclanthology.org/2026.acl-long.536/（PDF: https://aclanthology.org/2026.acl-long.536.pdf；代码: https://reprobe.github.io/）
+作者：Jingwei Ni, Ekaterina Fadeeva, Tianyi Wu, et al.
+研究机构：ETH Zürich、新加坡国立大学、MBZUAI、苏黎世大学、墨尔本大学
+发表状态：ACL 2026 主会 Full Paper（CCF-A），已正式发表，ACL Anthology 2026 论文集已公开（pp. 11667–11689）
 
 核心问题
 
-工具集成强化学习（如 Search-R1）让 LLM 多轮调用搜索引擎，只按最终答案对错给奖励，再用 GRPO 按组内相对回报更新。它常训到一半突然崩溃：奖励下跌、梯度范数飙升、熵爆炸，模型甚至不再正常调用工具。已有解释多归因于训练-推理不一致或错误样本概率低，却没讲清为什么崩溃前总先出现“奖励还在涨、正确轨迹似然却在下滑”的时期，也没说明工具反馈的作用。作者要回答：GRPO 为何在工具集成搜索中逐步崩溃，能否只用最终结果奖励就把它稳住？
+多步推理的测试时扩展（TTS）通常采样多条推理链，按步骤打分做 best-of-N 或 beam search。主流做法是另训一个 1.5B–8B 的过程奖励模型（PRM）读文本逐步打分，但它依赖大量人工或蒙特卡洛标注，推理时要多跑一个 LLM，且多在数学域训练、跨域泛化有限；无监督不确定性方法（MaxProb、熵、语义熵等）虽然便宜，步骤级区分力又不够。作者要回答的是：能否不引入第二个大模型，只读取目标模型生成时的内部状态，训练一个极小的步骤验证器，在精度上接近甚至超过 PRM，同时把参数、标注和推理开销降下来？
 
 ① 核心方法
 
-作者称之为“懒惰似然位移”（LLD）：训练中正确轨迹的似然会停滞甚至持续下降，错误轨迹的似然也在下降。错误轨迹前缀常与正确轨迹重合，低置信错误轨迹产生更大的负向梯度，把共享前缀一起拉低。LLD 分三段演化：停滞、缓慢下降、加速下降并伴随梯度与熵爆炸，形成“似然下降→低置信→梯度放大→似然再下降”的循环。工具集成有两个放大器：一是正确与错误轨迹在第一步搜索上高度相似；二是工具返回文档是分布外文本，反馈后动作概率系统性偏低，低似然错误动作的预测误差权重更大、负向梯度更强。
+ReProbe 是挂在冻结目标 LLM 上的轻量探针（<10M 参数）。目标模型正常生成每个推理步时，探针从该步各 token 的内部特征取信号——用全层隐状态，或前 5 个 token 的注意力加 top-K logits——经线性投影、单层 Transformer 编码器（512 维、16 头）和步内平均池化，再由两层 MLP 输出该步正确的概率。目标模型冻结，只训练探针，用带类别权重的二元交叉熵；非思考模式的思维链按行切步，原生思考模式按句切步。训练数据来自 PRM800K 的 10.8K 道题，每题采 3 条轨迹，共约 3.2 万条；步骤标签可以由 DeepSeek-R1 给出，也可以让目标模型自己给出（自标注），标注时可看到标准答案；原生思考模式则用 GPT-OSS-120B 标注。推理时只跑探针，不再加载 PRM：best-of-N 用轨迹中各步的最低分排序，beam search 直接按步分保留前 B 条。
 
-LLDS（LLD 抑制）是即插即用的似然保持正则项：只对组内优势非负（A≥0）的响应动作生效。逐 token 比较新旧策略的对数似然，只有动作总似然确实下降时，才惩罚该动作中导致下降的 token（对 max(0, Δ) 求和），整体没下降就不惩罚；比整条回答加统一 KL 更精准。对易退化成单轮搜索的模型，LLDS-MA 调低最终答案 token 的正则权重，让模型别急着收尾，把概率留给搜索与推理。目标为 GRPO 加 λ 倍 LLDS（默认 λ=0.2，7B-Instruct 用 0.3），无需额外奖励模型或过程标注。实验用 Qwen2.5-3B/7B Base/Instruct，NQ+HotpotQA，Wikipedia 2018 语料、E5 检索，训练最多 3 轮工具调用。
+相对 PRM，关键变化不是把文本再读一遍，而是读取模型在生成这段文本时的内部置信信号；相比 MaxProb/熵等手工指标，它又用步骤级标签训练了一个能跨 token、跨层组合信息的探针。
 
 ② 主要结果
 
-1. 7 个搜索问答基准（NQ、TriviaQA、PopQA、HotpotQA、2WikiMultiHopQA、MuSiQue、Bamboogle，EM）上，四个 Qwen2.5 设置平均分均提升：3B-Base 0.312→0.360（LLDS）/0.440（LLDS-MA）；3B-Instruct 0.336→0.441；7B-Base 0.350→0.480；7B-Instruct 0.396→0.483。作者报告后三者相对提升 31.3%/37.1%/22.0%。
-2. 多跳提升最大：7B-Base 上 HotpotQA 0.326→0.486，2Wiki 0.297→0.469，MuSiQue 0.125→0.232，Bamboogle 0.360→0.508。
-3. 不靠密集奖励也超过强基线：Tree-GRPO 在 3B/7B 上平均 EM 0.424/0.439，LLDS（3B-Base 用 LLDS-MA）为 0.440/0.480；LLDS 直接加到 GSPO 上，3B-Instruct 从 0.331 到 0.451（+36.3%）。
-4. 稳定性：四个 Qwen2.5 设置中的原始 GRPO 都在 300 步内崩溃，3B-Instruct 上 λ=0.2 的 LLDS 至少稳定到 500 步；LLDS-MA 还把 3B-Base 每题合法搜索次数从 1.0 提到 2.0 以上。附录里 Llama3.2-3B-Base 的平均 EM 从 0.212 到 0.427。
+1. Qwen3-8B 上，8 个数据集中域内数学为 MATH、GSM8K、ProofNet，规划为 Trips、Meetings、Calendar，常识 QA 为 StrategyQA、ScienceQA。隐藏状态加自标注的 ReProbe 步骤级 PR-AUC 平均 0.604，最强 7B PRM（Qwen2.5-Math-PRM-7B）为 0.565；OOD 平均 0.667 对 0.595。域内数学仍是最强 PRM 略高（0.498 对 0.514）。
+2. Beam search（B=5，每步 N=5）在 Qwen3-8B 的 8 个数据集上整体准确率 76.6，最强 PRM 基线（Qwen2.5-Math-7B-PRM800k）71.6，高 5.0 个点；best-of-N 上为 62.8 对 61.5，增益较小。
+3. PRM 参数量是它的 150–810 倍（1.5B–8B 对 <10M），训练用 3.2 万条轨迹，强 PRM 用 25.3 万–86 万条样本；探针训练约 4 GH200 GPU-hours。自标注版步骤级 PR-AUC 0.604、best-of-N 62.3，与 DeepSeek-R1 标注版的 0.582、61.9 基本持平，beam search 略低（73.2 对 76.6）。
+4. 跨模型并非全面领先：Phi-4 上整体 PR-AUC 0.448，最强 PRM 为 0.453；Qwen3-32B 原生思考模式下为 0.585 对 0.613，优势主要集中在 Qwen3-8B 和 OOD 设置。
 
 ③ 通俗理解
 
-像小组对答案：组员写对前半段，却写错后半段；GRPO 按整组表现给分，错误解法因“出乎意料”获得更大梯度权重，把共用的正确前半段一起拉低，形成循环。LLDS 不重写整份答案，只检查每个动作的总置信度是否下降；若下降，就只把导致下降的 token 往回拉一点。LLDS-MA 则少纠正最后答案的 token，让模型别急着收尾，多检索几步。
+像给学生做题时戴一个只读的生理传感器：不请第二位老师（PRM）逐行批改，而是从做题者自己每一句的“生理信号”（隐状态、注意力、logits）训练一个小装置判断这一步是否可靠。装置很轻，只需针对每个学生单独校准一次；校准素材也不一定要请更强的大模型来标，学生对照标准答案自己标也能用。
 
 ④ 最值得关注的点
 
-此前解决搜索 Agent 训练不稳，主流是加步骤级奖励或额外监督（StepSearch、CriticSearch、Tree-GRPO），代价是过程标注、外部裁判或树状 rollout；本文把问题前移到优化动力学：崩溃前正确轨迹的似然已在下降，可作为早期诊断信号，且只用最终结果奖励加选择性正则就能稳住训练，平均超过这些密集奖励方法。方法的新意是“选择性”：不是对所有响应加统一 KL，而是只在动作总似然下降时惩罚其中拉低似然的 token；少管答案 token 还能解锁多轮搜索，说明正则加在哪里会改变探索行为。后续可问：代码执行、数据库、MCP 等工具和更长程任务中 LLD 是否同样主导崩溃。实验集中在固定检索器、3 轮训练工具调用和 3B–7B 模型，跨工具与更长程迁移未覆盖。
+此前 TTS 的步骤验证主流有两条路：外部 PRM 性能强但贵、依赖大量标注、跨域弱；无监督不确定性便宜但步骤级效果差。本文把第三条路——基于内部状态的有监督探针——走通了，并给出几条有信息量的证据：自标注可用；探针与 PRM 的分数融合还能提升（如 MATH 上 ReProbe+PRM 从 0.586 升到 0.613）；做级联时在 MATH 可跳过约 56% 的 PRM 调用而保持同级。这支持作者的判断：内部置信信号与 PRM 的文本证据互补。后续可以沿两个方向走：一是把探针从“推理步是否正确”扩展到工具调用、规划等 Agent 步骤，甚至作为在线 RL 的过程奖励；二是解决“一个模型一个探针”的部署问题，是否能训练跨模型共享或快速适配的探针。实验集中在 Qwen/Phi 的数学、规划、常识 QA；探针绑定目标模型、换模型要重训，是相对 PRM 最实际的短板。
 
 ⑤ 一句话读懂创新点
 
-过去用 GRPO 训搜索 Agent 只看最终对错，训练常中途崩溃，通常靠步骤级奖励或树状 rollout 补救。本文发现崩溃前正确轨迹的似然已在持续下降（LLD），并只对“整体似然下降的动作”中拉低似然的 token 做选择性正则，不加密集监督就把 7 个问答基准的平均 EM 拉高（7B-Base 0.350→0.480），还超过 Tree-GRPO。
+过去做 TTS 要么用 1.5B–8B 的外部 PRM 逐行打分（贵、要海量标注、跨域弱），要么用免训练的不确定性指标（便宜但效果有限）；ReProbe 把验证器缩成挂在冻结目标模型上的 <10M 探针，直接读它生成每一步时的隐状态/注意力/logits，用 3.2 万条自动标注轨迹训练，在 Qwen3-8B 的 OOD 步骤检测和 beam search 上超过 7–8B PRM。

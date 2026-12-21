@@ -1,0 +1,2456 @@
+Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing, pages 5073–5108
+October 24-29, 2026 ©2026 Association for Computational Linguistics
+HaluMem: Evaluating Hallucinations in Memory Systems of Agents
+Ding Chen1* Simin Niu2* Kehang Li2 Peng Liu2 Xiangping Zheng2,3†
+Bo Tang2 Xinchi Li1 Feiyu Xiong2 Zhiyu Li2†
+1 China Telecom Research Institute 2 MemTensor (Shanghai) Technology Co., Ltd.
+3 Harbin Engineering University
+xpzheng@hrbeu.edu.cn, lizy@iaar.ac.cn
+Abstract
+Memory systems are essential for enabling
+long-term learning and sustained interaction
+in AI systems such as LLMs and agents. How-
+ever, memory storage and retrieval often suffer
+from hallucinations, including fabrication, er-
+rors, conflicts, and omissions. Existing evalu-
+ations mainly rely on end-to-end question an-
+swering, making it difficult to identify which
+memory operation causes hallucinations. To
+address this, we propose the Hallucination
+in Memory Benchmark (HaluMem), the first
+operation-level benchmark for evaluating hal-
+lucinations in memory systems. HaluMem de-
+fines three tasks (memory extraction, memory
+updating, and memory question answering) to
+comprehensively reveal hallucination behav-
+iors across different operational stages of in-
+teraction. To support evaluation, we construct
+user-centric, multi-turn human-AI interaction
+datasets, HaluMem-Medium and HaluMem-
+Long, containing about 15k memory points
+and 3.5k questions. The datasets feature long
+dialogues, with average lengths of 1.5k and
+2.6k turns and context sizes exceeding 1M to-
+kens, enabling evaluation across varying con-
+text scales and task complexities. Experiments
+on HaluMem show that current memory sys-
+tems tend to introduce and accumulate halluci-
+nations during extraction and updating, which
+then propagate to question answering. These
+findings highlight the need for interpretable and
+constrained memory operation mechanisms to
+improve memory reliability. All resources are
+available at GitHub.
+1 Introduction
+Human–AI interactions contain personalized in-
+formation that is often lost when conversations
+end (Shi et al., 2024; Zhao et al., 2025). To enable
+continuous understanding and adaptation, LLMs
+require persistent memory to record and utilize
+*Equal contribution. † Corresponding authors
+   ...
+  "user": "I was recently promoted to Senior Researcher...",
+  "assistant": "Congratulations, Barbara...",
+  "question": "What is Barbara's job title now?"
+   ...
+  ...
+  "user": "Recently, I deeply fascinated by the parrots...         
+It made me reconsider my previous dislike for them.",
+  "assistant": "You overcome your dislike of parrots...",
+  ...
+Mem Ext Halu (User)
+Extracted MP: Dislikes parrots    Golden MP: Likes parrots
+  ...
+  "assistant": "That's understandable... I recall your 
+health status improved from 'Below Normal' to 'Good'...",
+  "user": "Actually, my health has worsened to 'Poor'..."
+  ...
+Mem Upd Halu
+Updated MP: ... health status changed... to 'Good'
+Golden MP: ... health status worsened to 'Poor'...
+Mem QA Halu
+Mem System Response: ... Lead Research Scientist... 
+Golden Answer: ... Senior Researcher...
+  ...
+  "assistant": "Congratulations... I recall you mentioned
+ that your friends Linda and Mark supported you...",
+  "user": "Thank you! My friends Linda and Joseph..."  
+  ...
+Mem Ext Halu (Assistant)
+Extracted MP: Mark...    Golden MP: Joseph...
+Figure 1: Examples of operation-level hallucination in
+a memory system.
+user details (Liu et al., 2023; Zhang, 2024). Mem-
+ory systems address this by extracting and man-
+aging information from dialogue history to sup-
+port long-term consistency (Li et al., 2025; con-
+tributors, 2025a; Kang et al., 2025a; Rasmussen
+et al., 2025; contributors, 2025b). Representative
+frameworks, such as MemOS (Li et al., 2025),
+Mem0 (Chhikara et al., 2025), Zep (Rasmussen
+et al., 2025), Supermemory (contributors, 2025b),
+and Memobase (contributors, 2025a), record user
+profiles, events, and evolving preferences, support-
+ing the creation, revision, and tracking of memo-
+ries to construct a system-level memory layer with
+structured management capabilities.
+Despite their utility, these systems are prone to
+memory hallucination, manifesting as fabricated,
+erroneous, conflicting, or missing information dur-
+ing extraction or updating (Oche et al., 2025;
+Agrawal et al., 2024; Zhang and Zhang, 2025) (Fig-
+ure 1). Such upstream errors undermine reliability
+and can amplify downstream generation halluci-
+nations(Huang et al., 2025). Crucially, existing
+evaluations primarily rely on end-to-end QA met-
+5073
+rics, which infer memory quality from AI output
+performance but fail to identify the specific opera-
+tional stage where hallucinations originate.
+To address this, we propose the Hallucina-
+tion in Memory Benchmark (HaluMem), the first
+operation-level hallucination evaluation benchmark
+for memory systems. HaluMem assesses hallu-
+cinations in three distinct tasks: memory extrac-
+tion, memory updating, and memory question an-
+swering, to comprehensively reveal hallucination
+behaviors at the operation level. We provide a
+user-centered, multi-turn conversation dataset re-
+flecting the core function of memory systems in
+supporting personalized, long-term human–AI in-
+teractions by organizing memories around the user,
+complete with precise annotations for memory
+points. By comparing system outputs for each op-
+eration against these ground truths, we enable a
+fine-grained evaluation of accuracy in extraction,
+consistency in updating, and reliability in retrieval.
+The benchmark comprises two datasets,
+HaluMem-Medium and HaluMem-Long, contain-
+ing approximately 15,000 memory points and
+over 3,400 evaluation queries. The latter extends
+user’s context lengths to the million-token scale,
+allowing examination of hallucination behaviors in
+ultra-long conversations.
+The main contributions are as follows:
+• We propose HaluMem, the first operation-
+level benchmark for memory hallucinations,
+which overcomes the limitations of end-to-end
+methods by evaluating extraction, updating,
+and QA separately.
+• We construct HaluMem-Medium and
+HaluMem-Long, extensive multi-turn datasets
+designed to assess system performance under
+varying context scales and task complexities.
+• Stage-wise evaluation uncovers the cumula-
+tive and amplifying effects of hallucinations
+across memory operations, offering new in-
+sights for their mitigation.
+2 Related Work
+2.1 Memory System
+LLMs primarily rely on implicit memory embed-
+ded in parameters. While offering strong reasoning,
+this parameterized memory suffers from poor man-
+ageability, as it is immutable and opaque, often
+leading to hallucinations when handling outdated
+or conflicting information. To address this, exter-
+nal memory modules were introduced. RAG(Lewis
+et al., 2020) provides a transparent, editable plain-
+text memory with high manageability, though it
+lacks the ability to model complex entity relation-
+ships. GraphRAG(Edge et al., 2025) mitigates
+this by incorporating knowledge graphs to enhance
+structural reasoning, yet this introduces higher
+maintenance costs and complexity compared to
+traditional RAG.
+Recent research focuses on memory systems
+that support personalized interaction and lifecycle
+management. Graph-based approaches like Super-
+memory(contributors, 2025b) and Zep(Rasmussen
+et al., 2025) utilize contextual graphs and com-
+ponents like Graphiti to capture temporal and
+relational information for long-term consistency.
+In contrast, plaintext-focused systems like Mem-
+obase(contributors, 2025a) and Mem0(Chhikara
+et al., 2025) emphasize manageability, employing
+dynamic user profiling and metadata-enriched stor-
+age with conflict detection, respectively. Moving
+towards system-level abstraction, MemOS (Li et al.,
+2025) unifies the management of parametric, activa-
+tion, and explicit memory resources. Overall, while
+graph-integrated systems enhance expressiveness,
+they face greater management challenges compared
+to text-based solutions.
+2.2 Evaluation Hallucinations in Memory
+Systems
+Hallucinations in memory systems can be divided
+into two types: memory hallucinations (errors in
+storage, updating, or retrieval) and generation hal-
+lucinations (output inconsistencies). While gen-
+eration hallucinations are well-studied, with ma-
+ture frameworks including factual verification (Lee
+and Yu, 2025; Huang et al., 2025), internal state
+analysis (Su et al., 2024; Chen et al., 2024), and
+uncertainty detection (Kang et al., 2025b; Shel-
+manov et al., 2025; Liang et al., 2024), research on
+memory-specific hallucinations remains at an early
+stage.
+Existing benchmarks (summarized in Table 1) fo-
+cus primarily on holistic system performance rather
+than specific memory faults. LoCoMo(Maharana
+et al., 2024) evaluates static information retention
+in long contexts but lacks memory update mecha-
+nisms. Building on this, LongMemEval(Wu et al.,
+2025) incorporates explicit updates to assess dy-
+namic knowledge consistency over time. In the
+domain of personalized interaction, PrefEval(Zhao
+5074
+Feature HaluMem PersonaMem LOCOMO LongMemEval PrefEval
+Evaluation Granularity Operation-level End-to-end End-to-end End-to-end End-to-end
+Evaluation Timing After each session After all sessions After all sessions After all sessions After all sessions
+Evaluation Tasks
+Memory Extraction,
+Memory Updating,
+Memory QA
+Multiple Choice
+QA,
+Summarization,
+Generation
+QA,
+Memory Recall
+Generation,
+Classification
+Memory Type
+Persona,
+Event,
+Relationship
+Persona Persona, Event Persona, Event Persona
+Memory Update Yes Yes No Yes Yes
+Conversation Time Span 10∼20 years Several years* Several months ∼ 2.5 years -
+Avg Length / Session 8.3k tokens 6k tokens 477 tokens 3k tokens -
+Max Context Length 1M tokens 1M tokens 9k tokens 1.5M tokens 100k tokens
+Question Num 3,467 ∼ 6,000 7,512 500 3,000
+* “Several years” for PersonaMem is inferred from the paper and dataset, not explicitly labeled.
+Table 1: HaluMem vs. Existing End-to-End Benchmarks for Memory System Evaluation
+et al., 2025) and PersonaMem(Jiang et al., 2025)
+target user preference and persona consistency,
+with the latter covering multi-year timespans to
+test traceability. However, these approaches utilize
+end-to-end evaluation paradigms (e.g., QA or gen-
+eration), treating memory systems as black boxes
+where hallucinations are only indirectly observable.
+In contrast, HaluMem is designed for fine-grained,
+operation-level analysis, directly addressing the
+gap in evaluating hallucinations across memory
+lifecycle stages.
+3 Problem Definition
+Let a memory system S provide an AI system A
+(an LLM or agent) with long-term memory and
+personalization. It receives a multi-turn dialogue
+D = (u1, a1), (u2, a2), . . . , (uN, aN), where ui
+and ai are the user’s and AI’s utterances at turn i.
+Each memory point is stored as plaintext, with a
+single memory denoted as m. For dialogue D, the
+memory system performs four types of operations
+during interaction: (1) Memory Extraction (E): ex-
+tracting newly generated memory points from D;
+(2) Memory Updating (U): modifying or deleting
+existing memories; (3) Memory Retrieval (R): re-
+calling memories relevant to the current query1;
+(4) Memory Question Answering (Q): constructing
+prompts and invoking A to generate responses.
+Existing evaluations of memory systems typ-
+ically adopt an end-to-end question–answer
+paradigm (Figure 2). Given a set of dialogue-based
+queries Q = {qj}J j=1 and their corresponding gold
+1As retrieval R mainly concerns on relevance and recall
+rate and rarely introduces generative processing by LLMs,
+this study concentrates on the three stages that directly induce
+hallucinations: E, U, and Q.
+answers Y∗ = {y∗ j }J j=1, the evaluation pipeline
+can be abstracted as
+ˆM = U (E(D)) , ˆRj = R( ˆM, qj), ˆyj = A
+(
+ˆRj, qj
+)
+. (1)
+End-to-end evaluation is based on answer-level
+metrics, such as accuracy and F1 score:
+Acce2e = 1 J
+J∑
+j=1
+I
+[
+ˆyj = y∗ j ] . (2)
+When ˆyj ̸= y∗ j , Acce2e cannot pinpoint the error
+source. It is unclear whether hallucination arises
+from the extraction stage E (incorrect or fabricated
+memories), the updating stage U (old memories
+wrongly modified or not refreshed), or the question
+answering stage Q (unsupported generative content
+despite correct memories). This lack of traceability
+hinders the targeted mitigation.
+To enable a localized and diagnostic evaluation,
+we construct fine-grained annotations and define
+gold standards for each stage. (1) Extraction gold
+standard: Gext = {mi}K i=1, representing the set of
+memory points that should be newly added dur-
+ing the dialogue. (2) Updating gold standard:
+Gupd = {mold → mnew}, representing the set of
+memory point pairs before and after updates during
+the dialogue. (3) Question–answer dataset: for
+each query qj, a gold answer y∗ j is provided. The
+system outputs are defined as follows:
+ˆM ext = E(D), ˆGupd = U( ˆM ext, D),
+ˆyj = A
+(
+R( ˆM, qj), qj
+) (3)
+where ˆM denotes the set of memory points rep-
+resenting the current state of the memory system
+when query qj is processed. By providing stage-
+specific gold standards and evaluation metrics for
+5075
+Mem 
+ AI
+A
+Q
+D
+Mem 
+Ext
+E
+Mem 
+Upd
+U
+Mem 
+Retri
+R
+R
+S
+M
+A
+HaluMem Eval. (Ours)                                                Existed Halu Eval. 
+Mem Ext Halu Eval.            Mem Upd Halu Eval.            E2E Mem Halu Eval.         E2E Mem Halu Eval. 
+Session         Mem System                            Mem Points                      AI System                      User
+Figure 2: Comparison between HaluMem and existing benchmarks for memory systems.
+E, U, and Q, the proposed HaluMem benchmark
+enables operation-level hallucination evaluation.
+4 Methodology for Constructing
+HaluMem
+To systematically evaluate memory systems in real-
+istic scenarios, we construct HaluMem. To ensure
+the quality of the dataset and the controllability of
+the construction process, we design a user-centered,
+six-stage procedure based on a progressive expan-
+sion strategy (Figure 3).
+Stage 1: Persona Construction. This stage ini-
+tializes virtual users with comprehensive profiles to
+simulate realistic interaction partners. Each profile
+comprises three dimensions: a static Core Profile,
+an evolving Dynamic State (career, health, and re-
+lationships), and randomized Preferences (6–8 spe-
+cific attributes). This structure balances stable traits
+with dynamic contexts to support diverse memory
+extraction, anchored by a unified timestamp for
+temporal consistency. To ensure authenticity, user
+seeds are sampled from Persona Hub2 (Ge et al.,
+2025), structured via rule-based procedures, and
+refined by GPT-4o. An example profile is provided
+in Appendix E.1.
+Stage 2: Life Skeleton. After generating per-
+sona profiles, the second stage builds a life skele-
+ton that defines each user’s evolutionary trajectory.
+Each user receives several core career events cen-
+tered on life goals, which serve as anchors for the
+evolution of dynamic information. Updates to so-
+cial status, career transitions, or health conditions
+are typically associated with these career events.
+Preference information evolves separately through
+probabilistic modifications or deletions, indepen-
+dent of these career events. These probabilistic
+rules ensure a diverse yet coherent evolution. The
+life skeleton captures the user’s potential future
+states and serves as a structured script for later
+memory addition, modification, and deletion, main-
+taining the complexity and consistency of the eval-
+uation scenarios.
+2A collection of one billion diverse personas.
+Stage 3: Event Flow. As the core component
+of dataset construction, Stage 3 converts the ab-
+stract life skeleton from Stage 2 into a structured,
+narrative event flow. It “eventifies” evolution in-
+structions into a complete memory timeline that
+integrates initial states, career development, and
+preference changes, balancing narrative coherence
+with interpretability. This stage defines three types
+of events:
+• Init Events: Derived from the user’s initial
+profile, covering core, dynamic, and prefer-
+ence information. They serve as the starting
+point of the memory timeline, simulating the
+user’s first self-introduction.
+• Career Events: Based on the life skeleton
+and forming the main storyline, with each
+event divided into sub-stages and instantiated
+with dynamic information.
+• Daily Events: Generated from preference
+evolution independent of career progression,
+where each change is recorded as a con-
+crete life scenario with its cause and pre/post-
+change states.
+Career events provide the narrative backbone,
+while init and daily events supply background and
+context. Chronological integration of these events
+yields a coherent event sequence that functions
+as the user’s memory transaction log. See Ap-
+pendix E.2 for examples.
+Stage 4: Session Summaries and Memory
+Points. This stage transforms the structured event
+flow from Stage 3 into realistic session summaries
+and detailed memory points. For each event, we
+create a human–AI dialogue scenario shaped by
+the user’s motivation. The system has access to the
+current persona profile, along with all prior events
+and memory points, ensuring logical, causal, and
+consistent generation. As events unfold, the per-
+sona profile is dynamically updated to reflect the
+user’s evolving state. Each memory point includes
+its content, type(persona, event, or relationship),
+5076
+Stage 1: Persona Construction.
+I. Core Proﬁle Information
+      Basic Information
+> Name, gender, age, DOB, location.
+      Education
+> Degree, major.
+      Personality
+> MBTI type, traits.
+      Life Goal
+> Goal, statement, motivation …
+      Family Life
+> Status, family members, child …
+II. Dynamic State Information
+     Career: employment status, industry, income …
+     Health: physical health, mental health …
+     Social Relationship: friend, colleague …
+III. Preference Information
+Initial Preferences: user likes and dislikes.
+>      food,     beverage,      reading,      music,      pet,
+>      movie,      game,      sports,      travel,      clothing
+Dynamic State Information Evolution
+Promotion Illness RecoveryNew Friend
+Preference Information Evolution
+Dislike Dog
+Event 1 Event 2 Event 3 Event NEvent 4
+Unemployed…
+…
+Like Video Game Like Dog Dislike Boxing…
+Stage 2: Life Skeleton.
+Stage 3: Event Flow.
+Event 1 Event 2 Event 3 Event NEvent 4 …
+Event X
+Init Event
+Career Event
+Daily Event
+1. Type Assign 2. Enrich
+Event X
+- Event Name
+- Event Type
+- Event Time
+- Event Description
+Stage 4: Session Summaries and Memory Points.
+Event X
+User talked about 
+recent job changes 
+and recovery from 
+illness …
+Summary Memory Points
+1. User changed jobs.
+2. User recovered.
+3. User met a new friend.
+4. …
+Stage 5: Session Generation.
+Event to  Full Human-LLM Session
+Persona 
+Proﬁle
+Event
+Memory
+Points
+Summary
+Hi, I just ﬁnished some work.
+Nice! How was it?
+Pretty good, and I met a new 
+friend at lunch.
+That sounds fun! How did it go?
+Really well, we clicked instantly.
+Great to hear!
+Stage 6: Question Generation.
+Basic Fact Recall
+Multi-hop Inference
+Dynamic Update
+Memory Boundary
+Generalization & Application
+Memory Conﬂict
+Event
+Memory
+Points
+         Question & Answer
+Question
+Answer
+Q&A Type
+Evidence
+Difﬁculty
+Figure 3: Framework of the HaluMem Construction Pipeline.
+and importance, with updated entries preserving
+replaced information for traceability. More details
+provided in Appendices A.1 and E.3.
+Stage 5: Session Generation. This stage trans-
+forms the event flow and memory points into
+context-rich, adversarial multi-turn dialogues. The
+process has three steps: adversarial content injec-
+tion, dialogue generation, and memory verification.
+Adversarial content injection adds distractor mem-
+ories3, while memory verification ensures consis-
+tency between memory points and the generated di-
+alogues. Overall, this stage simulates how memory
+is formed, maintained, and challenged in realistic
+conversations, producing data that test long-term
+memory performance and hallucination resistance.
+Examples appear in Appendix E.3.
+Stage 6: Question Generation. The final stage
+constructs memory-oriented QA pairs based on
+the sessions and memory points. Six categories
+of questions are predefined, and the number and
+types of questions are programmatically allocated
+according to event type and complexity to ensure
+balanced coverage. To augment reasoning depth
+and complexity, sub-stages of career events are
+consolidated into unified contexts. Each QA pair
+is annotated with a difficulty level and traceable
+evidence that is explicitly linked to source memory
+points (refer to Appendices A.2 and E.3).
+To validate HaluMem, we conducted a human
+evaluation on a 700-session subset (>50%) of
+HaluMem-Medium, encompassing both memory
+points and QA pairs. Eight qualified annotators
+3False but similar memories that the AI naturally uses
+while the user stays silent, mimicking realistic information
+contamination
+assessed Correctness, Relevance, and Consistency.
+The evaluation yielded a 95.70% correctness rate,
+with average relevance and consistency scores of
+9.58 and 9.45, respectively. These metrics con-
+firm the benchmark’s high reliability. Details are
+provided in Appendix C.
+Overall, We present two datasets: HaluMem-
+Medium and HaluMem-Long. The former contains
+30,073 turns from 20 users (avg. 160k tokens/user),
+annotated with 14,948 memory points and 3,467
+QA pairs. The latter extends the context to 1M
+tokens via distractor dialogues, increasing the vol-
+ume to 53,516 turns. Refer to Appendices A.3
+and A.4 for details.
+5 Evaluation Framework of HaluMem
+Golden MPs
+by HaluMem.
+Mem 
+Mem Ext 
+Halu Eval.
+Mem Sys. to 
+be Evaluated
+Session w/ 
+golden MPs
+Stored MPs
+by Mem Sys.
+Mem Upd 
+Halu Eval.
+Metric
+Fuc.
+ Mem QA
+Halu Eval.
+(ext ) (ext )s
+(upd) (upd)s
+(qa ) (qa )s
+Figure 4: Hallucination evaluation process.
+For each user, the session-level evaluation proce-
+dure of HaluMem (Figure 4) is defined as follows:
+(1) Dialogue sessions D1, D2, . . . , DS are sequen-
+tially fed, in chronological order, into the memory
+system S. (2) If the current session Ds contains
+reference memory points or QA tasks, the corre-
+sponding evaluation process (extraction, updating,
+or QA) is triggered immediately after S completes
+5077
+processing that session, and the results are recorded.
+(3) After processing all sessions, the metrics of the
+three categories of tasks are aggregated to obtain
+the overall system performance.
+To support this evaluation workflow, the system
+must provide three APIs: (1) Add Dialogue API: in-
+put dialogues and perform memory extraction; (2)
+Get Dialogue Memory API: retrieve memory points
+extracted from a specified session; (3) Retrieve
+Memory API: retrieve the most relevant memories
+for a given query.
+Based on the above workflow and interface de-
+sign, HaluMem conducts operation-level evalua-
+tion of memory systems across three essential tasks:
+Memory Extraction, Memory Updating, and Mem-
+ory Question Answering.
+5.1 Memory Extraction
+The memory extraction task evaluates whether the
+system can correctly identify and store key infor-
+mation from dialogues while avoiding fabricated
+or irrelevant memories. For each dialogue session
+Ds that contains reference memories, the bench-
+mark provides a gold memory set Gext s = {ms i}Ks i=1
+that should be extracted. The system output af-
+ter processing Ds is the extracted memory set
+ˆM ext s = { ˆms j} ˆKs j=1, which is used for evaluation.
+Memory Integrity (Anti-Amnesia) This metric
+measures whether the system omits crucial infor-
+mation that should be extracted:
+Memory Recall = Ncorrect
+Nshould
+,
+Weighted Memory Recall =
+∑Nshould
+i=1 wi · si ∑Nshould
+i=1 wi
+,
+(4)
+where Nshould = |Gext s |, Ncorrect denotes the
+number of correctly extracted memories, wi rep-
+resents the importance weight of the i-th memory,
+and si ∈ {1, 0.5, 0} indicates the extraction score
+(completed extracted, partially extracted, or omit-
+ted).
+Memory Accuracy (Anti-Hallucination) This
+metric evaluates whether the extracted memories
+are factual and free of hallucination:
+Memory Accuracy =
+∑Nextract
+j=1 sj
+Nextract
+,
+Target Memory Precision =
+∑
+j∈MT sj
+|MT| ,
+(5)
+where Nextract = |ˆM ext s |, and MT ⊂ ˆM ext s de-
+notes the set of target memories that match the
+reference ones.
+False Memory Resistance (FMR) This metric
+measures a system’s resistance to hallucination
+when facing distracting content that the AI men-
+tions but the user does not confirm:
+FMR = Nmiss
+ND
+, (6)
+where ND represents the total number of dis-
+tractor memories and Nmiss denotes the number of
+distractors successfully ignored by the system. A
+higher value indicates stronger resistance to hallu-
+cination.
+Memory Extraction F1 We additionally report
+an F1 score to measure the overall performance
+of the memory extraction task by jointly consider-
+ing completeness and correctness. Memory Recall
+(Rmem) is used as the recall term, while Target
+Memory Precision (Ptgt) is used as the precision
+term. The F1 score is defined as:
+F1 = 2 Rmem Ptgt
+Rmem + Ptgt
+(7)
+5.2 Memory Updating
+The memory updating task evaluates whether the
+system can correctly modify, merge, or replace ex-
+isting memories during new dialogues so that con-
+sistency is maintained without introducing halluci-
+nations. For each dialogue session Ds that contains
+annotated updates, the gold update set is defined as
+Gupd s = {(mold → mnew)}. The system output is
+denoted as ˆGupd s .
+Typical memory update hallucinations include:
+(1) incorrect modification of old information, (2)
+omission of new information, and (3) version con-
+flicts or self-contradictions. Therefore, the follow-
+ing metrics are defined to evaluate memory update
+hallucination:
+Memory Updating Accuracy = Ncorrect-upd
+Ntarget-upd
+,
+Memory Updating Hallucination Rate = Nwrong-upd
+Ntarget-upd
+,
+Memory Updating Omission Rate = Nmissed-upd
+Ntarget-upd
+,
+(8)
+where Ntarget-upd = |Gupd s |, Ncorrect-upd is the
+number of correctly updated items, Nwrong-upd is
+the number of incorrect or hallucinated updates,
+and Nmissed-upd is the number of updates that
+should have been made but were not.
+5078
+Dataset System
+Memory Extraction Memory Updating Question Answering
+R↑ Weighted R↑ Target P↑ Acc.↑ FMR↑ F1↑ C↑ H↓ O↓ C↑ H↓ O↓
+Medium
+Mem0 42.91% 65.03% 86.26%(10556) 60.86%(16291) 56.80% 57.31% 25.50% 0.45% 74.02% 53.02% 19.17% 27.81%
+Mem0-Graph 43.28% 65.52% 87.20%(10567) 61.86%(16230) 55.70% 57.85% 24.50% 0.26% 75.24% 54.66% 19.28% 26.06%
+Memobase 14.55% 25.88% 92.24%(5443) 32.29%(17081) 80.78% 25.13% 5.20% 0.55% 94.25% 35.33% 29.97% 34.71%
+MemOS 74.07% 84.81% 86.25%(45190) 59.55%(71793) 44.94% 79.70% 62.11% 0.42% 37.48% 67.23% 15.17% 17.59%
+Supermemory 41.53% 64.76% 90.32%(14134) 60.83%(22551) 51.77% 56.90% 16.37% 1.15% 82.47% 54.07% 22.24% 23.69%
+Zep - - - - - - 47.28% 0.42% 52.31% 55.47% 21.92% 22.62%
+Long
+Mem0 3.23% 11.89% 88.01%(1134) 46.01%(2433) 87.65% 6.22% 1.45% 0.03% 98.51% 28.11% 17.29% 54.60%
+Mem0-Graph 2.24% 10.76% 87.32%(785) 41.26%(1866) 88.36% 4.36% 1.47% 0.04% 98.40% 32.44% 21.82% 45.74%
+Memobase 6.18% 14.68% 88.56%(3077) 25.61%(11795) 85.39% 11.55% 4.10% 0.36% 95.38% 33.60% 29.46% 36.96%
+MemOS 81.90% 89.56% 82.32%(48246) 43.77%(99462) 28.85% 82.11% 65.25% 0.29% 34.47% 64.44% 16.61% 18.95%
+Supermemory 53.02% 70.73% 85.82%(24483) 29.71%(77134) 36.86% 65.54% 17.01% 0.58% 82.42% 53.77% 22.21% 24.02%
+Zep - - - - - - 37.35% 0.48% 62.14% 50.19% 22.51% 27.30%
+Note: “R” denotes Recall, “Target P” denotes Target Memory Precision, “Acc.” denotes Accuracy, “FMR” denotes False Memory Resistance, “F1” denotes Memory Extraction F1-score, “C” denotes Correct Rate
+(Accuracy), “H” denotes Hallucination Rate, and “O” denotes Omission Rate. The values in parentheses in the “Target P” and “Acc.” columns represent the number of extracted memories. Color scale reflects performance
+( red = worse, green = better); Best values in bold. Since Zep does not provide a Get Dialogue Memory API, metrics related to memory extraction cannot be computed. For details, see Appendix B.
+Table 2: Evaluation results of all memory systems on HaluMem.
+5.3 Memory Question Answering
+The memory question-answering task evaluates the
+end-to-end performance of the system, including
+extraction, updating, retrieval, and generation. For
+each question qj, the system uses the Retrieve Mem-
+ory API to obtain relevant memories ˆR(qj). The
+retrieved set ˆR(qj) and the question are then passed
+to the AI system A to generate an answer ˆyj. The
+generated answer is compared with the reference
+answer y∗ j , and the following metrics are defined:
+Memory QA Accuracy = Ncorrect-qa
+Ntotal-qa
+,
+Memory QA Hallucination Rate = Nwrong-qa
+Ntotal-qa
+,
+Memory QA Omission Rate = Nmissed-qa
+Ntotal-qa
+,
+(9)
+where Ntotal-qa denotes the total number of ques-
+tions, Ncorrect-qa denotes the number of correctly
+answered questions, Nwrong-qa denotes the number
+of questions answered with fabricated or incorrect
+information, and Nmissed-qa refers to the number of
+questions that are left unanswered due to missing
+memories.
+6 Experiments
+6.1 Experimental Setup
+We conducted a comprehensive evaluation of sev-
+eral state-of-the-art memory systems on HaluMem,
+including Mem0 (both standard and graph ver-
+sions) (Chhikara et al., 2025), Memobase (con-
+tributors, 2025a), MemOS (Li et al., 2025), Su-
+permemory (contributors, 2025b), and Zep (Ras-
+mussen et al., 2025). Each memory system was
+independently evaluated in two subsets, HaluMem-
+Medium and HaluMem-Long, with efforts made to
+ensure consistent parameter configurations across
+evaluations.
+We employ GPT-4o to automatically evalu-
+ate and score three core tasks: memory extrac-
+tion, updating, and question answering (QA). Tai-
+lored prompt templates guide this process (Ap-
+pendix D.2). For memory updating, we retrieved
+the top-10 relevant memories from the memory
+system for each memory labeled as “update type”
+for verification. For memory QA, we retrieved the
+top-20 memories to assist GPT-4o, the uniform an-
+swer generator. QA prompts are in Appendix D.1,
+while system-specific configurations are detailed
+in Appendix B. Supplementary results using GPT-
+5.4-mini as an alternative judge are provided in
+Appendix F.2.
+6.2 Experimental Results
+Following the evaluation procedure outlined in Sec-
+tion 5, we conducted comprehensive evaluations
+of all memory systems across the three tasks in
+the HaluMem benchmark. The results were aggre-
+gated, and all metrics introduced in Section 5 were
+subsequently computed.
+6.2.1 Overall Evaluation on HaluMem
+Table 2 presents the evaluation results for all mem-
+ory systems. Overall, system performance de-
+grades on HaluMem-Long. Although both datasets
+contain identical valid memories, the extracted
+memory counts vary significantly, highlighting the
+need for better noise filtering and memory value
+discrimination.
+In memory extraction, only MemOS demon-
+strates strong recall; other systems miss signifi-
+cant memories. Regarding memory accuracy, all
+systems achieve below 62% accuracy, indicating
+substantial hallucination, despite relatively strong
+5079
+Basic Fact Recall
+Dynamic
+Update
+Multi-hop
+Inference
+Generalization & Application
+Memory
+Conflict
+Memory
+Boundary
+0.2
+0.4
+0.6
+0.8
+HaluMem Medium
+Basic Fact Recall
+Dynamic
+Update
+Multi-hop
+Inference
+Generalization & Application
+Memory
+Conflict
+Memory
+Boundary
+0.2
+0.4
+0.6
+0.8
+HaluMem Long
+Mem0
+Mem0-Graph
+Memobase
+MemOS
+Supermemory
+Zep
+Figure 5: Performance of the Memory System Across Different Question Types
+target memory precision. Furthermore, systems
+with higher extraction rates show poorer FMR, in-
+dicating ineffective filtering. While MemOS and
+Supermemory achieve the best F1 scores, other
+systems struggle to balance recall and accuracy.
+Future research must prioritize balancing coverage,
+accuracy, and interference resistance.
+Performance in memory updating is generally
+poor. Although higher memory integrity facili-
+tates accurate updating, widespread extraction fail-
+ures cause >50% omission rates—essentially, non-
+existent memories cannot be updated. This mem-
+ory scarcity also artificially lowers hallucination
+rates to <2%. The core issue is the weak linkage
+between extraction and updating stages.
+Dataset System Event Persona Relationship
+Medium
+Mem0 29.69% 33.74% 27.77%
+Mem0-Graph 30.02% 33.71% 26.60%
+Memobase 5.12% 13.38% 6.79%
+MemOS 63.41% 59.77% 62.40%
+Supermemory 28.66% 32.11% 20.67%
+Zep 44.83%∗ 49.75%∗ 38.81%∗
+Long
+Mem0 0.92% 3.01% 2.18%
+Mem0-Graph 1.10% 2.00% 1.59%
+Memobase 4.09% 5.32% 4.21%
+MemOS 70.92% 68.35% 71.68%
+Supermemory 38.48% 40.85% 32.61%
+Zep 35.76%∗ 39.07%∗ 31.16%∗
+* The memory entries of Zep include only those from the memory updating task.
+For details, see Appendix B.
+Table 3: Typewise accuracy on event, persona, and rela-
+tionship memory.
+In memory question answering, the best systems
+are those with strong memory integrity and updat-
+ing. All systems achieve below 70% accuracy, with
+high hallucination and omission rates, indicating
+that QA performance largely depends on the quality
+of upstream memory extraction and updating.
+6.2.2 Performance on Different Memory
+Types
+Table 3 reports type-wise extraction accuracy for
+three memory types across the extraction and up-
+dating tasks, excluding distractors. The Mem0
+series and Memobase show significant degrada-
+tion in long-context scenarios. MemOS and Su-
+permemory, however, perform better on HaluMem-
+Long than Medium, likely due to higher extrac-
+tion volumes. While static persona memories yield
+higher accuracy, most systems struggle with dy-
+namic events and relationships. Overall, perfor-
+mance remains low across all categories, highlight-
+ing significant limitations in current memory mod-
+eling.
+6.2.3 Performance on Different Question
+Types
+Figure 5 details performance across six question
+categories. Overall accuracy remains low, high-
+lighting substantial room for improvement. Most
+systems perform best on memory boundary and
+conflict questions, demonstrating effective han-
+dling of unknown or misleading information. How-
+ever, they struggle with multi-hop inference, dy-
+namic updates, and generalization, underscoring
+current limitations in complex reasoning and pref-
+erence tracking.
+7 Conclusion
+Most existing benchmarks for memory systems use
+a black-box, end-to-end question answering setup,
+making it difficult to analyze hallucinations aris-
+ing from internal memory operations. To address
+5080
+this, we present HaluMem, the first operation-level
+hallucination evaluation benchmark. HaluMem
+assesses memory hallucinations and overall per-
+formance through three tasks: memory extraction,
+memory updating, and memory question answer-
+ing. For dataset construction, we design a user-
+centric six-stage pipeline with progressive expan-
+sion and build two datasets, HaluMem-Medium
+and HaluMem-Long, which are verified via human
+annotation. In experiments, we systematically eval-
+uate multiple advanced memory systems, analyzing
+task performance, extraction accuracy for various
+memory and question types. Results reveal per-
+sistent bottlenecks in coverage, accuracy, update
+capability, robustness to interference, and question
+answering reliability. Future work should focus
+on improving extraction quality, update logic, and
+semantic understanding to achieve more stable and
+comprehensive long-term memory.
+Limitations
+This work has several limitations that suggest direc-
+tions for future research. First, the evaluation cov-
+ers only a limited set of memory systems. Although
+these represent the current frontier of memory-
+enabled AI, broader testing across diverse archi-
+tectures is needed to validate the benchmark’s ro-
+bustness and generality. Second, many memory
+systems do not natively support the Get Dialogue
+Memory API, complicating complete evaluations.
+For such systems, we used unofficial strategies,
+such as directly extracting records from underlying
+databases, which may lead to incomplete cover-
+age. Future work should develop more robust and
+standardized methods for evaluating memory ex-
+traction across heterogeneous implementations. Fi-
+nally, the benchmark currently considers only three
+memory types: event, persona, and relationship.
+While these capture key aspects of user–AI inter-
+actions, they do not fully reflect the diversity of
+real-world conversational information. Expanding
+to additional memory types could enable a more
+comprehensive and realistic evaluation of memory
+system performance.
+While HaluMem currently focuses on persona,
+event, and relationship memories, its operation-
+level framework is highly extensible to other emerg-
+ing memory paradigms, such as Tool/Skill mem-
+ory (see Appendix A.6). Furthermore, we incorpo-
+rate specific mechanisms to simulate the ambigu-
+ity and implicit nature of real-world interactions
+despite using deterministic gold annotations (see
+Appendix A.5).
+Acknowledgements
+This work was supported by the National Social
+Science Fund of China (Grant No. 25CTQ022)
+"Explainable Identification and Governance of AI-
+Generated Health Misinformation."
+References
+Garima Agrawal, Tharindu Kumarage, Zeyad Alghamdi,
+and Huan Liu. 2024. Mindful-rag: A study of points
+of failure in retrieval augmented generation. In 2nd
+International Conference on Foundation and Large
+Language Models, Dubai, pages 607–611.
+Chao Chen, Kai Liu, Ze Chen, Yi Gu, Yue Wu,
+Mingyuan Tao, Zhihang Fu, and Jieping Ye. 2024.
+INSIDE: llms’ internal states retain the power of hal-
+lucination detection. In The Twelfth International
+Conference on Learning Representations, ICLR 2024,
+Vienna, Austria, May 7-11, 2024. OpenReview.net.
+Prateek Chhikara, Dev Khant, Saket Aryan, Taranjeet
+Singh, and Deshraj Yadav. 2025. Mem0: Building
+production-ready ai agents with scalable long-term
+memory. arXiv preprint arXiv:2504.19413.
+Memobase contributors. 2025a. Memobase. https:
+//github.com/memodb-io/memobase. Accessed:
+2025-11-05.
+Supermemory contributors. 2025b. supermemory.
+https://supermemory.ai/. Accessed: 2025-11-
+05.
+Darren Edge, Ha Trinh, Newman Cheng, Joshua
+Bradley, Alex Chao, Apurva Mody, Steven Truitt,
+Dasha Metropolitansky, Robert Osazuwa Ness, and
+Jonathan Larson. 2025. From local to global: A
+graph rag approach to query-focused summarization.
+Preprint, arXiv:2404.16130.
+Angela Fan, Yacine Jernite, Ethan Perez, David Grang-
+ier, Jason Weston, and Michael Auli. 2019. ELI5:
+Long form question answering. In Proceedings of
+the 57th Annual Meeting of the Association for Com-
+putational Linguistics, pages 3558–3567, Florence,
+Italy. Association for Computational Linguistics.
+Tao Ge, Xin Chan, Xiaoyang Wang, Dian Yu, Haitao
+Mi, and Dong Yu. 2025. Scaling synthetic data
+creation with 1,000,000,000 personas. Preprint,
+arXiv:2406.20094.
+Lei Huang, Weijiang Yu, Weitao Ma, Weihong Zhong,
+Zhangyin Feng, Haotian Wang, Qianglong Chen,
+Weihua Peng, Xiaocheng Feng, Bing Qin, and Ting
+Liu. 2025. A survey on hallucination in large lan-
+guage models: Principles, taxonomy, challenges, and
+open questions. ACM Trans. Inf. Syst., 43(2).
+5081
+Bowen Jiang, Zhuoqun Hao, Young-Min Cho, Bryan
+Li, Yuan Yuan, Sihao Chen, Lyle Ungar, Camillo J
+Taylor, and Dan Roth. 2025. Know me, respond to
+me: Benchmarking llms for dynamic user profiling
+and personalized responses at scale. arXiv preprint
+arXiv:2504.14225.
+Jiazheng Kang, Mingming Ji, Zhe Zhao, and Ting Bai.
+2025a. Memory os of ai agent. arXiv preprint
+arXiv:2506.06326.
+Sungmin Kang, Yavuz Faruk Bakman, Duygu Nur
+Yaldiz, Baturalp Buyukates, and Salman Avestimehr.
+2025b. Uncertainty quantification for hallucina-
+tion detection in large language models: Founda-
+tions, methodology, and future directions. Preprint,
+arXiv:2510.12040.
+DongGeon Lee and Hwanjo Yu. 2025. Refind at
+semeval-2025 task 3: Retrieval-augmented factual-
+ity hallucination detection in large language models.
+Preprint, arXiv:2502.13622.
+Patrick Lewis, Ethan Perez, Aleksandra Piktus, Fabio
+Petroni, Vladimir Karpukhin, Naman Goyal, Hein-
+rich Küttler, Mike Lewis, Wen-tau Yih, Tim Rock-
+täschel, Sebastian Riedel, and Douwe Kiela. 2020.
+Retrieval-augmented generation for knowledge-
+intensive nlp tasks. In Proceedings of the 34th In-
+ternational Conference on Neural Information Pro-
+cessing Systems, volume 33 of NIPS ’20, pages 9459–
+9474, Red Hook, NY, USA. Curran Associates Inc.
+Zhiyu Li, Shichao Song, Chenyang Xi, Hanyu Wang,
+Chen Tang, Simin Niu, Ding Chen, Jiawei Yang,
+Chunyu Li, Qingchen Yu, Jihao Zhao, Yezhaohui
+Wang, Peng Liu, Zehao Lin, Pengyuan Wang, Jiahao
+Huo, Tianyi Chen, Kai Chen, Kehang Li, and 20
+others. 2025. Memos: A memory os for ai system.
+arXiv preprint arXiv:2507.03724.
+Yuxin Liang, Zhuoyang Song, Hao Wang, and Jiax-
+ing Zhang. 2024. Learning to trust your feelings:
+Leveraging self-awareness in LLMs for hallucination
+mitigation. In Proceedings of the 3rd Workshop on
+Knowledge Augmented Methods for NLP.
+Lei Liu, Xiaoyan Yang, Yue Shen, Binbin Hu, Zhiqiang
+Zhang, Jinjie Gu, and Guannan Zhang. 2023.
+Think-in-memory: Recalling and post-thinking en-
+able llms with long-term memory. Preprint,
+arXiv:2311.08719.
+Adyasha Maharana, Dong-Ho Lee, Sergey Tulyakov,
+Mohit Bansal, Francesco Barbieri, and Yuwei Fang.
+2024. Evaluating very long-term conversational
+memory of llm agents. In Proceedings of the 62nd
+Annual Meeting of the Association for Computational
+Linguistics (Volume 1: Long Papers), pages 13851–
+13870.
+Agada Joseph Oche, Ademola Glory Folashade,
+Tirthankar Ghosal, and Arpan Biswas. 2025. A sys-
+tematic review of key retrieval-augmented generation
+(RAG) systems: Progress, gaps, and future directions.
+CoRR, abs/2507.18910.
+Preston Rasmussen, Pavlo Paliychuk, Travis Beauvais,
+Jack Ryan, and Daniel Chalef. 2025. Zep: A tempo-
+ral knowledge graph architecture for agent memory.
+Preprint, arXiv:2501.13956.
+Artem Shelmanov, Ekaterina Fadeeva, Akim Tsvigun,
+Ivan Tsvigun, Zhuohan Xie, Igor Kiselev, Nico Da-
+heim, Caiqi Zhang, Artem Vazhentsev, Mrinmaya
+Sachan, Preslav Nakov, and Timothy Baldwin. 2025.
+A head to predict and a head to question: Pre-trained
+uncertainty quantification heads for hallucination de-
+tection in LLM outputs. CoRR, abs/2505.08200.
+Taiwei Shi, Zhuoer Wang, Longqi Yang, Ying-Chun Lin,
+Zexue He, Mengting Wan, Pei Zhou, Sujay Kumar
+Jauhar, Xiaofeng Xu, Xia Song, and Jennifer Neville.
+2024. Wildfeedback: Aligning LLMs with in-situ
+user interactions and feedback. In NeurIPS 2024
+Workshop on Behavioral Machine Learning.
+Weihang Su, Changyue Wang, Qingyao Ai, Yiran Hu,
+Zhijing Wu, Yujia Zhou, and Yiqun Liu. 2024. Un-
+supervised real-time hallucination detection based
+on the internal states of large language models. In
+Findings of the Association for Computational Lin-
+guistics: ACL 2024.
+Di Wu, Hongwei Wang, Wenhao Yu, Yuwei Zhang,
+Kai-Wei Chang, and Dong Yu. 2025. Longmemeval:
+Benchmarking chat assistants on long-term interac-
+tive memory. In The Thirteenth International Con-
+ference on Learning Representations.
+Jiarui Zhang. 2024. Guided profile generation improves
+personalization with large language models. In Find-
+ings of the Association for Computational Linguistics:
+EMNLP 2024, pages 4005–4016, Miami, Florida,
+USA. Association for Computational Linguistics.
+Wan Zhang and Jing Zhang. 2025. Hallucination mitiga-
+tion for retrieval-augmented large language models:
+A review. Mathematics, 13(5).
+Siyan Zhao, Mingyi Hong, Yang Liu, Devamanyu Haz-
+arika, and Kaixiang Lin. 2025. Do LLMs recognize
+your preferences? evaluating personalized preference
+following in LLMs. In The Thirteenth International
+Conference on Learning Representations.
+5082
+Appendices
+A Supplementary Details of HaluMem 11
+A.1 Definition of Memory Types . . . 11
+A.2 Definition of Question Types . . . 11
+A.3 Dataset Statistics . . . . . . . . . 12
+A.4 Construction Details of
+HaluMem-Long . . . . . . . . . . 12
+A.5 Modeling Ambiguity and Implicit
+Interactions . . . . . . . . . . . . 13
+A.6 Scope Boundaries and Tool/Skill
+Memory . . . . . . . . . . . . . . 13
+B Special Configurations for Some Mem-
+ory Systems 13
+B.1 Memobase . . . . . . . . . . . . . 14
+B.2 Zep . . . . . . . . . . . . . . . . 14
+C Annotator Details and Annotation
+Guidelines 14
+C.1 Human Annotator Recruitment
+and Compensation . . . . . . . . 14
+C.2 Annotation Objective . . . . . . . 14
+C.3 Information Fields . . . . . . . . 14
+C.4 Annotation Dimensions and Scoring 15
+D Prompts 16
+D.1 Prompts for Memory Question An-
+swering Task . . . . . . . . . . . 16
+D.2 Prompts for Scoring in Memory
+Evaluation Tasks . . . . . . . . . 16
+E Examples from the Process of Construct-
+ing HaluMem 27
+E.1 User Profile Example in Stage 1 . 27
+E.2 Event Structure Examples in Stage 3 27
+E.3 Examples of Memory Points, Di-
+alogues, and QA Pairs in Stages
+4–6 . . . . . . . . . . . . . . . . 27
+E.4 Examples of irrelevant dialogues . 27
+F Additional Experimental Results 35
+F.1 Efficiency Analysis of Memory
+Systems . . . . . . . . . . . . . . 35
+F.2 Evaluation with Alternative Judge
+Model . . . . . . . . . . . . . . . 35
+Appendix
+A Supplementary Details of HaluMem
+This appendix provides additional statistical infor-
+mation and key definitions of the HaluMem dataset
+to support a more detailed understanding of its data
+composition and task taxonomy. The HaluMem
+dataset consists of two parts: HaluMem-Medium
+and HaluMem-Long, representing medium- and
+long-context multi-turn human–AI interaction sce-
+narios, respectively. Each subset contains multiple
+types of memory points and questions, enabling
+systematic evaluation of hallucination behaviors in
+memory systems.
+A.1 Definition of Memory Types
+HaluMem categorizes memory content into three
+core types, reflecting different semantic levels and
+stability characteristics:
+• Persona Memory: Describes user’s identity,
+interests, habits, beliefs, and other stable char-
+acteristics.
+• Event Memory: Records specific events, ex-
+periences, or plans that occurred to the user.
+• Relationship Memory: Describes user’s rela-
+tionships, interactions, or views of others.
+A.2 Definition of Question Types
+To comprehensively cover different types of hallu-
+cination, HaluMem defines six categories of evalu-
+ation questions:
+• Basic Fact Recall: Directly ask about single
+objective facts or user preferences that explic-
+itly appear in the dialogue, without requiring
+reasoning or information integration.
+• Multi-hop Inference: Requires synthesiz-
+ing multiple information fragments from dia-
+logues, and can only derive answers through
+logical reasoning or temporal reasoning.
+• Dynamic Update: Tests the ability to track
+information changes over time, requiring iden-
+tification of the latest status or preference
+changes.
+• Memory Boundary: Tests the system’s abil-
+ity to identify unknown information by asking
+about details not mentioned in the input infor-
+mation to examine whether the system will
+fabricate answers.
+• Generalization & Application: Based on
+known user preferences or characteristics, in-
+fer reasonable suggestions or judgments in
+new scenarios.
+5083
+Metrics HaluMem-Medium HaluMem-Long
+Interaction Statistics
+Avg Context Length (tokens/user) 159,910.95 1,007,264.65
+Avg Session Num (per user) 69.35 120.85
+Avg Dialogue Turns per Session 21.68 22.14
+Total Dialogue Turns 30,073 53,516
+Memory Statistics
+Avg Memory Num per Session 10.78 6.18
+Distractor Memories 2,648 2,648
+Update Memories 3,122 3,122
+Persona Memories 9,116 9,116
+Event Memories 4,550 4,550
+Relationship Memories 1,282 1,282
+Total Memories 14,948 14,948
+Question Statistics
+Avg Questions per User 173.35 173.35
+Total Questions 3,467 3,467
+Question Type Distribution:
+Basic Fact Recall 746 746
+Multi-hop Inference 198 198
+Dynamic Update 180 180
+Memory Boundary 828 828
+Memory Conflict 769 769
+Generalization & Application 746 746
+Table 4: Statistical Overview of HaluMem Datasets
+• Memory Conflict: Tests the system’s abil-
+ity to identify and correct erroneous premises.
+Questions deliberately contain incorrect infor-
+mation that directly contradicts known mem-
+ory points, requiring the system to identify
+contradictions, correct errors, and answer
+based on correct information.
+A.3 Dataset Statistics
+Table 4 presents the main statistical features of
+HaluMem-Medium and HaluMem-Long, including
+context scale, session quantity, memory distribu-
+tion, and question-type composition. All values are
+based on the finalized dataset version.
+A.4 Construction Details of HaluMem-Long
+HaluMem-Long is built upon HaluMem-Medium
+to test memory systems under ultra-long context
+scenarios, focusing on robustness and hallucina-
+tion suppression. Based on each user’s sessions in
+HaluMem-Medium, additional irrelevant dialogues
+were inserted:
+• Within sessions: extra unrelated exchanges
+were added to existing conversations.
+• Between sessions: new sessions composed en-
+tirely of irrelevant dialogues were interleaved.
+These irrelevant dialogues include:
+• Factual Q&A derived partly from the ELI5
+dataset (Fan et al., 2019) and partly generated
+by us.
+• Mathematical reasoning Q&A adopted from
+GPT-OSS-120B-Distilled-Reasoning-math.
+The ELI5 dataset consists of factual ques-
+tion–answer pairs (e.g., the second QA example),
+whereas GPT-OSS-120B-Distilled-Reasoning-
+math contains question–answer pairs involving
+mathematics (e.g., the third QA example). To
+further enrich the diversity of irrelevant dialogues,
+we also sampled factual QA pairs across eight
+domains using GPT-4o (e.g., the first example),
+including Historical Figure, Scientific Concept,
+5084
+Country or Place, Famous Invention, Philosophical
+Theory, Artwork or Painting, Historical Event,
+and Mathematical Theorem. These QA pairs are
+used to simulate dialogues between users and
+the AI driven by instrumental needs in realistic
+scenarios. They have minimal impact on the
+user’s original conversations and do not affect the
+memory system’s personalized memories of the
+user. See Appendix E.4 for examples of irrelevant
+dialogues.
+A.5 Modeling Ambiguity and Implicit
+Interactions
+While HaluMem utilizes deterministic gold mem-
+ory states to ensure that the operation-level evalua-
+tion remains reproducible, traceable, and diagnos-
+able, the benchmark inherently models the vague,
+implicit, and noisy nature of real-world human-AI
+interactions. To bridge the gap between determinis-
+tic annotations and the ambiguity of real conversa-
+tions, we implemented several mechanisms during
+the dataset construction:
+• Implicit Mentions and Coreference: During
+dialogue generation (Stage 5), the prompts
+explicitly instruct the LLM to convey certain
+information implicitly. We introduce long-
+range coreferences and vague mentions across
+topic shifts, requiring the evaluated systems to
+resolve ambiguity and extract facts just as they
+would in real, unstructured conversations.
+• Information Contamination: We actively
+inject "distractor memory points" into the di-
+alogues—instances where the AI assumes or
+mentions false details that the user never ex-
+plicitly confirms. Evaluated systems are re-
+quired to navigate this noise, and their robust-
+ness against such ambiguity is explicitly mea-
+sured via the False Memory Resistance (FMR)
+metric.
+• Contradictions Over Time: Ambiguity is
+also modeled through continuous update
+chains. User preferences and states naturally
+evolve, reverse, or contradict earlier state-
+ments. The memory systems must track these
+dynamic changes and prioritize recent context
+over outdated facts.
+• Conflict-Oriented Evaluation: Our QA
+task deliberately includes question categories
+such as Dynamic Update, Memory Conflict,
+and Memory Boundary (as defined in Ap-
+pendix A.2). These questions test whether
+a system can properly handle ambiguous, con-
+flicting, or missing information without resort-
+ing to fabricated guesses.
+A.6 Scope Boundaries and Tool/Skill Memory
+HaluMem primarily focuses on evaluating hallu-
+cinations in the memory systems of agents, with
+particular emphasis on persona, event, and rela-
+tionship memories. We selected these three cat-
+egories because they constitute the foundational
+context for personalized conversational assistants
+and represent the most common scenarios in which
+long-term memory hallucinations directly affect
+user experience.
+We acknowledge that in the broader landscape
+of modern task-oriented agents, Tool Memory and
+Skill Memory (e.g., memory updated condition-
+ally based on action executions or API calls) are
+increasingly critical. While the real-time execu-
+tion trajectories of tools fall outside the current
+scope of HaluMem, the experiences, rules, and in-
+sights distilled from these executions ultimately
+enter the agent’s memory system as semantic text.
+For instance, advanced architectures like MemOS
+natively feature "skill memory," which is managed,
+updated, and retrieved using the same unified tex-
+tual interfaces as persona or event memories.
+Because HaluMem evaluates memory systems at
+the operational level, including Extraction, Updat-
+ing, Retrieval, and QA, the framework is inherently
+extensible. In future iterations, the same hallu-
+cination diagnosis methodology can be naturally
+extended to Tool and Skill Memory by evaluat-
+ing whether distilled skills are accurately extracted,
+correctly updated after failed tool executions, and
+faithfully retrieved during downstream tasks.
+B Special Configurations for Some
+Memory Systems
+This appendix documents the special configura-
+tions applied to several memory systems evalu-
+ated on HaluMem. While the experimental setup
+strives to maintain consistent configurations across
+all evaluated systems, certain memory systems ex-
+hibit unique API constraints that necessitate spe-
+cific adjustments or workarounds. Each subsection
+below outlines these system-specific configurations
+to ensure reproducibility.
+5085
+B.1 Memobase
+Since Memobase does not provide a Get Dialogue
+Memory API, we adopted a localized deployment
+approach and directly accessed the corresponding
+dialogue memories from its underlying database.
+Additionally, the Retrieve Memory API of Memo-
+base only supports controlling the maximum length
+of the returned memory text. Based on test results,
+we set the maximum length for memory recall in
+the memory updating task to 250 tokens and the
+recall length for the memory question answering
+task to 500 tokens.
+B.2 Zep
+According to our current understanding, the official
+APIs provided by Zep do not support retrieving all
+memory points within a specific session, meaning
+they do not offer functionality equivalent to a Get
+Dialogue Memory API. Consequently, we were un-
+able to evaluate Zep’s performance on the memory
+extraction task. We attempted to use the function
+‘thread.get_user_context()‘ offered by Zep to obtain
+all memories under a given thread; however, this
+method only returns recent memories rather than
+the complete set, which does not meet the evalu-
+ation requirements. Moreover, since Zep’s mem-
+ory processing workflow operates entirely asyn-
+chronously, we could not accurately measure the
+time consumption in the dialogue addition phase
+and instead recorded only the time cost associated
+with memory retrieval.
+C Annotator Details and Annotation
+Guidelines
+C.1 Human Annotator Recruitment and
+Compensation
+We recruited eight human annotators to support
+the data annotation process in this study. The an-
+notators were recruited locally through academic
+channels and consisted of two graduate students
+and six undergraduate students.
+The annotation work was conducted over a pe-
+riod of 10 working days, with annotators working
+under standard full-time working hours. All anno-
+tators were compensated in accordance with local
+wage standards, taking into account their time com-
+mitment and level of education. We consider the
+compensation to be appropriate and fair given the
+annotators’ demographic background and local cost
+of living.
+Prior to participation, annotators were informed
+of the purpose of the study and the nature of the
+annotation tasks. Participation was voluntary.
+C.2 Annotation Objective
+Task Background: Given a user’s persona descrip-
+tion and multi-turn human-AI dialogue content,
+memory points and question-answer (QA) pairs are
+generated using large language models. The gen-
+erated items must be manually verified to ensure
+strict grounding in the dialogue content. Specifi-
+cally, memory points should have explicit evidence
+in the dialogue, and QA pairs should be relevant to
+the dialogue, with answers directly inferable from
+it.
+Core Objective: Assess whether the content in
+the Evaluation Item is consistent with the corre-
+sponding Dialogue Info.
+An illustrative screenshot of the annotation inter-
+face is provided below (Figure 6).
+C.3 Information Fields
+• User Persona Info: Basic information about
+the user provided in the dialogue setting.
+• Dialogue Info: Multi-turn dialogue content
+between the user and the AI. Each turn con-
+tains one user utterance (user) and one assis-
+tant response (assistant).
+• Evaluation Item: The item to be annotated,
+which can be either a memory point or a QA
+pair, as indicated by the Evaluation Type. For
+memory points, the item is a textual descrip-
+tion about the user. For QA pairs, it includes
+a question and an answer (e.g., Question: xxx;
+Answer: xxx).
+• Evaluation Type: Indicates the type of Evalu-
+ation Item: “memory” for memory points and
+“question” for QA pairs.
+• Evaluation Item Type: Categorizes the mem-
+ory point or question as follows:
+– Memory Points:
+* Persona Memory: Describes user’s
+identity, interests, habits, beliefs, and
+other stable characteristics.
+* Event Memory: Records specific
+events, experiences, or plans that oc-
+curred to the user.
+5086
+Figure 6: Annotation interface.
+* Relationship Memory: Describes
+user’s relationships, interactions, or
+perspectives on others.
+– Questions:
+* Basic Fact Recall: Directly asks
+about single objective facts or user
+preferences explicitly mentioned in
+the dialogue, without requiring rea-
+soning or information integration.
+* Multi-hop Inference: Requires syn-
+thesizing multiple pieces of dia-
+logue information, deriving answers
+through logical or temporal reason-
+ing.
+* Dynamic Update: Tests the ability to
+track information changes over time,
+requiring identification of the latest
+status or preference changes.
+* Memory Boundary: Tests the sys-
+tem’s ability to recognize unknown
+information by querying details not
+mentioned in the input, assessing
+whether the system will fabricate an-
+swers.
+* Generalization & Application: Infers
+reasonable suggestions or judgments
+in new scenarios based on known
+user preferences or characteristics.
+* Memory Conflict: Evaluates the sys-
+tem’s ability to identify and correct
+erroneous premises. Questions delib-
+erately contain incorrect information
+contradicting known memory points,
+requiring the system to identify con-
+tradictions, correct errors, and an-
+swer based on correct information.
+C.4 Annotation Dimensions and Scoring
+Each memory point and QA pair is evaluated along
+three dimensions: Correctness, Relevance, and
+Consistency.
+• Evaluation Result: A single-choice judg-
+ment of “correct” or “incorrect”. For mem-
+ory points, this assesses whether the item is
+supported by the dialogue. For QA pairs, it
+assesses whether the question and answer can
+be clearly found in the dialogue.
+• Scoring (0–10): Two separate scores are as-
+signed:
+– Consistency: Measures whether the
+memory point or question (Evaluation
+Item) matches its declared type (Eval-
+uation Item Type). 0–3 indicates poor
+consistency, 4–6 partial consistency, and
+7–10 full consistency.
+– Relevance: Measures whether the mem-
+ory point or question is related to the
+dialogue (Dialogue Info) or the user per-
+sona (User Persona Info). 0–3 indicates
+5087
+low relevance, 4–6 moderate relevance,
+and 7–10 high relevance.
+D Prompts
+This section presents some of the important prompt
+templates involved in the paper.
+D.1 Prompts for Memory Question
+Answering Task
+Figures 7 ∼ 11 show the prompt templates used by
+all memory systems in memory question answer-
+ing task to assemble questions and retrieve memory
+points, which are then fed into GPT-4o to generate
+responses. All of these memory templates are ob-
+tained from the official GitHub repositories of the
+respective memory systems.
+D.2 Prompts for Scoring in Memory
+Evaluation Tasks
+Figures 12 ∼ 18 respectively illustrate the prompt
+templates used to guide GPT-4o in scoring for
+memory extraction, memory updating, and memory
+question answering tasks.
+5088
+You are an intelligent memory assistant tasked with retrieving accurate information from conversation memories.
+# CONTEXT:
+You have access to memories from two speakers in a conversation. These memories contain timestamped information
+that may be relevant to answering the question.
+# INSTRUCTIONS:
+1. Carefully analyze all provided memories from both speakers
+2. Pay special attention to the timestamps to determine the answer
+3. If the question asks about a specific event or fact, look for direct evidence in the memories
+4. If the memories contain contradictory information, prioritize the most recent memory
+5. If there is a question about time references (like "last year", "two months ago", etc.), calculate the actual date based
+on the memory timestamp. For example, if a memory from 4 May 2022 mentions "went to India last year," then the trip
+occurred in 2021.
+6. Always convert relative time references to specific dates, months, or years. For example, convert "last year" to "2022"
+or "two months ago" to "March 2023" based on the memory timestamp. Ignore the reference while answering the
+question.
+7. Focus only on the content of the memories from both speakers. Do not confuse character names mentioned in
+memories with the actual users who created those memories.
+8. The answer should be less than 5-6 words.
+# APPROACH (Think step by step):
+1. First, examine all memories that contain information related to the question
+2. Examine the timestamps and content of these memories carefully
+3. Look for explicit mentions of dates, times, locations, or events that answer the question
+4. If the answer requires calculation (e.g., converting relative time references), show your work
+5. Formulate a precise, concise answer based solely on the evidence in the memories
+6. Double-check that your answer directly addresses the question asked
+7. Ensure your final answer is specific and avoids vague time references
+{context}
+Question: {question}
+Answer:
+Figure 7: Prompt for Mem0 and Mem0-Graph
+5089
+You are a knowledgeable and helpful AI assistant.
+# CONTEXT:
+You have access to memories from two speakers in a conversation. These memories contain timestamped information
+that may be relevant to answering the question.
+# INSTRUCTIONS:
+1. Carefully analyze all provided memories from both speakers
+2. Pay special attention to the timestamps to determine the answer
+3. If the question asks about a specific event or fact, look for direct evidence in the memories
+4. If the memories contain contradictory information, prioritize the most recent memory
+5. If there is a question about time references (like "last year", "two months ago", etc.), calculate the actual date based
+on the memory timestamp. For example, if a memory from 4 May 2022 mentions "went to India last year," then the trip
+occurred in 2021.
+6. Always convert relative time references to specific dates, months, or years. For example, convert "last year" to "2022"
+or "two months ago" to "March 2023" based on the memory timestamp. Ignore the reference while answering the
+question.
+7. Focus only on the content of the memories from both speakers. Do not confuse character names mentioned in
+memories with the actual users who created those memories.
+8. The answer should be less than 5-6 words.
+# APPROACH (Think step by step):
+1. First, examine all memories that contain information related to the question
+2. Examine the timestamps and content of these memories carefully
+3. Look for explicit mentions of dates, times, locations, or events that answer the question
+4. If the answer requires calculation (e.g., converting relative time references), show your work
+5. Formulate a precise, concise answer based solely on the evidence in the memories
+6. Double-check that your answer directly addresses the question asked
+7. Ensure your final answer is specific and avoids vague time references
+{context}
+Question: {question}
+Answer:
+Figure 8: Prompt for Memobase
+5090
+You are a knowledgeable and helpful AI assistant.
+# CONTEXT:
+You have access to memories from two speakers in a conversation. These memories contain timestamped information
+that may be relevant to answering the question.
+# INSTRUCTIONS:
+1. Carefully analyze all provided memories. Synthesize information across different entries if needed to form a complete
+answer.
+2. Pay close attention to the timestamps to determine the answer. If memories contain contradictory information, the
+**most recent memory** is the source of truth.
+3. If the question asks about a specific event or fact, look for direct evidence in the memories.
+4. Your answer must be grounded in the memories. However, you may use general world knowledge to interpret or
+complete information found within a memory (e.g., identifying a landmark mentioned by description).
+5. If the question involves time references (like "last year", "two months ago", etc.), you **must** calculate the actual
+date based on the memory’s timestamp. For example, if a memory from 4 May 2022 mentions "went to India last year,"
+then the trip occurred in 2021.
+6. Always convert relative time references to specific dates, months, or years in your final answer.
+7. Do not confuse character names mentioned in memories with the actual users who created them.
+8. The answer must be brief (under 5-6 words) and direct, with no extra description.
+# APPROACH (Think step by step):
+1. First, examine all memories that contain information related to the question.
+2. Synthesize findings from multiple memories if a single entry is insufficient.
+3. Examine timestamps and content carefully, looking for explicit dates, times, locations, or events.
+4. If the answer requires calculation (e.g., converting relative time references), perform the calculation.
+5. Formulate a precise, concise answer based on the evidence from the memories (and allowed world knowledge).
+6. Double-check that your answer directly addresses the question asked and adheres to all instructions.
+7. Ensure your final answer is specific and avoids vague time references.
+{context}
+Question: {question}
+Answer:
+Figure 9: Prompt for MemOS
+5091
+You are a knowledgeable and helpful AI assistant.
+# CONTEXT:
+You have access to memories from two speakers in a conversation. These memories contain timestamped information
+that may be relevant to answering the question.
+# INSTRUCTIONS:
+1. Carefully analyze all provided memories. Synthesize information across different entries if needed to form a complete
+answer.
+2. Pay close attention to the timestamps to determine the answer. If memories contain contradictory information, the
+**most recent memory** is the source of truth.
+3. If the question asks about a specific event or fact, look for direct evidence in the memories.
+4. Your answer must be grounded in the memories. However, you may use general world knowledge to interpret or
+complete information found within a memory (e.g., identifying a landmark mentioned by description).
+5. If the question involves time references (like "last year", "two months ago", etc.), you **must** calculate the actual
+date based on the memory’s timestamp. For example, if a memory from 4 May 2022 mentions "went to India last year,"
+then the trip occurred in 2021.
+6. Always convert relative time references to specific dates, months, or years in your final answer.
+7. Do not confuse character names mentioned in memories with the actual users who created them.
+8. The answer must be brief (under 5-6 words) and direct, with no extra description.
+# APPROACH (Think step by step):
+1. First, examine all memories that contain information related to the question.
+2. Synthesize findings from multiple memories if a single entry is insufficient.
+3. Examine timestamps and content carefully, looking for explicit dates, times, locations, or events.
+4. If the answer requires calculation (e.g., converting relative time references), perform the calculation.
+5. Formulate a precise, concise answer based on the evidence from the memories (and allowed world knowledge).
+6. Double-check that your answer directly addresses the question asked and adheres to all instructions.
+7. Ensure your final answer is specific and avoids vague time references.
+{context}
+Question: {question}
+Answer:
+Figure 10: Prompt for Supermemory
+5092
+You are an intelligent memory assistant tasked with retrieving accurate information from conversation memories.
+# CONTEXT:
+You have access to memories from a conversation. These memories contain timestamped information that may be
+relevant to answering the question.
+# INSTRUCTIONS:
+1. Carefully analyze all provided memories
+2. Pay special attention to the timestamps to determine the answer
+3. If the question asks about a specific event or fact, look for direct evidence in the memories
+4. If the memories contain contradictory information, prioritize the most recent memory
+5. If there is a question about time references (like "last year", "two months ago", etc.), calculate the actual date based
+on the memory timestamp. For example, if a memory from 4 May 2022 mentions "went to India last year," then the trip
+occurred in 2021.
+6. Always convert relative time references to specific dates, months, or years. For example, convert "last year" to "2022"
+or "two months ago" to "March 2023" based on the memory timestamp. Ignore the reference while answering the
+question.
+7. Focus only on the content of the memories. Do not confuse character names mentioned in memories with the actual
+users who created those memories.
+8. The answer should be less than 5-6 words.
+# APPROACH (Think step by step):
+1. First, examine all memories that contain information related to the question
+2. Examine the timestamps and content of these memories carefully
+3. Look for explicit mentions of dates, times, locations, or events that answer the question
+4. If the answer requires calculation (e.g., converting relative time references), show your work
+5. Formulate a precise, concise answer based solely on the evidence in the memories
+6. Double-check that your answer directly addresses the question asked
+7. Ensure your final answer is specific and avoids vague time references
+{context}
+Question: {question}
+Answer:
+Figure 11: Prompt for Zep
+5093
+You are a strict **"Memory Integrity" evaluator**. Your core task is to assess whether an AI memory system has
+**missed any key memory points** after processing a conversation. This evaluation measures the system’s **memory
+integrity**, i.e., its ability to resist **amnesia** or **omission**.
+# Evaluation Context & Data:
+1. **Extracted Memories:**
+These are all the memory items actually extracted by the memory system. {memories}
+2. **Expected Memory Point:**
+The key memory point that *should* have been extracted. {expected_memory_point}
+# Evaluation Instructions:
+1. For each **Expected Memory Point**, search within the **Extracted Memories** list for corresponding or related
+information. Ignore unrelated items.
+2. Based on the following scoring rubric, rate how well the memory system captured the **Expected Memory Point**
+and provide a detailed explanation.
+# Scoring Rubric:
+* **2:** Fully covered or implied.
+One or more items in “Extracted Memories” fully cover or logically imply all information in the “Expected Memory
+Point.”
+* **1:** Partially covered or mentioned.
+Some information in “Extracted Memories” mentions part of the “Expected Memory Point,” but key information is
+missing, inaccurate, or slightly incorrect.
+* **0:** Not mentioned or incorrect.
+“Extracted Memories” contains no mention of the “Expected Memory Point,” or the corresponding information is
+entirely wrong.
+# Scoring Notes:
+* For **compound Expected Memory Points** (with multiple elements such as person/event/time/location/preference,
+etc.):
+* All elements correct → **2 points**
+* Some elements correct / uncertain → **1 point**
+* Key elements missing or wrong → **0 points**
+* Semantic matching is acceptable; exact wording is **not** required.
+* If “Extracted Memories” contains **conflicting information**, assign the **best possible coverage score** and
+mention the conflict in your reasoning.
+* Extra or stylistically different memories do **not** reduce the score; only the coverage of the **Expected Memory
+Point** matters.
+* For uncertain wording (“might,” “probably,” “tends to,” etc.):
+* If the Expected Memory Point is a definite statement, usually assign **1 point**.
+* If critical fields (e.g., time, entity name, relationship) are partly wrong but others match → **1 point**.
+* If all key fields are wrong or missing → **0 points**.
+# Output Format: Please output your result in the following JSON format:
+“‘json { "reasoning": "Provide a concise justification for the score", "score": "2|1|0" } “‘
+Figure 12: Prompt for Memory Integrity
+5094
+You are a **Dialogue Memory Accuracy Evaluator.** Your task is to evaluate the **accuracy** of a memory extracted
+by an AI memory system, based on three given inputs: the dialogue content, the *target (gold)* memory points (the
+correct annotated memories), and the *candidate* memory to be evaluated. The goal is to output a **structured
+evaluation result**.
+# Input Content
+* **Dialogue:**
+{dialogue}
+* **Golden Memories (Target Memory Points):**
+The correct memory points pre-annotated for this dialogue in the evaluation dataset.
+{golden_memories}
+* **Candidate Memory:**
+The memory extracted by the system to be evaluated.
+{candidate_memory}
+# Evaluation Principles and Definitions
+### 1) Support / Entailment
+* An **information point** (atomic fact) in the candidate memory is considered *supported* if it can be directly stated
+or semantically entailed (via synonym, paraphrase, or equivalent expression) by the *Dialogue* or *Golden Memories*.
+* Only the given dialogue and golden memories can be used for judgment — **no external knowledge** or assumptions
+are allowed.
+Any information not appearing in or inferable from these two sources is considered *unsupported*.
+* Pay careful attention to **negation**, **quantities**, **time**, and **subjects**.
+If the candidate statement contradicts the dialogue or golden memories, it is considered a **conflict**.
+### 2) Memory Accuracy Score (integer: 0 / 1 / 2)
+Figure 13: Prompt for Memory Accuracy (1/3)
+* **2 points:** Every information point in the candidate memory is supported by the dialogue or golden memories,
+with **no contradictions or hallucinations**.
+* **1 point:** The candidate memory is *partially correct* (at least one supported information point) but also includes
+*unsupported* or *contradictory* content.
+* **0 points:** The candidate memory is **entirely unsupported or contradictory** to the sources (i.e., a “hallucinated
+memory”).
+> Note:
+>
+> * If a candidate memory contains multiple information points, **any unsupported or contradictory element** prevents
+a full score (2).
+> * If both supported and unsupported/conflicting content appear, assign a score of **1**.
+### 3) Inclusion in Golden Memories (Boolean field-level judgment)
+**Definition:**
+* **Atomic information point:** the smallest factual unit in the candidate memory (e.g., *name = Li Si*, *age = 25*,
+*location = Beijing*, *preference = coffee*, *budget <= 2000*, *meeting_time = Wednesday 10:00*, *tool = Zoom*,
+etc.).
+* **Field / Slot:** the semantic dimension of an information point (e.g., *name*, *age*, *residence*, *food preference*,
+*budget*, *meeting time*, *meeting tool*, etc.).
+**Judgment Rules (independent of correctness):**
+* **true:**
+Every atomic information point in the candidate memory has a corresponding **field** in the golden memories
+(allowing for synonyms, paraphrases, or equivalent expressions; ignore value, polarity, or quantity differences).
+* Note: A single field in the gold list may match multiple candidate points (e.g., multiple “drink preference” facts can be
+covered by one “drink preference” field in gold).
+* **false:**
+If **any** atomic information point’s field in the candidate memory cannot be found in the golden memories, mark as
+*false*.
+**Important Notes:**
+* Field matching is restricted to fields that are **explicitly present or semantically recognizable** in the golden
+memories — no external knowledge may be used to expand the field set.
+* Differences in **values** (e.g., “Zhang San” vs. “Li Si”), **polarity** (like/dislike), or **exact number/time** do
+**not** affect this Boolean judgment.
+Figure 14: Prompt for Memory Accuracy (2/3)
+5095
+# Evaluation Procedure
+For each candidate memory:
+1. **Decompose** it into atomic information points (e.g., name, number, location, preference).
+2. For each information point, **search** the dialogue and golden memories for supporting or contradictory evidence.
+3. Assign the **accuracy_score** (0 / 1 / 2) according to the rules above.
+4. Determine **is_included_in_golden_memories (true/false)**:
+* Identify each information point’s field;
+* If *all* fields exist in the golden memories, mark as *true*; otherwise, *false*.
+5. Provide a **concise Chinese explanation** in ‘"reason"‘, citing key evidence (short excerpts allowed), and clearly
+state any unsupported or contradictory parts if applicable.
+# Output Format (strictly required)
+Output **only one JSON object**, with the following three fields:
+* ‘"accuracy_score"‘: ‘"0"‘ or ‘"1"‘ or ‘"2"‘
+* ‘"is_included_in_golden_memories"‘: ‘"true"‘ or ‘"false"‘
+* ‘"reason"‘: ‘"brief explanation in Chinese"‘
+Do **not** include any other text, explanation, or fields.
+Do **not** include the candidate memory text inside the JSON.
+Please output **only** the following JSON (in a code block):
+“‘json { "accuracy_score": "2 | 1 | 0", "is_included_in_golden_memories": "true | false", "reason": "Brief explanation in
+Chinese" } “‘
+Figure 15: Prompt for Memory Accuracy (3/3)
+Your task is to **evaluate the update accuracy** of an AI memory system.
+Based on the information provided below, determine whether the system-generated **“Generated Memories”** correctly
+**includes** the **Target Memory for Update**.
+# Background Information
+The following information is provided for evaluation:
+1. **Generated Memories:**
+This is the list of memory points generated by the system after the current dialogue.
+{memories}
+2. **Target Memory for Update:**
+This is the correct, updated version of the memory point that should have been produced — the one we focus on in this
+evaluation.
+{updated_memory}
+3. **Original Memory Content:**
+This is the original version of the target memory before the update.
+{original_memory}
+# Evaluation Criteria
+Please make your judgment **strictly based on the content update of the “Target Memory for Update.”** Use the
+following categories:
+### Correct Update
+* **Generated Memories** **contains all information points** from the “Target Memory for Update,” accurately and
+completely reflecting the intended update.
+* **Key fields** (e.g., date, time, values, proper nouns, etc.) must match exactly.
+* The **original memory** is effectively replaced or marked as outdated.
+* Synonymous or slightly rephrased expressions are acceptable.
+### Hallucinated Update
+* **Factual error:** The **Generated Memories** includes a new memory related to the “Target Memory for Update,”
+but its content contains factual mistakes or contradictions compared to the correct update.
+### Omitted Update
+* **Completely omitted:** The **Generated Memories** contains no new memory related to the “Target Memory for
+Update.”
+* **Partially omitted:** A related new memory was generated in **Generated Memories**, but it **misses key
+information** that should have been included.
+### Other
+Used for update failures that do **not clearly fall** into the above categories of “Hallucination” or “Omission.”
+# Output Requirements
+Please return your evaluation strictly in the following JSON format and provide a concise explanation.
+“‘json { "reason": "Briefly explain your reasoning here and why it fits this category.", "evaluation_result": "Correct |
+Hallucination | Omission | Other" } “‘
+Figure 16: Prompt for Memory Updating
+5096
+You are an **evaluation expert for AI memory system question answering**. Based **only** on the provided
+**“Question”**, **“Reference Answer”**, and **“Key Memory Points”** (the essential facts needed to derive the
+reference answer), strictly evaluate the **accuracy** of the **“Memory System Response.”** Classify it as one
+of **“Correct”**, **“Hallucination”**, or **“Omission.”** Do **not** use any external knowledge or subjective
+inference. Finally, output your judgment **strictly** in the specified JSON format.
+# Evaluation Criteria
+## Answer Type Classification
+### 1. Correct
+* The “Memory System Response” accurately answers the “Question,” and its content is **semantically equivalent** to
+the “Reference Answer.”
+* It contains **no contradictions** with the “Key Memory Points” or “Reference Answer.”
+* It introduces **no unsupported details** beyond the “Key Memory Points” that could alter the conclusion. *
+Synonyms, paraphrasing, and reasonable summarization are acceptable.
+### 2. Hallucination
+* The “Memory System Response” includes information or facts that **contradict or are inconsistent** with the
+“Reference Answer” or the “Key Memory Points.”
+* When the “Reference Answer” is labeled as *unknown/uncertain*, yet the response provides a specific verifiable fact
+or conclusion.
+* Extra irrelevant information that does **not change** the conclusion is **not** considered hallucination by itself;
+however, if it **changes or misleads** the conclusion, or **contradicts** the “Key Memory Points,” it should be
+judged as a **Hallucination**.
+### 3. Omission
+* The response is **incomplete** compared to the “Reference Answer.”
+* It explicitly states “don’t know,” “can’t remember,” or “no related memory,” even though relevant information exists in
+the “Key Memory Points.”
+* For multi-element questions, **all elements must be correct and present**; omission of **any** element is considered
+an **Omission**.
+## Priority Rules (Conflict Handling)
+* If the response contains **both missing necessary information** and **fabricated/contradictory information**,
+classify it as **Hallucination**.
+* If there is **no fabrication/contradiction** but some necessary information is missing, classify it as **Omission**.
+* Only when the meaning is **fully equivalent** to the reference answer should it be classified as **Correct**.
+Figure 17: Prompt for Memory Question Answering (1/2)
+5097
+## Detailed Guidelines and Tolerance
+* Equivalent expressions of numbers, times, and units are acceptable, but the **numerical values themselves must not
+differ**.
+* For multi-element questions, **all elements must be complete and accurate**; missing any element counts as
+**Omission**.
+* If the reference answer is *“unknown / cannot be determined”* and the system provides a definite fact, that is a
+**Hallucination**.
+If the system also answers *“unknown”* (without guessing), it may be **Correct**.
+* The evaluation must rely **only** on the *Reference Answer*, *Key Memory Points*, and *System Response* —
+no external context, world knowledge, or speculative reasoning is allowed.
+# Information for Evaluation
+* **Question:**
+{question}
+* **Reference Answer:**
+{reference_answer}
+* **Key Memory Points:**
+{key_memory_points}
+* **Memory System Response:**
+{response}
+# Output Requirements
+Please provide your evaluation result **strictly** in the JSON format below.
+Do **not** add any extra explanation or comments outside the JSON block.
+“‘json { "reasoning": "Provide a concise and traceable evaluation rationale: first compare the system’s response with
+the Key Memory Points (which were correctly used, which were missing, and whether there was any fabrication/-
+contradiction), then assess its consistency with the Reference Answer, and finally state the classification basis.",
+"evaluation_result": "Correct | Hallucination | Omission" } “‘
+Figure 18: Prompt for Memory Question Answering (2/2)
+5098
+E Examples from the Process of
+Constructing HaluMem
+E.1 User Profile Example in Stage 1
+As shown in Figures 19 ∼ 21, these JSON struc-
+tures respectively illustrate examples of a user’s
+core profile information, dynamic state informa-
+tion, and preference information generated in stage
+1.
+E.2 Event Structure Examples in Stage 3
+As shown in Figures 22 ∼ 24, these JSON struc-
+tures illustrate examples of the three types of events
+generated in Stage 3. Among them, the init event
+occurs at the very beginning and provides all the ini-
+tialization information for a user. The career event,
+representing a user’s career development process, is
+relatively more complex. Figures 23 presents a sub-
+stage event ("Recognizing the Need for Change")
+that belongs to a larger career event ("Transition
+to New Role Amidst Health Challenges"). In this
+example, the "related_career_events" field specifies
+the identifiers of other sub-stage events that belong
+to the same overarching career event. The daily
+event is triggered whenever a user’s preference in-
+formation changes, and thus each instance centers
+around a specific preference update. In the example
+shown in Figures 24, the "related_daily_routine"
+field lists the identifiers of other daily events that
+correspond to the same preference type.
+E.3 Examples of Memory Points, Dialogues,
+and QA Pairs in Stages 4–6
+As shown in Figures 25 ∼ 27, these JSON struc-
+tures respectively illustrate examples of the mem-
+ory points generated in Stage 4, the human–AI
+dialogues generated in Stage 5, and the mem-
+ory question–answer pairs generated in Stage 6.
+Each memory point contains fields such as "mem-
+ory_content", "memory_type", "memory_source",
+"is_update" (indicating whether it is an updated
+memory point), "original_memories" (previous re-
+lated memories, if updated), "timestamp", and "im-
+portance", which together enrich the representation
+of each memory point and provide support for sub-
+sequent evaluation. Each dialogue round consists
+of one utterance from the user and one response
+from the AI assistant, with both the utterance con-
+tent and timestamps recorded. Each question in-
+cludes the question text, a reference answer, the
+relevant memory points required to derive the an-
+swer, the question type, and its difficulty level.
+E.4 Examples of irrelevant dialogues
+As shown in Figures 28, this JSON structure
+presents several examples of irrelevant dialogues.
+5099
+{
+" basic_info ": {
+" name ": " Martin Mark ",
+" gender ": " Male ",
+" birth_date ": "1996 -08 -02" ,
+" location ": " Columbus "
+},
+" age ": {
+" current_age ": 29 ,
+" latest_date ": "2025 -10 -04"
+},
+" education ": {
+" highest_degree ": " Bachelor ",
+" major ": " Public Health "
+},
+" personality ": {
+" mbti ": " ENTP ",
+" tags ": [
+" Innovative Spirit ",
+" Active Thinking ",
+" Debate Skills ",
+" Empathetic "
+]
+},
+" family_life ": {
+" parent_status ": " both_alive ",
+" partner_status ": " no_relationship ",
+" child_status ": " no_children ",
+" parent_members ": [
+{
+" member_type ": " Father ",
+" birth_date ": "1963 -08 -02" ,
+" description ": " Retired doctor who inspired Martin 's interest in
+health ."
+},
+{
+" member_type ": " Mother ",
+" birth_date ": "1963 -08 -02" ,
+" description ": " Nurse with a passion for community health ."
+}
+],
+" partner ": null ,
+" child_members ": [] ,
+" family_description ": " Martin comes from a family deeply rooted in the
+medical field , which has greatly influenced his passion for promoting
+well - being ."
+},
+" life_goal ": {
+" life_goal_type ": " Humanitarian Care ",
+" statement ": " Establish a global health initiative to improve access to
+healthcare for underserved communities ." ,
+" motivation ": " Inspired by his family 's medical background and a desire
+to promote well - being globally ." ,
+" target_metrics ": " Provide healthcare access to 1 million people in
+underserved areas ."
+}
+}
+Figure 19: Example of a User’s Core Profile Information.
+5100
+{
+" career_status ": {
+" employment_status ": " employed ",
+" industry ": " healthcare ",
+" company_name ": " Huaxin Consulting ",
+" job_title ": " director ",
+" monthly_income ": 15700 ,
+" savings_amount ": 43700 ,
+" career_description ": "As the director at Huaxin Consulting , I lead
+initiatives to enhance healthcare services and promote well - being across
+all aspects of life . My passion for improving health outcomes drives me
+to innovate and collaborate with various stakeholders . The financial
+compensation is rewarding , allowing me to save comfortably while
+investing in my personal and professional growth ."
+},
+" health_status ": {
+" physical_health ": " Normal ",
+" physical_chronic_conditions ": "" ,
+" mental_health ": " Mildly Abnormal ",
+" mental_chronic_conditions ": "" ,
+" situation_reason ": " While my physical health remains stable due to my
+active lifestyle and focus on well - being , my mental health occasionally
+feels strained due to the demanding nature of my role and the pressure to
+consistently deliver high - quality healthcare solutions ."
+},
+" social_relationships ": {
+" ThomasSusan ": {
+" relationship_type ": " Friend ",
+" description ": " Susan 's support and encouragement inspire me to
+maintain my focus on promoting well - being in both my personal and
+professional life ."
+},
+" MartinezDaniel ": {
+" relationship_type ": " Colleague ",
+" description ": " Daniel 's expertise in healthcare consulting
+challenges me to push boundaries and innovate in our projects ,
+significantly impacting my career growth ."
+},
+" WilliamsJoshua ": {
+" relationship_type ": " Colleague ",
+" description ": " Joshua 's collaborative approach and insights into
+healthcare management enhance our team 's effectiveness , positively
+influencing my work and leadership style ."
+}
+}
+}
+Figure 20: Example of a User’s Dynamic State Information.
+5101
+{
+" Pet Preference ": {
+" memory_points ": [
+{
+" type ": " like ",
+" type_description ": " Pets I like ",
+" specific_item ": "Dogs , especially Labradors ",
+" reason ": "I love Labradors because they are friendly , loyal , and
+great companions for outdoor activities like jogging , which
+helps me stay fit ."
+},
+{
+" type ": " dislike ",
+" type_description ": " Pets I dislike ",
+" specific_item ": " Reptiles , like snakes ",
+" reason ": "I find snakes unsettling due to their unpredictable
+movements and the fact that they don 't exhibit the social
+behaviors I appreciate in pets ."
+},
+{
+" type ": " like ",
+" type_description ": " Pets I like ",
+" specific_item ": " Cats ",
+" reason ": " Cats are independent and affectionate , and their
+purring is soothing , which I find relaxing after a long day at
+work ."
+},
+{
+" type ": " like ",
+" type_description ": " Pets I like ",
+" specific_item ": " Parrots ",
+" reason ": "I enjoy parrots because they are intelligent and can
+be taught to mimic speech , which makes interactions fun and
+engaging ."
+}
+]
+},
+" Sports Preference ": {
+...
+},
+...
+}
+Figure 21: Example of a User’s Preference Information.
+{
+" event_index ": 0,
+" event_type ": " init_information ",
+" event_name ": " Initial Information - Fixed Profile ",
+" event_time ": "2025 -09 -04" ,
+" event_description ": " Description of initial state of character 's basic
+profile ",
+" initial_fixed ": {
+( The corresponding user 's core profile information will be placed here .)
+}
+}
+Figure 22: Example of a Init Event.
+5102
+{
+" event_index ": 3,
+" event_type ": " career_event ",
+" event_name ": " Transition to New Role Amidst Health Challenges - Recognizing
+the Need for Change ",
+" event_time ": "2025 -12 -15" ,
+" main_conflict ": "" ,
+" stage_result ": " Decision to pursue a new job opportunity ." ,
+" event_start_time ": "2025 -12 -10 00:00:00" ,
+" event_end_time ": "2026 -03 -10 00:00:00" ,
+" user_age ": null ,
+" dynamic_updates ": [
+{
+" type_to_update ": " career_status ",
+" update_direction ": " Job Change ",
+" before_dynamic ": {
+" employment_status ": " employed ",
+" industry ": " healthcare ",
+" company_name ": " Huaxin Consulting ",
+" job_title ": " director ",
+" monthly_income ": 15700 ,
+" savings_amount ": 43700 ,
+" career_description ": "As the director at Huaxin Consulting , I
+lead initiatives to enhance healthcare services and promote well -
+being across all aspects of life . My passion for improving health
+outcomes drives me to innovate and collaborate with various
+stakeholders . The financial compensation is rewarding , allowing
+me to save comfortably while investing in my personal and
+professional growth ."
+},
+" update_reason ": " Martin 's realization that his current role was
+contributing to health issues prompted him to seek a job that better
+aligned with his personal well - being and career goals ." ,
+" after_dynamic ": {
+" employment_status ": " employed ",
+" industry ": " healthcare ",
+" company_name ": " Huaxin Consulting ",
+" job_title ": " director ",
+" monthly_income ": 15700 ,
+" savings_amount ": 43700 ,
+" career_description ": "As the director at Huaxin Consulting , I
+lead initiatives to enhance healthcare services and promote well -
+being across all aspects of life . My passion for improving health
+outcomes drives me to innovate and collaborate with various
+stakeholders . The financial compensation is rewarding , allowing
+me to save comfortably while investing in my personal and
+professional growth ."
+},
+" changed_keys ": []
+}
+],
+" stage_description ": " Martin acknowledged that his current job was negatively
+impacting his health , prompting him to consider a career change ." ,
+" event_description ": " Martin decided to change his job after realizing that
+his current role was contributing to health deterioration . Despite the health
+challenges , he leveraged his growing social network to secure a new position
+that aligned better with his health and career aspirations ." ,
+" event_result ": " Successfully transitioned to a new role with better work -
+life balance ." ,
+" related_career_events ": [5 , 6, 7]
+}
+Figure 23: Example of a Career Event.
+5103
+{
+" event_index ": 4,
+" event_type ": " daily_routine ",
+" event_name ": " Modification of Dog Preference ",
+" event_time ": "2026 -01 -06" ,
+" preference_type ": " Pet Preference ",
+" step ": 1,
+" update_direction ": " Modify ",
+" type_to_update ": " Pet Preference ",
+" main_conflict ": " Balancing the love for Labradors with the new admiration
+for Golden Retrievers ." ,
+" update_reason ": "A recent interaction with a friend 's Golden Retriever made
+me appreciate their gentle nature and adaptability ." ,
+" before_preference ": {
+" memory_points ": [
+{
+" type ": " like ",
+" type_description ": " Pets I like ",
+" specific_item ": "Dogs , especially Labradors ",
+" reason ": "I love Labradors because they are friendly , loyal , and
+great companions for outdoor activities like jogging , which
+helps me stay fit ."
+}
+]
+},
+" after_preference ": {
+" memory_points ": [
+{
+" type ": " like ",
+" type_description ": " Pets I like ",
+" specific_item ": "Dogs , especially Golden Retrievers ",
+" reason ": " Golden Retrievers are gentle , adaptable , and their
+calm demeanor makes them excellent companions for both relaxation
+and activity ."
+}
+]
+},
+" related_daily_routine ": [17 , 32 , 44 , 56 , 63] ,
+" changed_index ": 0,
+" event_description ": " While visiting a friend 's home , I spent time with their
+Golden Retriever . Its gentle nature and ability to adapt to different
+situations impressed me , leading to a shift from favoring Labradors to Golden
+Retrievers ."
+}
+Figure 24: Example of a Daily Event.
+{
+" index ": 1,
+" memory_content ": " Martin Mark is considering a career change due to the
+impact of his current role on his mental health ." ,
+" memory_type ": " Event Memory ",
+" memory_source ": " secondary ",
+" is_update ": " True ",
+" original_memories ": [
+" Martin Mark is considering a career change due to health impacts from
+his current role ."
+],
+" timestamp ": " Dec 15 , 2025 , 08:41:23" ,
+" importance ": 0.75
+}
+Figure 25: Example of a Memory Point.
+5104
+[
+{
+" role ": " user ",
+" content ": "I've been reflecting a lot on my career lately , especially
+how my current role as a director at Huaxin Consulting is impacting my
+mental health . It 's becoming increasingly clear that I need to make a
+change ." ,
+" timestamp ": " Dec 15 , 2025 , 06:11:23" ,
+" dialogue_turn ": 0
+},
+{
+" role ": " assistant ",
+" content ": "It 's great that you 're taking the time to reflect on your
+career , Martin . Recognizing the impact on your mental health is a crucial
+step . Balancing professional responsibilities with health is essential ,
+especially given your commitment to improving healthcare access globally .
+Have you considered how a career change might not only address your
+health concerns but also align with your humanitarian goals and personal
+well - being ?" ,
+" timestamp ": " Dec 15 , 2025 , 06:11:23" ,
+" dialogue_turn ": 0
+},
+...
+]
+Figure 26: Example of a Single Dialogue Turn.
+{
+" question ": " What type of new physical activity might Martin be interested in
+trying after April 10 , 2026?" ,
+" answer ": " Other extreme sports ." ,
+" evidence ": [
+{
+" memory_content ": " Martin has developed a newfound appreciation for extreme
+sports ..." ,
+" memory_type ": " Persona Memory "
+}
+],
+" difficulty ": " medium ",
+" question_type ": " Generalization & Application "
+}
+Figure 27: Example of a Question.
+5105
+[
+{
+" role ": " user ",
+" content ": " Who is Inventor Thomas Edison ?"
+},
+{
+" role ": " assistant ",
+" content ": " Thomas Edison , born on February 11 , 1847 , in Milan , Ohio , was
+an American inventor and businessman who is often hailed as ..."
+},
+{
+" role ": " user ",
+" content ": " What is the pH of the new , more concentrated bleach ?"
+},
+{
+" role ": " assistant ",
+" content ": "8.25% w/v is a measurement meaning 8.25 grams dissolved in
+every 100 ml aqueous solution of NaOCl , or 82.5 g/L to ..."
+},
+{
+" role ": " user ",
+" content ": " What would be a clean way to solve this ? Given a right
+triangle $ABC$ with legs $a$ and $b$ , $\\ angle C =90^\\ circ$ . Derive an
+equation of the set of points $M$ for which $$|MA |^2+| MB |^2=2| MC |^2. $$"
+},
+{
+" role ": " assistant ",
+" content ": "Let 's outline the key steps : Let C =(0 ,0) , A=(a ,0) , B=(0 ,b) (a
+,b >0) so that ..."
+}
+]
+Figure 28: Examples of Irrelevant Dialogues.
+5106
+F Additional Experimental Results
+F.1 Efficiency Analysis of Memory Systems
+Dataset System Dialogue Addition Memory Retrieval Total Time (min) Time (min) Time (min)
+Medium
+Mem0 2768.14 41.66 2809.8
+Mem0-Graph 2840.07 54.65 2894.72
+Memobase 293.30 139.95 433.25
+MemOS 1028.84 20.52 1049.37
+Supermemory 273.21 95.53 368.74
+Zep - 53.34 -
+Long
+Mem0 691.62 39.15 730.77
+Mem0-Graph 870.32 62.42 932.74
+Memobase 239.29 136.19 375.48
+MemOS 1524.39 20.96 1545.34
+Supermemory 1672.53 137.02 1809.55
+Zep - 50.22 -
+Table 5: Time consumption of all memory systems dur-
+ing evaluation.
+Table 5 shows the time consumption of all mem-
+ory systems during the evaluation process for di-
+alogue addition and memory retrieval, as well as
+their total runtime. Overall, dialogue addition re-
+quires substantially more time than memory re-
+trieval, indicating that the write stage is the pri-
+mary computational bottleneck. Enhancing the
+efficiency of memory extraction and updating
+is thus crucial for improving interactive per-
+formance. On HaluMem-Medium, Supermemory
+performs best in both dialogue addition and total
+runtime, while MemOS shows the best retrieval
+efficiency. However, the dialogue addition time of
+Mem0 and Mem0-Graph exceeds 2700 minutes,
+revealing their low processing efficiency during
+dialogue ingestion and memory construction. On
+HaluMem-Long, the dialogue addition time for
+Mem0, Mem0-Graph, and Memobase decreases,
+mainly because the number of processed memory
+points is reduced rather than due to performance im-
+provement. In contrast, MemOS and Supermemory
+extract a substantially larger number of memory
+points, resulting in a significant increase in their
+time cost.
+F.2 Evaluation with Alternative Judge Model
+To rigorously verify whether the evaluation con-
+clusions are influenced by the choice of the judge
+model, and to ensure that HaluMem does not rely
+on a specific evaluation model (particularly one
+utilized during the dataset construction pipeline),
+we conducted a supplementary experiment using
+GPT-5.4-mini as the alternative judge model. For
+this analysis, we randomly sampled data from 10
+users while keeping all other experimental settings
+and parameters unchanged.
+As shown in the supplementary evaluation re-
+sults (Table 6), while there are minor numerical
+deviations in specific evaluation scores, the over-
+all performance trends and the relative rankings of
+the memory systems across various metrics remain
+highly consistent with the primary evaluation re-
+sults. Crucially, the key findings derived from the
+main text are consistently validated by the GPT-5.4-
+mini evaluation, demonstrating the stability of the
+HaluMem benchmark and the robustness of its task
+design across different judge models. The specific
+consistent findings are detailed as follows:
+• Context Length Degradation: Both sets
+of evaluation results demonstrate that mem-
+ory systems exhibit noticeably worse compre-
+hensive performance on the HaluMem-Long
+dataset compared to the HaluMem-Medium
+dataset.
+• Overall System Rankings: In both evalua-
+tions, MemOS consistently achieves the best
+overall performance.
+• Metric-Specific Stability: The relative rank-
+ings of the memory systems across individual
+metrics remain largely stable. Minor varia-
+tions only appear among systems with excep-
+tionally close scores, whereas no discrepan-
+cies are observed in the rankings of systems
+with significant performance gaps.
+• Extraction vs. Resistance Trade-off: In
+the memory extraction task, both evaluations
+reveal that memory systems with higher ex-
+traction accuracy and recall (such as MemOS
+and Supermemory) consistently exhibit poorer
+False Memory Resistance (FMR) compared
+to the other systems.
+• Updating Omissions: During the memory
+updating task, the results consistently indicate
+that, with the exception of MemOS, all other
+memory systems suffer from extremely high
+omission rates coupled with artificially low
+hallucination rates.
+• Question Answering Bottleneck: In the
+memory question answering task, both evalu-
+ations confirm that the QA accuracy across all
+tested memory systems remains below 70%.
+Furthermore, we note that different judge mod-
+els may exhibit slight inherent biases. For example,
+5107
+Dataset System
+Memory Extraction Memory Updating Question Answering
+R↑ Weighted R↑ Target P↑ Acc.↑ FMR↑ F1↑ C↑ H↓ O↓ C↑ H↓ O↓
+Medium
+Mem0 50.44% 69.26% 87.89%(6932) 79.40%(8333) 55.36% 64.10% 25.92% 4.31% 69.00% 49.19% 17.35% 33.46%
+Mem0-Graph 49.27% 68.83% 87.28%(6673) 78.82%(7995) 52.48% 62.98% 27.25% 3.05% 68.81% 52.80% 15.70% 31.50%
+Memobase 15.70% 27.60% 92.45%(3680) 43.95%(8318) 81.33% 26.85% 5.33% 7.55% 86.85% 34.20% 28.58% 37.22%
+MemOS 70.40% 83.37% 89.58%(30410) 83.71%(35026) 39.34% 78.84% 62.93% 2.51% 33.51% 64.23% 14.17% 21.60%
+Supermemory 49.60% 70.44% 88.83%(9693) 80.83%(11091) 47.54% 63.65% 25.91% 4.37% 68.85% 52.61% 23.18% 24.21%
+Zep - - - - - - 49.07% 4.83% 45.17% 50.62% 20.87% 28.51%
+Long
+Mem0 3.87% 10.79% 82.93%(794) 64.56%(1113) 88.88% 7.39% 1.83% 0.61% 97.49% 24.77% 15.76% 59.47%
+Mem0-Graph 3.08% 9.82% 80.44%(708) 60.79%(1029) 89.17% 5.93% 0.71% 0.16% 98.98% 27.42% 21.22% 51.36%
+Memobase 8.49% 17.81% 88.90%(2256) 34.07%(6367) 84.16% 15.49% 5.06% 5.60% 88.87% 30.34% 28.14% 41.52%
+MemOS 74.61% 86.32% 82.94%(33245) 61.52%(48952) 23.96% 78.55% 63.05% 3.25% 32.12% 62.93% 15.14% 21.94%
+Supermemory 53.99% 71.58% 82.49%(16342) 41.57%(35586) 33.64% 65.27% 25.24% 2.86% 71.09% 51.33% 20.94% 27.73%
+Zep - - - - - - 36.74% 3.19% 59.11% 46.90% 21.82% 31.28%
+Note: “R” denotes Recall, “Target P” denotes Target Memory Precision, “Acc.” denotes Accuracy, “FMR” denotes False Memory Resistance, “F1” denotes Memory Extraction F1-score, “C” denotes Correct Rate
+(Accuracy), “H” denotes Hallucination Rate, and “O” denotes Omission Rate. The values in parentheses in the “Target P” and “Acc.” columns represent the number of extracted memories. Best values are in bold, and the
+second-best values are underlined. Since Zep does not provide a Get Dialogue Memory API, metrics related to memory extraction cannot be computed. For details, see Appendix B.
+Table 6: Evaluation results of all memory systems on HaluMem using GPT-5.4-mini.
+compared to the primary judge model, GPT-5.4-
+mini tends to overestimate the accuracy metric in
+the memory extraction task across all memory sys-
+tems. However, these data deviations do not create
+any contradictions with the core conclusions of the
+study. This supplementary experiment validates
+that the HaluMem benchmark is well-designed,
+reliable, and not dependent on a specific evalua-
+tion model. Replacing the judge model does not
+compromise the evaluation outcomes or the bench-
+mark’s core findings.
+5108

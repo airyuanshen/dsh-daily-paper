@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Search Engine Info --><title>Agent Learning via Early Experience</title><meta name="description" content="Agent Learning via Early ExperienceKai Zhang,&nbsp;Xiangchao Chen,&nbsp;Bo Liu,&nbsp;Tianci Xue,&nbsp;Zeyi Liao,&nbsp;Zhihan Liu,&nbsp;Xiyao Wang,&nbsp;Yutin..."><!-- Solution from http://stackoverflow.com/questions/31593297/using-execcommand-javascript-to-copy-hidden-text-to-clipboard -->
+<script src="https://proceedings.mlr.press/v306/assets/js/copy_input.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+<script src="https://proceedings.mlr.press/v306/assets/js/download.js"></script>
+<meta name="citation_publisher" content="PMLR"/><meta name="citation_title" content="Agent Learning via Early Experience"/><meta name="citation_language" content="en"/>
+<meta name="citation_abstract_html_url" content="https://proceedings.mlr.press/v306/zhang26m.html"/><meta name="citation_pdf_url" content="https://raw.githubusercontent.com/mlresearch/v306/main/assets/zhang26m/zhang26m.pdf"><meta name="citation_firstpage" content="154443"><meta name="citation_lastpage" content="154475"><meta name="citation_author" content="Kai Zhang"><meta name="citation_author" content="Xiangchao Chen"><meta name="citation_author" content="Bo Liu"><meta name="citation_author" content="Tianci Xue"><meta name="citation_author" content="Zeyi Liao"><meta name="citation_author" content="Zhihan Liu"><meta name="citation_author" content="Xiyao Wang"><meta name="citation_author" content="Yuting Ning"><meta name="citation_author" content="Zhaorun Chen"><meta name="citation_author" content="Xiaohan Fu"><meta name="citation_author" content="Jian Xie"><meta name="citation_author" content="Yuxuan Sun"><meta name="citation_author" content="Boyu Gou"><meta name="citation_author" content="Qi Qi"><meta name="citation_author" content="Zihang Meng"><meta name="citation_author" content="Jianwei Yang"><meta name="citation_author" content="Ning Zhang"><meta name="citation_author" content="Xian Li"><meta name="citation_author" content="Ashish Shah"><meta name="citation_author" content="Dat Huynh"><meta name="citation_author" content="Hengduo Li"><meta name="citation_author" content="Zi Yang"><meta name="citation_author" content="Xuefei Cao"><meta name="citation_author" content="Lawrence Keunho Jang"><meta name="citation_author" content="Shuyan Zhou"><meta name="citation_author" content="Jiacheng Zhu"><meta name="citation_author" content="Huan Sun"><meta name="citation_author" content="Jason E Weston"><meta name="citation_author" content="Yu Su"><meta name="citation_author" content="Yifan Wu"><meta name="citation_publication_date" content="2026/09/29"><meta name="citation_inbook_title" content="International Conference on Machine Learning"/><meta name="citation_conference_title" content="International Conference on Machine Learning"/><meta name="citation_issn" content="2640-3498"><meta name="twitter:card" content="summary"/>
+<meta name="twitter:title" content="Agent Learning via Early Experience"/><meta name="twitter:site" content="@MLResearchPress" /><meta name="twitter:description" content="A long-term goal of language agents is to learn and improve through their own experience, ultimately outperforming humans in complex, real-world tasks. Howev..."/><meta name="twitter:image" content="https://proceedings.mlr.press/v306/assets/images/logo-pmlr.png"/>
+<meta name="twitter:image:alt" content="PMLR Logo"/><meta property="og:title" content="Agent Learning via Early Experience"/>
+<meta property="og:description" content="A long-term goal of language agents is to learn and improve through their own experience, ultimately outperforming humans in complex, real-world tasks. However, training agents from experience data..."/>
+<meta property="og:type" content="article"/><meta property="article:published_time" content="2026-09-29T00:00:00+00:00"><meta property="og:url" content="https://proceedings.mlr.press/v306/zhang26m.html"/><meta property="og:image" content="https://proceedings.mlr.press/v306/assets/images/logo-pmlr.png"/><meta property="og:site_name" content="PMLR"/><!-- Style Info -->
+  <link rel="stylesheet" type="text/css" href="https://proceedings.mlr.press/v306/assets/css/pmlr.css" />
+  <style>.hero-text {
+    color: #303030;
+  }</style>
+
+  <!-- Icon Info -->
+  <link rel="shortcut icon" href="https://proceedings.mlr.press/v306/assets/images/favicon-pmlr.ico" type="image/x-icon">
+  <link rel="icon" href="https://proceedings.mlr.press/v306/assets/images/favicon-pmlr.ico" type="image/x-icon">
+
+  <!-- Feed Info --><link type="application/atom+xml" rel="alternate" href="https://proceedings.mlr.press/v306/feed.xml" title="Proceedings of Machine Learning Research" /><!-- Scripting info --><!-- Solution from http://stackoverflow.com/questions/31593297/using-execcommand-javascript-to-copy-hidden-text-to-clipboard -->
+<script src="https://proceedings.mlr.press/v306/assets/js/copy_input.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+<script src="https://proceedings.mlr.press/v306/assets/js/download.js"></script>
+
+<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-92432422-1', 'auto');
+  ga('send', 'pageview');
+
+</script>
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    TeX: {
+      equationNumbers: {
+          autoNumber: "AMS"
+        }
+      },
+      tex2jax: {
+      inlineMath: [ ['$','$'], ['\\(', '\\)'] ],
+      displayMath: [ ['$$','$$'], ['\\[', '\\]'] ],
+      processEscapes: true,
+    }
+  });
+</script>
+<script  async
+  src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/latest.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+
+
+  <!-- User custom header -->
+</head>
+
+
+
+
+
+
+<body>
+
+
+<header class="site-header">
+  <div class="wrapper">
+    
+
+
+<div class="hero-image">
+  <div class="hero-text">
+    <a href="/" target="_top"><img src="/v306/assets/images/logo-pmlr.svg" alt="[International Conference on Machine Learning Logo]"></a>
+    Proceedings of Machine Learning Research
+  </div>
+</div>
+
+
+    <nav class="site-nav">
+  <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+  <label for="nav-trigger">
+  <span class="menu-icon"><svg viewBox="0 0 18 15" width="18px" height="15px">
+  <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+</svg>
+</span>
+  </label>
+  <div class="trigger"><a class="page-link" href="https://proceedings.mlr.press/v306/">Volume 306</a><a class="page-link" href="https://www.jmlr.org/">JMLR</a> 
+    <a class="page-link" href="https://data.mlr.press/">DMLR</a> 
+    <a class="page-link" href="https://jmlr.org/tmlr/">TMLR</a> 
+    <a class="page-link" href="https://www.jmlr.org/mloss">MLOSS</a>
+    <a class="page-link" href="/faq.html">FAQ</a>
+    <a class="page-link" href="/spec.html">Submission Format</a>
+    <a class="page-link" href="https://proceedings.mlr.press//v306/assets/rss/feed.xml">
+      <img src="https://proceedings.mlr.press/v306/assets/images/RSS.gif" class="rss" alt="RSS Feed">
+    </a>
+  </div>
+</nav>
+
+  </div>
+</header>
+
+
+
+
+
+<main class="page-content" aria-label="Content"><div class="wrapper">
+
+
+<p style="text-align:right">[<a href="https://github.com/mlresearch/v306/edit/gh-pages/_posts/2026-09-29-zhang26m.md" target="_blank" onclick="ga('send', 'event', 'Edit Page', 'Edit', 'https://github.com/mlresearch/v306/edit/gh-pages/_posts/2026-09-29-zhang26m.md', 13);">edit</a>]</p>
+
+<article class="post-content">
+  <h1>Agent Learning via Early Experience</h1><span class="authors">Kai Zhang,&nbsp;Xiangchao Chen,&nbsp;Bo Liu,&nbsp;Tianci Xue,&nbsp;Zeyi Liao,&nbsp;Zhihan Liu,&nbsp;Xiyao Wang,&nbsp;Yuting Ning,&nbsp;Zhaorun Chen,&nbsp;Xiaohan Fu,&nbsp;Jian Xie,&nbsp;Yuxuan Sun,&nbsp;Boyu Gou,&nbsp;Qi Qi,&nbsp;Zihang Meng,&nbsp;Jianwei Yang,&nbsp;Ning Zhang,&nbsp;Xian Li,&nbsp;Ashish Shah,&nbsp;Dat Huynh,&nbsp;Hengduo Li,&nbsp;Zi Yang,&nbsp;Xuefei Cao,&nbsp;Lawrence Keunho Jang,&nbsp;Shuyan Zhou,&nbsp;Jiacheng Zhu,&nbsp;Huan Sun,&nbsp;Jason E Weston,&nbsp;Yu Su,&nbsp;Yifan Wu</span>
+<div id="info"><i>Proceedings of the 43rd International Conference on Machine Learning</i>,&nbsp;PMLR 306:154443-154475,&nbsp;2026.
+  </div> <!-- info -->
+  
+  <h4>Abstract</h4>
+  <div id="abstract" class="abstract">
+    A long-term goal of language agents is to learn and improve through their own experience, ultimately outperforming humans in complex, real-world tasks. However, training agents from experience data with reinforcement learning remains difficult in many environments, which either lack verifiable rewards (e.g., websites) or require inefficient long-horizon rollouts (e.g., multi-turn tool use). As a result, most current agents rely on supervised fine-tuning on expert data, which is challenging to scale and generalizes poorly. This limitation stems from the nature of expert demonstrations: they capture only a narrow range of scenarios, and expose the agent to limited environment diversity. We address this limitation with a middle-ground paradigm we call <em>early experience</em>: interaction data generated by the agent’s own actions, where the resulting future states serve as supervision without reward signals. Within this paradigm, we study two strategies of using such data: (1) implicit world modeling, which uses collected states to ground the policy in environment dynamics; and (2) self-reflection, where the agent learns from its suboptimal actions to improve reasoning and decision-making. Evaluation across eight diverse environments and multiple model families shows that our approaches consistently improve effectiveness and out-of-domain generalization, highlighting the value of early experience. Moreover, in environments with verifiable rewards, our results provide promising signals that early experience offers a strong foundation for subsequent reinforcement learning, making it a practical bridge between imitation learning and fully experience-driven agents.
+  </div>
+  <h4>Cite this Paper</h4>
+<hr class="bibhr">
+
+<div class="bibbuttongroup row row--justified">
+  <div class="bibbuttontext column">
+    BibTeX
+  </div>
+  <div class="column">
+  <div class="codebox">
+    <code class="citecode" id="bibtex">@InProceedings{pmlr-v306-zhang26m,
+  title = 	 {Agent Learning via Early Experience},
+  author =       {Zhang, Kai and Chen, Xiangchao and Liu, Bo and Xue, Tianci and Liao, Zeyi and Liu, Zhihan and Wang, Xiyao and Ning, Yuting and Chen, Zhaorun and Fu, Xiaohan and Xie, Jian and Sun, Yuxuan and Gou, Boyu and Qi, Qi and Meng, Zihang and Yang, Jianwei and Zhang, Ning and Li, Xian and Shah, Ashish and Huynh, Dat and Li, Hengduo and Yang, Zi and Cao, Xuefei and Jang, Lawrence Keunho and Zhou, Shuyan and Zhu, Jiacheng and Sun, Huan and Weston, Jason E and Su, Yu and Wu, Yifan},
+  booktitle = 	 {Proceedings of the 43rd International Conference on Machine Learning},
+  pages = 	 {154443--154475},
+  year = 	 {2026},
+  editor = 	 {Zhang, Tong and Dudik, Miroslav and Jaggi, Martin and Agarwal, Alekh and Li, Sharon and Schuurmans, Dale and Zhu, Jerry and Berkenkamp, Felix and Dong, Hanze and Bietti, Alberto},
+  volume = 	 {306},
+  series = 	 {Proceedings of Machine Learning Research},
+  month = 	 {06--11 Jul},
+  publisher =    {PMLR},
+  pdf = 	 {https://raw.githubusercontent.com/mlresearch/v306/main/assets/zhang26m/zhang26m.pdf},
+  url = 	 {https://proceedings.mlr.press/v306/zhang26m.html},
+  abstract = 	 {A long-term goal of language agents is to learn and improve through their own experience, ultimately outperforming humans in complex, real-world tasks. However, training agents from experience data with reinforcement learning remains difficult in many environments, which either lack verifiable rewards (e.g., websites) or require inefficient long-horizon rollouts (e.g., multi-turn tool use). As a result, most current agents rely on supervised fine-tuning on expert data, which is challenging to scale and generalizes poorly. This limitation stems from the nature of expert demonstrations: they capture only a narrow range of scenarios, and expose the agent to limited environment diversity. We address this limitation with a middle-ground paradigm we call <em>early experience</em>: interaction data generated by the agent’s own actions, where the resulting future states serve as supervision without reward signals. Within this paradigm, we study two strategies of using such data: (1) implicit world modeling, which uses collected states to ground the policy in environment dynamics; and (2) self-reflection, where the agent learns from its suboptimal actions to improve reasoning and decision-making. Evaluation across eight diverse environments and multiple model families shows that our approaches consistently improve effectiveness and out-of-domain generalization, highlighting the value of early experience. Moreover, in environments with verifiable rewards, our results provide promising signals that early experience offers a strong foundation for subsequent reinforcement learning, making it a practical bridge between imitation learning and fully experience-driven agents.}
+}
+</code>
+  </div>
+  <button class="button"  id="button-bibtex1" onclick="CopyToClipboard('bibtex');  ga('send', 'event', 'Ref Copy', 'CopyToClipboard', '/v306/pmlr-v306-zhang26m.bib', 15);">Copy to Clipboard</button>
+  <button class="button" id="button-bibtex2" onclick="DownloadTexToFile('pmlr-v306-zhang26m.bib', 'bibtex'); ga('send', 'event', 'Ref Downloads', 'Download', '/v306/pmlr-v306-zhang26m.bib', 16);">Download</button>
+  </div>
+</div>
+
+
+<div class="bibbuttongroup row row--justified">
+  <div class="bibbuttontext column">
+    Endnote
+  </div>
+  <div class="column">
+  <div class="codebox">
+    <code class="citecode" id="endnote">%0 Conference Paper
+%T Agent Learning via Early Experience
+%A Kai Zhang
+%A Xiangchao Chen
+%A Bo Liu
+%A Tianci Xue
+%A Zeyi Liao
+%A Zhihan Liu
+%A Xiyao Wang
+%A Yuting Ning
+%A Zhaorun Chen
+%A Xiaohan Fu
+%A Jian Xie
+%A Yuxuan Sun
+%A Boyu Gou
+%A Qi Qi
+%A Zihang Meng
+%A Jianwei Yang
+%A Ning Zhang
+%A Xian Li
+%A Ashish Shah
+%A Dat Huynh
+%A Hengduo Li
+%A Zi Yang
+%A Xuefei Cao
+%A Lawrence Keunho Jang
+%A Shuyan Zhou
+%A Jiacheng Zhu
+%A Huan Sun
+%A Jason E Weston
+%A Yu Su
+%A Yifan Wu
+%B Proceedings of the 43rd International Conference on Machine Learning
+%C Proceedings of Machine Learning Research
+%D 2026
+%E Tong Zhang
+%E Miroslav Dudik
+%E Martin Jaggi
+%E Alekh Agarwal
+%E Sharon Li
+%E Dale Schuurmans
+%E Jerry Zhu
+%E Felix Berkenkamp
+%E Hanze Dong
+%E Alberto Bietti	
+%F pmlr-v306-zhang26m
+%I PMLR
+%P 154443--154475
+%U https://proceedings.mlr.press/v306/zhang26m.html
+%V 306
+%X A long-term goal of language agents is to learn and improve through their own experience, ultimately outperforming humans in complex, real-world tasks. However, training agents from experience data with reinforcement learning remains difficult in many environments, which either lack verifiable rewards (e.g., websites) or require inefficient long-horizon rollouts (e.g., multi-turn tool use). As a result, most current agents rely on supervised fine-tuning on expert data, which is challenging to scale and generalizes poorly. This limitation stems from the nature of expert demonstrations: they capture only a narrow range of scenarios, and expose the agent to limited environment diversity. We address this limitation with a middle-ground paradigm we call <em>early experience</em>: interaction data generated by the agent’s own actions, where the resulting future states serve as supervision without reward signals. Within this paradigm, we study two strategies of using such data: (1) implicit world modeling, which uses collected states to ground the policy in environment dynamics; and (2) self-reflection, where the agent learns from its suboptimal actions to improve reasoning and decision-making. Evaluation across eight diverse environments and multiple model families shows that our approaches consistently improve effectiveness and out-of-domain generalization, highlighting the value of early experience. Moreover, in environments with verifiable rewards, our results provide promising signals that early experience offers a strong foundation for subsequent reinforcement learning, making it a practical bridge between imitation learning and fully experience-driven agents.
+</code>
+  </div>
+  <button class="button"  id="button-endnote1" onclick="CopyToClipboard('endnote');  ga('send', 'event', 'Ref Copy', 'CopyToClipboard', '/v306/pmlr-v306-zhang26m.enw', 15);">Copy to Clipboard</button>
+  <button class="button" id="button-endnote2" onclick="DownloadTexToFile('pmlr-v306-zhang26m.enw', 'endnote'); ga('send', 'event', 'Ref Downloads', 'Download', '/v306/pmlr-v306-zhang26m.enw', 16);">Download</button>
+  </div>
+</div>
+
+
+
+<div class="bibbuttongroup row row--justified">
+  <div class="bibbuttontext column">
+    APA
+  </div>
+  <div class="column">
+  <div class="codebox">
+    <code class="citecode" id="apa">Zhang, K., Chen, X., Liu, B., Xue, T., Liao, Z., Liu, Z., Wang, X., Ning, Y., Chen, Z., Fu, X., Xie, J., Sun, Y., Gou, B., Qi, Q., Meng, Z., Yang, J., Zhang, N., Li, X., Shah, A., Huynh, D., Li, H., Yang, Z., Cao, X., Jang, L.K., Zhou, S., Zhu, J., Sun, H., Weston, J.E., Su, Y. & Wu, Y.. (2026). Agent Learning via Early Experience. <i>Proceedings of the 43rd International Conference on Machine Learning</i>, in <i>Proceedings of Machine Learning Research</i> 306:154443-154475 Available from https://proceedings.mlr.press/v306/zhang26m.html.
+
+</code>
+  </div>
+  <button class="button"  id="button-apa1" onclick="CopyToClipboard('apa');  ga('send', 'event', 'Ref Copy', 'CopyToClipboard', '/v306/pmlr-v306-zhang26m.txt', 15);">Copy to Clipboard</button>
+  <button class="button" id="button-apa2" onclick="DownloadTexToFile('pmlr-v306-zhang26m.txt', 'apa'); ga('send', 'event', 'Ref Downloads', 'Download', '/v306/pmlr-v306-zhang26m.txt', 16);">Download</button>
+  </div>
+</div>
+
+<hr class="bibhr">
+
+
+  
+  <h4>Related Material</h4>
+  <div id="extras">
+    <ul>
+      <li><a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/zhang26m/zhang26m.pdf" target="_blank" onclick="ga('send', 'event', 'PDF Downloads', 'Download', 'https://raw.githubusercontent.com/mlresearch/v306/main/assets/zhang26m/zhang26m.pdf', 10);">Download PDF</a></li>
+      <li><a href="https://openreview.net/forum?id=N3dXUHY5dD" target="_blank" onclick="ga('send', 'event', 'OpenReview site', 'Openreview', 'https://openreview.net/forum?id=N3dXUHY5dD', 10);">OpenReview</a></li>
+    </ul>
+  </div>
+  
+
+</article>
+
+
+
+
+
+
+
+
+
+      </div>
+    </main>
+
+
+<footer class="site-footer">
+  <div class="wrapper">
+    <p>This site last compiled Tue, 15 Dec 2026 08:04:06 +0000</p>
+      <div class="footer-left"><i><a href="https://github.com/mlresearch/v306">Github Account</a></i>
+      </div>
+      <div class="footer-right">Copyright &copy; <a href="https://proceedings.mlr.press">The authors and PMLR</a> 2026.<a href="https://twitter.com/MLResearchPress"><i class="icon-twitter"></i>&nbsp;MLResearchPress</a></div>
+  </div>
+</footer>
+
+
+
+
+
+</body>
+
+</html>

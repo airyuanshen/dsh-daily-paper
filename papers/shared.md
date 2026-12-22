@@ -13,3 +13,4 @@
 2026-12-20 | Agent World Model: Infinity Synthetic Environments for Agentic Reinforcement Learning | ICML 2026 | https://proceedings.mlr.press/v306/wang26jh.html
 2026-12-21 | On Group Relative Policy Optimization Collapse in Agent Search: The Lazy Likelihood-Displacement | ICML 2026 | https://proceedings.mlr.press/v306/deng26k.html
 2026-12-22 | ReProbe: Efficient Test-Time Scaling of Multi-Step Reasoning by Probing Internal States of Large Language Models | ACL 2026 | https://aclanthology.org/2026.acl-long.536/
+2026-12-23 | PACE: Predictive Adaptive Context Extraction for Long-Horizon LLM Agents | ACL 2026 | https://aclanthology.org/2026.acl-long.1252/

@@ -15,3 +15,4 @@
 2026-12-22 | ReProbe: Efficient Test-Time Scaling of Multi-Step Reasoning by Probing Internal States of Large Language Models | ACL 2026 | https://aclanthology.org/2026.acl-long.536/
 2026-12-23 | PACE: Predictive Adaptive Context Extraction for Long-Horizon LLM Agents | ACL 2026 | https://aclanthology.org/2026.acl-long.1252/
 2026-12-24 | PaCoRe: Learning to Scale Test-Time Compute with Parallel Coordinated Reasoning | ACL 2026 | https://aclanthology.org/2026.acl-long.1253/
+2026-12-25 | Robust Tool Use via Fission-GRPO: Learning to Recover from Execution Errors | ACL 2026 | https://aclanthology.org/2026.acl-long.1880/

@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cross Domain Test Time Scaling: Scale Knowledge and Reasoning on Cross Domains | IJCAI</title>
+<meta name='robots' content='max-image-preview:large' />
+<meta name="citation_title" content="Cross Domain Test Time Scaling: Scale Knowledge and Reasoning on Cross Domains">
+<meta name="citation_author" content="Yan, Minxi">
+<meta name="citation_author_institution" content="The Hong Kong Polytechnic University , Hong Kong SAR">
+<meta name="citation_author" content="Shao, Yihua">
+<meta name="citation_author_institution" content="The Hong Kong Polytechnic University , Hong Kong SAR; Institute of Automation , Chinese Academy of Sciences , China">
+<meta name="citation_author" content="Pan, Yanling">
+<meta name="citation_author_institution" content="Zhejiang University , China">
+<meta name="citation_author" content="Chen, Siyu">
+<meta name="citation_author_institution" content="Institute of Automation , Chinese Academy of Sciences , China">
+<meta name="citation_author" content="Pei, Hongjuan">
+<meta name="citation_author_institution" content="University of Chinese Academy of Sciences , China">
+<meta name="citation_author" content="Tang, Hao">
+<meta name="citation_author_institution" content="Peking University , China">
+<meta name="citation_author" content="Ma, Fei">
+<meta name="citation_author_institution" content="Guangdong Laboratory of Artificial Intelligence and Digital Economy (SZ) , China">
+<meta name="citation_author" content="Guo, Jingcai">
+<meta name="citation_author_institution" content="The Hong Kong Polytechnic University , Hong Kong SAR">
+<meta name="citation_author" content="Sebe, Nicu">
+<meta name="citation_author_institution" content="University of Trento , Italy">
+<meta name="citation_publication_date" content="2026">
+<meta name="citation_conference_title" content="Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence">
+<meta name="citation_publisher" content="International Joint Conferences on Artificial Intelligence Organization">
+<meta name="citation_firstpage" content="1947">
+<meta name="citation_lastpage" content="1955">
+<meta name="citation_doi" content="10.24963/ijcai.2026/217">
+<meta name="citation_pdf_url" content="https://ijcai.org/proceedings/2026/0217.pdf">
+<meta name="citation_abstract_html_url" content="https://ijcai.org/proceedings/2026/217">
+<link rel="canonical" href="https://ijcai.org/proceedings/2026/217">
+<link rel="alternate" type="text/markdown" href="https://ijcai.org/proceedings/2026/217.md">
+<link rel="alternate" type="application/json" href="https://ijcai.org/proceedings/2026/217.json">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"Cross Domain Test Time Scaling: Scale Knowledge and Reasoning on Cross Domains","name":"Cross Domain Test Time Scaling: Scale Knowledge and Reasoning on Cross Domains","abstract":"Test-time scaling (TTS) has demonstrated remarkable potential in enhancing the reasoning capabilities of Large Language Models (LLMs) and Large Vision-Language Models (LVLMs). However, its application has primarily been limited to domains such as mathematics and programming, owing to their reasoning-intensive nature and the ease of result verification. Its utility in other knowledge-intensive fields, such as medicine and general scientific research, remains underexplored.\r\nTo bridge this gap and unlock the potential of TTS in broader domains, we propose Cross-Domain TTS, a novel framework that enables task-tailored scaling. This framework consists of two key components: a conformal prediction-based cold-start strategy and an information-gain-based dynamic reasoning adjustment. The CP-based cold-start strategy guides the model's initialization during test-time scaling based on conformal prediction theory, while the information-gain-based dynamic reasoning adjustment guides the model's reasoning progress through a progress vector according to the information gain of reasoning steps. We conducted experiments using LLMs and LVLMs on cross-domain benchmarks. Our results demonstrate that the proposed framework consistently improves performance across various domain-specific datasets. For instance, in the medical domain, it achieves an improvement of up to 17% in pass@1 accuracy while reducing inference latency and saving up to 30% in token consumption. Code is available at https://github.com/Yan0613/Cross-Domain-TTS.","author":[{"@type":"Person","name":"Minxi Yan","url":"https://ijcai.org/authors/minxi-yan/","affiliation":{"@type":"Organization","name":"The Hong Kong Polytechnic University , Hong Kong SAR"}},{"@type":"Person","name":"Yihua Shao","url":"https://ijcai.org/authors/yihua-shao/","affiliation":{"@type":"Organization","name":"The Hong Kong Polytechnic University , Hong Kong SAR; Institute of Automation , Chinese Academy of Sciences , China"}},{"@type":"Person","name":"Yanling Pan","url":"https://ijcai.org/authors/yanling-pan/","affiliation":{"@type":"Organization","name":"Zhejiang University , China"}},{"@type":"Person","name":"Siyu Chen","url":"https://ijcai.org/authors/siyu-chen/","affiliation":{"@type":"Organization","name":"Institute of Automation , Chinese Academy of Sciences , China"}},{"@type":"Person","name":"Hongjuan Pei","url":"https://ijcai.org/authors/hongjuan-pei/","affiliation":{"@type":"Organization","name":"University of Chinese Academy of Sciences , China"}},{"@type":"Person","name":"Hao Tang","url":"https://ijcai.org/authors/hao-tang/","affiliation":{"@type":"Organization","name":"Peking University , China"}},{"@type":"Person","name":"Fei Ma","url":"https://ijcai.org/authors/fei-ma/","affiliation":{"@type":"Organization","name":"Guangdong Laboratory of Artificial Intelligence and Digital Economy (SZ) , China"}},{"@type":"Person","name":"Jingcai Guo","url":"https://ijcai.org/authors/jingcai-guo/","affiliation":{"@type":"Organization","name":"The Hong Kong Polytechnic University , Hong Kong SAR"}},{"@type":"Person","name":"Nicu Sebe","url":"https://ijcai.org/authors/nicu-sebe/","affiliation":{"@type":"Organization","name":"University of Trento , Italy"}}],"datePublished":"2026","isPartOf":{"@type":"Book","name":"Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence","isbn":"978-1-956792-09-6","url":"https://ijcai.org/proceedings/2026/"},"publisher":{"@type":"Organization","name":"International Joint Conferences on Artificial Intelligence Organization"},"url":"https://ijcai.org/proceedings/2026/217","keywords":"Machine Learning: Foundation models; Machine Learning: Cost-sensitive learning; Computer Vision: Transfer, low-shot, semi- and un- supervised learning; Machine Learning: Learning sparse models; Machine Learning: Open-World/Open-Set/OOD Learning","identifier":{"@type":"PropertyValue","propertyID":"DOI","value":"10.24963/ijcai.2026/217"},"sameAs":"https://doi.org/10.24963/ijcai.2026/217","pageStart":1947,"pageEnd":1955,"encoding":{"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":"https://ijcai.org/proceedings/2026/0217.pdf"}}</script>
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#3858e9;--wp-admin-theme-color--rgb:56,88,233;--wp-admin-theme-color-darker-10:#2145e6;--wp-admin-theme-color-darker-10--rgb:33.0384615385,68.7307692308,230.4615384615;--wp-admin-theme-color-darker-20:#183ad6;--wp-admin-theme-color-darker-20--rgb:23.6923076923,58.1538461538,214.3076923077;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}body.admin-color-fresh{--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){body.admin-color-fresh{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}:root .has-inline-color,:root .has-link-color a,:root .has-text-color{-webkit-text-fill-color:currentColor}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;overflow-wrap:normal!important;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}@supports (not (-webkit-backdrop-filter:blur(1px))) and (not (-moz-appearance:none)){mtd[columnalign=right]{text-align:-webkit-right}mtd[columnalign=left]{text-align:-webkit-left}menclose[notation~=top]{border-top:.065em solid;padding-top:.1em}menclose[notation~=bottom]{border-bottom:.065em solid;padding-bottom:.1em}}
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+<style id="wp-block-styles-placeholder-inline-css">
+:root { --wp-internal-comment: "Placeholder for wp_hoist_late_printed_styles() to replace with the block styles printed at wp_footer." }
+/*# sourceURL=wp-block-styles-placeholder-inline-css */
+</style>
+<style id="wp-global-styles-placeholder-inline-css">
+:root { --wp-internal-comment: "Placeholder for wp_hoist_late_printed_styles() to replace with the global-styles printed at wp_footer." }
+/*# sourceURL=wp-global-styles-placeholder-inline-css */
+</style>
+<link rel='stylesheet' id='ijcai-main-css' href='https://ijcai.org/wp-content/themes/ijcai/assets/css/main.css?ver=1.0.17' media='all' />
+<link rel='stylesheet' id='ijcai-archive-css' href='https://ijcai.org/wp-content/themes/ijcai/assets/css/archive.css?ver=1.4.0' media='all' />
+<link rel="https://api.w.org/" href="https://ijcai.org/wp-json/" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://ijcai.org/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 7.2" />
+<link rel="icon" href="https://ijcai.org/wp-content/themes/ijcai/assets/img/favicon.ico?v=2" sizes="any">
+<link rel="icon" href="https://ijcai.org/wp-content/themes/ijcai/assets/img/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://ijcai.org/wp-content/themes/ijcai/assets/img/apple-touch-icon.png?v=2">
+</head>
+<body class="wp-theme-ijcai ijcai-archive ijcai-archive--article">
+
+<header class="site-header">
+    <div class="site-header__bar">
+        <span class="site-header__spacer"></span>
+        <a href="https://ijcai.org/" class="site-logo">
+            <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/logo.svg"
+                 width="247" height="105" alt="IJCAI">
+        </a>
+        <button class="nav-toggle" aria-label="Toggle navigation"
+                aria-expanded="false" aria-controls="nav-panel">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+    <nav id="nav-panel" class="nav-panel" aria-label="Primary Navigation">
+        <ul id="menu-primary" class="nav-panel__menu"><li id="menu-item-230" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-230"><a href="https://ijcai.org/future_conferences/">Conferences</a>
+<ul class="sub-menu">
+	<li id="menu-item-231" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-231"><a href="https://ijcai.org/future_conferences/">Future Conferences</a></li>
+	<li id="menu-item-232" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-232"><a href="https://ijcai.org/past_conferences/">Past Conferences</a></li>
+</ul>
+</li>
+<li id="menu-item-233" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-233"><a href="https://ijcai.org/ijcai_proceedings/">Proceedings</a>
+<ul class="sub-menu">
+	<li id="menu-item-235" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-235"><a href="https://ijcai.org/ijcai_proceedings/">IJCAI Proceedings</a></li>
+	<li id="menu-item-425" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-425"><a href="https://ijcai.org/ai_for_good_symposium/">AI for Good Symposium</a></li>
+</ul>
+</li>
+<li id="menu-item-236" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-236"><a href="https://ijcai.org/awards/">Awards</a></li>
+<li id="menu-item-237" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-237"><a href="https://ijcai.org/trustees/current_trustees/">Trustees/officers</a>
+<ul class="sub-menu">
+	<li id="menu-item-238" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-238"><a href="https://ijcai.org/trustees/current_trustees/">Current trustees</a></li>
+	<li id="menu-item-239" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-239"><a href="https://ijcai.org/trustees/trustees_elect/">Trustees Elect</a></li>
+	<li id="menu-item-240" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-240"><a href="https://ijcai.org/officers/ijcai_secretariat/">IJCAI Secretariat</a></li>
+	<li id="menu-item-241" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-241"><a href="https://ijcai.org/officers/sponsorship_publicity/">IJCAI Sponsorship and Publicity Officers</a></li>
+	<li id="menu-item-242" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-242"><a href="https://ijcai.org/officers/ijcai_team/">IJCAI Team</a></li>
+	<li id="menu-item-243" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-243"><a href="https://ijcai.org/officers/local_arrangements_chairs/">Local Arrangements Chairs</a></li>
+	<li id="menu-item-244" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-244"><a href="https://ijcai.org/trustees/former_trustees_serving_on_the_executive_committee/">Former Trustees serving on the Executive Committee</a></li>
+	<li id="menu-item-245" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-245"><a href="https://ijcai.org/officers/other_former_officers/">Other Former Officers</a></li>
+</ul>
+</li>
+<li id="menu-item-246" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-246"><a href="https://ijcai.org/aijd/">AI Journal</a></li>
+<li id="menu-item-247" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-247"><a href="https://ijcai.org/aboutijcai/">About</a>
+<ul class="sub-menu">
+	<li id="menu-item-248" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-248"><a href="https://ijcai.org/aboutijcai/">About IJCAI</a></li>
+	<li id="menu-item-314" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-314"><a href="https://ijcai.org/documents/">Documents</a></li>
+	<li id="menu-item-249" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-249"><a href="https://ijcai.org/contact/">Contact Information</a></li>
+</ul>
+</li>
+</ul>    </nav>
+</header>
+
+<main id="main" class="site-main" style="--vol-tint:rgb(205,219,231);--vol-ink:rgb(38,85,125)">
+    <header class="volume-head">
+    <details class="section-nav section-nav--overlay">
+    <summary>Proceedings</summary>
+    <ul>
+                    <li>
+                <a href="https://ijcai.org/ijcai_proceedings/">
+                    IJCAI Proceedings                </a>
+            </li>
+                    <li>
+                <a href="https://ijcai.org/ai_for_good_symposium/">
+                    AI for Good Symposium                </a>
+            </li>
+            </ul>
+</details>
+<nav class="volume-jump" aria-label="Papers">
+    <a class="volume-jump__prev" rel="prev" href="/proceedings/2026/216" aria-label="Previous paper: Shot-Conditioned Vision-Language Adaptation for Effective Harmful Content Detection from Online Short Videos" title="Previous paper: Shot-Conditioned Vision-Language Adaptation for Effective Harmful Content Detection from Online Short Videos"><span>Previous</span></a>    <a class="volume-jump__all" href="https://ijcai.org/proceedings/2026/#paper217" aria-label="All papers of IJCAI 2026"><span>IJCAI </span>2026</a>
+    <a class="volume-jump__next" rel="next" href="/proceedings/2026/218" aria-label="Next paper: A Structural-Analysis-Based Information Fusion for Multi-Modal Cross-View Geo-Localization" title="Next paper: A Structural-Analysis-Based Information Fusion for Multi-Modal Cross-View Geo-Localization"><span>Next</span></a></nav>
+    <div class="article-head entry-content">
+        <h1 class="article__title">Cross Domain Test Time Scaling: Scale Knowledge and Reasoning on Cross Domains</h1>
+        <p class="article__authors">
+            <span title="The Hong Kong Polytechnic University , Hong Kong SAR"><a href="https://ijcai.org/authors/minxi-yan/">Minxi Yan</a></span>, <span title="The Hong Kong Polytechnic University , Hong Kong SAR; Institute of Automation , Chinese Academy of Sciences , China"><a href="https://ijcai.org/authors/yihua-shao/">Yihua Shao</a></span>, <span title="Zhejiang University , China"><a href="https://ijcai.org/authors/yanling-pan/">Yanling Pan</a></span>, <span title="Institute of Automation , Chinese Academy of Sciences , China"><a href="https://ijcai.org/authors/siyu-chen/">Siyu Chen</a></span>, <span title="University of Chinese Academy of Sciences , China"><a href="https://ijcai.org/authors/hongjuan-pei/">Hongjuan Pei</a></span>, <span title="Peking University , China"><a href="https://ijcai.org/authors/hao-tang/">Hao Tang</a></span>, <span title="Guangdong Laboratory of Artificial Intelligence and Digital Economy (SZ) , China"><a href="https://ijcai.org/authors/fei-ma/">Fei Ma</a></span>, <span title="The Hong Kong Polytechnic University , Hong Kong SAR"><a href="https://ijcai.org/authors/jingcai-guo/">Jingcai Guo</a></span>, <span title="University of Trento , Italy"><a href="https://ijcai.org/authors/nicu-sebe/">Nicu Sebe</a></span>        </p>
+        <div class="article__actions">
+                            <a class="action" href="/proceedings/2026/0217.pdf"><span class="action__icon" aria-hidden="true">PDF</span>Download</a>
+                                    <a class="action" href="/proceedings/2026/bibtex/217"><span class="action__icon" aria-hidden="true">Bib</span>BibTeX</a>
+            <a class="action" href="#cite" data-tab-open="cite"><span class="action__icon" aria-hidden="true">“”</span>Cite</a>
+        </div>
+    </div>
+</header>
+    <article class="panel archive-record">
+        
+        <div class="entry-content">
+            <div class="article">
+    <div class="article__grid">
+        <section class="article__abstract">
+            <h2>Abstract</h2>
+                                                <p>Test-time scaling (TTS) has demonstrated remarkable potential in enhancing the reasoning capabilities of Large Language Models (LLMs) and Large Vision-Language Models (LVLMs). However, its application has primarily been limited to domains such as mathematics and programming, owing to their reasoning-intensive nature and the ease of result verification. Its utility in other knowledge-intensive fields, such as medicine and general scientific research, remains underexplored.</p>                                    <p>To bridge this gap and unlock the potential of TTS in broader domains, we propose Cross-Domain TTS, a novel framework that enables task-tailored scaling. This framework consists of two key components: a conformal prediction-based cold-start strategy and an information-gain-based dynamic reasoning adjustment. The CP-based cold-start strategy guides the model&#039;s initialization during test-time scaling based on conformal prediction theory, while the information-gain-based dynamic reasoning adjustment guides the model&#039;s reasoning progress through a progress vector according to the information gain of reasoning steps. We conducted experiments using LLMs and LVLMs on cross-domain benchmarks. Our results demonstrate that the proposed framework consistently improves performance across various domain-specific datasets. For instance, in the medical domain, it achieves an improvement of up to 17% in pass@1 accuracy while reducing inference latency and saving up to 30% in token consumption. Code is available at https://github.com/Yan0613/Cross-Domain-TTS.</p>                                    </section>
+
+        <aside class="article__facts" aria-label="Publication details">
+            <p class="article__venue">
+                <a href="/proceedings/2026/">Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence</a>.
+                Main Track. Pages 1947–1955.             </p>
+                            <p class="article__doi"><a href="https://doi.org/10.24963/ijcai.2026/217">https://doi.org/10.24963/ijcai.2026/217</a></p>
+                                        <h2>Keywords</h2>
+                <ul>
+                                            <li>Machine Learning: Foundation models</li>
+                                            <li>Machine Learning: Cost-sensitive learning</li>
+                                            <li>Computer Vision: Transfer, low-shot, semi- and un- supervised learning</li>
+                                            <li>Machine Learning: Learning sparse models</li>
+                                            <li>Machine Learning: Open-World/Open-Set/OOD Learning</li>
+                                    </ul>
+                                    <p class="article__copyright">&copy; 2026 International Joint Conferences on Artificial Intelligence</p>
+        </aside>
+    </div>
+
+    <div class="article-tabs" data-tabs>
+        <div class="article-tabs__list" role="tablist">
+                            <button role="tab" id="tab-references" aria-controls="references" aria-selected="true">References (39)</button>
+                                        <button role="tab" id="tab-fulltext" aria-controls="fulltext" aria-selected="false">Full text</button>
+                                    <button role="tab" id="tab-cite" aria-controls="cite" aria-selected="false">Cite</button>
+            <button role="tab" id="tab-data" aria-controls="data" aria-selected="false">Data</button>
+        </div>
+
+                    <section role="tabpanel" id="references" aria-labelledby="tab-references">
+                <ol class="references">
+                                            <li value="1">
+                            [AI-MO, 2024] AI-MO. Ai-mo. AIMO Validation Dataset - AMC, 2024. Accessed: 2025-05-19.                                                                                </li>
+                                            <li value="2">
+                            [Akter et al., 2026] Syeda Nahida Akter, Shrimai Prabhu- moye, Matvei Novikov, Seungju Han, Ying Lin, Evelina Bakhturina, Eric Nyberg, Yejin Choi, Mostofa Patwary, Mohammad Shoeybi, and Bryan Catanzaro. Nemotron- CrossThink: Scaling self-learning beyond math reasoning. In Vera Demberg, Kentaro Inui, and Lluís Marquez, edi- tors, Proceedings of the 19th Conference of the European Chapter of the Association for Computational Linguistics (Volume 1: Long Papers), pages 984-1002, Rabat, Mo- rocco, March 2026. Association for Computational Lin- guistics.                                                                                </li>
+                                            <li value="3">
+                            [Angelopoulos and Bates, 2023] Anastasios N Angelopou- los and Stephen Bates. Conformal prediction: A gentle introduction. Foundations and Trends in Machine Learn- ing, 16(4):494-591, 2023.                                                                                </li>
+                                            <li value="4">
+                            [Bai et al., 2025] Shuai Bai, Keqin Chen, Xuejing Liu, Jialin Wang, Wenbin Ge, Sibo Song, Kai Dang, Peng Wang, Shi- jie Wang, Jun Tang, et al. Qwen2. 5-vl technical report. arXiv preprint arXiv:2502.13923, 2025.                                                                                </li>
+                                            <li value="5">
+                            [Bi et al., 2025] Zhenni Bi, Kai Han, Chuanjian Liu, Yehui Tang, and Yunhe Wang. Forest-of-thought: Scaling test- time compute for enhancing LLM reasoning. In Forty- second International Conference on Machine Learning, 2025.                                                                                </li>
+                                            <li value="6">
+                            [Chen et al., 2024a] Junying Chen, Zhenyang Cai, Ke Ji, Xidong Wang, Wanlong Liu, Rongsheng Wang, Jianye Hou, and Benyou Wang. Huatuogpt-o1, towards med- ical complex reasoning with llms. arXiv preprint arXiv:2412.18925, 2024.                                                                                </li>
+                                            <li value="7">
+                            [Chen et al., 2024b] Shuhao Chen, Weisen Jiang, Baijiong Lin, James Kwok, and Yu Zhang. Routerdc: Query-based router by dual contrastive learning for assembling large language models. Advances in Neural Information Pro- cessing Systems, 37:66305-66328, 2024.                                                                                </li>
+                                            <li value="8">
+                            [Chen et al., 2025] Hanjie Chen, Zhouxiang Fang, Yash Singla, and Mark Dredze. Benchmarking large language models on answering and explaining challenging medical questions. In Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technolo- gies (Volume 1: Long Papers), pages 3563-3599, 2025.                                                                                </li>
+                                            <li value="9">
+                            [Cheng et al., 2026] Zhoujun Cheng, Shibo Hao, Tianyang Liu, Fan Zhou, Yutao Xie, Feng Yao, Yuexin Bian, Nilabjo Dey, Yonghao Zhuang, Yuheng Zha, Yi Gu, Kun Zhou, Yuqi Wang, Yuan Li, Richard Fan, Jianshu She, Chengqian Gao, Abulhair Saparov, Taylor W. Killian, Haonan Li, Mikhail Yurochkin, Eric P. Xing, Zhengzhong Liu, and Zhiting Hu. Revisiting reinforcement learning for LLM reasoning from a cross-domain perspective. In The Thirty- ninth Annual Conference on Neural Information Process- ing Systems Datasets and Benchmarks Track, 2026.                                                                                </li>
+                                            <li value="10">
+                            Codeforces, ] MAA Codeforces. American invitational mathematics examination-aime 2024, 2024.                                                                                </li>
+                                            <li value="11">
+                            [Eisenstadt et al., 2025] Roy Eisenstadt, Itamar Zimerman, and Lior Wolf. Overclocking llm reasoning: Monitor- ing and controlling thinking path lengths in llms. arXiv preprint arXiv:2506.07240, 2025.                                                                                </li>
+                                            <li value="12">
+                            [Guo et al., 2025] Daya Guo, Dejian Yang, Haowei Zhang, Junxiao Song, Ruoyu Zhang, Runxin Xu, Qihao Zhu, Shi- rong Ma, Peiyi Wang, Xiao Bi, et al. Deepseek-r1: In- centivizing reasoning capability in llms via reinforcement learning. arXiv preprint arXiv:2501.12948, 2025.                                                                                </li>
+                                            <li value="13">
+                            [Hendrycks et al., 2021] Dan Hendrycks, Collin Burns, Saurav Kadavath, Akul Arora, Steven Basart, Eric Tang, Dawn Song, and Jacob Steinhardt. Measuring mathemati- cal problem solving with the math dataset. NeurIPS, 2021.                                                                                </li>
+                                            <li value="14">
+                            [Hu et al., 2026] Jingcheng Hu, Yinmin Zhang, Qi Han, Daxin Jiang, Xiangyu Zhang, and Heung-Yeung Shum. Open-reasoner-zero: An open source approach to scal- ing up reinforcement learning on the base model. In The Thirty-ninth Annual Conference on Neural Informa- tion Processing Systems, 2026.                                                                                </li>
+                                            <li value="15">
+                            [Huan et al., 2025] Maggie Huan, Yuetai Li, Tuney Zheng, Xiaoyu Xu, Seungone Kim, Minxin Du, Radha Pooven- dran, Graham Neubig, and Xiang Yue. Does math rea- soning improve general llm capabilities? understand- ing transferability of llm reasoning. arXiv preprint arXiv:2507.00432, 2025.                                                                                </li>
+                                            <li value="16">
+                            [Huang et al., 2025] Xiaoke Huang, Juncheng Wu, Hui Liu, Xianfeng Tang, and Yuyin Zhou. m1: Unleash the poten- tial of test-time scaling for medical reasoning with large language models. arXiv preprint arXiv:2504.00869, 2025.                                                                                </li>
+                                            <li value="17">
+                            [Inoue et al., 2026] Yuichi Inoue, Kou Misaki, Yuki Ima- juku, So Kuroki, Taishi Nakamura, and Takuya Akiba. Wider or deeper? scaling LLM inference-time compute with adaptive branching tree search. In The Thirty-ninth Annual Conference on Neural Information Processing Sys- tems, 2026.                                                                                </li>
+                                            <li value="18">
+                            [Jaech et al., 2024] Aaron Jaech, Adam Kalai, Adam Lerer, Adam Richardson, Ahmed El-Kishky, Aiden Low, Alec Helyar, Aleksander Madry, Alex Beutel, Alex Car- ney, et al. Openai o1 system card. arXiv preprint arXiv:2412.16720, 2024.                                                                                </li>
+                                            <li value="19">
+                            [Jin et al., 2021] Di Jin, Eileen Pan, Nassim Oufattole, Wei- Hung Weng, Hanyi Fang, and Peter Szolovits. What dis- ease does this patient have? a large-scale open domain question answering dataset from medical exams. Applied Sciences, 11(14):6421, 2021.                                                                                </li>
+                                            <li value="20">
+                            [Kalinin and others, 2026] Mikhail Kalinin et al. A bench- mark of expert-level academic questions to assess ai capa- bilities. Nature, 649(8099):1139-1146, 2026.                                                                                </li>
+                                            <li value="21">
+                            [Kamoi et al., 2024] Ryo Kamoi, Yusen Zhang, Nan Zhang, Jiawei Han, and Rui Zhang. When can llms actually cor- rect their own mistakes? a critical survey of self-correction of llms. Transactions of the Association for Computational Linguistics, 12:1417-1440, 2024.                                                                                </li>
+                                            <li value="22">
+                            [Lai et al., 2025] Yuxiang Lai, Jike Zhong, Ming Li, Shitian Zhao, and Xiaofeng Yang. Med-r1: Reinforcement learn- ing for generalizable medical reasoning in vision-language models. arXiv preprint arXiv:2503.13939, 2025.                                                                                </li>
+                                            <li value="23">
+                            [Li et al., 2025] Dacheng Li, Shiyi Cao, Chengkun Cao, Xiuyu Li, Shangyin Tan, Kurt Keutzer, Jiarong Xing, Joseph E. Gonzalez, and Ion Stoica. S*: Test time scaling for code generation. In Christos Christodoulopoulos, Tan- moy Chakraborty, Carolyn Rose, and Violet Peng, editors, Findings of the Association for Computational Linguis- tics: EMNLP 2025, pages 15964-15978, Suzhou, China, November 2025. Association for Computational Linguis- tics.                                                                                </li>
+                                            <li value="24">
+                            [Liu et al., 2025] Zhaowei Liu, Xin Guo, Fangqi Lou, Lingfeng Zeng, Jinyi Niu, Zixuan Wang, Jiajie Xu, Weige Cai, Ziwei Yang, Xueqian Zhao, et al. Fin-r1: A large language model for financial reasoning through reinforce- ment learning. arXiv preprint arXiv:2503.16252, 2025.                                                                                </li>
+                                            <li value="25">
+                            [Ma et al., 2026] Xueguang Ma, Qian Liu, Dongfu Jiang, Ge Zhang, Zejun MA, and Wenhu Chen. General- reasoner: Advancing LLM reasoning across all domains. In The Thirty-ninth Annual Conference on Neural Infor- mation Processing Systems, 2026.                                                                                </li>
+                                            <li value="26">
+                            [Muennighoff et al., 2025] Niklas Muennighoff, Zitong Yang, Weijia Shi, Xiang Lisa Li, Li Fei-Fei, Hannaneh Hajishirzi, Luke Zettlemoyer, Percy Liang, Emmanuel Candès, and Tatsunori Hashimoto. s1: Simple test- time scaling. In Christos Christodoulopoulos, Tanmoy Chakraborty, Carolyn Rose, and Violet Peng, editors, Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing, pages 20275- 20321, Suzhou, China, November 2025. Association for Computational Linguistics.                                                                                </li>
+                                            <li value="27">
+                            [Oh et al., 2025] Gyutaek Oh, Seoyeon Kim, Sangjoon Park, and Byung-Hoon Kim. Rethinking test-time scaling for medical ai: Model and task-aware strategies for llms and vlms. arXiv preprint arXiv:2506.13102, 2025.                                                                                </li>
+                                            <li value="28">
+                            [Rein et al., 2024] David Rein, Betty Li Hou, Asa Cooper Stickland, Jackson Petty, Richard Yuanzhe Pang, Julien Dirani, Julian Michael, and Samuel R Bowman. Gpqa: A graduate-level google-proof q&amp;a benchmark. In First Conference on Language Modeling, 2024.                                                                                </li>
+                                            <li value="29">
+                            [Snell et al., 2025] Charlie Victor Snell, Jaehoon Lee, Kelvin Xu, and Aviral Kumar. Scaling LLM test-time compute optimally can be more effective than scaling pa- rameters for reasoning. In The Thirteenth International Conference on Learning Representations, 2025.                                                                                </li>
+                                            <li value="30">
+                            [Su et al., 2025] Yi Su, Dian Yu, Linfeng Song, Juntao Li, Haitao Mi, Zhaopeng Tu, Min Zhang, and Dong Yu. Crossing the reward bridge: Expanding rl with verifi- able rewards across diverse domains. arXiv preprint arXiv:2503.23829, 2025.                                                                                </li>
+                                            <li value="31">
+                            [Wang et al., 2025] Junlin Wang, Jue WANG, Ben Athi- waratkun, Ce Zhang, and James Zou. Mixture-of-agents enhances large language model capabilities. In The Thir- teenth International Conference on Learning Representa- tions, 2025.                                                                                </li>
+                                            <li value="32">
+                            [Wei et al., 2022] Jason Wei, Xuezhi Wang, Dale Schuur- mans, Maarten Bosma, Fei Xia, Ed Chi, Quoc V Le, Denny Zhou, et al. Chain-of-thought prompting elicits reasoning in large language models. Advances in neural information processing systems, 35:24824-24837, 2022.                                                                                </li>
+                                            <li value="33">
+                            [Wu et al., 2025a] Juncheng Wu, Wenlong Deng, Xingxuan Li, Sheng Liu, Taomian Mi, Yifan Peng, Ziyang Xu, Yi Liu, Hyunjin Cho, Chang-In Choi, et al. Medrea- son: Eliciting factual medical reasoning steps in llms via knowledge graphs. arXiv preprint arXiv:2504.00993, 2025.                                                                                </li>
+                                            <li value="34">
+                            [Wu et al., 2025b] Juncheng Wu, Sheng Liu, Haoqin Tu, Hang Yu, Xiaoke Huang, James Zou, Cihang Xie, and Yuyin Zhou. Knowledge or reasoning? a close look at how llms think across domains. arXiv preprint arXiv:2506.02126, 2025.                                                                                </li>
+                                            <li value="35">
+                            [Yang et al., 2025] An Yang, Anfeng Li, Baosong Yang, Be- ichen Zhang, Binyuan Hui, Bo Zheng, Bowen Yu, Chang Gao, Chengen Huang, Chenxu Lv, et al. Qwen3 technical report. arXiv preprint arXiv:2505.09388, 2025.                                                                                </li>
+                                            <li value="36">
+                            [Zeng et al., 2025] Zhiyuan Zeng, Qinyuan Cheng, Zhangyue Yin, Yunhua Zhou, and Xipeng Qiu. Re- visiting the test-time scaling of o1-like models: Do they truly possess test-time scaling capabilities? In Wanxiang Che, Joyce Nabende, Ekaterina Shutova, and Mohammad Taher Pilehvar, editors, Proceedings of the 63rd Annual Meeting of the Association for Compu- tational Linguistics (Volume 1: Long Papers), pages 4651-4665, Vienna, Austria, July 2025. Association for Computational Linguistics.                                                                                </li>
+                                            <li value="37">
+                            [Zhang et al., 2025a] Junyu Zhang, Runpei Dong, Han Wang, Xuying Ning, Haoran Geng, Peihao Li, Xialin He, Yutong Bai, Jitendra Malik, Saurabh Gupta, and Huan Zhang. AlphaOne: Reasoning models thinking slow and fast at test time. In Christos Christodoulopoulos, Tan- moy Chakraborty, Carolyn Rose, and Violet Peng, editors, Proceedings of the 2025 Conference on Empirical Meth- ods in Natural Language Processing, pages 11329-11354, Suzhou, China, November 2025. Association for Compu- tational Linguistics.                                                                                </li>
+                                            <li value="38">
+                            [Zhang et al., 2025b] Qiyuan Zhang, Yufei Wang, Yuxin Jiang, Liangyou Li, Chuhan Wu, Yasheng Wang, Xin Jiang, Lifeng Shang, Ruiming Tang, Fuyuan Lyu, and Chen Ma. Crowd comparative reasoning: Unlocking com- prehensive evaluations for LLM-as-a-judge. In Wanxi- ang Che, Joyce Nabende, Ekaterina Shutova, and Moham- mad Taher Pilehvar, editors, Proceedings of the 63rd An- nual Meeting of the Association for Computational Lin- guistics (Volume 1: Long Papers), pages 5059-5074, Vi- enna, Austria, July 2025. Association for Computational Linguistics.                                                                                </li>
+                                            <li value="39">
+                            [Zuo et al., 2025] Yuxin Zuo, Shang Qu, Yifei Li, Zhang- Ren Chen, Xuekai Zhu, Ermo Hua, Kaiyan Zhang, Ning Ding, and Bowen Zhou. MedxpertQA: Benchmark- ing expert-level medical reasoning and understanding. In Forty-second International Conference on Machine Learning, 2025.                                                                                </li>
+                                    </ol>
+                <p class="tab-note">References were extracted automatically from the PDF and may contain errors.</p>
+            </section>
+        
+                    <section role="tabpanel" id="fulltext" aria-labelledby="tab-fulltext" hidden>
+                <p class="tab-note">Full text extracted automatically from the PDF; figures, tables and equations may differ. The PDF is the version of record.</p>
+                <div class="fulltext"><h2>1 Introduction</h2>
+<p>Recently, test-time scaling (TTS) has demonstrated its power in large language models (LLMs) [Snell et al., 2025]. If pretrained model size can be traded off for additional inference compute, this would enable the deployment of smaller ondevice models in place of datacenter-scale LLMs. The most mainstream TTS methods generally fall into two categories: sequential scaling and parallel scaling. Sequential scaling iteratively updates intermediate states, iterative refinement, and revises the answer. The most widely used sequential scaling approach includes budget forcing, self-refinement, and CoT [Wei et al., 2022; Kamoi et al., 2024]. Parallel scaling enhances the reasoning abilities of LLMs by generating multiple answers and selecting the best one. For parallel scaling, the most widely used approach is repeated sampling, including techniques like best-of-n sampling, majority voting, and self-consistency [Inoue et al., 2026; Li et al., 2025]. Recently, some researchers have also tried to combine sequential scaling and parallel scaling. This method, called hybrid scaling, exploits the complementary benefits of both parallel and sequential approaches.[Inoue et al., 2026]</p>
+<p>However, these existing TTS technologies primarily rely on the mathematical and coding domains due to their inherent ease of validation and reasoning-intensive nature. The TTS capabilities of LRMs in other domains, such as medical and general scientific fields, remain largely underexplored. Recent research has shown that s1[Muennighoff et al., 2025] is ineffective in medical domains[Huang et al., 2025]. Furthermore, the general reasoning abilities acquired by R1-distilled models do not transfer effectively to the medical domain through either Supervised Fine-Tuning (SFT) or Reinforcement Learning [Oh et al., 2025]. Other studies also indicate that SFT on mathematical data can even lead to a performance decrease in non-reasoning domains[Huan et al., 2025].</p>
+<p>Inspired by [Wu et al., 2025b], we can divided a reasoning task into two parts, reasoning depth and reasoning width, the former represent the reasoning, and the later represents the inner knowledge of LRMs. Furthermore, during the thinking process, if a path stops providing new information, we should accelerate the pace to reach the conclusion more quickly.</p>
+<p>Our contributions are threefold:</p>
+<ul>
+<li style="list-style-type: '· ';">We introduce a novel unified test-time scaling (TTS) method that demonstrates robust effectiveness across both reasoning-intensive and knowledge-intensive domains.</li>
+<li style="list-style-type: '· ';">We present a method to successfully mitigate the previously observed ineffectiveness of TTS in knowledgeintensive tasks, thereby broadening the applicability of test-time scaling for large reasoning models.</li>
+<li style="list-style-type: '· ';">We propose a cross-domain reasoning method based on test-time scaling. Unlike most training-based approaches, ours is training-free and significantly more resource-efficient.</li>
+</ul>
+<h2>2 RelatedWorks</h2>
+<h2>2.1 Large ReasoningModels</h2>
+<p>The field of Large Reasoning Models (LRMs) has witnessed significant progress in recent years. Notably, models such as the DeepSeek-R1 series [Guo et al., 2025] and the OpenAIO1 series [Jaech et al., 2024] have demonstrated strong performance in domains like mathematics and coding. However, the development of LRMs in other critical areas, such as medicine and finance, remains relatively underexplored. In the medical domain, recent advancements have shown promise. For instance, Huatuo-GPT-O1 [Chen et al., 2024a], MedReason [Wu et al., 2025a], and Med-R1 [Lai et al., 2025] have made significant strides in enhancing medical reasoning capabilities. Also, in the financial domain, models like Fin-R1 [Liu et al., 2025] have been developed to address the unique challenges of financial reasoning. Fin-R1 incorporates domain-specific knowledge graphs and reinforcement learning techniques to improve its ability to analyze financial data and make accurate predictions. However, despite these advancements, LRMs in domains other than mathematics and coding still face significant challenges and opportunities for further development.</p>
+<h2>2.2 Cross Domain Reasoning</h2>
+<p>Large Reasoning Models have shown their promising potential. However, open research has been narrowly focused on math and code domains. Recently, the academic community has noticed this lack. Cross Domain Reasoning has get advancement. Reasoning360 [Cheng et al., 2026] introduces GURU-7B and GURU-32B models, achieving state-of-theart performance for open models trained with publicly available data. Similarly, Open-Reasoner-Zero [Hu et al., 2026] scale reinforcement learning directly on base large language models for reasoning tasks. Also, General-Reasoner [Ma et al., 2026] developed a generative model-based verifier for robust answer assessment within a Zero RL training framework based on a verifiable all-domain reasoning dataset. CrossThink [Akter et al., 2026] systematically incorporates multidomain and multi-format data with rule-based rewards, leading to LLMs that outperform the base model by 8.55% to 13.36% across diverse reasoning benchmarks and generate more efficient, concise, correct answers. Crossing the Reward Bridge [Su et al., 2025] employs a generative, model-based soft reward method to extend RLVR to more diverse, broader domains. However, research on cross-domain reasoning is still in its nascent stages, and most methods remain confined to reinforcement learning.</p>
+<h2>2.3 Test Time Scaling for LLMs</h2>
+<p>Test-time scaling (TTS) refers to techniques that adjust the computational effort exerted by a model during inference to improve performance. This paradigm is particularly relevant for LRMs, where a trade-off between model size and inference compute can enable more flexible deployment. TTS methods aim to enhance the quality of the output by allocating additional computational budget at inference time, rather than solely relying on a fixed, pre-trained model. Test Time Scaling can be generally divided into three categories: sequential scaling, parallel scaling, and hybrid scaling.</p>
+<p>Sequential scaling methods [Muennighoff et al., 2025] enhance reasoning depth. These methods iteratively update intermediate states, often by prompting the model to engage in more extensive thinking. For instance, s1 [Muennighoff et al., 2025] introduces test-time scaling through budget forcing, which controls computational effort during inference by appending "Wait" tokens to extend thinking or by forcefully terminating a response. Similarly, alphaone [Zhang et al., 2025a] employs a hyperparameter α to adjust the balance between slow thinking and fast reasoning processes, thereby achieving strong performance.</p>
+<p>In contrast, parallel scaling can expand the reasoning width. Unlike sequential scaling, parallel scaling will generate multiple outputs for one sample, and then, by techniques such as best of N [Snell et al., 2025], aggregating them into a final answer[Zhang et al., 2025b; Zeng et al., 2025].</p>
+<p>Recently, hybrid scaling has also emerged as a promising approach, combining the strengths of sequential scaling and parallel scaling[Bi et al., 2025; Inoue et al., 2026]. Some methods employ multi-agent frameworks to further enhance the robustness of scaling [Wang et al., 2025; Chen et al., 2024b]. However, most of these TTS methods currently focus primarily on the mathematical and coding domains, neglecting their potential applications in other domains.</p>
+<figure><figcaption><div class="caption">Figure 2: Overview of Cross-Domain Test-Time Scaling. Our framework comprises three components: First, a Conformal Prediction-based cold-start strategy determines whether a problem requires parallel scaling at processing onset (indicated in blue). In this stage, we calculate a quantile ˆ q for the dataset, where C(x) represents the prediction candidate set. Second, a Task Progress Vector (TPV) training phase (indicated in green). The TPV is trained on a task-specific calibration dataset to establish a mapping between the thinking process and LLM hidden states. Third, an information-gain-based dynamic reasoning adjustment mechanism. This component modulates reasoning pace by evaluating the incremental information gain of each reasoning step.</div></figcaption><img src="/proceedings/2026/fulltext/217/image_000001_0b109df2fab848dd4394b162e4bbd46f789d2c9cee9b24192fd9e4dd0e91e903.png"></figure>
+<h2>3 Method</h2>
+<p>Our framework is composed of three primary parts. First, it utilizes a Conformal Prediction-based cold-start strategy to determine the necessity of parallel scaling at the start of LLM processing. Second, a Thinking Progress Vector (TPV) is trained on a calibration dataset to identify a progress vector that defines the acceleration direction within the reasoning trajectory. Third, we implement a dynamic speed adjustment approach based on information gain, which adaptively modulates the reasoning pace by quantifying the marginal utility of each incremental step in the model's output.</p>
+<h2>3.1 Conformal Prediction Cold Start</h2>
+<p>To establish the cold-start strategy for reasoning, we employ Conformal Prediction (CP) [Angelopoulos and Bates, 2023], a rigorous statistical framework designed to quantify the uncertainty of model predictions without requiring specific distributional assumptions. During the calibration phase, we utilize a hold-out calibration dataset Dcal = {(xi, yi)}ni=1 . For each instance, the LLM generates a probability distribution over the label space Y = {A,B,C,D}. Let ˆ f(xi)y denote the softmax probability assigned to label y. We define the conformity score si as the probability of the true label:</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>Given a pre-defined error budget α ∈ (0, 1), we calculate the threshold ˆ q as the α-quantile of the scores in Dcal:</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>The theoretical strength of CP lies in its marginal coverage guarantee, which ensures that for a new test point xn+1, the true label yn+1 is contained in the prediction set C(x) with a probability of at least 1-α:</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>During inference, for any input query X, the prediction set C(X) is constructed by collecting all options whose softmax probabilities exceed the calibrated threshold ˆ q:</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>The cardinality of C(X) serves as a proxy for the model's epistemic uncertainty: When |C(X)| = 0, it indicates that the questions in the dataset are of high difficulty or logical complexity for the model. Such data is considered reasoningintensive and necessitates deep deliberation. If |C(X)| &gt; 1, it suggests that the model exhibits significant uncertainty regarding the answers, often due to knowledge ambiguity or internal conflicts. In this scenario, we employ parallel expansion strategy. Finally, when |C(X)| = 1, it signifies that the answers are generally deterministic and well-represented within the model's parameters. Under these conditions, the model operates without adjustments to its reasoning progression.</p>
+<h2>3.2 TPV Training</h2>
+<p>To capture the internal progression of reasoning, we first construct a calibration training set Q. For each problem q ∈ Q, we prompt the base reasoning model to generate multiple independent trajectories. For a reasoning chain containing N tokens, we extract the sequence of hidden states H = {h1, h2, . . . , hN} from the final layer. We define the relative reasoning progress pj for each token as its normalized position within the sequence:</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>This results in a dataset of pairs D = {(hj, pj)}∑ N j=1 mapping internal states to progress values. Empirical evidence suggests that the reasoning progress of LLMs is linearly encoded within the hidden state space.[Eisenstadt et al., 2025] Consequently, we define the TPV θ as the weight of a linear predictor, optimized by minimizing the Mean Squared Error (MSE):</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>where θ ∈ Rd represents the TPV. Once the Thinking Progress Vector (TPV) is obtained, we can manually modify the model's hidden states during the inference stage to control the reasoning progress. The formula is:</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>where α is the intervention strength, hα represents the adjusted hidden states, h represents the original hidden states of the model, and θ is the Thinking Progress Vector.</p>
+<h2>3.3 Dynamical Thinking Path Adjusting</h2>
+<p>Building upon the TPV framework, we propose a dynamic intervention mechanism that adjusts the intervention intensity α based on the Information Gain (∆I) of different reasoning stages. Following the InfoGain framework, we quantify the extent to which each reasoning step si within a trajectory S = {s1, s2, . . . , st} reduces the uncertainty regarding the final answer A∗ . The Information Gain ∆Ii is defined as the reduction in the Perplexity (PPL) of the correct answer:</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>To establish a robust mapping, we first partition the normalized progress p ∈ [0, 1] into multiple discrete intervals(accroding to the previous reasoning steps). Using a calibration set, we generate reasoning trajectories and calculate the average Information Gain ∆Iavg for each interval. This allowed us to identify low-gain stages where the model is prone to overthinking or redundancy. Based on these calibration results, we pre-define a mapping function α(p) that assigns an intervention strength to each progress stage:</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>During the inference stage, the model only needs to compute the current progress value p = θT h + b at each step. The corresponding intervention strength α is then retrieved from the pre-defined mapping based on the current interval.</p>
+<h2>4 Experiment</h2>
+<p>To evaluate our method's effectiveness, we conducted several experiments across different domains, including medical, mathematical, and scientific. For the purpose of a straightforward evaluation, we specifically examined queries with definite answers, such as those found in medical questionanswering or multiple-choice problems, and fill-in-the-blank mathematical problems.</p>
+<h2>4.1 Settings</h2>
+<h2>Datasets</h2>
+<p>We selected three domains for our evaluation: medical, as a typical knowledge-intensive domain; mathematics, as a reasoning-intensive domain; and science, chosen as a compromise option that have both knowledge-intensive and reasoning-intensive features. For the medical domain, we evaluated on five medical question-answering benchmarks. Specifically, we used MedQA-USMLE (MedQA) [Jin et al., 2021], the 4-Options (MedBullet (4)) and 5Options (MedBullet (5)) splits from the MedBullets platform (MedBullet) [Chen et al., 2025], Humanity's Last Exam (Med) [Kalinin and others, 2026], and MedXpertQA [Zuo et al., 2025]. All of these are single or multiple-choice QA problems, chosen for their verifiability and high quality. For multimodal tasks, we performed evaluations using medical datasets that feature easily verifiable answers. Specifically, we utilized MedXpertQA(MM) for our experiments. For the mathematics domain, we evaluated on four math datasets: AIME 2024 (AIME24) [Codeforces, ], AMC23 [AIMO, 2024], and MATH500[Hendrycks et al., 2021]. For the science domain, we employed GPQA-diamond [Rein et al., 2024].</p>
+<h2>Models</h2>
+<p>We conducted experiments using six large reasoning models to validate the effectiveness of our method. For knowledgeintensive problems like those in medicine, large reasoning models need to possess a certain level of medical knowledge. Therefore, for medical problems, we selected a medicaldomain-specific large model, HuatuoGPT-O1 [Chen et al., 2024a], a cross-domain large model, GURU [Cheng et al., 2026], and two general-purpose large models, Deepseek Distill Qwen [Guo et al., 2025] and Qwen3 [Yang et al., 2025]. For mathematics and science problems, general-purpose large models typically have the requisite knowledge, especially for mathematical problems. Thus, for these two domains, we employed a cross-domain large model, GURU, two sizes of the Deepseek Distill Qwen model, and a general-purpose large model, Qwen3. For multimodal benchmarks, we test our method on Qwen2.5-VL-7B-Instruct [Bai et al., 2025].</p>
+<table><caption><div class="caption">Table 1: We compare the pass@1(%) and TK(number of average generated tokens) of our cross-domain TTS method against the original model and other methods (SMV represents the shortest majority vote). The highest and second-best scores are indicated in bold and underlined, respectively.</div></caption><tbody><tr><th rowspan="2">Method</th><th colspan="2">MedQA</th><td></td><th colspan="2">MedBullet</th><th>MedBullet(5)</th><th colspan="2">HLE (Med)</th><th colspan="2">MedXpertQA</th></tr><tr><th>Pass@1</th><th>TK</th><th>Pass@1</th><th>TK</th><th>Pass@1</th><th>TK</th><th>Pass@1</th><th>TK</th><th>Pass@1</th><th>TK</th></tr><tr><th colspan="11">DeepSeek-r1 Distill Qwen 7B</th></tr><tr><th>Original</th><td>53.04</td><td>344</td><td>43.77</td><td>350</td><td>36.62</td><td>387</td><td>15.53</td><td>417</td><td>10.92</td><td>435</td></tr><tr><th>s1*</th><td>52.13</td><td>607</td><td>40.19</td><td>615</td><td>35.65</td><td>627</td><td>17.82</td><td>883</td><td>11.95</td><td>879</td></tr><tr><th>AlphaOne</th><td>51.53</td><td>378</td><td>42.68</td><td>417</td><td>35.90</td><td>442</td><td>15.84</td><td>679</td><td>11.20</td><td>768</td></tr><tr><th>SMV</th><td>54.01</td><td>344</td><td>47.01</td><td>332</td><td>36.95</td><td>407</td><td>15.53</td><td>352</td><td>11.11</td><td>420</td></tr><tr><th>Ours</th><td>53.85</td><td>300</td><td>47.01</td><td>321</td><td>40.27</td><td>367</td><td>19.42</td><td>307</td><td>16.14</td><td>370</td></tr><tr><th colspan="11">Qwen3 8B Thinking</th></tr><tr><th>Original</th><td>68.48</td><td>504</td><td>57.47</td><td>574</td><td>49.03</td><td>532</td><td>16.67</td><td>513</td><td>10.27</td><td>709</td></tr><tr><th>s1*</th><td>70.92</td><td>858</td><td>60.91</td><td>1035</td><td>54.07</td><td>1265</td><td>10.78</td><td>980</td><td>17.20</td><td>1378</td></tr><tr><th>AlphaOne</th><td>78.24</td><td>816</td><td>67.53</td><td>876</td><td>63.63</td><td>903</td><td>10.68</td><td>769</td><td>19.88</td><td>910</td></tr><tr><th>SMV</th><td>75.86</td><td>477</td><td>66.23</td><td>416</td><td>61.24</td><td>507</td><td>12.87</td><td>480</td><td>17.74</td><td>598</td></tr><tr><th>Ours</th><td>79.03</td><td>429</td><td>69.48</td><td>322</td><td>64.72</td><td>401</td><td>11.13</td><td>431</td><td>21.33</td><td>570</td></tr><tr><th colspan="11">GURU 7B</th></tr><tr><th>Original</th><td>57.63</td><td>670</td><td>50.00</td><td>770</td><td>42.21</td><td>497</td><td>17.65</td><td>706</td><td>13.67</td><td>673</td></tr><tr><th>s1*</th><td>57.27</td><td>1238</td><td>49.35</td><td>1571</td><td>41.88</td><td>1283</td><td>17.65</td><td>988</td><td>13.32</td><td>1096</td></tr><tr><th>AlphaOne</th><td>57.58</td><td>1037</td><td>50.00</td><td>1227</td><td>44.48</td><td>890</td><td>21.35</td><td>695</td><td>13.10</td><td>934</td></tr><tr><th>SMV</th><td>60.17</td><td>670</td><td>49.67</td><td>703</td><td>44.48</td><td>497</td><td>21.35</td><td>685</td><td>13.10</td><td>597</td></tr><tr><th>Ours</th><td>60.80</td><td>481</td><td>48.53</td><td>603</td><td>44.86</td><td>452</td><td>22.75</td><td>697</td><td>13.25</td><td>591</td></tr><tr><th colspan="11">HuatuoGPT-O1 7B</th></tr><tr><th>Original</th><td>68.16</td><td>568</td><td>56.17</td><td>521</td><td>49.68</td><td>476</td><td>15.69</td><td>572</td><td>15.96</td><td>608</td></tr><tr><th>s1*</th><td>67.64</td><td>907</td><td>56.49</td><td>970</td><td>47.73</td><td>1049</td><td>16.83</td><td>1539</td><td>14.60</td><td>1481</td></tr><tr><th>AlphaOne</th><td>64.27</td><td>830</td><td>57.31</td><td>573</td><td>52.22</td><td>896</td><td>16.83</td><td>798</td><td>14.56</td><td>673</td></tr><tr><th>SMV</th><td>69.52</td><td>562</td><td>60.06</td><td>521</td><td>54.22</td><td>476</td><td>16.32</td><td>572</td><td>15.67</td><td>552</td></tr><tr><th>Ours</th><td>69.99</td><td>387</td><td>62.34</td><td>411</td><td>55.32</td><td>443</td><td>16.83</td><td>523</td><td>15.97</td><td>479</td></tr><tr><th colspan="11">M1 23K 7B</th></tr><tr><th>Original</th><td>71.01</td><td>2161</td><td>58.77</td><td>2451</td><td>51.95</td><td>2339</td><td>17.32</td><td>3135</td><td>16.29</td><td>3265</td></tr><tr><th>s1*</th><td>70.36</td><td>2762</td><td>60.38</td><td>3104</td><td>55.19</td><td>3292</td><td>19.41</td><td>4716</td><td>19.04</td><td>3789</td></tr><tr><th>AlphaOne</th><td>70.46</td><td>2439</td><td>66.88</td><td>2156</td><td>60.06</td><td>1976</td><td>18.45</td><td>3217</td><td>20.43</td><td>2981</td></tr><tr><th>SMV</th><td>73.13</td><td>2161</td><td>65.58</td><td>2451</td><td>57.79</td><td>2339</td><td>16.50</td><td>3135</td><td>18.01</td><td>3265</td></tr><tr><th>Ours</th><td>74.23</td><td>1876</td><td>75.58</td><td>1917</td><td>60.71</td><td>2002</td><td>18.45</td><td>2731</td><td>20.43</td><td>2456</td></tr></tbody></table>
+<h2>Baselines</h2>
+<p>For language tasks, to validate the effectiveness of our method, we compared it with four baseline approaches. The first, original output, represents the model's Pass@1 output without employing any test-time scaling methods. The second, S1 [Muennighoff et al., 2025], forces the model to continue thinking, refining, and correcting its reasoning by inserting a "wait" token. The third, alphaone [Zhang et al., 2025a], introduces a unified adjustable α-moment to regulate the model's processing speed. The fourth is a parallel sampling method, shortest majority vote strategy(SMV) [Zeng et al., 2025], which addresses the model's overthinking problem by selecting answers with shorter reasoning paths but the highest vote count. For multimodal tasks, most of the TTS methods cannot be transferred directly to align with the multimodal inference process, so we chose zero-shot and CoT as baselines.</p>
+<h2>4.2 Main Result</h2>
+<h2>Medical Domain</h2>
+<p>Table 1 presents the results of our method compared to baseline approaches, demonstrating that our proposed crossdomain test-time scaling method outperforms most baselines.</p>
+<p>For example, in experiments with the M1 7B model on the more reasoning-intensive HLE (Med) task, s1 and AlphaOne perform better than the short majority vote (SMV). Our method is adaptive and opts for more efficiency and precision for these reasoning-intensive tasks, outperforming the short majority vote by 2.43%. As shown in 3, in multimodal tasks, our method is still effective.</p>
+<p>Furthermore, we found that our method is more effective on models that tend to generate extensive reasoning steps, such as M1. When the model fails to obtain useful information during reasoning, our approach can accelerate the reasoning process and enable the model to reach a conclusion more quickly. This prevents the model from repeatedly overturning its own conclusions, reduces token consumption by approximately 50%, and achieves higher pass@1 accuracy.</p>
+<figure><figcaption><div class="caption">Figure 3: Comparison of performance with and without cold start applied. From left to right, the results are for DeepSeek-R1-Distill-Qwen7B, HuatuoGPT-O1, and M1-23K-7B in the medical domain.</div></figcaption><img src="/proceedings/2026/fulltext/217/image_000002_c3896e04170269f7e7153422b3996bf1824471b09ef5dd03da04c0f517a97d19.png"></figure>
+<figure><figcaption><div class="caption">Figure 4: Comparison of performance with and without cold start applied. From left to right, the results are for DeepSeek-R1-Distill-Qwen1.5B, DeepSeek-R1-Distill-Qwen-7B, and Qwen3 8B Thinking in the medical domain.</div></figcaption><img src="/proceedings/2026/fulltext/217/image_000003_6f0e3ea10ad058a8f6204d37ba832f1fb5aabfd667a2f0e3a912af520b664b66.png"></figure>
+<h2>Math and Science Domain</h2>
+<p>For the math domain, which is highly reasoning-intensive, as shown in Table 2, our method effectively improves accuracy while reducing token consumption. Experimental results demonstrate that deep reasoning approaches, such as S1 and AlphaOne, remain effective for mathematics-related problems that prioritize logical inference; they guide the model into deeper cognitive processing. For example, on capacitylimited models such as DeepSeek-R1 distilled Qwen-1.5B, the performance gains from test-time scaling are particularly obvious, with our method achieving up to about 12% improvement. Compared with S1 and AlphaOne, our method not only maintains comparable accuracy but also significantly reduces the number of tokens required. Specifically, our results show an average reduction of approximately 30% in token consumption. On benchmarks like scientific problems, where reasoning and knowledge components are more balanced, the advantages of our method are even more pronounced. Our approach achieved the highest accuracy across all three models while saving a substantial number of inference tokens.</p>
+<h2>4.3 Ablation Studies</h2>
+<h2>Study of the effectiveness of cold start strategy</h2>
+<p>To validate the effectiveness of the parallel expansion component in our method, we conducted ablation experiments on medical domain, which is a typical knowledge-intensive domain on three models: M1, HuatuoGPT-O1, and DeepseekR1 Distill Qwen 7B. As shown in Figure 3, without the cold start mechanism, the Pass@1 of all three models decreased on most benchmarks, particularly on knowledge-intensive tasks such as MedQA, MedBullet(4), and MedBullet(5), which demonstrates the necessity of parallel scaling, especially for knowledge-intensive tasks such as medicine.</p>
+<table><caption><div class="caption">Table 2: Performance comparison across different backbones. We report P@1 (%) and TK for each benchmark, #P@1: Pass@1 (%); #Tk: number of generated tokens. The highest and second-best scores are indicated in bold and underlined, respectively.</div></caption><tbody><tr><th rowspan="2">Method</th><th colspan="2">AIME24</th><th colspan="2">MATH500</th><th colspan="2">AMC23</th><th colspan="2">GPQA</th></tr><tr><th>#P@1</th><th>#TK</th><th>#P@1</th><th>#TK</th><th>#P@1</th><th>#TK</th><th>#P@1</th><th>#TK</th></tr><tr><th colspan="9">DeepSeek-R1 Distill Qwen 7B</th></tr><tr><th>Original</th><td>46.17</td><td>6648</td><td>87.46</td><td>3638</td><td>82.15</td><td>4624</td><td>44.23</td><td>8944</td></tr><tr><th>s1*</th><td>46.27</td><td>7295</td><td>92.78</td><td>4513</td><td>80.0</td><td>5673</td><td>42.11</td><td>9444</td></tr><tr><th>AlphaOne</th><td>50.0</td><td>6078</td><td>91.21</td><td>3079</td><td>90.0</td><td>4397</td><td>43.28</td><td>9279</td></tr><tr><th>SMV</th><td>45.17</td><td>6648</td><td>85.64</td><td>3638</td><td>82.12</td><td>4624</td><td>44.23</td><td>8944</td></tr><tr><th>Ours</th><td>48.32</td><td>5726</td><td>92.18</td><td>2832</td><td>85.61</td><td>4315</td><td>45.73</td><td>8162</td></tr><tr><th colspan="9">Qwen3 8B Thinking</th></tr><tr><th>Original</th><td>71.31</td><td>7932</td><td>92.86</td><td>5732</td><td>87.25</td><td>7876</td><td>39.23</td><td>7451</td></tr><tr><th>s1*</th><td>72.91</td><td>8645</td><td>93.37</td><td>6499</td><td>88.95</td><td>8328</td><td>40.52</td><td>7999</td></tr><tr><th>AlphaOne</th><td>73.12</td><td>6498</td><td>93.38</td><td>4332</td><td>88.72</td><td>7287</td><td>44.63</td><td>6829</td></tr><tr><th>SMV</th><td>70.62</td><td>7732</td><td>92.81</td><td>5732</td><td>88.0</td><td>7876</td><td>42.92</td><td>7451</td></tr><tr><th>Ours</th><td>76.84</td><td>6538</td><td>92.77</td><td>4675</td><td>90.0</td><td>6945</td><td>44.25</td><td>6847</td></tr><tr><th colspan="9">GURU 7B</th></tr><tr><th>Original</th><td>17.54</td><td>8932</td><td>77.35</td><td>7352</td><td>52.28</td><td>7832</td><td>40.82</td><td>7892</td></tr><tr><th>s1*</th><td>15.31</td><td>9577</td><td>78.24</td><td>8975</td><td>53.25</td><td>8644</td><td>42.25</td><td>8537</td></tr><tr><th>AlphaOne</th><td>17.55</td><td>9653</td><td>79.82</td><td>9054</td><td>55.22</td><td>8307</td><td>44.33</td><td>7598</td></tr><tr><th>SMV</th><td>16.77</td><td>8932</td><td>77.83</td><td>7352</td><td>53.56</td><td>7832</td><td>44.82</td><td>7892</td></tr><tr><th>Ours</th><td>17.23</td><td>8387</td><td>80.0</td><td>8321</td><td>55.81</td><td>7306</td><td>47.42</td><td>6399</td></tr><tr><th colspan="9">DeepSeek-R1 Distill Qwen 1.5B</th></tr><tr><th>Original</th><td>23.33</td><td>7280</td><td>79.22</td><td>3637</td><td>57.48</td><td>5339</td><td>28.50</td><td>8943</td></tr><tr><th>s1*</th><td>26.72</td><td>7798</td><td>78.24</td><td>4374</td><td>57.45</td><td>6418</td><td>29.17</td><td>9554</td></tr><tr><th>AlphaOne</th><td>30.0</td><td>5916</td><td>81.0</td><td>3782</td><td>70.0</td><td>4952</td><td>29.75</td><td>8790</td></tr><tr><th>SMV</th><td>27.62</td><td>7280</td><td>79.45</td><td>3637</td><td>55.33</td><td>5339</td><td>27.24</td><td>8943</td></tr><tr><th>Ours</th><td>31.25</td><td>6832</td><td>80.52</td><td>3245</td><td>70.0</td><td>4655</td><td>30.50</td><td>8211</td></tr></tbody></table>
+<p>To validate the effectiveness of the slow thinking adjustment component of our method, we conducted ablation experiments on three models: DeepSeek-R1 Distill Qwen 1.5B, DeepSeek-R1 Distill Qwen 7B, and Qwen3 8B, within the mathematics domain. As shown in Figure 4, without the slow thinking adjustment, the Pass@1 of all three models decreased across all benchmarks. These results have shown the necessity of the effectiveness of our cold start strategy.</p>
+<h2>Study of the effect of information gain-based thinking adjusting</h2>
+<p>We conducted ablation experiments on the Information Gainbased thinking path, adjusting part of our framework. The ablation experiment was done using the DeepSeek-R1-DistillQwen-7B model across benchmark datasets in three domains: MedQA (medicine domain), AIME24 (mathematics domain), and GPQA (science domain). As shown in Table 4, the results demonstrate the effectiveness of information gain-based thinking. Adjusting this mechanism leads to a performance decline in both pass@1 accuracy and token consumption.</p>
+<table><caption><div class="caption">Table 3: Multimodal results comparison on Qwen-VL 2.5 7B Instruct on MedxpertQA benchmark. #P@1: Pass@1 (%); #TK: number of generated tokens. The highest and second-best scores are indicated in bold and underlined, respectively.</div></caption><tbody><tr><td>Method</td><td>#P@1 (%)</td><td>#TK</td></tr><tr><th>Original</th><td>19.15</td><td>7839</td></tr><tr><th>CoT</th><td>17.25</td><td>8475</td></tr><tr><th>Ours</th><td>21.25</td><td>6732</td></tr></tbody></table>
+<table><caption><div class="caption">Table 4: Ablation study on Information gain-based thinking path adjusting. #P@1: Pass@1 (%); #Tk: number of generated tokens.</div></caption><tbody><tr><td rowspan="2">Method</td><th colspan="2">MedXpertQA</th><th colspan="2">AIME24</th><th colspan="2">GPQA</th></tr><tr><th>#P@1</th><th>#TK</th><th>#P@1</th><th>#TK</th><th>#P@1</th><th>#TK</th></tr><tr><th>Original w/o IG</th><td>10.92</td><td>435</td><td>46.17</td><td>6648</td><td>44.23</td><td>8944</td></tr><tr><td></td><td>11.75</td><td>432</td><td>45.17</td><td>6648</td><td>44.23</td><td>8944</td></tr><tr><th>w IG</th><td>16.14</td><td>370</td><td>48.32</td><td>5726</td><td>45.73</td><td>8162</td></tr></tbody></table>
+<p>We further observe that the Information Gain for knowledge-oriented tasks is lower than that for tasks requiring complex reasoning. Taking evaluations in the medical domain as an example, we find that the Information Gain measured on MedQA is approximately 0.15, while on MedXpertQA it can reach 0.3. This result suggests that for knowledge-intensive tasks, reasoning steps do not bring about significant Information Gain to help the model arrive at the correct answer. This may also explain why the reasoning process does not substantially improve the answer accuracy of large language models on knowledge-based tasks.</p>
+<h2>5 Conclusion</h2>
+<p>In this paper, we propose a cross-domain test-time scaling (TTS) framework comprising a conformal prediction-based cold-start strategy and information gain-based reasoning path adjustment. To be more specific, we use conformal prediction to set the starting point for test-time scaling, then leverage internal progress vectors to dynamically adjust the model's reasoning speed based on the effectiveness of each step in the inference process. We conducted experiments in three representative domains, and both experimental results and ablation studies demonstrate our method's overall effectiveness and the contribution of its key components. We hope our work inspires future research on cross-domain reasoning in LLMs and LVLMs, moving past the limitations of traditional reasoning-intensive and knowledge-intensive tasks.</p>
+<h2>Acknowledgements</h2>
+<p>This research was supported by funding from the Hong Kong RGC General Research Fund (Grant Nos. 15221123, 15216424, and 15211525), and the Hong Kong PolyU Internal Research Fund (Grant Nos. P0058468 and P0056171). This research was also supported by funding from the Guangdong Basic and Applied Basic Research Foundation (Grant No. 2026A1515010184).</p></div>
+            </section>
+        
+        
+        <section role="tabpanel" id="cite" aria-labelledby="tab-cite" hidden>
+            <div class="cite" data-cite>
+                <div class="cite__formats" role="radiogroup" aria-label="Citation format">
+                                            <button type="button" data-format="acm" aria-pressed="true">ACM</button>
+                                            <button type="button" data-format="apa" aria-pressed="false">APA</button>
+                                            <button type="button" data-format="bibtex" aria-pressed="false">BibTeX</button>
+                                            <button type="button" data-format="ris" aria-pressed="false">RIS</button>
+                                    </div>
+                                    <div class="cite__text" data-format-text="acm" >Minxi Yan, Yihua Shao, Yanling Pan, Siyu Chen, Hongjuan Pei, Hao Tang, Fei Ma, Jingcai Guo, and Nicu Sebe. 2026. Cross Domain Test Time Scaling: Scale Knowledge and Reasoning on Cross Domains. In <i>Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence, IJCAI-26</i>. IJCAI, 1947–1955. https://doi.org/10.24963/ijcai.2026/217</div>
+                                    <div class="cite__text" data-format-text="apa" hidden>Yan, M., Shao, Y., Pan, Y., Chen, S., Pei, H., Tang, H., Ma, F., Guo, J., &amp; Sebe, N. (2026). Cross Domain Test Time Scaling: Scale Knowledge and Reasoning on Cross Domains. In <i>Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence, IJCAI-26</i> (pp. 1947–1955). IJCAI. https://doi.org/10.24963/ijcai.2026/217</div>
+                                                    <pre class="cite__text" data-format-text="bibtex" hidden>@inproceedings{ijcai2026p217,
+  title     = {Cross Domain Test Time Scaling: Scale Knowledge and Reasoning on Cross Domains},
+  author    = {Yan, Minxi and Shao, Yihua and Pan, Yanling and Chen, Siyu and Pei, Hongjuan and Tang, Hao and Ma, Fei and Guo, Jingcai and Sebe, Nicu},
+  booktitle = {Proceedings of the Thirty-Fifth International Joint Conference on
+               Artificial Intelligence, {IJCAI-26}},
+  publisher = {International Joint Conferences on Artificial Intelligence Organization},
+  editor    = {Diego Calvanese},
+  pages     = {1947--1955},
+  year      = {2026},
+  month     = {8},
+  note      = {Main Track},
+  doi       = {10.24963/ijcai.2026/217},
+  url       = {https://doi.org/10.24963/ijcai.2026/217},
+}
+</pre>
+                                    <pre class="cite__text" data-format-text="ris" hidden>TY  - CPAPER
+TI  - Cross Domain Test Time Scaling: Scale Knowledge and Reasoning on Cross Domains
+AU  - Yan, Minxi
+AU  - Shao, Yihua
+AU  - Pan, Yanling
+AU  - Chen, Siyu
+AU  - Pei, Hongjuan
+AU  - Tang, Hao
+AU  - Ma, Fei
+AU  - Guo, Jingcai
+AU  - Sebe, Nicu
+T2  - Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence, IJCAI-26
+PB  - International Joint Conferences on Artificial Intelligence Organization
+PY  - 2026
+SP  - 1947
+EP  - 1955
+DO  - 10.24963/ijcai.2026/217
+UR  - https://doi.org/10.24963/ijcai.2026/217
+ER  - 
+</pre>
+                                <button type="button" class="button" data-copy>Copy</button>
+                <span class="cite__copied" role="status" hidden>Copied</span>
+            </div>
+        </section>
+
+        <section role="tabpanel" id="data" aria-labelledby="tab-data" hidden>
+            <p>Machine-readable versions of this paper, for tools and AI agents:</p>
+            <ul>
+                <li><a href="/proceedings/2026/217.md">Markdown</a> — metadata, abstract, full text and references</li>
+                <li><a href="/proceedings/2026/217.json">JSON</a> — metadata and structured references</li>
+                <li><a href="/proceedings/2026/bibtex/217">BibTeX</a></li>
+            </ul>
+        </section>
+    </div>
+
+            <nav class="volume-nav article-nav" aria-label="Previous and next paper">
+                            <a class="volume-nav__prev" rel="prev" href="/proceedings/2026/216"><span>Previous paper <strong>Shot-Conditioned Vision-Language Adaptation for Effective Harmful Content Detection from Online Short Videos</strong></span></a>
+                                        <a class="volume-nav__next" rel="next" href="/proceedings/2026/218"><span>Next paper <strong>A Structural-Analysis-Based Information Fusion for Multi-Modal Cross-View Geo-Localization</strong></span></a>
+                    </nav>
+    </div>
+        </div>
+    </article>
+</main>
+
+<section class="image-grid">
+            <a class="image-grid__tile" href="https://ijcai.org/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/welcome.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">Welcome</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/future_conferences/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/future-conferences.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">Future Conferences</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/aijd/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/ai-journal.png" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">AI Journal Division</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/ijcai_proceedings/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/proceedings.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">IJCAI Proceedings</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/aboutijcai/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/about.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">About IJCAI</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/awards/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/awards.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">IJCAI Awards</span>
+        </a>
+    </section>
+
+<footer class="site-footer">
+    <div class="site-footer__bottom">
+        <div class="container">
+            <div class="footer-columns">
+                                    <div class="footer-column">
+                        <ul id="menu-footer-1" class="footer-menu"><li id="menu-item-250" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-250"><a href="https://ijcai.org/future_conferences/">Conferences</a>
+<ul class="sub-menu">
+	<li id="menu-item-251" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-251"><a href="https://ijcai.org/future_conferences/">Future Conferences</a></li>
+	<li id="menu-item-252" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-252"><a href="https://ijcai.org/past_conferences/">Past Conferences</a></li>
+</ul>
+</li>
+<li id="menu-item-253" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-253"><a href="https://ijcai.org/ijcai_proceedings/">Proceedings</a>
+<ul class="sub-menu">
+	<li id="menu-item-255" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-255"><a href="https://ijcai.org/ijcai_proceedings/">IJCAI Proceedings</a></li>
+	<li id="menu-item-424" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-424"><a href="https://ijcai.org/ai_for_good_symposium/">AI for Good Symposium</a></li>
+</ul>
+</li>
+<li id="menu-item-256" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-256"><a href="https://ijcai.org/awards/">Awards</a></li>
+</ul>                    </div>
+                                    <div class="footer-column">
+                        <ul id="menu-footer-2" class="footer-menu"><li id="menu-item-257" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-257"><a href="https://ijcai.org/trustees/current_trustees/">Trustees/officers</a>
+<ul class="sub-menu">
+	<li id="menu-item-258" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-258"><a href="https://ijcai.org/trustees/current_trustees/">Current trustees</a></li>
+	<li id="menu-item-259" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-259"><a href="https://ijcai.org/trustees/trustees_elect/">Trustees Elect</a></li>
+	<li id="menu-item-260" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-260"><a href="https://ijcai.org/officers/ijcai_secretariat/">IJCAI Secretariat</a></li>
+	<li id="menu-item-261" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-261"><a href="https://ijcai.org/officers/sponsorship_publicity/">IJCAI Sponsorship and Publicity Officers</a></li>
+	<li id="menu-item-262" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-262"><a href="https://ijcai.org/officers/ijcai_team/">IJCAI Team</a></li>
+	<li id="menu-item-263" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-263"><a href="https://ijcai.org/officers/local_arrangements_chairs/">Local Arrangements Chairs</a></li>
+	<li id="menu-item-264" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-264"><a href="https://ijcai.org/trustees/former_trustees_serving_on_the_executive_committee/">Former Trustees serving on the Executive Committee</a></li>
+	<li id="menu-item-265" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-265"><a href="https://ijcai.org/officers/other_former_officers/">Other Former Officers</a></li>
+</ul>
+</li>
+</ul>                    </div>
+                                    <div class="footer-column">
+                        <ul id="menu-footer-3" class="footer-menu"><li id="menu-item-266" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-266"><a href="https://ijcai.org/aijd/">AI Journal</a></li>
+<li id="menu-item-267" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-267"><a href="https://ijcai.org/aboutijcai/">About</a>
+<ul class="sub-menu">
+	<li id="menu-item-268" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-268"><a href="https://ijcai.org/aboutijcai/">About IJCAI</a></li>
+	<li id="menu-item-313" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-313"><a href="https://ijcai.org/documents/">Documents</a></li>
+	<li id="menu-item-269" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-269"><a href="https://ijcai.org/contact/">Contact Information</a></li>
+</ul>
+</li>
+</ul>                    </div>
+                            </div>
+
+            <a href="#top" class="back-to-top">
+                <span class="back-to-top__triangle"></span>
+                <span>Back to top</span>
+            </a>
+
+            <div class="legal-row">
+                                <a href="https://ijcai.org/publication_ethics/">Publication Ethics</a>
+                                                    <a href="https://ijcai.org/privacy_policy/">Privacy</a>
+                                <span>&copy; 2026 International Joint Conferences on Artificial Intelligence</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/ijcai/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--text-shadow--light: 0.05em 0.05em 0.1em rgba(0, 0, 0, 0.3);--wp--preset--text-shadow--strong: 0.1em 0.1em 0.25em rgba(0, 0, 0, 0.5);--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}.has-light-text-shadow{text-shadow: var(--wp--preset--text-shadow--light) !important;}.has-strong-text-shadow{text-shadow: var(--wp--preset--text-shadow--strong) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+<script id="ijcai-archive-js" src="https://ijcai.org/wp-content/themes/ijcai/assets/js/archive.js?ver=1.3.0"></script>
+<script id="ijcai-main-js" src="https://ijcai.org/wp-content/themes/ijcai/assets/js/main.js?ver=1.0.2"></script>
+<script id="wp-emoji-settings" type="application/json">
+{"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"https://ijcai.org/wp-includes/js/wp-emoji-release.min.js?ver=7.2"}}
+</script>
+<script type="module">
+/*! This file is auto-generated */
+var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof HTMLScriptElement))throw new Error("Element missing: "+e);const o=JSON.parse(t.text),s=(window._wpemojiSettings=o,"wpEmojiSettingsSupports"),i=["flag","emoji"];function c(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(s,JSON.stringify(t))}catch(e){}}function p(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const r=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===r[t])}function f(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,r){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!r(e,"\ud83e\udec8")}}function l(e,t,n,r){let a;if(!(a=("undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0})))throw new Error("Unable to obtain a 2D context for the emoji support tests.");a.textBaseline="top",a.font="600 32px Arial";const o={};return e.forEach(e=>{o[e]=t(a,e,n,r)}),o}function g(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}o.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{var e=function(){try{var e=sessionStorage.getItem(s);if(null===e)return null;var t=JSON.parse(e);if("object"==typeof t&&"number"==typeof t.timestamp&&(new Date).valueOf()<t.timestamp+604800&&"object"==typeof t.supportTests)return t.supportTests}catch(e){}return null}();if(e)t(e);else{if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&"function"==typeof URL.createObjectURL&&"undefined"!=typeof Blob)try{var n="postMessage("+l.toString()+"("+[JSON.stringify(i),u.toString(),p.toString(),f.toString()].join(",")+"));",r=new Blob([n],{type:"text/javascript"});const a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=e=>{c(e.data),a.terminate(),t(e.data)})}catch(e){}e=l(i,u,p,f);c(e),t(e)}}).then(e=>{for(const a in e){var t=a,n=e[t];o.supports[t]=n,o.supports.everything=o.supports.everything&&n,"flag"!==t&&(o.supports.everythingExceptFlag=o.supports.everythingExceptFlag&&n)}var r;o.supports.everythingExceptFlag=o.supports.everythingExceptFlag&&!o.supports.flag,o.supports.everything||((r=o.source||{}).concatemoji?g(r.concatemoji):r.wpemoji&&r.twemoji&&(g(r.twemoji),g(r.wpemoji)))});
+//# sourceURL=https://ijcai.org/wp-includes/js/wp-emoji-loader.min.js
+</script>
+</body>
+</html>

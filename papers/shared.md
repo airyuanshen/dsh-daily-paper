@@ -16,3 +16,4 @@
 2026-12-23 | PACE: Predictive Adaptive Context Extraction for Long-Horizon LLM Agents | ACL 2026 | https://aclanthology.org/2026.acl-long.1252/
 2026-12-24 | PaCoRe: Learning to Scale Test-Time Compute with Parallel Coordinated Reasoning | ACL 2026 | https://aclanthology.org/2026.acl-long.1253/
 2026-12-25 | Robust Tool Use via Fission-GRPO: Learning to Recover from Execution Errors | ACL 2026 | https://aclanthology.org/2026.acl-long.1880/
+2026-12-26 | From Player to Master: Enhancing Test-Time Learning of LLM Agents via Reinforcement Learning over Memory | ICML 2026 | https://proceedings.mlr.press/v306/cai26b.html

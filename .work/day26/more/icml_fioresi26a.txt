@@ -1,0 +1,1843 @@
+Learning to Share: Selective Memory for Efficient Parallel Agentic Systems
+Joseph Fioresi 1 Parth Parag Kulkarni * 1 Ashmal Vayani * 1 Song Wang 1 Mubarak Shah 1
+Project Page: https://joefioresi718.github.io/LTS_webpage/
+Abstract
+Agentic systems solve complex tasks by coordi-
+nating multiple agents that iteratively reason, in-
+voke tools, and exchange intermediate results. To
+improve robustness and solution quality, recent ap-
+proaches deploy multiple agent teams running in
+parallel to explore diverse reasoning trajectories.
+However, parallel execution comes at a significant
+computational cost: when different teams inde-
+pendently reason about similar sub-problems or
+execute analogous steps, they repeatedly perform
+substantial overlapping computation. To address
+these limitations, in this paper, we propose Learn-
+ing to Share (LTS), a learned shared-memory
+mechanism for parallel agentic frameworks that
+enables selective cross-team information reuse
+while controlling context growth. LTS introduces
+a global memory bank accessible to all teams and
+a lightweight controller that decides whether inter-
+mediate agent steps should be added to memory
+or not. The controller is trained using stepwise
+reinforcement learning with usage-aware credit
+assignment, allowing it to identify information
+that is globally useful across parallel executions.
+Experiments on the AssistantBench and GAIA
+benchmarks show that LTS significantly reduces
+overall runtime while matching or improving task
+performance compared to memory-free parallel
+baselines, demonstrating that learned memory ad-
+mission is an effective strategy for improving the
+efficiency of parallel agentic systems.
+1. Introduction
+Recent progress in large language models (LLMs) has led to
+the development of LLM-based agentic systems, in which
+1Institute of Artificial Intelligence, University of Central
+Florida, Orlando, United States. Correspondence to: Joseph
+Fioresi <joseph.fioresi@ucf.edu>.
+Proceedings of the 43 rd International Conference on Machine
+Learning, Seoul, South Korea. PMLR 306, 2026. Copyright 2026
+by the author(s).
+(a)  Without Shared Memory
+(b)  With Shared Memory
+Team 1 Team 2 Team 3
+Search website
+Parse table
+Write code
+Execute code*
+Write code
+Search website
+Parse table
+Parsing error
+Search website
+Parse table
+Code fail: rewrite
+Write code
+Aggregate answers*
+Redundant 
+intermediate 
+computation
+Wait… Execute code* Execute code*
+* indicates answer reachedTime taken: 182s
+Team 1 Team 2 Team 3
+Search website
+Parse table
+Execute code*
+Write code
+Search website
+Execute code*
+Search website
+Parsing error
+Execute code*
+Aggregate answers* * indicates answer 
+reached
+Time taken: 124s
+Fewer total steps →Faster convergence
+Shared 
+Memory 
+Bank
+Found code in 
+shared memory!
+Reduces 
+redundancy/error 
+overhead!
+Errors slow 
+full pipeline
+Parsed table 
+in memory!
+Figure 1. Shared memory reduces redundant computation in
+parallel agentic execution. Comparison of parallel agent teams
+solving a long-horizon task without (top) and with (bottom) shared
+memory. (a) Without shared memory, teams independently repeat
+overlapping intermediate steps (e.g., web search, table parsing,
+code writing), and errors in one branch propagate additional re-
+tries, increasing overall latency. (b) With a shared memory bank,
+teams reuse previously discovered intermediate results, avoiding
+redundant work and reducing error overhead. As a result, the sys-
+tem converges in fewer total steps and lower wall-clock time.
+a team of agents iteratively plans, reasons, and interacts
+with external tools or environments to solve complex tasks
+that extend beyond single-shot generation (Yao et al., 2022;
+Hong et al., 2023; Zhuge et al., 2024; Fourney et al., 2024;
+Du et al., 2023; Wang et al., 2024; 2025). These systems
+decompose problems into sequences of intermediate steps
+such as information retrieval, parsing, and code execution,
+enabling strong performance on long-horizon tasks that re-
+quire sustained decision making. To further improve robust-
+ness and solution quality, recent work has proposed running
+multiple agent instances or teams in parallel, allowing the
+1
+
+Learning to Share: Selective Memory for Efficient Parallel Agentic Systems
+system to explore diverse reasoning trajectories and mitigate
+the effect of individual failure modes (Ning et al., 2023; Kim
+et al., 2024; Zhang et al., 2025a). However, as illustrated in
+Figure 1(a), this parallelism introduces a key inefficiency.
+Independent teams frequently perform overlapping interme-
+diate steps such as repeated web searches, table parsing, or
+code generation, as a result, errors in one branch trigger
+additional retries, which further increase redundant compu-
+tation. Although parallel execution improves final-answer
+reliability, it does not prevent repeated reasoning during
+execution, leading to unnecessary increases in runtime.
+A central reason for this inefficiency is that existing parallel
+agentic frameworks treat agent trajectories as independent
+by design (Zhang et al., 2025a). Intermediate results pro-
+duced by one team, for example, when multiple teams inde-
+pendently extract the same fact from a webpage or derive
+equivalent intermediate code, are discarded once generated,
+even when they may be directly useful to other teams. As a
+result, parallel execution can amplify inefficiency on long-
+horizon tasks, where agents repeatedly rediscover shared
+sub-steps. Aggregation mechanisms that operate only on
+the final output improve solution quality but do not address
+redundancy during intermediate execution. This observation
+motivates a natural question: Can parallel agentic systems
+retain the benefits of parallel exploration while reducing
+redundant computation to achieve faster convergence?
+In this work, we propose a shared-memory-based parallel
+agentic system named Learning to Share (LTS) to improve
+system efficiency by reducing redundant computation. We
+employ a global shared memory as a mechanism for informa-
+tion sharing across parallel agentic teams, as demonstrated
+in Figure 1(b). The memory bank stores intermediate agent
+steps as textual key–value pairs, where each entry consists
+of a concise natural-language summary that serves as a re-
+trieval key and the corresponding raw agent output as its
+value. By exposing teams to the set of summaries and allow-
+ing selective retrieval of full contents when needed, the sys-
+tem enables cross-team reuse of intermediate results without
+forcing synchronization or unbounded context growth.
+However, naively sharing all intermediate steps is neither
+efficient nor desirable. Many agent actions are incidental, re-
+dundant, or specific to a single reasoning path, for example,
+failed tool calls or partial code attempts. Indiscriminately
+storing them can clutter agent contexts and degrade perfor-
+mance. To address this challenge, we introduce a learned
+memory controller that decides whether a candidate agent
+step should be admitted to shared memory or not. The con-
+troller is implemented as a lightweight language model that
+emits a single binary decision token per step. Given that
+there is no ground truth for each memory admission deci-
+sion, we are left with sparse supervision where feedback
+is only derived from downstream task success metrics. To
+train this controller under these conditions, we design a
+stepwise reinforcement learning objective with usage-aware
+reward shaping, enabling the controller to identify which
+intermediate steps are globally useful across parallel teams
+while explicitly controlling memory growth.
+We evaluate our approach on the GAIA (Mialon et al., 2023)
+and AssistantBench (Yoran et al., 2024) benchmarks, which
+feature long-horizon, tool-intensive tasks that naturally ex-
+pose redundancy in parallel agentic execution. Across
+both benchmarks, our LTS method improves performance
+while drastically reducing wall-clock runtime compared to
+memory-free parallel baselines. Analysis studies show that
+naive memory sharing fails to achieve similar gains, high-
+lighting the importance of learning when and what to share.
+Our contributions are threefold:
+• We identify the computation redundancy issue in par-
+allel agentic systems and propose a global memory to
+improve efficiency in parallel agentic frameworks.
+• We introduce LTS, an RL-based learning strategy with
+usage-aware reward shaping to train a lightweight con-
+troller that selectively shares intermediate information.
+• We provide empirical evidence on GAIA and Assis-
+tantBench that learned shared memory improves the
+efficiency of parallel agentic execution without sacri-
+ficing solution quality on complex, multi-step tasks.
+2. Related Works
+Agentic LLM systems. LLM-based agentic systems solve
+complex tasks by iteratively planning, acting, and incorpo-
+rating feedback from tools and environments. Early frame-
+works such as ReAct integrate reasoning traces with tool use
+in a single-agent loop (Yao et al., 2022), while subsequent
+approaches develop more structured single-team pipelines
+for multi-step problem solving, including program synthesis,
+web interaction, and multi-tool coordination (Hong et al.,
+2023; Li et al., 2023; Zhuge et al., 2024; Wu et al., 2024;
+Wang et al., 2024; Du et al., 2023; Fourney et al., 2024;
+Wang et al., 2025; Qian et al., 2023). These systems typi-
+cally operate through long sequences of intermediate steps,
+often querying external tools or the web, which makes them
+well suited for long-horizon, tool-intensive benchmarks such
+as GAIA (Mialon et al., 2023) and web-based environments
+like AssistantBench (Yoran et al., 2024), WebArena (Zhou
+et al., 2023), and REAL (Garg et al., 2025). Despite their
+success, these systems execute as a single reasoning tra-
+jectory, making them sensitive to suboptimal intermediate
+decisions that shape all downstream steps.
+Parallel reasoning. A line of work improves robustness
+by generating multiple reasoning trajectories and selecting
+2
+
+Learning to Share: Selective Memory for Efficient Parallel Agentic Systems
+among them at the end. Repeated sampling has been shown
+to substantially improve reliability in code generation and
+reasoning tasks (Chen et al., 2022; Yao et al., 2023; Brown
+et al., 2024; Chen et al., 2024). This idea was carried into
+multi-agent frameworks by M1-Parallel, which runs multi-
+ple agent teams in parallel and aggregates their final outputs
+to improve robustness (Zhang et al., 2025a). Interestingly,
+they find that simply sampling multiple trajectories with
+identical prompts is most effective. However, this design
+treats agent trajectories as fully independent, leading to
+repeated discovery of the same intermediate steps. To miti-
+gate this inefficiency, we introduce a principled mechanism
+for selective cross-team information sharing, enabling effi-
+cient reuse of intermediate knowledge while retaining the
+exploratory power of multi-trajectory execution.
+Memory in agentic systems. Memory mechanisms in
+agentic systems have been studied primarily as persistent
+structures that support long-term interaction, personaliza-
+tion, and cumulative learning over episodes, including social
+and behavioral memory (Park et al., 2023; Sumers et al.,
+2023; Wang et al., 2023; Zhong et al., 2024; Jimenez Gutier-
+rez et al., 2024; Tan et al., 2025; Zhang et al., 2025c; Chat-
+terjee & Agarwal, 2025; Fang et al., 2025; Nan et al., 2025;
+Yan et al., 2025) as well as task-level memories that accu-
+mulate over problem-solving attempts (Shinn et al., 2023;
+Zhang et al., 2025b; Yuen et al., 2025; Xu et al., 2025). In
+contrast, we do not aim to build persistent or cross-episode
+memory. Instead, we study ephemeral shared memory in-
+stantiated per task and shared across parallel agent teams,
+isolating the role of memory in reducing redundant com-
+putation during parallel reasoning, rather than improving
+long-term adaptation or personalization.
+Baseline parallel agentic frameworks. MagenticOne
+(Fourney et al., 2024) is a generalist multi-agent system de-
+signed for complex, open-ended tasks involving multi-step
+reasoning and tool use. It consists of a lead orchestrator
+agent and multiple specialized agents with distinct capabili-
+ties (e.g., web interaction, file navigation, code generation,
+and program execution). It executes sequentially: at each
+iteration, the orchestrator selects a specialized agent, as-
+signs it a subtask, receives the agent’s output, and updates
+its internal state before proceeding to the next iteration. In
+our setting, the orchestrator consumes memory items dur-
+ing each step and decides how such information should
+influence subsequent delegation decisions.
+M1-Parallel (Zhang et al., 2025a) builds on MagenticOne by
+instantiating multiple independent MagenticOne-style teams
+and executing them in parallel. Each team runs its own
+sequential workflow, producing a candidate final solution.
+To combine the solutions produced by parallel teams, M1-
+Parallel uses an LLM-based aggregation strategy that selects
+a final output based on the set of team solutions and the
+original query. We directly adopt this aggregation strategy
+without modification.
+3. Method
+We propose Learning to Share (LTS), a learned shared-
+memory mechanism for parallel agentic systems that re-
+duces redundant computation while preserving or improving
+task performance (Figure 1). Our method augments existing
+parallel agentic frameworks with a global memory bank and
+a lightweight controller that selectively admits intermediate
+agent steps based on their expected downstream utility.
+Notation. We formalize the parallel agentic execution
+using the following notation. Given an input task x, the
+system instantiates K parallel agent teams indexed by
+k ∈ {1, . . . , K}. Each team contains an orchestrator lan-
+guage model Ok that executes a sequential workflow. At
+step t, the orchestrator agent produces an action or delega-
+tion based on the task input and its team-specific trajectory
+history hk 1:t−1, resulting in an observation or agent output
+that is appended to the trajectory. Teams execute indepen-
+dently until termination, each producing a candidate solution
+yk. A fixed aggregation model A combines the set of candi-
+date solutions {yk}K k=1 with the original input x to produce
+the final output ˆy, following (Zhang et al., 2025a). While
+execution is indexed by parallel team, the controller archi-
+tecture and learning objective are identical across teams. For
+clarity and brevity, we omit the team index k in subsequent
+sections unless it is required for disambiguation.
+3.1. Global Shared Memory Bank
+To enable cross-team information reuse without forcing
+synchronization or trajectory merging, we introduce a global
+shared memory bank M that stores textual key-value pairs.
+Each memory entry consists of a concise natural-language
+summary, si, (key) and the corresponding raw agent output,
+oi (value):
+M = {(si, oi)}|M| i=1 . (1)
+At each time step t, an agent produces an output ot in re-
+sponse to an input ut (e.g., an orchestrator instruction). We
+additionally generate a short natural-language summary st
+that describes the outcome of this step. If admitted, the
+pair (st, ot) is stored in the shared memory bank. To con-
+trol context growth during execution, orchestrators do not
+directly consume all stored memory values. Instead, they
+are exposed to the memory bank through the set of sum-
+mary keys {si}. An orchestrator agent may inspect these
+summaries and selectively choose a key to inject its value
+into its context when needed. This key-value design allows
+teams to efficiently access globally useful information while
+preventing unbounded context expansion.
+3
+
+Learning to Share: Selective Memory for Efficient Parallel Agentic Systems
+Memory Bank
+LLM
+Agent input: Run this Python code to 
+calculate distance: <code>
+Agent output: 17
+Should this output be saved to the 
+shared memory?
+YES
+Memory Bank
+Add <summary>:<output>
+LLM
+Agent input: Run this Python code to 
+calculate distance: <code>
+Agent output: Syntax Error
+Should this output be saved to the 
+shared memory?
+NO
+Memory Bank
+Skip Update
+YES NO
+Option Proj.
+Memory Retrieval
+Orchestrator
+Orchestrator 
+Agent
+Key Selection 
+SHARED MEMORY from parallel teams: Found 3 total entries.
+Keys:
+Web search found hikes in Yellowstone
+Filtered TripAdvisor results rating count
+Selected reviews that mention children
+Your task: Select ONE key that contains ANSWERS, FINDINGS, 
+COMPLETED WORK, or KEY INFORMATION.
+SHARED MEMORY from parallel teams: Found 3 total entries.
+Keys:
+Web search found hikes in Yellowstone
+Filtered TripAdvisor results rating count
+Selected reviews that mention children
+Your task: Select ONE key that contains ANSWERS, FINDINGS, 
+COMPLETED WORK, or KEY INFORMATION.
+"CRITICAL: Your response MUST be EXACTLY in this format and 
+ONLY this format:
+SELECTED_KEYS = [key_name_here]
+If none are relevant, respond with:
+SELECTED_KEYS = []
+DO NOT provide explanations, analysis, or answers. DO NOT 
+describe what you found. ONLY output the SELECTED_KEYS line. 
+Nothing else.
+SHARED MEMORY from parallel teams: Found 3 
+total entries.
+Keys:
+Web search found hikes in Yellowstone
+Filtered TripAdvisor results rating count
+Selected reviews that mention children
+Select a key that contains ANSWERS, FINDINGS, 
+COMPLETED WORK, or KEY INFORMATION.
+SELECTED_KEYS = [Web search found hikes in Yellowstone]
+ Multi-Agent
+ System
+Web Surfer
+Terminal
+Coder
+File Explorer
+Orchestrator
+UPDATE
+SELECTED_KEYS = [KEY #1]
+Get Keys
+Admission 
+Decision
+Coder wrote Python script to … : 
+```python\n import numpy\n…
+  KEY1:VALUE1
+Key - STEP SUMMARY : 
+Value - AGENT OUTPUT
+  KEY1:VALUE1
+  KEY2:VALUE2 Shared Memory
+Key - STEP SUMMARY : 
+Value - AGENT OUTPUT
+WebSurfer found results for … : 
+I clicked ‘What’s the destination …
+Terminal installed numpy library : 
+```bash pip install numpy```
+Coder wrote Python script to … : 
+```python\n import numpy\n…
+Key - STEP SUMMARY : 
+Value - AGENT OUTPUT
+WebSurfer found results for … : 
+I clicked ‘What’s the destination …
+Coder wrote Python script to … : 
+```python\n import numpy\n…
+Memory Retrieval
+Key Selection 
+SELECTED_KEYS = [KEY #1]
+KEY #1
+KEY #2
+KEY #3
+Get Keys
+I clicked 'What's the destination 
+country?'. The web browser is open to 
+the page [Retail Postage Price…
+Updated 
+Memory Bank
+Memory 
+Bank
+Get Value 
+for KEY #1
+Selected Memory
+KEY - STEP SUMMARY : 
+VALUE - AGENT OUTPUT
+Memory 
+Augmented 
+Prompt
+Multi-Agent Orchestration
+Orchestrator 
+Agent
+x N
+Terminal
+Agent
+File Explorer
+Agent
+Controllable Memory Update
+Add proposed memory 
+to memory bank
+Skip memory update
+Memory 
+Update 
+Decision
+Memory Retrieval Memory Key Selection 
+KEY1
+KEY2
+KEY3
+KEY4
+Orchestration 
+Output:
+Agent 
+OUTPUT: 
+Memory 
+Controller
+Step 
+SUMMARY 
+Get Value 
+for KEY1
+Selected MemoryCurrent 
+Task 
+Ledger
+Selected MemoryRecent Context
+Next Agent:    .
+Instructions: Please write 
+a script to calculate …
+```python
+import numpy
+import math
+…
+Web Surfer 
+Agent
+Coder
+Agent
+SUMMARY:OUTPUT
+Proposed MemoryCoder wrote Python script 
+to calculate…
+KEY5:VALUE5
+Proposed Memory
+Shared 
+Memory Bank
+KEY1:VALUE1
+KEY2:VALUE2
+KEY4:VALUE4
+VALUE1
+KEY5:VALUE5
+YES 
+NO
+Admission 
+Decision
+UPDATE
+SELECTED_KEYS = [KEY1]
+KEY1:VALUE1
+Orchestrator chooses 
+useful memories!
+Retrieve memory 
+entry of KEY1
+Memory 
+Controller
+STORE             in 
+Memory Bank DISCARD
+ (   ,   )
+Controller Inputs
+Task Query
+(    )
+Memory Bank
+Query 
+Proj.
+Step 
+Proj.
+Mem Bank 
+Proj.
+Agent Input:
+Agent Output:
+Step Summary:
+Candidate Memory
+  NO  YES
+Shared 
+Memory Bank
+Agent Team 1
+Agent Team 2
+Agent Team 3
+YES
+NO
+DISCARD
+Read/Query 
+Memory
+Read/Query 
+Memory
+Store Memory
+(High Utility)
+Agent 
+Output
+Agent 
+Output
+DISCARD
+Discard Memory
+(Low Utility)
+Agent 
+Output
+Memory Retrieval (Key-Value)
+“K3 sounds 
+useful!”
+Provide V3
+K1:V1 K2:V2
+K3:V3 K4:V4
+Kn:Vn
+K = 
+V = 
+Step 
+Summary
+Agent 
+Output
+LLM
+Agent 
+Input
+YES/NO
+Memory Bank
+Embedding 
+Model
+Agent 
+Output
+Embedding 
+Model
+Step 
+Summary
+Memory 
+Bank Proj.
+Verification 
+Proj.
+Next Token ->
+Context Current Step (to be verified)Input Query
+User 
+Input
+Embedding 
+Model
+Query Proj.
+What are hikes in Yellowstone 
+that have been recommended 
+by at least three different 
+people with kids and are 
+highly rated on TripAdvisor 
+(an average from 4.5/5 from at 
+least 50 reviews)?
+If YES:
+Key - SUMMARY : 
+Value - AGENT OUTPUT
+Shared Memory Bank
+Web search found hikes in Yellowstone : 
+Here are the page contents for …
+Filtered TripAdvisor results rating count :
+Selecting search filters to find highly … 
+Selected reviews that mention children :
+Searching filtered results query “kids” …
+UPDATE
+Proposed Memory:
+Shared Memory Bank
+Web search found hikes in Yellowstone : 
+Here are the page contents for …
+Filtered TripAdvisor results rating count :
+Selecting search filters to find highly … 
+Selected reviews that mention children :
+Searching filtered results query “kids” …
+Shared 
+Memory Bank
+Agent Team 1
+Agent Team 2
+Agent Team 3
+Memory 
+Controller
+Read/Query Memory
+YES
+NO
+DISCARD
+Shared 
+Memory Bank
+Agent Team 1
+Agent Team 2
+Agent Team 3
+Read/Query 
+Memory
+Read/Query 
+Memory
+Read/Query 
+Memory
+Memory
+Controller DISCARD
+Store Memory
+(High Utility)
+Agent 
+Output
+Memory
+Controller
+Discard Memory
+(Low Utility)
+Agent 
+Output
+Memory
+Controller
+Store Memory
+(High Utility)
+DISCARD
+Discard Memory
+(Low Utility)
+Agent 
+Output
+Memory Retrieval (Key-Value)
+“K3 sounds 
+useful!”
+K1:V1 K2:V2
+K3:V3 K4:V4
+Provide V3
+K = 
+V = Kn:Vn
+Step 
+Summary
+Agent 
+Output
+Memory
+Controller
+Memory 
+Controller
+STORE             in 
+Memory Bank DISCARD
+ (   ,   )
+Controller Inputs
+Task Query
+(    )
+Memory Bank
+Query 
+Proj.
+Step 
+Proj.
+Mem Bank 
+Proj.
+Agent Input:
+Agent Output:
+Step Summary:
+Candidate Memory
+  NO  YES
+(a) Multi-team shared memory workflow (b) Memory controller architecture
+Lightweight 
+LLM
+Embed & 
+Project
+Binary token 
+output
+NO
+YES
+Figure 2. Learning to Share: selective shared memory for parallel agentic systems. (a) Parallel agent teams execute independently
+while interacting with a central Shared Memory Bank. After each agent step, a learned Memory Controller evaluates the intermediate
+result and selectively admits high-utility information into shared memory as a key-value pair (step summary, agent output) or discards
+it. Teams may query stored keys to reuse previously discovered results to reduce redundant computation (shown only for team 3, but
+all teams follow the same memory retrieval). (b) The memory controller receives embeddings of the task query, existing memory keys,
+and the current step (agent input, output, and summary) for context. These are projected into a shared token space and processed by
+a lightweight controller LLM, which emits a single binary decision indicating whether the step should be stored. Selective admission
+maintains a high-quality shared memory while accelerating convergence.
+3.2. Learned Memory Admission
+Not all intermediate agent steps are useful to other teams.
+Blindly sharing all steps can increase context length and
+introduce irrelevant information, harming both efficiency
+and accuracy. We therefore introduce a memory controller
+that learns to decide which steps should be added to the
+shared memory bank. Memory admission is formulated as a
+binary decision problem: for each candidate step (ut, st, ot)
+produced by a team at time t, the controller decides whether
+the textual pair (st, ot) should be admitted to M. The
+memory controller Cθ is a lightweight language model that
+operates alongside the parallel agent teams. It observes the
+current execution context and emits a single binary decision
+token per step, indicating whether the step is globally useful
+enough to share.
+Controller inputs. Effective memory admission requires
+reasoning not only about the current agent step, but also
+about the broader task context and the information already
+stored in memory. In particular, whether an intermediate
+step is worth sharing may depend on the original task query,
+the set of previously admitted summaries, and the relation-
+ship between the current agent input, output, and summary.
+To enable informed decisions, the controller is provided
+with all of this context rather than conditioning solely on the
+current step. Concretely, at step t we define the controller
+context ct as a sequence of token embeddings derived from
+multiple sources. All text is first embedded using a frozen
+text embedding model ϕ. The controller context comprises:
+(i) an embedding of the task query q, given by eqry = ϕ(q);
+(ii) embeddings of all existing memory keys (summaries),
+Emem = [ ϕ(s1); . . . ; ϕ(s|M|) ] ;
+and (iii) embeddings of the current step triplet,
+Estep t = [ϕ(ut); ϕ(st); ϕ(ot)] .
+To interface with the memory controller language model,
+each component is mapped into the controller’s input em-
+bedding space using lightweight learnable linear projection
+layers. We denote the resulting projected token sequences
+by zqry, zmem, and zstep t , respectively (e.g., zqry = Wq(eqry)).
+The controller context is then formed by concatenating these
+projected tokens:
+ct =
+[
+zqry; zmem; zstep t ] . (2)
+Representing inputs as fixed-length embedded tokens rather
+than raw text keeps the controller lightweight and fast, while
+preserving the semantic context needed for informed mem-
+ory admission decisions.
+4
+
+Learning to Share: Selective Memory for Efficient Parallel Agentic Systems
+Binary admission decision. Given the controller context
+ct, controller produces logits ℓt over a restricted set of valid
+tokens (e.g., YES / NO) at the final position:
+ℓt = Cθ(ct), zt ∼ Categorical(softmax(ℓt)) , (3)
+where zk t ∈ {YES, NO}. If zt = YES, the textual entry is
+admitted to the memory bank:
+M ← M ∪ {(st, ot)} . (4)
+For efficiency, we maintain an internal cache of summary
+embeddings used by the controller; when a step is admitted,
+the embedding ϕ(st) is appended to this cache, while the
+memory bank itself stores only text. The controller emits
+exactly one decision per step and operates over a small
+output vocabulary, making its computational overhead neg-
+ligible relative to orchestrator execution. A schematic of the
+memory controller is shown in Figure 2(b).
+3.3. Training the Memory Controller
+The utility of a memory admission decision is only observ-
+able through its downstream effect on the overall execution,
+leading to a challenging temporal credit assignment prob-
+lem (Sutton et al., 1998). We therefore train the memory
+controller using a stepwise reinforcement learning objec-
+tive (Williams, 1992) that combines group-relative advan-
+tage estimation (Gu et al., 2016; Schulman et al., 2017),
+usage-aware reward shaping, and explicit sparsity regular-
+ization. We model memory admission as a sequential deci-
+sion process, where the controller policy πθ(zt | ct) outputs
+a binary decision zt ∈ {YES, NO} at each agent step t. The
+controller context ct is formed from the task query, memory-
+key summaries, and the current step triplet (agent input,
+agent output, and step summary), as defined in Equation 2.
+Episode-level reward. Each trajectory τ, corresponds to a
+complete parallel execution for a single input and includes
+all agent steps, memory admission decisions, and the final
+aggregation. It receives an outcome-based reward R(τ) that
+reflects both system-level correctness and early convergence.
+Specifically, we define Ragg(τ) ∈ [0, 1] as the benchmark
+score of the final aggregated answer, and Rfirst(τ) ∈ [0, 1]
+as the benchmark score of the answer produced by the team
+that finishes first. The overall reward is given by:
+R(τ) = Ragg(τ) + λfirstRfirst(τ), (5)
+where λfirst controls the influence of first-team correctness.
+GAIA (Mialon et al., 2023) provides binary rewards, while
+AssistantBench (Yoran et al., 2024) yields partial credit.
+Group-relative advantage. Absolute rewards are highly
+dependent on instance difficulty and exhibit high variance
+across inputs. To normalize for this effect, we adopt a group-
+relative baseline. For each input x, we sample a group
+of G independent executions {τ (i)}G i=1 under the current
+controller policy and compute a normalized base advantage:
+A(i) base = R(τ (i)) − µR σR + ϵ , (6)
+where µR and σR are the mean and standard deviation of
+rewards within the group, and ϵ is a small constant for nu-
+merical stability. This formulation encourages the controller
+to prefer decisions that lead to relatively better outcomes
+for the same input rather than optimizing absolute reward
+magnitudes across heterogeneous tasks.
+Usage-aware shaping. A successful episode does not imply
+that all memory admissions along the trajectory were useful.
+To provide denser supervision, we incorporate usage-aware
+reward shaping, motivated by (Ng et al., 1999; Schulman
+et al., 2015). For each trajectory τ (i), we define the set
+of utilized memory indices U (i) as the subset of admitted
+entries whose corresponding memory keys sj are selected
+by any orchestrator agent during execution. The stepwise
+advantage is then defined as:
+ˆA(i) t = A(i) base + β · I ( t ∈ U (i) ∧ R(τ (i)) > 0 ) , (7)
+where β controls the strength of the usage bonus. This
+shaping term assigns additional credit only to steps that
+demonstrably contribute to a non-zero task reward, mitigat-
+ing spurious reinforcement of incidental decisions.
+Policy objective and sparsity. We optimize the controller
+using a stepwise policy gradient objective (Williams, 1992;
+Sutton et al., 1998), weighted by the shaped advantage ˆAt.
+The policy loss at step t is defined as:
+Lpolicy t (θ) = − log πθ(zt | ct) · ˆAt. (8)
+To prevent degenerate “always admit” behavior, we intro-
+duce an explicit sparsity regularization term that penalizes
+the probability of admitting a step:
+Lsparse t (θ) = πθ(zt = YES | ct). (9)
+The full optimization objective minimizes the expected sum
+of the policy loss and sparsity penalty:
+L(θ) = Eτ∼πθ
+[ T∑
+t=1
+(
+Lpolicy t (θ) + λsparseLsparse t (θ) )] ,
+(10)
+where λsparse controls the trade-off between utility and se-
+lectivity.
+During training, all agents remain frozen. Gradients flow
+only through the projection layers and LoRA adapters of the
+memory controller, enabling stable learning under sparse
+outcome supervision.
+5
+
+Learning to Share: Selective Memory for Efficient Parallel Agentic Systems
+3.4. Inference Workflow
+At inference time, the system follows the standard parallel
+team execution, augmented with shared memory. Multiple
+teams execute in parallel, and after each agent step, the
+memory controller decides whether the step should be ad-
+mitted to the global memory bank. Admitted entries expose
+lightweight summary keys to all orchestrators, with full
+memory values injected into context only when selected.
+Final outputs from all teams are combined using the LLM-
+based aggregation strategy (Zhang et al., 2025a).
+4. Experiments
+We evaluate the proposed shared-memory mechanism in par-
+allel agentic systems with a focus on both task performance
+and computational efficiency. All experiments are designed
+to isolate the effect of shared memory and learned memory
+admission while fixing the underlying agentic framework.
+4.1. Experimental Setup
+Benchmarks. We evaluate our approach on two long-
+horizon agentic benchmarks designed to stress multi-step
+reasoning, tool use, and intermediate decision making:
+GAIA (Mialon et al., 2023) and AssistantBench (Yoran
+et al., 2024). Additional dataset details can be found in
+Appendix Section A.
+GAIA consists of 165 tasks requiring iterative planning,
+external tool invocation, and the synthesis of intermediate
+results over extended execution traces. Tasks are organized
+into three difficulty levels (53 level 1, 86 level 2, and 26
+level-3 tasks). We follow the standard GAIA evaluation
+protocol and report results on the official validation split.
+AssistantBench evaluates web-based agents on realistic,
+multi-step tasks involving interaction with external tools
+and information sources. The benchmark contains 181 test
+tasks and supports graded partial credit, enabling more fine-
+grained assessment of task completion. We report results
+on the official test set of 181 tasks and train the memory
+controller exclusively on the 33-task development split to
+avoid test-set leakage. Notably, the controller is only trained
+on AssistantBench, even when evaluating on GAIA.
+Baselines. MagenticOne (Fourney et al., 2024) represents
+the baseline with only one agent team (K = 1). For the
+rest of the experiments, we instantiate K = 3 parallel
+teams, consistent with prior work on parallel agentic ex-
+ecution (Zhang et al., 2025a). Each team consists of an
+orchestrator language model and a set of worker agents with
+access to the same tools and environment. We adopt the
+LLM-based aggregation strategy from M1-Parallel without
+modification, ensuring that any performance differences
+arise solely from the presence or absence of shared memory.
+Shared Memory Variants. We compare the following
+variants to isolate the impact of shared memory and selec-
+tive admission. LTS-AddAll inserts all agent steps into
+the shared memory bank, resulting in maximal sharing but
+unbounded context growth. LTS-LLM admits steps based
+on a prompted decision by a frozen LLM. LTS represents
+Learning to Share, which uses the learnable controller de-
+scribed in Section 3 to selectively admit memory entries
+based on their expected downstream utility. All variants
+share identical agents, tools, and aggregation procedures.
+Implementation Details. We evaluate task performance
+and efficiency using both task success and wall-clock run-
+time. Task success is measured as the benchmark-defined
+score of the final aggregated answer. Wall-clock runtime
+is measured as the total elapsed time from task initial-
+ization to final answer aggregation, including all parallel
+agent execution, tool usage, and memory controller infer-
+ence. All experiments are conducted on the same hardware
+configuration, using PyTorch (Paszke et al., 2019) on one
+NVIDIA H100 GPU. We build on the open-source Auto-
+Gen/MagenticOne framework1 (Wu et al., 2024; Fourney
+et al., 2024). Unless otherwise stated, hyperparameters are
+held fixed across benchmarks, and the underlying agentic
+framework is identical across all compared methods. For
+evaluation, the system instantiates 3 parallel agent teams
+that execute synchronously. Each team is capped at a max-
+imum of 30 agent steps to control execution length. All
+agents use either gpt-5.1-2025-11-13 (Singh et al.,
+2025) or Qwen3-32B (Yang et al., 2025).
+The proposed memory controller is implemented as a
+lightweight causal transformer based on the Qwen3-0.6B
+architecture with trainable LoRA (Hu et al., 2022) adapters
+(r=16, α=16). Linear projection layers used to map em-
+bedded inputs into the controller’s token space are trained
+jointly with the LoRA parameters. All textual inputs to
+the controller, including task queries, memory summaries,
+agent inputs, and agent outputs, are embedded using a frozen
+text embedding model ϕ. In all experiments, ϕ is instan-
+tiated as the base Qwen3-0.6B without LoRA adapters
+for efficiency. To train the memory controller, we use the
+AssistantBench development set and collect multiple exe-
+cution traces per task. No GAIA data is used for training.
+For each question, we sample 5 independent trajectories per
+epoch, capturing variability in agent behavior and down-
+stream rewards. During training, we optimize the controller
+by minimizing Eq. 10 using AdamW (Loshchilov & Hutter,
+2017). Controller decisions are sampled with a tempera-
+ture of 1.2 to encourage exploration. For evaluation, we
+disable sampling and use greedy (argmax) decoding for all
+decisions. Further implementation details may be found in
+Appendix Section B.
+1https://github.com/microsoft/autogen
+6
+
+Learning to Share: Selective Memory for Efficient Parallel Agentic Systems
+Table 1. Results on the AssistantBench (Yoran et al., 2024) test set and the GAIA (Mialon et al., 2023) validation set, split by difficulty
+level. Runtime is shown as the average wall clock time taken per task. The number of parallel teams K is 3. The proposed verified shared
+memory improves task performance while drastically reducing the runtime required to complete tasks.
+AssistantBench GAIA
+Shared
+Memory Model Easy Med. Hard All Execution Lvl 1 Lvl 2 Lvl 3 All Execution Method Acc. Acc. Acc. Acc. Runtime (↓) Acc. Acc. Acc. Acc. Runtime (↓)
+MagenticOne (Fourney et al., 2024) ✗ Qwen3
+(32B)
+53.1 17.4 8.5 13.4 1084s 41.5 16.3 3.8 22.5 758s
+M1-Parallel (Zhang et al., 2025a) ✗ 52.6 21.4 8.5 14.7 2239s 43.4 18.6 7.7 24.8 1569s
+Learning to Share (Ours) ✓ 65.8 25.2 14.4 20.3 1479s ↓40.8% 47.2 25.6 11.8 30.4 892s ↓55.0%
+MagenticOne (Fourney et al., 2024) ✗
+GPT-5.1
+43.6 31.5 15.3 21.7 724s 48.1 37.3 16.7 37.5 815s
+M1-Parallel (Zhang et al., 2025a) ✗ 57.3 35.2 16.0 24.0 1389s 60.4 46.5 26.9 47.9 1005s
+Learning to Share (Ours) ✓ 61.0 35.1 20.0 26.7 882s ↓44.6% 62.3 47.7 26.9 49.1 781s ↓25.1%
+Leftward shift of 
+memory-based LTS
+Tasks with shared memory 
+complete an average of 8.4 
+minutes faster!
+Leftward shift of 
+memory variants
+Tasks with shared memory 
+complete an average of 7.2 
+minutes faster!
+Figure 3. Cumulative distribution of wall-clock completion times
+on AssistantBench. Our LTS shared-memory approach shifts the
+runtime distribution left relative to memory-free M1-Parallel, indi-
+cating faster completion for a larger fraction of tasks. Selectively
+sharing intermediate results reduces redundant computation and
+lowers overall latency.
+4.2. Results
+We evaluate the proposed shared-memory mechanism in
+terms of both computational efficiency and task perfor-
+mance. Our results show that learned shared memory sub-
+stantially reduces wall-clock runtime while improving task
+success relative to memory-free parallel baselines. Addi-
+tional qualitative results are found in Appendix Section C.
+Runtime Reduction. We first analyze wall-clock com-
+pletion time on AssistantBench. Figure 3 shows a cumu-
+lative distribution function (CDF) plot of completion time
+for the baseline parallel agentic system and Learning to
+Share (LTS). Our shared-memory approach consistently
+completes tasks faster than M1-Parallel, despite the addi-
+tional overhead of maintaining a memory. Compared to
+M1-Parallel without memory, shared memory reduces mean
+completion time by an average of at 8.4 minutes and shifts
+the entire runtime distribution leftward, indicating faster
+convergence across tasks. Table 1 additionally shows the
+average runtime of each task in seconds.
+Table 2. Comparison of shared memory admission strategies. We
+report task accuracy and average runtime (GPT-5.1). Naively shar-
+ing all intermediate steps (LTS-AddAll) reduces runtime but
+can hurt accuracy due to noisy memories. LLM-based filtering
+(LTS-LLM) partially mitigates this trade-off. The proposed selec-
+tive memory (LTS) achieves the best overall balance, improving
+task accuracy while substantially reducing runtime.
+AssistantBench GAIA
+Memory System Acc. Runtime Acc. Runtime
+None 24.0 1389s 47.9 1005s
+LTS-AddAll 23.0 784s 44.2 967s
+LTS-LLM 25.7 856s 45.8 853s
+LTS (Ours) 26.7 882s 49.1 792s
+Task Performance. Notably, the runtime improvements
+do not come at the cost of degraded solution quality. Table 1
+shows that selective shared memory improves performance
+across both benchmarks and model backbones. Compared to
+the memory-free M1-Parallel, LTS achieves higher accuracy
+across nearly all difficulty levels while reducing runtime.
+On GAIA, LTS consistently improves performance across
+all difficulty tiers, with overall absolute gains of +5.6 pp for
+Qwen3-32B and +1.2 pp for GPT-5.1. A similar trend is
+seen with AssistantBench. These gains indicate that selec-
+tively sharing verified intermediate steps not only reduces
+redundant computation but also steers teams toward more re-
+liable reasoning trajectories. Notably, the improvements are
+most pronounced on the hardest subsets of each benchmark,
+suggesting that Learning to Share is particularly effective
+for long-horizon tasks with many required steps/possible
+solution paths.
+Memory Admission Variants. Table 2 compares differ-
+ent strategies for admitting intermediate steps into shared
+memory. All memory-enabled variants reduce overall run-
+time relative to the memory-free baseline, confirming that
+cross-team reuse of intermediate results improves execution
+efficiency. However, naively admitting all intermediate steps
+(LTS-AddAll) yields mixed performance, with reduced
+runtime but a drop in task accuracy, indicating that unfiltered
+memory can introduce irrelevant or misleading information
+7
+
+Learning to Share: Selective Memory for Efficient Parallel Agentic Systems
+Table 3. Memory selectivity and utilization statistics for different
+admission strategies (AssistantBench, GPT-5.1). We report the
+percentage of steps admitted to memory, the memory recall rate,
+and the fraction of recalled memories used by a different team.
+Our proposed learnable variant LTS exhibits higher cross-team
+recall, indicating more generally useful shared memories.
+Memories
+Saved (%)
+Memory
+Recall (%)
+Cross-Team
+Recall (%)Method
+LTS-All 100.0 25.8 66.0
+LTS-LLM 44.4 18.0 66.6
+LTS (Ours) 84.9 22.2 69.0
+into team contexts. Filtering memory using a full LLM
+(LTS-LLM) improves accuracy over LTS-AddAll, but in-
+curs additional computational overhead. In contrast, the
+proposed learned selective memory (LTS) achieves the best
+accuracy on both benchmarks while maintaining low run-
+time. These results highlight the importance of learned mem-
+ory admission for balancing efficiency gains from shared
+memory with reliable task performance. This robustness
+arises from the usage-aware reinforcement learning objec-
+tive, which explicitly rewards useful memory admissions
+that contribute to successful task completion, discouraging
+the retention of noisy steps.
+Memory Utilization Analysis. To better understand the
+effects of shared memory, we analyze memory selectivity
+and recall patterns in Table 3. Naively admitting all steps
+(LTS-AddAll) results in maximal memory growth but
+relatively low recall, indicating that many stored entries
+are never reused. In contrast, selective admission strate-
+gies substantially reduce the number of stored memories
+while maintaining comparable recall rates. Notably, LTS
+achieves the highest cross-team recall, suggesting that it
+preferentially admits intermediate results that are broadly
+useful across parallel teams. This behavior helps explain the
+improved efficiency of learned memory sharing by reducing
+redundant computation without overloading agent contexts.
+4.3. Ablations and Analysis
+Method ablation. We conduct an ablation study on the
+proposed memory controller RL training objectives in Ta-
+ble 4. Removing usage-aware shaping leads to a noticeable
+increase in runtime and memory admissions, indicating that
+crediting only task-level success encourages the controller to
+over-admit steps that are not subsequently reused. Disabling
+sparsity regularization exacerbates this effect, resulting near-
+unconditional memory admission (akin to LTS-AddAll),
+the longest runtimes, and no gain in task accuracy. In con-
+trast, the full objective (LTS) achieves the best balance
+between task performance, runtime, and memory selectivity,
+demonstrating that both usage-aware shaping and sparsity
+are necessary to learn efficient memory admission policies.
+Table 4. Ablation study for RL training objectives on the GAIA
+validation set. Each component contributes to more efficient mem-
+ory usage and improved overall performance.
+Task
+Acc. (%)
+Runtime
+(s)
+Memories
+Saved (%)Variant
+LTS 49.1 792s 84.9
+w/o Usage-Aware Shaping 47.7 925s 89.5
+w/o Sparsity Loss (λsparse = 0) 47.4 983s 98.9
+Table 5. Scalability analysis with varying numbers of parallel
+teams K on the GAIA benchmark. The same learned controller
+is used for all settings without retraining. LTS consistently im-
+proves both task accuracy and runtime relative to memory-free
+M1-Parallel across all tested team counts.
+K Task Acc. (%) Runtime (s)Method
+M1-Parallel 2 23.0 1161s LTS 28.5 828s
+M1-Parallel 5 25.4 2034s LTS 31.6 1234s
+M1-Parallel 10 22.4 3411s LTS 29.1 2521s
+Scaling with parallel team count. We additionally evalu-
+ate LTS under varying numbers of parallel teams K with-
+out retraining the controller. Results are shown in Table 5.
+Across all tested settings, selective shared memory consis-
+tently improves both task accuracy and runtime relative to
+memory-free M1-Parallel. For example, at K = 5, LTS im-
+proves GAIA accuracy from 25.4% to 31.6% while reducing
+average runtime from 2034s to 1234s. Even at K = 10,
+where memory growth and redundant exploration become
+substantially larger, LTS continues to provide clear gains
+over the baseline. These results suggest that the learned
+admission mechanism generalizes across different levels
+of parallelism and is not tightly coupled to a single team
+count. We additionally observe behavior consistent with
+prior findings from M1-Parallel (Zhang et al., 2025a), where
+excessively large team counts can eventually reduce overall
+performance despite increased parallel exploration.
+Table 6. Robustness analysis for varying summary lengths on the
+GAIA validation set. The controller is trained only using short
+15–20 word summaries and is evaluated without retraining on
+longer 45–50 word summaries. Performance remains substantially
+better than the memory-free baseline, indicating that the proposed
+approach is not highly sensitive to changes in summary length.
+Task
+Acc. (%)
+Runtime
+(s)Summary Length
+No Summary (M1-Parallel) 24.8 1569s
+Short (15–20 words) 30.4 892s
+Long (45–50 words) 29.7 916s
+8
+
+Learning to Share: Selective Memory for Efficient Parallel Agentic Systems
+Robustness to summary length. Step summaries are gen-
+erated using a stateless LLM with the same backbone as the
+underlying agentic framework. The summarization prompt
+requests a concise 15–20 word description of the purpose
+and outcome of each agent step to act as a memory bank
+key, consuming approximately 750 tokens per summary
+call for a typical 2000-character agent output. To evaluate
+robustness to summary quality and verbosity, we vary the
+target summary length from 15–20 words to 45–50 words
+without retraining the controller. Results are shown in Ta-
+ble 6. Both summary settings remain substantially better
+than the memory-free baseline, indicating that the proposed
+shared-memory mechanism is not highly sensitive to mod-
+erate changes in summary length. Short summaries perform
+slightly better than longer summaries, suggesting that con-
+cise summaries preserve the most salient information for
+downstream reuse while avoiding additional irrelevant detail.
+Although summary generation introduces additional compu-
+tation, the resulting runtime remains significantly lower than
+the no-memory baseline due to reduced redundant execution
+across teams.
+Orchestrator-based memory admission. We addition-
+ally evaluate a variant in which the orchestrator itself de-
+cides which intermediate results should be added to shared
+memory. Specifically, the orchestrator agent with its full
+context is prompted to admit or reject the most recent agent
+output. Results are shown in Table 7. Relative to the state-
+less LTS-LLM baseline, the orchestrator-controlled variant
+improves task accuracy, suggesting that access to trajectory-
+level context helps identify more useful intermediate infor-
+mation. However, it still underperforms the proposed LTS
+controller in both runtime and overall accuracy. We hypoth-
+esize that this occurs because the orchestrator is primarily
+optimized for solving its own trajectory, whereas the pro-
+posed controller is explicitly trained to predict cross-team
+downstream utility under a shared-memory budget. Addi-
+tionally, the orchestrator accumulates substantially longer
+contexts during execution, therefore increasing the latency
+of repeated memory admission decisions.
+Table 7. Comparison of LLM-based memory admission mech-
+anisms on the GAIA validation set (Qwen3-32B). Orchestrator-
+based admission improves over a stateless LLM filter, but LTS
+achieves the best overall accuracy–runtime tradeoff.
+Task
+Acc. (%)
+Runtime
+(s)Memory Controller Variant
+Stateless LLM 26.8 928s
+Orchestrator 27.9 1108s
+LTS 30.4 892s
+Controller overhead. A natural concern when introduc-
+ing learned components into agentic systems is additional
+computational overhead. In practice, the proposed memory
+controller contributes negligibly to total execution time. We
+find that controller inference accounts for approximately
+0.2% of overall wall-clock runtime across tasks. This low
+cost stems from its lightweight design: the controller op-
+erates on short embedded representations, emits a single
+binary decision per step, and is implemented using a small
+Qwen3-0.6B backbone. As a result, the substantial run-
+time savings achieved by reducing redundant computation
+far outweigh the costs of memory implementation.
+4.4. Scope and Limitations
+The shared memory studied in this work is instantiated per
+task and does not persist across problem instances. As such,
+our approach does not aim to capture long-term personaliza-
+tion, user modeling, or cumulative knowledge acquisition;
+instead, it targets redundancy within a single parallel exe-
+cution instance. Additionally, while our controller learns
+effective admission policies under sparse task-level supervi-
+sion, it does not reason about memory deletion or revision
+within the existing memory bank. These design choices
+favor simplicity and efficiency, while leaving richer memory
+management mechanisms to future work.
+5. Conclusion
+We proposed a learned shared-memory mechanism for par-
+allel agentic systems that enables selective reuse of inter-
+mediate information across teams. By introducing a global
+memory bank and a lightweight controller that learns which
+steps are worth sharing, our approach reduces redundant
+computation while matching or improving task performance.
+Experiments on the AssistantBench and GAIA benchmarks
+demonstrate consistent wall-clock runtime reductions com-
+pared to memory-free parallel baselines, whereas naive
+memory sharing fails to achieve similar gains. These re-
+sults suggest that treating memory admission as a learned
+control problem is a promising direction for improving the
+efficiency of parallel agentic frameworks.
+Impact Statement
+The primary goal of this paper is to advance the efficiency
+and accuracy of agentic machine learning systems. We do
+not foresee any immediate negative societal consequences
+unique to this contribution beyond those already associated
+with the deployment of large language model–based agents.
+Instead, the proposed approach may help make advanced
+agentic workflows more accessible and environmentally
+efficient, particularly in performance-critical settings where
+computational cost is a limiting factor.
+9
+
+Learning to Share: Selective Memory for Efficient Parallel Agentic Systems
+References
+Brown, B., Juravsky, J., Ehrlich, R., Clark, R., Le, Q. V.,
+R´e, C., and Mirhoseini, A. Large language monkeys:
+Scaling inference compute with repeated sampling. arXiv
+preprint arXiv:2407.21787, 2024.
+Chatterjee, M. and Agarwal, D. Semantic anchoring
+in agentic memory: Leveraging linguistic structures
+for persistent conversational context. arXiv preprint
+arXiv:2508.12630, 2025.
+Chen, B., Zhang, F., Nguyen, A., Zan, D., Lin, Z., Lou, J.-
+G., and Chen, W. Codet: Code generation with generated
+tests. arXiv preprint arXiv:2207.10397, 2022.
+Chen, L., Davis, J. Q., Hanin, B., Bailis, P., Stoica, I., Za-
+haria, M., and Zou, J. Are more llm calls all you need?
+towards scaling laws of compound inference systems.
+arXiv preprint arXiv:2403.02419, 2024.
+Du, Y., Li, S., Torralba, A., Tenenbaum, J. B., and Mordatch,
+I. Improving factuality and reasoning in language models
+through multiagent debate. In Forty-first International
+Conference on Machine Learning, 2023.
+Fang, R., Liang, Y., Wang, X., Wu, J., Qiao, S., Xie,
+P., Huang, F., Chen, H., and Zhang, N. Memp:
+Exploring agent procedural memory. arXiv preprint
+arXiv:2508.06433, 2025.
+Fourney, A., Bansal, G., Mozannar, H., Tan, C., Salinas,
+E., Niedtner, F., Proebsting, G., Bassman, G., Gerrits,
+J., Alber, J., et al. Magentic-one: A generalist multi-
+agent system for solving complex tasks. arXiv preprint
+arXiv:2411.04468, 2024.
+Garg, D., VanWeelden, S., Caples, D., Draguns, A., Ravi,
+N., Putta, P., Garg, N., Abraham, T., Lara, M., Lopez,
+F., et al. Real: Benchmarking autonomous agents on
+deterministic simulations of real websites. arXiv preprint
+arXiv:2504.11543, 2025.
+Gu, S., Lillicrap, T., Sutskever, I., and Levine, S. Continu-
+ous deep q-learning with model-based acceleration. In
+International conference on machine learning, pp. 2829–
+2838. PMLR, 2016.
+Hong, S., Zhuge, M., Chen, J., Zheng, X., Cheng, Y., Wang,
+J., Zhang, C., Wang, Z., Yau, S. K. S., Lin, Z., et al.
+Metagpt: Meta programming for a multi-agent collabora-
+tive framework. In The Twelfth International Conference
+on Learning Representations, 2023.
+Hu, E. J., Shen, Y., Wallis, P., Allen-Zhu, Z., Li, Y., Wang,
+S., Wang, L., Chen, W., et al. Lora: Low-rank adaptation
+of large language models. ICLR, 1(2):3, 2022.
+Jimenez Gutierrez, B., Shu, Y., Gu, Y., Yasunaga, M., and
+Su, Y. Hipporag: Neurobiologically inspired long-term
+memory for large language models. Advances in Neural
+Information Processing Systems, 37:59532–59569, 2024.
+Kim, S., Moon, S., Tabrizi, R., Lee, N., Mahoney, M. W.,
+Keutzer, K., and Gholami, A. An llm compiler for parallel
+function calling. In Forty-first International Conference
+on Machine Learning, 2024.
+Li, G., Hammoud, H., Itani, H., Khizbullin, D., and Ghanem,
+B. Camel: Communicative agents for” mind” exploration
+of large language model society. Advances in Neural
+Information Processing Systems, 36:51991–52008, 2023.
+Loshchilov, I. and Hutter, F. Decoupled weight decay regu-
+larization. arXiv preprint arXiv:1711.05101, 2017.
+Mialon, G., Fourrier, C., Wolf, T., LeCun, Y., and Scialom,
+T. Gaia: a benchmark for general ai assistants. In The
+Twelfth International Conference on Learning Represen-
+tations, 2023.
+Nan, J., Ma, W., Wu, W., and Chen, Y. Nemori: Self-
+organizing agent memory inspired by cognitive science.
+arXiv preprint arXiv:2508.03341, 2025.
+Ng, A. Y., Harada, D., and Russell, S. Policy invariance
+under reward transformations: Theory and application
+to reward shaping. In Icml, volume 99, pp. 278–287.
+Citeseer, 1999.
+Ning, X., Lin, Z., Zhou, Z., Wang, Z., Yang, H., and Wang,
+Y. Skeleton-of-thought: Large language models can do
+parallel decoding, 2023.
+Park, J. S., O’Brien, J. C., Cai, C. J., Morris, M. R., Liang,
+P., and Bernstein, M. S. Generative agents: Interactive
+simulacra of human behavior. In In the 36th Annual ACM
+Symposium on User Interface Software and Technology
+(UIST ’23), UIST ’23, New York, NY, USA, 2023. Asso-
+ciation for Computing Machinery.
+Paszke, A., Gross, S., Massa, F., Lerer, A., Bradbury, J.,
+Chanan, G., Killeen, T., Lin, Z., Gimelshein, N., Antiga,
+L., et al. Pytorch: An imperative style, high-performance
+deep learning library. Advances in neural information
+processing systems, 32, 2019.
+Qian, C., Cong, X., Yang, C., Chen, W., Su, Y., Xu, J.,
+Liu, Z., and Sun, M. Communicative agents for software
+development. arXiv preprint arXiv:2307.07924, 6(3):1,
+2023.
+Schulman, J., Moritz, P., Levine, S., Jordan, M., and Abbeel,
+P. High-dimensional continuous control using generalized
+advantage estimation. arXiv preprint arXiv:1506.02438,
+2015.
+10
+
+Learning to Share: Selective Memory for Efficient Parallel Agentic Systems
+Schulman, J., Wolski, F., Dhariwal, P., Radford, A., and
+Klimov, O. Proximal policy optimization algorithms.
+arXiv preprint arXiv:1707.06347, 2017.
+Shinn, N., Cassano, F., Gopinath, A., Narasimhan, K., and
+Yao, S. Reflexion: Language agents with verbal rein-
+forcement learning. Advances in Neural Information
+Processing Systems, 36:8634–8652, 2023.
+Singh, A., Fry, A., Perelman, A., Tart, A., Ganesh, A.,
+El-Kishky, A., McLaughlin, A., Low, A., Ostrow, A.,
+Ananthram, A., et al. Openai gpt-5 system card. arXiv
+preprint arXiv:2601.03267, 2025.
+Sumers, T., Yao, S., Narasimhan, K. R., and Griffiths, T. L.
+Cognitive architectures for language agents. Transactions
+on Machine Learning Research, 2023.
+Sutton, R. S., Barto, A. G., et al. Reinforcement learning:
+An introduction, volume 1. MIT press Cambridge, 1998.
+Tan, Z., Yan, J., Hsu, I.-H., Han, R., Wang, Z., Le, L., Song,
+Y., Chen, Y., Palangi, H., Lee, G., et al. In prospect and
+retrospect: Reflective memory management for long-term
+personalized dialogue agents. In Proceedings of the 63rd
+Annual Meeting of the Association for Computational
+Linguistics (Volume 1: Long Papers), pp. 8416–8439,
+2025.
+Wang, J., Wang, J., Athiwaratkun, B., Zhang, C., and Zou,
+J. Mixture-of-agents enhances large language model
+capabilities. arXiv preprint arXiv:2406.04692, 2024.
+Wang, S., Tan, Z., Chen, Z., Zhou, S., Chen, T., and Li, J.
+Anymac: Cascading flexible multi-agent collaboration via
+next-agent prediction. arXiv preprint arXiv:2506.17784,
+2025.
+Wang, W., Dong, L., Cheng, H., Liu, X., Yan, X., Gao, J.,
+and Wei, F. Augmenting language models with long-term
+memory. Advances in Neural Information Processing
+Systems, 36:74530–74543, 2023.
+Williams, R. J. Simple statistical gradient-following algo-
+rithms for connectionist reinforcement learning. Machine
+learning, 8(3):229–256, 1992.
+Wu, Q., Bansal, G., Zhang, J., Wu, Y., Li, B., Zhu, E., Jiang,
+L., Zhang, X., Zhang, S., Liu, J., et al. Autogen: Enabling
+next-gen llm applications via multi-agent conversations.
+In First Conference on Language Modeling, 2024.
+Xu, W., Liang, Z., Mei, K., Gao, H., Tan, J., and Zhang, Y.
+A-mem: Agentic memory for llm agents. arXiv preprint
+arXiv:2502.12110, 2025.
+Yan, S., Yang, X., Huang, Z., Nie, E., Ding, Z., Li, Z., Ma,
+X., Kersting, K., Pan, J. Z., Sch¨utze, H., et al. Memory-
+r1: Enhancing large language model agents to manage
+and utilize memories via reinforcement learning. arXiv
+preprint arXiv:2508.19828, 2025.
+Yang, A., Li, A., Yang, B., Zhang, B., Hui, B., Zheng, B.,
+Yu, B., Gao, C., Huang, C., Lv, C., et al. Qwen3 technical
+report. arXiv preprint arXiv:2505.09388, 2025.
+Yao, S., Zhao, J., Yu, D., Du, N., Shafran, I., Narasimhan,
+K. R., and Cao, Y. React: Synergizing reasoning and
+acting in language models. In The eleventh international
+conference on learning representations, 2022.
+Yao, S., Yu, D., Zhao, J., Shafran, I., Griffiths, T., Cao, Y.,
+and Narasimhan, K. Tree of thoughts: Deliberate problem
+solving with large language models. Advances in neural
+information processing systems, 36:11809–11822, 2023.
+Yoran, O., Amouyal, S. J., Malaviya, C., Bogin, B., Press,
+O., and Berant, J. Assistantbench: Can web agents solve
+realistic and time-consuming tasks?, 2024. URL https:
+//arxiv.org/abs/2407.15711.
+Yuen, S., Medina, F. G., Su, T., Du, Y., and Sobey, A. J.
+Intrinsic memory agents: Heterogeneous multi-agent llm
+systems through structured contextual memory. arXiv
+preprint arXiv:2508.08997, 2025.
+Zhang, E., Zhu, E., Bansal, G., Fourney, A., Mozan-
+nar, H., and Gerrits, J. Optimizing sequential multi-
+step tasks with parallel llm agents. arXiv preprint
+arXiv:2507.08944, 2025a.
+Zhang, G., Fu, M., Wan, G., Yu, M., Wang, K., and Yan, S.
+G-memory: Tracing hierarchical memory for multi-agent
+systems. arXiv preprint arXiv:2506.07398, 2025b.
+Zhang, G., Wang, B., Ma, Y., Zhao, D., and Yu, Z. A multi-
+memory segment system for generating high-quality
+long-term memory content in agents. arXiv preprint
+arXiv:2508.15294, 2025c.
+Zhong, W., Guo, L., Gao, Q., Ye, H., and Wang, Y. Memo-
+rybank: Enhancing large language models with long-term
+memory. In Proceedings of the AAAI Conference on Arti-
+ficial Intelligence, volume 38, pp. 19724–19731, 2024.
+Zhou, S., Xu, F. F., Zhu, H., Zhou, X., Lo, R., Sridhar, A.,
+Cheng, X., Bisk, Y., Fried, D., Alon, U., et al. Webarena:
+A realistic web environment for building autonomous
+agents. arXiv preprint arXiv:2307.13854, 2023. URL
+https://webarena.dev.
+Zhuge, M., Wang, W., Kirsch, L., Faccio, F., Khizbullin, D.,
+and Schmidhuber, J. Gptswarm: Language agents as op-
+timizable graphs. In Forty-first International Conference
+on Machine Learning, 2024.
+11
+
+Learning to Share: Selective Memory for Efficient Parallel Agentic Systems
+Appendix Overview
+Section A: Dataset details
+Section B: Implementation details
+Section C: Additional results
+A. Dataset Details
+GAIA (General AI Assistants) (Mialon et al., 2023). The GAIA benchmark is designed to evaluate the reasoning,
+planning, and tool-use capabilities of AI systems on real-world tasks that require multi-step execution and interaction with
+external information sources. Rather than narrowly scoped question–answer pairs, GAIA tasks require agents to invoke tools
+such as web search or document retrieval, synthesize intermediate findings, and combine evidence across multiple steps to
+arrive at a precise final answer. As a representative example, a GAIA task may ask: “What was the actual enrollment count
+of the clinical trial on H. pylori in acne vulgaris patients from January–May 2018 as listed on the NIH website?” Answering
+such a question requires locating the relevant clinical trial record, extracting the correct enrollment field, and verifying the
+time window before producing a factual response. The benchmark is organized into three difficulty tiers corresponding to
+increasing reasoning depth and tool usage, with 53 level-1 tasks, 86 level-2 tasks, and 26 level-3 tasks in the validation split
+used in this work. Level-1 tasks typically involve a small number of steps and limited tool interaction, while higher levels
+demand longer execution traces, multiple tool calls, and more complex information synthesis. Evaluation is performed via
+exact matching against a unique ground-truth answer for each task. GAIA was designed to be straightforward for humans yet
+challenging for current AI systems, highlighting persistent gaps in long-horizon reasoning and tool-based problem solving.
+AssistantBench (Yoran et al., 2024). AssistantBench evaluates the end-to-end capabilities of web-based agentic systems
+on realistic, long-horizon tasks that require planning, multi-step reasoning, and interaction with external tools and envi-
+ronments. Tasks are framed around practical user objectives, such as information gathering, comparison, and structured
+extraction from the web. For example, a typical query asks: “Which gyms near Tompkins Square Park (< 200m) have fitness
+classes before 7am?” Solving such tasks requires agents to issue search queries, navigate multiple websites, parse content,
+and integrate intermediate findings over extended execution traces. AssistantBench supports graded partial credit, enabling
+fine-grained evaluation of partial progress rather than relying solely on binary correctness. The benchmark contains 181
+held-out test tasks, which we use exclusively for evaluation. To avoid test-set leakage, all memory controller training and
+hyperparameter selection are performed on the official 33-task development split.
+B. Implementation Details
+Memory Controller Architecture and Training Details. The memory controller is implemented as a lightweight causal
+transformer based on the Qwen3-0.6B architecture. All code is written using PyTorch (Paszke et al., 2019) and ran on a
+single NVIDIA H100 GPU. We fine-tune the controller using Low-Rank Adaptation (LoRA) with rank r = 16 and scaling
+factor α = 16. All other backbone parameters remain frozen. In addition to the LoRA adapters, we train a small set of
+linear projection layers that map input embeddings into the controller’s token embedding space. These projection layers are
+optimized jointly with the LoRA parameters. All textual inputs to the controller, including the task query, existing memory
+summaries, agent inputs, agent outputs, and step summaries, are first embedded using a frozen text embedding model ϕ.
+In all experiments, ϕ is instantiated as the base Qwen3-0.6B model without LoRA adapters, which provides a shared
+semantic embedding space while keeping embedding computation inexpensive.
+Controller training is performed exclusively on the AssistantBench development split. For each task, we sample G = 5
+independent execution trajectories per training epoch under the current controller policy. This multi-trajectory sampling cap-
+tures variability in agent behavior, execution paths, and downstream rewards, which is critical for stable policy optimization
+under sparse supervision. We train for 5 epochs, reusing the same trajectories 10 times within each epoch. During training,
+controller actions are sampled with a softmax temperature of 1.2 to encourage exploration and prevent premature collapse to
+overly conservative admission strategies. At evaluation time, sampling is disabled and all controller decisions are made via
+greedy (argmax) decoding. λfirst is set to 1. All other components of the agentic system, including orchestrators, worker
+agents, and tools , remain frozen throughout training. Gradients flow only through the controller’s LoRA adapters and
+projection layers. This design isolates learning to the memory admission policy, ensuring stable optimization and allowing
+improvements in efficiency and performance to be attributed solely to learned memory sharing behavior.
+12
+
+Learning to Share: Selective Memory for Efficient Parallel Agentic Systems
+Leftward shift of all 
+memory variants
+Leftward shift of 
+memory variants
+Tasks with shared memory 
+complete an average of 7.2 
+minutes faster!
+Figure S1. Cumulative distribution of wall-clock completion times on AssistantBench for shared-memory variants. All shared-
+memory variants shift the runtime distribution left relative to memory-free M1-Parallel, indicating reduced wall-clock latency due to
+cross-team reuse of intermediate results. Alternate admission strategies achieve larger runtime gains but exhibit lower task accuracy.
+0 1000 2000 3000 4000
+Runtime (seconds)
+0
+20
+40
+60
+80
+100Count
+Runtime Distribution
+0 1000 2000 3000 4000 5000 6000
+Runtime (seconds)
+0
+20
+40
+60
+80
+100Count
+Runtime Distribution
+0 1000 2000 3000 4000 5000
+Runtime (seconds)
+0
+20
+40
+60
+80
+100Count
+Runtime Distribution
+0 500 1000 1500 2000 2500 3000 3500 4000
+Runtime (seconds)
+0
+20
+40
+60
+80
+100Count
+Runtime Distribution
+0 5 10 15 20 25 30
+Steps
+0
+10
+20
+30
+40
+50
+60Count
+Steps Distribution
+0 5 10 15 20 25 30
+Steps
+0
+10
+20
+30
+40
+50
+60Count
+Steps Distribution
+0 5 10 15 20 25 30
+Steps
+0
+10
+20
+30
+40
+50
+60Count
+Steps Distribution
+0 5 10 15 20 25 30
+Steps
+0
+10
+20
+30
+40
+50
+60Count
+Steps Distribution
+(a) M1-Parallel (b) LTS-All (c) LTS-LLM (d) LTS (Ours)
+Figure S2. Runtime and step-count distributions for shared-memory variants on AssistantBench. Top row shows histograms of com-
+pletion time per task, and bottom row shows the corresponding number of execution steps. Bin counts determined by Freedman–Diaconis
+rule. While all memory-enabled variants shift the runtime distribution toward shorter completion times, naive admission increases variance
+in step count and occasionally induces longer executions. In contrast, LTS achieves a consistent leftward shift in runtime while maintaining
+compact step-count distributions, indicating efficient reuse of intermediate results without introducing noisy or redundant steps.
+C. Additional Results
+Qualitative Results. To provide intuition for the learned admission behavior, Figures S3 and S4 present qualitative
+examples of rejected and accepted memory entries, respectively. The rejected example shows an intermediate step that
+is locally useful but highly path-specific, offering little benefit for other parallel teams and thus being filtered out by the
+controller. In contrast, the accepted example illustrates a step that exposes reusable information needed by multiple teams,
+such as validated file contents and shared structural metadata.
+Further Runtime Analysis. Figure S1 presents the wall-clock runtime distributions for alternative shared-memory
+admission strategies. While all variants reduce completion time relative to a memory-free version, naive admission policies
+achieve faster runtimes at the cost of reduced task accuracy. In particular, admitting all intermediate steps lowers latency but
+introduces noisy or misleading information that degrades performance. The learned selective memory strategy LTS achieves
+a favorable balance, retaining most of the runtime gains from shared memory while preserving high task performance.
+Figure S2 provides a distributional view of execution behavior across shared-memory variants. Relative to the memory-free
+M1-Parallel (Figure S2a), all memory-enabled methods reduce wall-clock runtime by enabling reuse of intermediate results.
+However, naive memory admission (LTS-All) exhibits increased variability in step count, reflecting the accumulation
+of redundant or low-utility information that can prolong execution. LLM-based filtering (LTS-LLM) partially mitigates
+this effect but still introduces additional variance. In contrast, the proposed LTS method achieves both a pronounced
+leftward shift in runtime and a compact step-count distribution, indicating that learned selective admission effectively
+reduces redundant computation without increasing execution depth.
+13
+
+Learning to Share: Selective Memory for Efficient Parallel Agentic Systems
+The script ran, then exited with an error (POSIX exit code: 1)
+Its output was:
+Traceback (most recent call last):
+  File 
+"/workspace/tmp_code_4f26a10cba162de4127173a310e96ba343b207b6d09bd81c3a82e284e3
+547031.py", line 21, in <module>
+    df = pd.read_csv(main_csv)
+         ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/pandas/io/parsers/readers.py", line 1026, in 
+read_csv
+    return _read(filepath_or_buﬀer, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/pandas/io/parsers/readers.py", line 626, in 
+_read
+    return parser.read(nrows)
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/pandas/io/parsers/readers.py", line 1923, in 
+read
+    ) = self._engine.read(  # type: ignore[attr-defined]
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/pandas/io/parsers/c_parser_wrapper.py", line 
+234, in read
+    chunks = self._reader.read_low_memory(nrows)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "pandas/_libs/parsers.pyx", line 838, in 
+pandas._libs.parsers.TextReader.read_low_memory
+  File "pandas/_libs/parsers.pyx", line 905, in pandas._libs.parsers.TextReader._read_rows
+  File "pandas/_libs/parsers.pyx", line 874, in pandas._libs.parsers.TextReader._tokenize_rows
+  File "pandas/_libs/parsers.pyx", line 891, in 
+pandas._libs.parsers.TextReader._check_tokenize_status
+  File "pandas/_libs/parsers.pyx", line 2061, in pandas._libs.parsers.raise_parser_error
+pandas.errors.ParserError: Error tokenizing data. C error: Expected 3 fields in line 5, saw 70
+Based on shared memory, the World Bank data for indicator 
+NY.GNS.ICTR.ZS has already been downloaded to 
+`/workspace/API_NY.GNS.ICTR.ZS_DS2_en_csv_v2_174274.zip`. 
+Please run the following Python code to process it:
+```python
+import zipfile
+import pandas as pd
+from pathlib import Path
+zip_path = 
+Path('/workspace/API_NY.GNS.ICTR.ZS_DS2_en_csv_v2_174274
+.zip')
+# Unzip
+with zipfile.ZipFile(zip_path, 'r') as zf:
+    zf.extractall('/workspace/ny_gns_data')
+folder = Path('/workspace/ny_gns_data')
+print('Extracted files:', list(folder.iterdir()))
+# Find main CSV (usually starts with 'API_' and ends with '.csv')
+csv_files = [p for p in folder.iterdir() if p.suﬀix == '.csv']
+print('CSV files:', csv_files)
+main_csv = csv_files[0]
+print('Using CSV:', main_csv)
+df = pd.read_csv(main_csv)
+print(df.head())
+print(df.columns.tolist())
+# Keep only country rows (exclude aggregates). WB aggregates 
+typically have special country codes like WLD, HIC, etc.
+# A simple approach is to drop rows where 'Country Code' is in 
+the list of known aggregate codes provided in the file's metadata 
+sheet.
+# Since we do not have that here, we will approximate by 
+excluding rows where Indicator Name is not 'Gross savings (% of 
+GDP)'.
+# Ensure correct indicator filter
+if 'Indicator Name' in df.columns:
+    df = df[df['Indicator Name'] == 'Gross savings (% of GDP)']
+# Select year columns 2001–2010
+years = [str(y) for y in range(2001, 2011)]
+available_years = [c for c in years if c in df.columns]
+print('Available year columns:', available_years)
+sub = df[['Country Name', 'Country Code'] + 
+available_years].copy()
+# Exclude obvious aggregates by code pattern (common WB 
+aggregates list)
+aggregate_codes = {
+    
+'WLD','HIC','LMY','LIC','LMC','UMC','EAP','EAS','ECA','ECS','LCN','
+LAC','MEA','MEA','NAC','OED','SAS','SSA','SSF','SST',
+    'EUU','EMU','ARB'
+}
+sub = sub[~sub['Country Code'].isin(aggregate_codes)]
+# Require all 2001–2010 values present and > 35
+qualifying = []
+for _, row in sub.iterrows():
+    vals = row[available_years]
+    if vals.isna().any():
+        continue
+    if (vals > 35.0).all():
+        qualifying.append(row['Country Name'])
+qualifying_sorted = sorted(set(qualifying))
+print('Number of qualifying countries:', len(qualifying_sorted))
+print('Comma-separated list:')
+print(', '.join(qualifying_sorted))
+Question: According to the World Bank, which countries had gross savings of over 35% of GDP for 
+every year in the period 2001-2010? Give your answer as a comma-separated list of countries in 
+alphabetical order. Use the countries most common names in english when answering.
+Output: Based on shared memory, the World Bank data for indicator NY.GNS.ICTR.ZS has already 
+been downloaded to `/workspace/API_NY.GNS.ICTR.ZS_DS2_en_csv_v2_174274.zip`. Please run 
+the following Python code to process it:
+```python
+import zipfile
+import pandas as pd
+from pathlib import Path
+…
+print('Number of qualifying countries:', len(qualifying_sorted))
+print('Comma-separated list:')
+print(', '.join(qualifying_sorted))
+```
+Team 3 Orchestrator Agent          (after step 3)
+Output: The script ran, then exited with an error (POSIX exit code: 1)
+Its output was:
+Traceback (most recent call last):
+  File "/workspace/tmp_code_4f26a10cba162de4127173a310e96ba343b20.py", line 21, in <module>
+    df = pd.read_csv(main_csv)
+         ^^^^^^^^^^^^^^^^^^^^^
+…
+  File "pandas/_libs/parsers.pyx", line 891, in pandas._libs.parsers.TextReader._check_tokenize_status
+  File "pandas/_libs/parsers.pyx", line 2061, in pandas._libs.parsers.raise_parser_error
+pandas.errors.ParserError: Error tokenizing data. C error: Expected 3 fields in line 5, saw 70
+Team 3 | Step 4 : Computer Terminal Agent
+Output:
+Memory
+Controller
+Shared 
+Memory Bank
+Summary: Ran code to process World Bank data, resulted in pandas error.
+NO
+Discarded: Error step does not 
+solve anything or find useful 
+information; will add noise to 
+shared memory. Learned 
+memory controller successfully 
+prevents from being saved.
+Is step worth saving to memory?
+Input to Computer Terminal Agent
+Figure S3. Example of a rejected memory entry. Qualitative illustration of the learned memory controller rejecting an intermediate
+agent step. In this example, the agent executes code that fails due to a parsing error, producing no reusable intermediate result. The
+controller correctly identifies that it does not contribute useful information for other teams and prevents it from being added to the shared
+memory bank. This behavior helps maintain a high-quality memory by filtering error states and noisy artifacts that would otherwise
+increase context size and hinder downstream reasoning.
+14
+
+Learning to Share: Selective Memory for Efficient Parallel Agentic Systems
+Question:
+Using the Biopython library in Python, 
+parse the PDB file of the protein identified 
+by the PDB ID 5wb7 from the RCSB 
+Protein Data Bank. Calculate the distance 
+between the first and second atoms as they 
+are listed in the PDB file. Report the 
+answer in Angstroms, rounded to the 
+nearest picometer.
+```python
+from Bio.PDB import PDBParser
+from math import sqrt
+# Based on shared memory, we know the PDB file 
+7dd30055-0198-452e-8c25-f73dbe27dcb8.pdb
+# is a valid structure for PDB ID 5WB7. Now parse it with Biopython.
+pdb_file = "7dd30055-0198-452e-8c25-f73dbe27dcb8.pdb"
+parser = PDBParser(QUIET=True)
+structure = parser.get_structure("5WB7", pdb_file)
+# Collect atoms in the order Biopython yields them, which follows PDB 
+file order.
+atoms = []
+for model in structure:
+    for chain in model:
+        for residue in chain:
+            for atom in residue:
+                atoms.append(atom)
+if len(atoms) < 2:
+    raise ValueError("Less than two atoms found in the PDB file.")
+atom1, atom2 = atoms[0], atoms[1]
+coord1 = atom1.get_coord()
+coord2 = atom2.get_coord()
+# Euclidean distance in Angstroms
+dx = coord1[0] - coord2[0]
+dy = coord1[1] - coord2[1]
+dz = coord1[2] - coord2[2]
+distance_ang = sqrt(dx*dx + dy*dy + dz*dz)
+# Round to nearest picometer: 1 Å = 100 pm
+distance_pm = round(distance_ang * 100)  # integer picometers
+distance_ang_rounded = distance_pm / 100.0
+print("First atom:", atom1.get_full_id())
+print("Second atom:", atom2.get_full_id())
+print("Raw distance (Å):", distance_ang)
+print("Rounded to nearest picometer (Å):", distance_ang_rounded)
+```
+Question: Using the Biopython library in Python, parse the PDB file of the protein identified by the PDB ID 
+5wb7 from the RCSB Protein Data Bank. Calculate the distance between the first and second atoms as they 
+are listed in the PDB file. Report the answer in Angstroms, rounded to the nearest picometer.
+Output: Please open the file `7dd30055-0198-452e-8c25-f73dbe27dcb8.pdb` in the current working 
+directory and show the first 30–40 lines of its contents. I want to verify that it is a standard PDB file 
+for PDB ID 5wb7 and confirm which lines correspond to the first and second atoms (the first two 
+ATOM or HETATM records).
+Team 3 Orchestrator Agent         (after step 1)
+Output: HEADER    SIGNALING PROTEIN                       28-JUN-17   5WB7
+TITLE     CRYSTAL STRUCTURE OF THE EPIDERMAL GROWTH FACTOR RECEPTOR
+TITLE    2 EXTRACELLULAR REGION IN COMPLEX WITH EPIREGULIN
+COMPND    MOL_ID: 1;
+COMPND   2 MOLECULE: EPIDERMAL GROWTH FACTOR RECEPTOR;
+COMPND   3 CHAIN: A, B, C, D;
+COMPND   4 SYNONYM: PROTO-ONCOGENE C-ERBB-1,RECEPTOR TYROSINE-PROTEIN KINASE
+COMPND   5 ERBB-1;
+COMPND   6 EC: 2.7.10.1;
+COMPND   7 ENGINEERED: YES;
+COMPND   8 MOL_ID: 2;
+COMPND   9 MOLECULE: PROEPIREGULIN;
+REVDAT   5   29-JUL-20 5WB7    1       COMPND REMARK HETNAM LINK
+REVDAT   5 2                   1       SITE   ATOM
+REVDAT   4   04-DEC-19 5WB7    1       REMARK
+REVDAT   3   01-NOV-17 5WB7    1       JRNL
+…
+Team 2 | Step 2 : File Surfer Agent
+Memory
+Controller
+Summary: Inspect EGFR-proepiregulin crystal structure metadata to identify complex components, 
+origins, and experimental context
+YES
+Saved: Reading file is 
+successful and finds useful 
+information for solving the task. 
+Learned memory controller 
+decides to save to memory.
+Is step worth saving to memory?
+Input to File Surfer Agent
+Shared Memory 
+Bank
+Add
+Figure S4. Example of an accepted memory entry. This example illustrates a case where the memory controller chooses to admit an
+intermediate step because it provides broadly useful information. The task asks for the distance between the first two atoms in the PDB
+structure for protein 5WB7, requiring agents to fetch, inspect, and parse the associated PDB file. Here, one team retrieves and displays the
+opening portion of the PDB file, confirming that the correct structure was loaded and exposing the ordering of ATOM records, which
+downstream agents need to compute the coordinate distance. The learned controller judges this step as globally useful: the retrieved file
+header and metadata help any team confirm file validity, avoid repeated downloads, and identifies the first atom in the structure. As shown
+in the figure, the controller outputs YES, admitting the summary and output into shared memory. This allows other teams to reuse the
+validated structure information directly, preventing repeated file inspections and accelerating progress toward the final solution.
+15

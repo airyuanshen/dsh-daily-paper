@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Drowning in Degrees of Freedom: One Agent for Every Task | IJCAI</title>
+<meta name='robots' content='max-image-preview:large' />
+<meta name="citation_title" content="Drowning in Degrees of Freedom: One Agent for Every Task">
+<meta name="citation_author" content="James, Steven">
+<meta name="citation_author_institution" content="School of Computer Science and Applied Mathematics , University of the Witwatersrand Machine Intelligence and Neural Discovery (MIND); Institute">
+<meta name="citation_publication_date" content="2026">
+<meta name="citation_conference_title" content="Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence">
+<meta name="citation_publisher" content="International Joint Conferences on Artificial Intelligence Organization">
+<meta name="citation_firstpage" content="8161">
+<meta name="citation_lastpage" content="8166">
+<meta name="citation_doi" content="10.24963/ijcai.2026/906">
+<meta name="citation_pdf_url" content="https://ijcai.org/proceedings/2026/0906.pdf">
+<meta name="citation_abstract_html_url" content="https://ijcai.org/proceedings/2026/906">
+<link rel="canonical" href="https://ijcai.org/proceedings/2026/906">
+<link rel="alternate" type="text/markdown" href="https://ijcai.org/proceedings/2026/906.md">
+<link rel="alternate" type="application/json" href="https://ijcai.org/proceedings/2026/906.json">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"Drowning in Degrees of Freedom: One Agent for Every Task","name":"Drowning in Degrees of Freedom: One Agent for Every Task","abstract":"We describe a research programme aimed at the construction of a single, generally intelligent agent - one competent across all tasks rather than skilled at any one. Such an agent must act in the real world through a rich sensorimotor interface, with sensors and actuators general enough for any task it may face. But that same richness makes any single task nearly impossible to learn directly. We argue that the resolution lies in abstraction, and survey our work towards this goal: discovering skills from experience, deriving compact models from those skills, and transferring both to new tasks. Skills, in particular, can be composed so that new tasks are solved with no further learning. Together, these threads work towards a single agent capable, in principle, of every task its body allows.","author":[{"@type":"Person","name":"Steven James","url":"https://ijcai.org/authors/steven-james/","affiliation":{"@type":"Organization","name":"School of Computer Science and Applied Mathematics , University of the Witwatersrand Machine Intelligence and Neural Discovery (MIND); Institute"}}],"datePublished":"2026","isPartOf":{"@type":"Book","name":"Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence","isbn":"978-1-956792-09-6","url":"https://ijcai.org/proceedings/2026/"},"publisher":{"@type":"Organization","name":"International Joint Conferences on Artificial Intelligence Organization"},"url":"https://ijcai.org/proceedings/2026/906","keywords":"AI: Machine Learning; AI: Knowledge Representation and Reasoning; AI: Robotics","identifier":{"@type":"PropertyValue","propertyID":"DOI","value":"10.24963/ijcai.2026/906"},"sameAs":"https://doi.org/10.24963/ijcai.2026/906","pageStart":8161,"pageEnd":8166,"encoding":{"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":"https://ijcai.org/proceedings/2026/0906.pdf"}}</script>
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#3858e9;--wp-admin-theme-color--rgb:56,88,233;--wp-admin-theme-color-darker-10:#2145e6;--wp-admin-theme-color-darker-10--rgb:33.0384615385,68.7307692308,230.4615384615;--wp-admin-theme-color-darker-20:#183ad6;--wp-admin-theme-color-darker-20--rgb:23.6923076923,58.1538461538,214.3076923077;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}body.admin-color-fresh{--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){body.admin-color-fresh{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}:root .has-inline-color,:root .has-link-color a,:root .has-text-color{-webkit-text-fill-color:currentColor}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;overflow-wrap:normal!important;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}@supports (not (-webkit-backdrop-filter:blur(1px))) and (not (-moz-appearance:none)){mtd[columnalign=right]{text-align:-webkit-right}mtd[columnalign=left]{text-align:-webkit-left}menclose[notation~=top]{border-top:.065em solid;padding-top:.1em}menclose[notation~=bottom]{border-bottom:.065em solid;padding-bottom:.1em}}
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+<style id="wp-block-styles-placeholder-inline-css">
+:root { --wp-internal-comment: "Placeholder for wp_hoist_late_printed_styles() to replace with the block styles printed at wp_footer." }
+/*# sourceURL=wp-block-styles-placeholder-inline-css */
+</style>
+<style id="wp-global-styles-placeholder-inline-css">
+:root { --wp-internal-comment: "Placeholder for wp_hoist_late_printed_styles() to replace with the global-styles printed at wp_footer." }
+/*# sourceURL=wp-global-styles-placeholder-inline-css */
+</style>
+<link rel='stylesheet' id='ijcai-main-css' href='https://ijcai.org/wp-content/themes/ijcai/assets/css/main.css?ver=1.0.17' media='all' />
+<link rel='stylesheet' id='ijcai-archive-css' href='https://ijcai.org/wp-content/themes/ijcai/assets/css/archive.css?ver=1.4.0' media='all' />
+<link rel="https://api.w.org/" href="https://ijcai.org/wp-json/" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://ijcai.org/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 7.2" />
+<link rel="icon" href="https://ijcai.org/wp-content/themes/ijcai/assets/img/favicon.ico?v=2" sizes="any">
+<link rel="icon" href="https://ijcai.org/wp-content/themes/ijcai/assets/img/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://ijcai.org/wp-content/themes/ijcai/assets/img/apple-touch-icon.png?v=2">
+</head>
+<body class="wp-theme-ijcai ijcai-archive ijcai-archive--article">
+
+<header class="site-header">
+    <div class="site-header__bar">
+        <span class="site-header__spacer"></span>
+        <a href="https://ijcai.org/" class="site-logo">
+            <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/logo.svg"
+                 width="247" height="105" alt="IJCAI">
+        </a>
+        <button class="nav-toggle" aria-label="Toggle navigation"
+                aria-expanded="false" aria-controls="nav-panel">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+    <nav id="nav-panel" class="nav-panel" aria-label="Primary Navigation">
+        <ul id="menu-primary" class="nav-panel__menu"><li id="menu-item-230" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-230"><a href="https://ijcai.org/future_conferences/">Conferences</a>
+<ul class="sub-menu">
+	<li id="menu-item-231" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-231"><a href="https://ijcai.org/future_conferences/">Future Conferences</a></li>
+	<li id="menu-item-232" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-232"><a href="https://ijcai.org/past_conferences/">Past Conferences</a></li>
+</ul>
+</li>
+<li id="menu-item-233" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-233"><a href="https://ijcai.org/ijcai_proceedings/">Proceedings</a>
+<ul class="sub-menu">
+	<li id="menu-item-235" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-235"><a href="https://ijcai.org/ijcai_proceedings/">IJCAI Proceedings</a></li>
+	<li id="menu-item-425" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-425"><a href="https://ijcai.org/ai_for_good_symposium/">AI for Good Symposium</a></li>
+</ul>
+</li>
+<li id="menu-item-236" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-236"><a href="https://ijcai.org/awards/">Awards</a></li>
+<li id="menu-item-237" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-237"><a href="https://ijcai.org/trustees/current_trustees/">Trustees/officers</a>
+<ul class="sub-menu">
+	<li id="menu-item-238" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-238"><a href="https://ijcai.org/trustees/current_trustees/">Current trustees</a></li>
+	<li id="menu-item-239" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-239"><a href="https://ijcai.org/trustees/trustees_elect/">Trustees Elect</a></li>
+	<li id="menu-item-240" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-240"><a href="https://ijcai.org/officers/ijcai_secretariat/">IJCAI Secretariat</a></li>
+	<li id="menu-item-241" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-241"><a href="https://ijcai.org/officers/sponsorship_publicity/">IJCAI Sponsorship and Publicity Officers</a></li>
+	<li id="menu-item-242" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-242"><a href="https://ijcai.org/officers/ijcai_team/">IJCAI Team</a></li>
+	<li id="menu-item-243" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-243"><a href="https://ijcai.org/officers/local_arrangements_chairs/">Local Arrangements Chairs</a></li>
+	<li id="menu-item-244" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-244"><a href="https://ijcai.org/trustees/former_trustees_serving_on_the_executive_committee/">Former Trustees serving on the Executive Committee</a></li>
+	<li id="menu-item-245" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-245"><a href="https://ijcai.org/officers/other_former_officers/">Other Former Officers</a></li>
+</ul>
+</li>
+<li id="menu-item-246" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-246"><a href="https://ijcai.org/aijd/">AI Journal</a></li>
+<li id="menu-item-247" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-247"><a href="https://ijcai.org/aboutijcai/">About</a>
+<ul class="sub-menu">
+	<li id="menu-item-248" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-248"><a href="https://ijcai.org/aboutijcai/">About IJCAI</a></li>
+	<li id="menu-item-314" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-314"><a href="https://ijcai.org/documents/">Documents</a></li>
+	<li id="menu-item-249" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-249"><a href="https://ijcai.org/contact/">Contact Information</a></li>
+</ul>
+</li>
+</ul>    </nav>
+</header>
+
+<main id="main" class="site-main" style="--vol-tint:rgb(205,219,231);--vol-ink:rgb(38,85,125)">
+    <header class="volume-head">
+    <details class="section-nav section-nav--overlay">
+    <summary>Proceedings</summary>
+    <ul>
+                    <li>
+                <a href="https://ijcai.org/ijcai_proceedings/">
+                    IJCAI Proceedings                </a>
+            </li>
+                    <li>
+                <a href="https://ijcai.org/ai_for_good_symposium/">
+                    AI for Good Symposium                </a>
+            </li>
+            </ul>
+</details>
+<nav class="volume-jump" aria-label="Papers">
+    <a class="volume-jump__prev" rel="prev" href="/proceedings/2026/905" aria-label="Previous paper: Toward Trustworthy Recommender Systems in the Era of Agentic AI: From Relational User Modeling to Generative Personalization" title="Previous paper: Toward Trustworthy Recommender Systems in the Era of Agentic AI: From Relational User Modeling to Generative Personalization"><span>Previous</span></a>    <a class="volume-jump__all" href="https://ijcai.org/proceedings/2026/#paper906" aria-label="All papers of IJCAI 2026"><span>IJCAI </span>2026</a>
+    <a class="volume-jump__next" rel="next" href="/proceedings/2026/907" aria-label="Next paper: What If. . . Counterfactual Explanations Were to Be Deployed?" title="Next paper: What If. . . Counterfactual Explanations Were to Be Deployed?"><span>Next</span></a></nav>
+    <div class="article-head entry-content">
+        <h1 class="article__title">Drowning in Degrees of Freedom: One Agent for Every Task</h1>
+        <p class="article__authors">
+            <span title="School of Computer Science and Applied Mathematics , University of the Witwatersrand Machine Intelligence and Neural Discovery (MIND); Institute"><a href="https://ijcai.org/authors/steven-james/">Steven James</a></span>        </p>
+        <div class="article__actions">
+                            <a class="action" href="/proceedings/2026/0906.pdf"><span class="action__icon" aria-hidden="true">PDF</span>Download</a>
+                                    <a class="action" href="/proceedings/2026/bibtex/906"><span class="action__icon" aria-hidden="true">Bib</span>BibTeX</a>
+            <a class="action" href="#cite" data-tab-open="cite"><span class="action__icon" aria-hidden="true">“”</span>Cite</a>
+        </div>
+    </div>
+</header>
+    <article class="panel archive-record">
+        
+        <div class="entry-content">
+            <div class="article">
+    <div class="article__grid">
+        <section class="article__abstract">
+            <h2>Abstract</h2>
+                                                <p>We describe a research programme aimed at the construction of a single, generally intelligent agent - one competent across all tasks rather than skilled at any one. Such an agent must act in the real world through a rich sensorimotor interface, with sensors and actuators general enough for any task it may face. But that same richness makes any single task nearly impossible to learn directly. We argue that the resolution lies in abstraction, and survey our work towards this goal: discovering skills from experience, deriving compact models from those skills, and transferring both to new tasks. Skills, in particular, can be composed so that new tasks are solved with no further learning. Together, these threads work towards a single agent capable, in principle, of every task its body allows.</p>                                    </section>
+
+        <aside class="article__facts" aria-label="Publication details">
+            <p class="article__venue">
+                <a href="/proceedings/2026/">Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence</a>.
+                Early Career Spotlight. Pages 8161–8166.             </p>
+                            <p class="article__doi"><a href="https://doi.org/10.24963/ijcai.2026/906">https://doi.org/10.24963/ijcai.2026/906</a></p>
+                                        <h2>Keywords</h2>
+                <ul>
+                                            <li>AI: Machine Learning</li>
+                                            <li>AI: Knowledge Representation and Reasoning</li>
+                                            <li>AI: Robotics</li>
+                                    </ul>
+                                    <p class="article__copyright">&copy; 2026 International Joint Conferences on Artificial Intelligence</p>
+        </aside>
+    </div>
+
+    <div class="article-tabs" data-tabs>
+        <div class="article-tabs__list" role="tablist">
+                            <button role="tab" id="tab-references" aria-controls="references" aria-selected="true">References (56)</button>
+                                        <button role="tab" id="tab-fulltext" aria-controls="fulltext" aria-selected="false">Full text</button>
+                                    <button role="tab" id="tab-cite" aria-controls="cite" aria-selected="false">Cite</button>
+            <button role="tab" id="tab-data" aria-controls="data" aria-selected="false">Data</button>
+        </div>
+
+                    <section role="tabpanel" id="references" aria-labelledby="tab-references">
+                <ol class="references">
+                                            <li value="1">
+                            [Abel et al., 2020] David Abel, Nathan Umbanhowar, Khimya Khetarpal, Dilip Arumugam, Doina Precup, and Michael L. Littman. Value preserving state-action abstractions. In Interna- tional Conference on Artificial Intelligence and Statistics, 2020.                                                                                </li>
+                                            <li value="2">
+                            [Ahmetoglu et al., 2025] Alper Ahmetoglu, Steven James, Cameron Allen, Sam Lobel, David Abel, and George Konidaris. Skill-driven neurosymbolic state abstractions. In Advances in Neural Information Processing Systems, 2025.                                                                                </li>
+                                            <li value="3">
+                            [Argall et al., 2009] Brenna D Argall, Sonia Chernova, Manuela Veloso, and Brett Browning. A survey of robot learning from demonstration. Robotics and Autonomous Systems, 57(5):469- 483, 2009.                                                                                </li>
+                                            <li value="4">
+                            [Bacon et al., 2017] Pierre-Luc Bacon, Jean Harb, and Doina Pre- cup. The option-critic architecture. In AAAI Conference on Arti- ficial Intelligence, 2017.                                                                                </li>
+                                            <li value="5">
+                            [Bagaria et al., 2021] Akhil Bagaria, Jason Senthil, and George Konidaris. Skill discovery for exploration and planning us- ing deep skill graphs. In International Conference on Machine Learning, 2021.                                                                                </li>
+                                            <li value="6">
+                            [Bardes et al., 2024] Adrien Bardes, Quentin Garrido, Jean Ponce, Xinlei Chen, Michael Rabbat, Yann LeCun, Mido Assran, and Nicolas Ballas. Revisiting feature prediction for learning visual representations from video. Transactions on Machine Learning Research, 2024.                                                                                </li>
+                                            <li value="7">
+                            [Barreto et al., 2017] André Barreto, Will Dabney, Rémi Munos, Jonathan J. Hunt, Tom Schaul, Hado van Hasselt, and David Sil- ver. Successor features for transfer in reinforcement learning. In Advances in Neural Information Processing Systems, 2017.                                                                                </li>
+                                            <li value="8">
+                            [Bellemare et al., 2013] Marc G. Bellemare, Yavar Naddaf, Joel Veness, and Michael Bowling. The arcade learning environment: An evaluation platform for general agents. Journal of Artificial Intelligence Research, 47:253-279, 2013.                                                                                </li>
+                                            <li value="9">
+                            [Black et al., 2024] Kevin Black, Noah Brown, Danny Driess, Ad- nan Esmail, Michael Equi, Chelsea Finn, Niccolo Fusai, Lachy Groom, Karol Hausman, Brian Ichter, et al. π0: A vision- language-action flow model for general robot control. arXiv preprint arXiv:2410.24164, 2024.                                                                                </li>
+                                            <li value="10">
+                            [Camacho et al., 2019] Alberto Camacho, Rodrigo Toro Icarte, To- ryn Q. Klassen, Richard Valenzano, and Sheila A. McIlraith. LTL and beyond: Formal languages for reward function specification in reinforcement learning. In International Joint Conference on Artificial Intelligence, 2019.                                                            <a class="ref-link ref-link--ijcai" href="/proceedings/2019/840">IJCAI</a>
+                                                                                </li>
+                                            <li value="11">
+                            [Chollet, 2019] Franc ¸ois Chollet. On the measure of intelligence. arXiv preprint arXiv:1911.01547, 2019.                                                                                </li>
+                                            <li value="12">
+                            [Cohen et al., 2024] Vanya Cohen, Geraud Nangue Tasse, Nakul Gopalan, Steven James, Matthew Gombolay, Ray Mooney, and Benjamin Rosman. Compositional instruction following with language models and reinforcement learning. Transactions on Machine Learning Research, 2024.                                                                                </li>
+                                            <li value="13">
+                            [Dean and Givan, 1997] Thomas Dean and Robert Givan. Model minimization in Markov decision processes. In AAAI Conference on Artificial Intelligence, 1997.                                                                                </li>
+                                            <li value="14">
+                            [Eysenbach et al., 2019] Benjamin Eysenbach, Abhishek Gupta, Julian Ibarz, and Sergey Levine. Diversity is all you need: Learn- ing skills without a reward function. In International Conference on Learning Representations, 2019.                                                                                </li>
+                                            <li value="15">
+                            [Gelman and Markman, 1987] Susan A. Gelman and Ellen M. Markman. Young children&#039;s inductions from natural kinds: The role of categories and appearances. Child Development, 58(6):1532-1541, 1987.                                                                                </li>
+                                            <li value="16">
+                            [Ghallab et al., 2004] Malik Ghallab, Dana Nau, and Paolo Traverso. Automated Planning: theory and practice. Elsevier, 2004.                                                                                </li>
+                                            <li value="17">
+                            [Hafner et al., 2025] Danijar Hafner, Jurgis Pasukonis, Jimmy Ba, and Timothy Lillicrap. Mastering diverse control tasks through world models. Nature, 640:647-653, 2025.                                                                                </li>
+                                            <li value="18">
+                            [Harvey et al., 2026] Damion Harvey, Geraud Nangue Tasse, Ben- jamin Rosman, Branden Ingram, and Steven James. Unsuper- vised hierarchical skill discovery. In International Conference on Machine Learning, 2026.                                                                                </li>
+                                            <li value="19">
+                            [Hill et al., 2024] William Hill, Ireton Liu, Anita De Mello Koch, Damion Harvey, Nishanth Kumar, George Konidaris, and Steven James. MinePlanner: A benchmark for long-horizon planning in large Minecraft worlds. In 6th ICAPS Workshop on the Interna- tional Planning Competition, 2024.                                                                                </li>
+                                            <li value="20">
+                            [James et al., 2020] Steven James, Benjamin Rosman, and George Konidaris. Learning portable representations for high-level plan- ning. In International Conference on Machine Learning, 2020.                                                                                </li>
+                                            <li value="21">
+                            [James et al., 2022] Steven James, Benjamin Rosman, and George Konidaris. Autonomous learning of object-centric abstractions for high-level planning. In International Conference on Learning Representations, 2022.                                                                                </li>
+                                            <li value="22">
+                            [Jothimurugan et al., 2021] Kishor Jothimurugan, Osbert Bastani, and Rajeev Alur. Abstract value iteration for hierarchical rein- forcement learning. In International Conference on Artificial In- telligence and Statistics, 2021.                                                                                </li>
+                                            <li value="23">
+                            [Kipf et al., 2019] Thomas Kipf, Yujia Li, Hanjun Dai, Vini- cius Zambaldi, Alvaro Sanchez-Gonzalez, Edward Grefenstette, Pushmeet Kohli, and Peter Battaglia. CompILE: Compositional imitation learning and execution. In International Conference on Machine Learning, 2019.                                                                                </li>
+                                            <li value="24">
+                            [Klissarov et al., 2025] Martin Klissarov, Akhil Bagaria, Ziyan Luo, George Konidaris, Doina Precup, and Marlos Machado. Discovering temporal structure: An overview of hierarchical re- inforcement learning. arXiv preprint arXiv:2506.14045, 2025.                                                                                </li>
+                                            <li value="25">
+                            [Konidaris and Barto, 2007] George Konidaris and Andrew Barto. Building portable options: Skill transfer in reinforcement learn- ing. In International Joint Conference on Artificial Intelligence, 2007.                                                            <a class="ref-link ref-link--ijcai" href="/proceedings/2007/144">IJCAI</a>
+                                                                                </li>
+                                            <li value="26">
+                            [Konidaris and Barto, 2009] George Konidaris and Andrew Barto. Skill discovery in continuous reinforcement learning domains us- ing skill chaining. In Advances in Neural Information Processing Systems, 2009.                                                                                </li>
+                                            <li value="27">
+                            [Konidaris et al., 2018] George Konidaris, Leslie Pack Kaelbling, and Tomás Lozano-Pérez. From skills to symbols: Learning sym- bolic representations for abstract high-level planning. Journal of Artificial Intelligence Research, 61:215-289, 2018.                                                                                </li>
+                                            <li value="28">
+                            [Konidaris, 2019] George Konidaris. On the necessity of abstrac- tion. Current Opinion in Behavioral Sciences, 29:1-7, 2019.                                                                                </li>
+                                            <li value="29">
+                            [LeCun, 2022] Yann LeCun. A path towards autonomous machine intelligence. OpenReview preprint, 2022.                                                                                </li>
+                                            <li value="30">
+                            [Li et al., 2006] Lihong Li, Thomas J. Walsh, and Michael L. Littman. Towards a unified theory of state abstraction for MDPs. In International Symposium on Artificial Intelligence and Math- ematics, 2006.                                                                                </li>
+                                            <li value="31">
+                            [Machado et al., 2017] Marlos C. Machado, Marc G. Bellemare, and Michael Bowling. A Laplacian framework for option dis- covery in reinforcement learning. In International Conference on Machine Learning, 2017.                                                                                </li>
+                                            <li value="32">
+                            [McCarthy et al., 2006] John McCarthy, Marvin L Minsky, Nathaniel Rochester, and Claude E Shannon. A proposal for the Dartmouth summer research project on artificial intelligence, August 31, 1955. AI Magazine, 27(4):12-14, 2006.                                                                                </li>
+                                            <li value="33">
+                            [McGovern and Barto, 2001] Amy McGovern and Andrew Barto. Automatic discovery of subgoals in reinforcement learning using diverse density. In International Conference on Machine Learn- ing, 2001.                                                                                </li>
+                                            <li value="34">
+                            [Michlo et al., 2023] Nathan Michlo, Richard Klein, and Steven James. Overlooked implications of the reconstruction loss for VAE disentanglement. In International Joint Conference on Ar- tificial Intelligence, 2023.                                                            <a class="ref-link ref-link--ijcai" href="/proceedings/2023/453">IJCAI</a>
+                                                                                </li>
+                                            <li value="35">
+                            [Nangue Tasse et al., 2020] Geraud Nangue Tasse, Steven James, and Benjamin Rosman. A Boolean task algebra for reinforce- ment learning. In Advances in Neural Information Processing Systems, 2020.                                                                                </li>
+                                            <li value="36">
+                            [Nangue Tasse et al., 2022a] Geraud Nangue Tasse, Steven James, and Benjamin Rosman. Generalisation in lifelong reinforcement learning through logical composition. In International Confer- ence on Learning Representations, 2022.                                                                                </li>
+                                            <li value="37">
+                            [Nangue Tasse et al., 2022b] Geraud Nangue Tasse, Steven James, and Benjamin Rosman. World value functions: Knowledge rep- resentation for multitask reinforcement learning. In The 5th Multi-disciplinary Conference on Reinforcement Learning and Decision Making, 2022.                                                                                </li>
+                                            <li value="38">
+                            [Nangue Tasse et al., 2023] Geraud Nangue Tasse, Tamlin Love, Mark Nemecek, Steven James, and Benjamin Rosman. ROSARL: Reward-only safe reinforcement learning. arXiv preprint arXiv:2306.00035, 2023.                                                                                </li>
+                                            <li value="39">
+                            [Nangue Tasse et al., 2024] Geraud Nangue Tasse, Devon Jarvis, Steven James, and Benjamin Rosman. Skill machines: Temporal logic skill composition in reinforcement learning. In Interna- tional Conference on Learning Representations, 2024.                                                                                </li>
+                                            <li value="40">
+                            [Nangue Tasse et al., 2025] Geraud Nangue Tasse, Steven James, and Benjamin Rosman. Composition and zero-shot transfer with lattice structures in reinforcement learning. Journal of Artificial Intelligence Research, 82:2325-2388, 2025.                                                                                </li>
+                                            <li value="41">
+                            [Pacheck et al., 2023] Adam Pacheck, Steven James, George Konidaris, and Hadas Kress-Gazit. Automatic encoding and re- pair of reactive high-level tasks with learned abstract represen- tations. The International Journal of Robotics Research, 42(4- 5):263-288, 2023.                                                                                </li>
+                                            <li value="42">
+                            [Ranchod et al., 2015] Pravesh Ranchod, Benjamin Rosman, and George Konidaris. Nonparametric Bayesian reward segmentation for skill discovery using inverse reinforcement learning. In Inter- national Conference on Intelligent Robots and Systems, 2015.                                                                                </li>
+                                            <li value="43">
+                            [Rodriguez-Sanchez and Konidaris, 2024] Rafael Rodriguez- Sanchez and George Konidaris. Learning abstract world models for value-preserving planning with options. Reinforcement Learning Journal, 2024.                                                                                </li>
+                                            <li value="44">
+                            [Rosen et al., 2023] Eric Rosen, Steven James, Sergio Orozco, Vedant Gupta, Max Merlin, Stefanie Tellex, and George Konidaris. Synthesizing navigation abstractions for planning with portable manipulation skills. In Conference on Robot Learn- ing, 2023. [Schaul et al., 2015] Tom Schaul, Daniel Horgan, Karol Gregor, and David Silver. Universal value function approximators. In International Conference on Machine Learning, 2015.                                                                                </li>
+                                            <li value="45">
+                            [Schölkopf et al., 2021] Bernhard Schölkopf, Francesco Locatello, Stefan Bauer, Nan Rosemary Ke, Nal Kalchbrenner, Anirudh Goyal, and Yoshua Bengio. Toward causal representation learn- ing. Proceedings of the IEEE, 109(5):612-634, 2021.                                                                                </li>
+                                            <li value="46">
+                            [Silver et al., 2016] David Silver, Aja Huang, Chris J Maddison, Arthur Guez, Laurent Sifre, George Van Den Driessche, Julian Schrittwieser, Ioannis Antonoglou, Veda Panneershelvam, Marc Lanctot, et al. Mastering the game of Go with deep neural net- works and tree search. Nature, 529(7587):484-489, 2016.                                                                                </li>
+                                            <li value="47">
+                            [S ¸ims ¸ek and Barto, 2004] Özgür S ¸ims ¸ek and Andrew Barto. Us- ing relative novelty to identify useful temporal abstractions in re- inforcement learning. In International Conference on Machine Learning, 2004.                                                                                </li>
+                                            <li value="48">
+                            [Sutton and Barto, 2018] Richard Sutton and Andrew Barto. Rein- forcement Learning: An Introduction. MIT Press, 2nd edition, 2018.                                                                                </li>
+                                            <li value="49">
+                            [Sutton et al., 1999] Richard S. Sutton, Doina Precup, and Satinder Singh. Between MDPs and semi-MDPs: A framework for tempo- ral abstraction in reinforcement learning. Artificial Intelligence, 112(1-2):181-211, 1999.                                                                                </li>
+                                            <li value="50">
+                            [Sutton et al., 2011] Richard S. Sutton, Joseph Modayil, Michael Delp, Thomas Degris, Patrick M. Pilarski, Adam White, and Doina Precup. Horde: A scalable real-time architecture for learn- ing knowledge from unsupervised sensorimotor interaction. In International Conference on Autonomous Agents and Multiagent Systems, 2011.                                                                                </li>
+                                            <li value="51">
+                            [Taylor and Stone, 2009] Matthew E. Taylor and Peter Stone. Transfer learning for reinforcement learning domains: A survey. Journal of Machine Learning Research, 10:1633-1685, 2009.                                                                                </li>
+                                            <li value="52">
+                            [Todorov, 2009] Emanuel Todorov. Compositionality of optimal control laws. In Advances in Neural Information Processing Sys- tems, 2009.                                                                                </li>
+                                            <li value="53">
+                            [Toro Icarte et al., 2018] Rodrigo Toro Icarte, Toryn Q. Klassen, Richard Valenzano, and Sheila A. McIlraith. Using reward ma- chines for high-level task specification and decomposition in re- inforcement learning. In International Conference on Machine Learning, 2018.                                                                                </li>
+                                            <li value="54">
+                            [van Niekerk et al., 2019] Benjamin van Niekerk, Steven James, Adam Earle, and Benjamin Rosman. Composing value functions in reinforcement learning. In International Conference on Ma- chine Learning, 2019.                                                                                </li>
+                                            <li value="55">
+                            [Werchan et al., 2015] Denise M. Werchan, Anne G. E. Collins, Michael J. Frank, and Dima Amso. 8-month-old infants spon- taneously learn and generalize hierarchical rules. Psychological Science, 26(6):805-815, 2015.                                                                                </li>
+                                            <li value="56">
+                            [Yu et al., 2019] Tianhe Yu, Deirdre Quillen, Zhanpeng He, Ryan Julian, Karol Hausman, Chelsea Finn, and Sergey Levine. Meta- World: A benchmark and evaluation for multi-task and meta re- inforcement learning. In Conference on Robot Learning, 2019.                                                                                </li>
+                                    </ol>
+                <p class="tab-note">References were extracted automatically from the PDF and may contain errors.</p>
+            </section>
+        
+                    <section role="tabpanel" id="fulltext" aria-labelledby="tab-fulltext" hidden>
+                <p class="tab-note">Full text extracted automatically from the PDF; figures, tables and equations may differ. The PDF is the version of record.</p>
+                <div class="fulltext"><h2>1 Introduction</h2>
+<p>The field of artificial intelligence is premised on the idea that it is possible to build a machine as intelligent as a human [McCarthy et al., 2006]. While a definition of intelligence remains elusive, the goal has always been general intelligence, for what makes humans intelligent is not our skill at any one particular task, but our competence across a wide array of them. Intelligence is not a repertoire but a capacity: the ability, when confronted with something new, to learn it. A machine that plays chess today and learns to drive tomorrowthat is intelligence.</p>
+<p>Historically, the field has rarely attacked this problem directly, focusing instead on narrow (albeit impressive) grand challenges [Chollet, 2019]. It does so through a preframing of the problem, so pervasive that it is often invisible. In classical planning, the world arrives already described: a set of symbols stipulated to be complete, and operators specifying how actions transform them [Ghallab et al., 2004]. In reinforcement learning (RL), the agent is handed a decision process whose state and action spaces have already been fixed [Sutton and Barto, 2018]. In both traditions, the hard workdeciding what the world consists of-is done by a human before the agent ever acts. Such preframing is inconsequential if the goal is narrow AI, but fatal if the goal is generality. AlphaGo's action space is the set of legal Go moves [Silver et al., 2016]; it can never drive a car, not for want of intelligence, but because driving was removed from its world before it took its first action. Whatever is excluded from the frame is excluded from the agent's possible competence.</p>
+<p>A generally capable agent must therefore be capable in the true sense of the word. There can be no preframing on the part of a human; the agent's sensors must be rich enough to perceive anything relevant and its actuators fine-grained enough to accomplish anything useful [Konidaris, 2019]. Generality is a property of the interface between an agent and its environment, before it is a property of the algorithm.</p>
+<p>However, this results in an inescapable dilemma. The more general the agent, the more tasks it can accomplish in principle, but the harder it becomes to solve any one of them in practice. Consider a robot whose innate actions are raw motor commands, tasked with making a cup of coffee. The solution is a sequence of tens or hundreds of thousands of primitive actions, rewarded only at the end, with decisions made on the basis of raw pixel input. We posit that no tabula rasa learner can possibly solve such a task from trial-and-error feedback. Not even large amounts of data, as is common in the deep learning era, can help, not least because its motors wear out long before the billionth data point arrives. The generality that makes every task possible is the same generality that makes each task intractable.</p>
+<p>Despite this, we argue there can be no retreat. Any preframing precludes some tasks, and so the hard version of the problem is the only version worth solving. This paper describes our research programme that takes this predicament seriously.</p>
+<h2>2 The Anatomy of a General Agent</h2>
+<p>Our argument so far concerns agents in general, but its natural home is the physical world-the one environment that arrives unframed. An agent embodied in the real world is a robot, and a robot's instantiation defines the envelope of tasks it can, in principle, solve. Ideally, this envelope should be as wide as possible. The framework itself, though, must be agnostic to the embodiment: a robot that cannot locomote is confined to its tabletop, but should be able to accomplish everything possible within it. Humanoids are attractive precisely because their envelope is the widest we know: a machine with a human's body can, within the bounds of its physics, attempt everything a human attempts.</p>
+<p>A general agent acting within an environment is modelled by RL's agent-environment loop, and more formally as a Markov decision process (MDP) ⟨S,A, P, r⟩: the states S the world can occupy, the actions A available to the agent, the dynamics P governing how actions change states, and the reward r specifying the task. In nearly every application, S and A are gifts: a designer chooses the state features, fixes the action set, and the Markov property holds by construction because a human made it hold. Our robot receives no such gifts. Its state space is whatever its sensors emit, its action space is whatever its motors afford, and nothing guarantees that the former is compact or that the latter is convenient. Three problems immediately arise.</p>
+<p>Observations are too rich. The robot perceives through high-dimensional sensors, and reasoning directly in that space is hopeless. The agent requires compact latent representations that retain only what decision-making requires: the long-studied problem of state abstraction [Li et al., 2006].</p>
+<p>Actions are too small. With rawmotor control, even a task as simple as picking up a cup might be a plan thousands of actions long, and credit assignment does not survive such horizons. The agent must shorten its horizon by acting over temporally extended skills rather than primitive controls [Sutton et al., 1999].</p>
+<p>Tasks are too many. The set of tasks a general agent may face is unbounded, so learning each from scratch is ruled out by the sample argument above. Knowledge must accumulate: a robot that has learned chess and is asked to play checkers should pick it up quickly. Children face the same predicament, yet acquire higher-order concepts from a handful of examples and generalise them far beyond the setting in which they were learned [Gelman and Markman, 1987; Werchan et al., 2015]. Every abstraction the agent builds must, therefore, transfer [Taylor and Stone, 2009].</p>
+<p>We claim that these threads should not be pursued independently. Representations learned in isolation risk being incompatible, producing states that ignore what the skills need, or skills that ignore what a planner can use. Figure 1 illustrates our proposed approach, where an agent first lifts its raw actions into skills (Section 3); its skills then determine the compact models it plans in (Section 4); and both are constructed so that they transfer to new tasks or environments (Section 5).</p>
+<h2>3 FromActions to Skills</h2>
+<p>Section 2 argued that credit assignment cannot survive horizons thousands of primitives long. Episodes in standard RL tasks typically run to a few hundred steps, and tasks that exceed this budget have become challenges in their own right: escaping the first room of Montezuma's Revenge resisted agents for years, since it requires a precise sequence of hundreds of primitive actions with only sparse reward feedback [Bellemare et al., 2013]. Robotics benchmarks are scoped similarly, asking for reach, push, or pick-and-place [Yu et al., 2019]; no benchmark yet expects a robot, even in simulation, to succeed in making breakfast. Longer behaviours can be obtained through human demonstration, from classical learning-from-demonstration [Argall et al., 2009] to visionlanguage-action models trained on large-scale teleoperation</p>
+<figure><figcaption><div class="caption">Figure 1: The agent lifts raw sensorimotor experience into skills, derives from those skills the models it plans in, and composes the skills to solve new tasks. Composed behaviours may re-enter as skills at the next level.</div></figcaption><img src="/proceedings/2026/fulltext/906/image_000000_a6654ed4bb3aec026076d746f928e2c1355b442f34974e7c08fc885a096b9061.png"></figure>
+<p>[Black et al., 2024], but the task decomposition is supplied by the person rather than discovered by the agent.</p>
+<h2>3.1 Skill Acquisition</h2>
+<p>The standard formalism for temporal abstraction is the option [Sutton et al., 1999]: an initiation set, a policy, and a termination condition, packaging extended behaviour as a single decision. A rich literature investigates learning options from experience autonomously [Klissarov et al., 2025]. Early work identified bottleneck states and built options to reach them [McGovern and Barto, 2001; S¸ ims¸ek and Barto, 2004]; graph-theoretic descendants find the same structure spectrally [Machado et al., 2017]. Option-critic architectures learn options end-to-end from task reward [Bacon et al., 2017]; skill chaining grows options backwards from a goal [Konidaris and Barto, 2009]; intrinsic objectives yield diverse behaviours with no reward signal at all, in a flat repertoire [Eysenbach et al., 2019]; and segmentation methods recover skills from trajectories annotated with actions or curated into demonstrations [Ranchod et al., 2015; Kipf et al., 2019].</p>
+<p>Our recent work continues this line with the supervision removed entirely: Harvey et al. [2026] segment unlabelled observation sequences into skills and induce a hierarchy over them by grammar induction, so that recurring observation segments become low-level skills and recurring skill chains become higher-level ones. In pixel-based environments including full, unmodified Minecraft, the discovered hierarchies are semantically meaningful and accelerate downstream learning.</p>
+<h2>3.2 Skill Representation</h2>
+<p>Discovery answers where skills come from, but a separate question is what a skill should be. Typically, option discovery methods produce skills that are not inherently multitask: each is a policy, and a policy is an answer to exactly one question. Its goal is not an input the agent can vary, but a constant fixed into the skill when it was learned. Portable options [Konidaris and Barto, 2007] relax part of this restriction by defining skills over agent-centric features, so that a skill learned in one environment transfers to another-the option that makes coffee in one kitchen then makes coffee in another. However, portability only widens where a skill applies, not what it is for; the coffee option says nothing about how to make toast. A general agent needs the complementary generality: skills that carry not only across environments, but also across goals.</p>
+<p>Our work represents a skill as an object that the agent can query about goals other than the one it happens to be pursuing. Building on general and goal-conditioned value functions [Sutton et al., 2011; Schaul et al., 2015], which make the goal an input to the skill rather than a constant inside it, we propose the world value function (WVF) [Nangue Tasse et al., 2022b]. Given a goal-reaching task M = ⟨S, A, P, r⟩, with candidate goals G ⊆ S, we extend the reward function to penalise the agent for terminating at any goal other than the one it pursues:</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>where ¯ rmin is a large negative penalty. The world value function ¯Q : S × G ×A → R is then the optimal value function of this extended task,</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>estimating the value of each action in pursuit of each goal. The penalty in Equation 1 is what compels mastery. The agent is rewarded only for achieving goals deliberately, so ¯Q must learn how to reach every goal, not merely which goals lie on the way to the rewarding ones. The skill then answers queries directly. For any goal g ∈ G, a policy can be extracted as</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>and the task's own optimal values are recovered by maximising over goals, Q∗ (s, a) = maxg ¯Q(s, g, a). When G = S, the agent has mastered its environment: the WVF encodes how to achieve any reachable state. Figure 2 illustrates this in the Four Rooms domain, where a trained WVF encodes knowledge of how to reach all states, even undesirable ones.</p>
+<figure><figcaption><div class="caption">Figure 2: (a) Learned WVF with positive rewards for reaching the middle of the top-left or bottom-right rooms. (b) Close-up view of the WVF for the &quot;top-left&quot; goal. Note that in adjacent cells, an agent can reach other states by following the value gradient. (c) Inferred values and policy for solving the current task, extracted by maximising over goals. Reproduced from Nangue Tasse et al. [2022b].</div></figcaption><img src="/proceedings/2026/fulltext/906/image_000001_216b864d2ee864a09552f72aa77d383b3bbd06a3231643ab61c866e071f1c44e.png"></figure>
+<h2>4 FromObservations toModels</h2>
+<p>In practice, a robot cannot reason in the high-dimensional space its sensors provide. It needs a compact representation that retains only what decision-making requires. The dominant approach is to learn such representations through prediction. World models learn latent states in which imagination replaces experience [Hafner et al., 2025], and joint-embedding architectures predict in representation space rather than pixel space [LeCun, 2022; Bardes et al., 2024]. However, such representations serve prediction, not control. They retain whatever helps forecast the next observation, regardless of its relevance to acting.</p>
+<p>We argue that state abstraction cannot be separated from action abstraction. The two have largely been studied apart: states aggregated so as to preserve values or dynamics, as in bisimulation and its relaxations [Li et al., 2006; Dean and Givan, 1997], and options learned independently of any representation [Sutton et al., 1999]. Where the two are combined, the state abstraction typically leads: states are partitioned first, and options are constructed to travel between the partitions [Abel et al., 2020; Jothimurugan et al., 2021].</p>
+<p>We contend the dependence runs the other way. An option is constrained by the dynamics of the world and the body of the agent; a state abstraction is something the agent may hypothesise freely, so the constrained should dictate the flexible. An agent that cannot open a door has no use for a symbol denoting whether the door is open. A representation is worth maintaining exactly when some skill's success depends on it.</p>
+<p>Konidaris et al. [2018] formalise this intuition: given a set of skills, the symbols required to plan with them are fully determined-they are the preconditions and effects of the skills themselves, and can therefore be learned rather than designed. Our work demonstrates that such symbols can be acquired autonomously from the agent's own experience, grounded in its egocentric observations and attached to the objects it encounters [James et al., 2020; James et al., 2022]; their most consequential property, portability, is the subject of Section 5. Further, since the models are symbolic, they are open to inspection and formal analysis. On physical robots, we show that learned symbols support the automatic encoding, verification, and repair of reactive tasks [Pacheck et al., 2023].</p>
+<p>Symbols are not the only form an abstract model can take. Skill graphs point in the same direction, using the structure of chained options as an abstract state space for planning [Bagaria et al., 2021]. Our recent work derives the abstraction directly from the Bellman equation. Ahmetoglu et al. [2025] show that, for a given set of skills, abstract states should represent distributions over ground states, and characterise the conditions under which the resulting abstract MDP is Markov and approximately model-preserving. This is further extended to factored actions and applied in visual domains, including Montezuma's Revenge. Together with conditions under which planning in the abstract model incurs only bounded value loss in the original [Rodriguez-Sanchez and Konidaris, 2024], these results give the agent something prediction alone cannot: a guarantee that its abstract plans are grounded in the real world.</p>
+<h2>5 FromOne Task to Every Task</h2>
+<p>The abstractions of the previous two sections are learned within a task, but the general agent faces an unbounded stream of them, and Section 2 has already ruled out relearning from scratch. When the environment changes, what persists is the agent itself-its body travels with it everywhere-and the kinds of objects it repeatedly encounters. Abstractions anchored to these therefore apply in the new setting immediately. When instead the task changes within the same environment, what persists is the world: behaviours learned there can be kept and, as we will see, composed, so that new tasks are solved without being learned at all.</p>
+<h2>5.1 State Abstraction Transfer</h2>
+<p>On the observation side, this is why our symbols are egocentric and object-centric. James et al. [2020] learn symbolic representations defined relative to the agent rather than to the world. As the agent is the one constant across every task it will ever face, symbols acquired once apply immediately in the next task. James et al. [2022] attach symbols to object types instead, so that knowledge acquired about one object extends to every other of its kind. Neither representation is complete: the agent must perform some task-specific learning, much as a person entering an unfamiliar kitchen knows what kettles and cupboards afford but must look around to find them. The division between what persists and what must be relearned is made explicit by Rosen et al. [2023]. In that work, object-level representations are learned once and carried everywhere, while each new environment demands only a lightweight semantic map recording where the objects are.</p>
+<h2>5.2 Action Abstraction Transfer</h2>
+<p>On the action side, the world value functions of Section 3 were built to transfer, and they can be composed to produce new behaviours. Compositionality has long been recognised in special cases [Todorov, 2009; Barreto et al., 2017], and van Niekerk et al. [2019] show that, in entropy-regularised RL, optimal value functions for disjunctive task combinations are obtained zero-shot from the value functions of the constituent tasks. We extend this to a full Boolean algebra over tasks [Nangue Tasse et al., 2020]. For tasks M1 and M2,</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>where Msup rewards every goal and Minf rewards none. An agent with a small basis of learned skills therefore solves any logical combination of them immediately, and a basis of n skills yields doubly exponentially many expressible tasks. In the lifelong setting, each newly learned skill combinatorially enlarges the set of tasks solvable for free [Nangue Tasse et al., 2022a], and the results generalise beyond Boolean algebras to arbitrary lattices over tasks [Nangue Tasse et al., 2025].</p>
+<p>Logical composition handles what the agent should achieve, but not in what order. Temporal structure is typically specified through reward machines [Toro Icarte et al., 2018] or linear temporal logic (LTL) [Camacho et al., 2019], but these specify the problem, not its solution. Our skill machines [Nangue Tasse et al., 2024] address this by compiling the specification into a machine whose states index compositions of the agent's learned skills. Tasks expressed in regular fragments of LTL can then be provably satisfied zero-shot, and because the specification is formal, the behaviour can be verified before execution. Moreover, the specification need not be written in logic at all: we translate natural-language instructions into Boolean compositions of the agent's skills, using in-context learning refined by the agent's own RL feedback [Cohen et al., 2024], so that tasks specified in English are solved by composition.</p>
+<h2>6 FutureWork and Conclusion</h2>
+<p>This paper has presented skills, models, and transfer as a pipeline, but an autonomous agent must run them as a cycle. Discovered skills induce a model, and planning in that model composes the skills into higher-level behaviours, which themselves are skills demanding more abstract models still. Exploration belongs in the loop too: the agent should seek out precisely the experience its current abstractions cannot explain. To date, we have built each component in isolation. The clearest test of the framework is an agent that runs the cycle on its own, continually.</p>
+<p>Several questions remain open. No single formalism fits every task. PDDL serves deliberative problems well, but robot football demands something else entirely, so the general agent must select or construct the class of abstraction a problem requires. Among other agents, this may extend to abstractions of others' goals and beliefs. Abstract states should factorise into components that can be learned and recombined independently, but this is harder than it appears. In the supervised learning setting, the representations that emerge are often governed by accidents of the data, rather than by any structure the agent cares about [Michlo et al., 2023]. The deeper goal is factors that are causal-components the agent can intervene on, not merely observe [Sch¨olkopf et al., 2021].</p>
+<p>Even a good model may not be enough. In our MinePlanner benchmark [Hill et al., 2024], an agent equipped with an object-level model of a large Minecraft world still fails to plan, because the model represents everything in it. The agent must decide, for each task, which objects are relevant. Finally, safety cannot be an afterthought for an agent intended to do everything. We have shown that unsafe behaviour can be deterred through the reward alone, by learning the smallest penalty that provably suffices [Nangue Tasse et al., 2023]. This guarantee holds for a single skill, and our agent composes them, so whether safety holds is an open question.</p>
+<p>We began with a tension that cannot be resolved: an agent general enough to attempt every task is, by that same generality, unable to learn any single one directly. The programme surveyed here is one response-learn the skills, derive the models, and transfer both-so that the cost of a rich sensorimotor space is paid once and amortised over every task that follows. The destination has not changed since the field began: one agent, every task. An agent that constructs its own abstractions need not drown in its degrees of freedom, and our results suggest that such an agent is no longer out of reach.</p></div>
+            </section>
+        
+        
+        <section role="tabpanel" id="cite" aria-labelledby="tab-cite" hidden>
+            <div class="cite" data-cite>
+                <div class="cite__formats" role="radiogroup" aria-label="Citation format">
+                                            <button type="button" data-format="acm" aria-pressed="true">ACM</button>
+                                            <button type="button" data-format="apa" aria-pressed="false">APA</button>
+                                            <button type="button" data-format="bibtex" aria-pressed="false">BibTeX</button>
+                                            <button type="button" data-format="ris" aria-pressed="false">RIS</button>
+                                    </div>
+                                    <div class="cite__text" data-format-text="acm" >Steven James. 2026. Drowning in Degrees of Freedom: One Agent for Every Task. In <i>Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence, IJCAI-26</i>. IJCAI, 8161–8166. https://doi.org/10.24963/ijcai.2026/906</div>
+                                    <div class="cite__text" data-format-text="apa" hidden>James, S. (2026). Drowning in Degrees of Freedom: One Agent for Every Task. In <i>Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence, IJCAI-26</i> (pp. 8161–8166). IJCAI. https://doi.org/10.24963/ijcai.2026/906</div>
+                                                    <pre class="cite__text" data-format-text="bibtex" hidden>@inproceedings{ijcai2026p906,
+  title     = {Drowning in Degrees of Freedom: One Agent for Every Task},
+  author    = {James, Steven},
+  booktitle = {Proceedings of the Thirty-Fifth International Joint Conference on
+               Artificial Intelligence, {IJCAI-26}},
+  publisher = {International Joint Conferences on Artificial Intelligence Organization},
+  editor    = {Diego Calvanese},
+  pages     = {8161--8166},
+  year      = {2026},
+  month     = {8},
+  note      = {Early Career Spotlight},
+  doi       = {10.24963/ijcai.2026/906},
+  url       = {https://doi.org/10.24963/ijcai.2026/906},
+}
+</pre>
+                                    <pre class="cite__text" data-format-text="ris" hidden>TY  - CPAPER
+TI  - Drowning in Degrees of Freedom: One Agent for Every Task
+AU  - James, Steven
+T2  - Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence, IJCAI-26
+PB  - International Joint Conferences on Artificial Intelligence Organization
+PY  - 2026
+SP  - 8161
+EP  - 8166
+DO  - 10.24963/ijcai.2026/906
+UR  - https://doi.org/10.24963/ijcai.2026/906
+ER  - 
+</pre>
+                                <button type="button" class="button" data-copy>Copy</button>
+                <span class="cite__copied" role="status" hidden>Copied</span>
+            </div>
+        </section>
+
+        <section role="tabpanel" id="data" aria-labelledby="tab-data" hidden>
+            <p>Machine-readable versions of this paper, for tools and AI agents:</p>
+            <ul>
+                <li><a href="/proceedings/2026/906.md">Markdown</a> — metadata, abstract, full text and references</li>
+                <li><a href="/proceedings/2026/906.json">JSON</a> — metadata and structured references</li>
+                <li><a href="/proceedings/2026/bibtex/906">BibTeX</a></li>
+            </ul>
+        </section>
+    </div>
+
+            <nav class="volume-nav article-nav" aria-label="Previous and next paper">
+                            <a class="volume-nav__prev" rel="prev" href="/proceedings/2026/905"><span>Previous paper <strong>Toward Trustworthy Recommender Systems in the Era of Agentic AI: From Relational User Modeling to Generative Personalization</strong></span></a>
+                                        <a class="volume-nav__next" rel="next" href="/proceedings/2026/907"><span>Next paper <strong>What If. . . Counterfactual Explanations Were to Be Deployed?</strong></span></a>
+                    </nav>
+    </div>
+        </div>
+    </article>
+</main>
+
+<section class="image-grid">
+            <a class="image-grid__tile" href="https://ijcai.org/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/welcome.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">Welcome</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/future_conferences/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/future-conferences.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">Future Conferences</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/aijd/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/ai-journal.png" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">AI Journal Division</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/ijcai_proceedings/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/proceedings.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">IJCAI Proceedings</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/aboutijcai/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/about.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">About IJCAI</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/awards/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/awards.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">IJCAI Awards</span>
+        </a>
+    </section>
+
+<footer class="site-footer">
+    <div class="site-footer__bottom">
+        <div class="container">
+            <div class="footer-columns">
+                                    <div class="footer-column">
+                        <ul id="menu-footer-1" class="footer-menu"><li id="menu-item-250" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-250"><a href="https://ijcai.org/future_conferences/">Conferences</a>
+<ul class="sub-menu">
+	<li id="menu-item-251" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-251"><a href="https://ijcai.org/future_conferences/">Future Conferences</a></li>
+	<li id="menu-item-252" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-252"><a href="https://ijcai.org/past_conferences/">Past Conferences</a></li>
+</ul>
+</li>
+<li id="menu-item-253" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-253"><a href="https://ijcai.org/ijcai_proceedings/">Proceedings</a>
+<ul class="sub-menu">
+	<li id="menu-item-255" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-255"><a href="https://ijcai.org/ijcai_proceedings/">IJCAI Proceedings</a></li>
+	<li id="menu-item-424" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-424"><a href="https://ijcai.org/ai_for_good_symposium/">AI for Good Symposium</a></li>
+</ul>
+</li>
+<li id="menu-item-256" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-256"><a href="https://ijcai.org/awards/">Awards</a></li>
+</ul>                    </div>
+                                    <div class="footer-column">
+                        <ul id="menu-footer-2" class="footer-menu"><li id="menu-item-257" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-257"><a href="https://ijcai.org/trustees/current_trustees/">Trustees/officers</a>
+<ul class="sub-menu">
+	<li id="menu-item-258" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-258"><a href="https://ijcai.org/trustees/current_trustees/">Current trustees</a></li>
+	<li id="menu-item-259" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-259"><a href="https://ijcai.org/trustees/trustees_elect/">Trustees Elect</a></li>
+	<li id="menu-item-260" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-260"><a href="https://ijcai.org/officers/ijcai_secretariat/">IJCAI Secretariat</a></li>
+	<li id="menu-item-261" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-261"><a href="https://ijcai.org/officers/sponsorship_publicity/">IJCAI Sponsorship and Publicity Officers</a></li>
+	<li id="menu-item-262" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-262"><a href="https://ijcai.org/officers/ijcai_team/">IJCAI Team</a></li>
+	<li id="menu-item-263" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-263"><a href="https://ijcai.org/officers/local_arrangements_chairs/">Local Arrangements Chairs</a></li>
+	<li id="menu-item-264" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-264"><a href="https://ijcai.org/trustees/former_trustees_serving_on_the_executive_committee/">Former Trustees serving on the Executive Committee</a></li>
+	<li id="menu-item-265" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-265"><a href="https://ijcai.org/officers/other_former_officers/">Other Former Officers</a></li>
+</ul>
+</li>
+</ul>                    </div>
+                                    <div class="footer-column">
+                        <ul id="menu-footer-3" class="footer-menu"><li id="menu-item-266" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-266"><a href="https://ijcai.org/aijd/">AI Journal</a></li>
+<li id="menu-item-267" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-267"><a href="https://ijcai.org/aboutijcai/">About</a>
+<ul class="sub-menu">
+	<li id="menu-item-268" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-268"><a href="https://ijcai.org/aboutijcai/">About IJCAI</a></li>
+	<li id="menu-item-313" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-313"><a href="https://ijcai.org/documents/">Documents</a></li>
+	<li id="menu-item-269" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-269"><a href="https://ijcai.org/contact/">Contact Information</a></li>
+</ul>
+</li>
+</ul>                    </div>
+                            </div>
+
+            <a href="#top" class="back-to-top">
+                <span class="back-to-top__triangle"></span>
+                <span>Back to top</span>
+            </a>
+
+            <div class="legal-row">
+                                <a href="https://ijcai.org/publication_ethics/">Publication Ethics</a>
+                                                    <a href="https://ijcai.org/privacy_policy/">Privacy</a>
+                                <span>&copy; 2026 International Joint Conferences on Artificial Intelligence</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/ijcai/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--text-shadow--light: 0.05em 0.05em 0.1em rgba(0, 0, 0, 0.3);--wp--preset--text-shadow--strong: 0.1em 0.1em 0.25em rgba(0, 0, 0, 0.5);--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}.has-light-text-shadow{text-shadow: var(--wp--preset--text-shadow--light) !important;}.has-strong-text-shadow{text-shadow: var(--wp--preset--text-shadow--strong) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+<script id="ijcai-archive-js" src="https://ijcai.org/wp-content/themes/ijcai/assets/js/archive.js?ver=1.3.0"></script>
+<script id="ijcai-main-js" src="https://ijcai.org/wp-content/themes/ijcai/assets/js/main.js?ver=1.0.2"></script>
+<script id="wp-emoji-settings" type="application/json">
+{"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"https://ijcai.org/wp-includes/js/wp-emoji-release.min.js?ver=7.2"}}
+</script>
+<script type="module">
+/*! This file is auto-generated */
+var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof HTMLScriptElement))throw new Error("Element missing: "+e);const o=JSON.parse(t.text),s=(window._wpemojiSettings=o,"wpEmojiSettingsSupports"),i=["flag","emoji"];function c(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(s,JSON.stringify(t))}catch(e){}}function p(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const r=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===r[t])}function f(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,r){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!r(e,"\ud83e\udec8")}}function l(e,t,n,r){let a;if(!(a=("undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0})))throw new Error("Unable to obtain a 2D context for the emoji support tests.");a.textBaseline="top",a.font="600 32px Arial";const o={};return e.forEach(e=>{o[e]=t(a,e,n,r)}),o}function g(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}o.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{var e=function(){try{var e=sessionStorage.getItem(s);if(null===e)return null;var t=JSON.parse(e);if("object"==typeof t&&"number"==typeof t.timestamp&&(new Date).valueOf()<t.timestamp+604800&&"object"==typeof t.supportTests)return t.supportTests}catch(e){}return null}();if(e)t(e);else{if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&"function"==typeof URL.createObjectURL&&"undefined"!=typeof Blob)try{var n="postMessage("+l.toString()+"("+[JSON.stringify(i),u.toString(),p.toString(),f.toString()].join(",")+"));",r=new Blob([n],{type:"text/javascript"});const a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=e=>{c(e.data),a.terminate(),t(e.data)})}catch(e){}e=l(i,u,p,f);c(e),t(e)}}).then(e=>{for(const a in e){var t=a,n=e[t];o.supports[t]=n,o.supports.everything=o.supports.everything&&n,"flag"!==t&&(o.supports.everythingExceptFlag=o.supports.everythingExceptFlag&&n)}var r;o.supports.everythingExceptFlag=o.supports.everythingExceptFlag&&!o.supports.flag,o.supports.everything||((r=o.source||{}).concatemoji?g(r.concatemoji):r.wpemoji&&r.twemoji&&(g(r.twemoji),g(r.wpemoji)))});
+//# sourceURL=https://ijcai.org/wp-includes/js/wp-emoji-loader.min.js
+</script>
+</body>
+</html>

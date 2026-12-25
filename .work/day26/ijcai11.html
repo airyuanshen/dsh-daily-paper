@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>I-EDI: Robust Self-Evolution Agents via Verifiable Counterfactual Simulation | IJCAI</title>
+<meta name='robots' content='max-image-preview:large' />
+<meta name="citation_title" content="I-EDI: Robust Self-Evolution Agents via Verifiable Counterfactual Simulation">
+<meta name="citation_author" content="Fan, Runze">
+<meta name="citation_author_institution" content="College of Computer Science , Chongqing University">
+<meta name="citation_author" content="Li, Yong">
+<meta name="citation_author_institution" content="College of Computer Science , Chongqing University">
+<meta name="citation_publication_date" content="2026">
+<meta name="citation_conference_title" content="Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence">
+<meta name="citation_publisher" content="International Joint Conferences on Artificial Intelligence Organization">
+<meta name="citation_firstpage" content="90">
+<meta name="citation_lastpage" content="98">
+<meta name="citation_doi" content="10.24963/ijcai.2026/11">
+<meta name="citation_pdf_url" content="https://ijcai.org/proceedings/2026/0011.pdf">
+<meta name="citation_abstract_html_url" content="https://ijcai.org/proceedings/2026/11">
+<link rel="canonical" href="https://ijcai.org/proceedings/2026/11">
+<link rel="alternate" type="text/markdown" href="https://ijcai.org/proceedings/2026/11.md">
+<link rel="alternate" type="application/json" href="https://ijcai.org/proceedings/2026/11.json">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"I-EDI: Robust Self-Evolution Agents via Verifiable Counterfactual Simulation","name":"I-EDI: Robust Self-Evolution Agents via Verifiable Counterfactual Simulation","abstract":"Current self-evolution methods mostly chase recall, they learn from any trajectory that ends with the right answer, even when the path relies on a \"lucky guess\". Such reasoning appears valid in-distribution but often fails the moment the task shifts slightly. We argue that robust evolution implies Structural Invariance: a reasoning path is valid only if its core dependency graph remains isomorphic under counterfactual perturbations. I-EDI enforces this with Verifiable Counterfactual Simulation (VCS). Instead of treating data generation as mere \"sample and filter,\" we treat it as an intervention. Unlike standard rejection sampling, VCS acts as a structural stress test: it accepts a reasoning trace only if it remains valid across generated counterfactuals (e.g., numerical perturbations, context shifts). While this strict filtering reduces the volume of training data (trading recall for precision), our experiments on MATH and GSM8K show it effectively prevents hallucination accumulation, achieving superior out-of-distribution generalization compared to baselines.","author":[{"@type":"Person","name":"Runze Fan","url":"https://ijcai.org/authors/runze-fan/","affiliation":{"@type":"Organization","name":"College of Computer Science , Chongqing University"}},{"@type":"Person","name":"Yong Li","url":"https://ijcai.org/authors/yong-li/","affiliation":{"@type":"Organization","name":"College of Computer Science , Chongqing University"}}],"datePublished":"2026","isPartOf":{"@type":"Book","name":"Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence","isbn":"978-1-956792-09-6","url":"https://ijcai.org/proceedings/2026/"},"publisher":{"@type":"Organization","name":"International Joint Conferences on Artificial Intelligence Organization"},"url":"https://ijcai.org/proceedings/2026/11","keywords":"Agent-based and Multi-agent Systems: Agent communication; Natural Language Processing: Applications; Agent-based and Multi-agent Systems: Agent theories and models; Agent-based and Multi-agent Systems: Multi-agent learning","identifier":{"@type":"PropertyValue","propertyID":"DOI","value":"10.24963/ijcai.2026/11"},"sameAs":"https://doi.org/10.24963/ijcai.2026/11","pageStart":90,"pageEnd":98,"encoding":{"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":"https://ijcai.org/proceedings/2026/0011.pdf"}}</script>
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#3858e9;--wp-admin-theme-color--rgb:56,88,233;--wp-admin-theme-color-darker-10:#2145e6;--wp-admin-theme-color-darker-10--rgb:33.0384615385,68.7307692308,230.4615384615;--wp-admin-theme-color-darker-20:#183ad6;--wp-admin-theme-color-darker-20--rgb:23.6923076923,58.1538461538,214.3076923077;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}body.admin-color-fresh{--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){body.admin-color-fresh{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}:root .has-inline-color,:root .has-link-color a,:root .has-text-color{-webkit-text-fill-color:currentColor}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;overflow-wrap:normal!important;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}@supports (not (-webkit-backdrop-filter:blur(1px))) and (not (-moz-appearance:none)){mtd[columnalign=right]{text-align:-webkit-right}mtd[columnalign=left]{text-align:-webkit-left}menclose[notation~=top]{border-top:.065em solid;padding-top:.1em}menclose[notation~=bottom]{border-bottom:.065em solid;padding-bottom:.1em}}
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+<style id="wp-block-styles-placeholder-inline-css">
+:root { --wp-internal-comment: "Placeholder for wp_hoist_late_printed_styles() to replace with the block styles printed at wp_footer." }
+/*# sourceURL=wp-block-styles-placeholder-inline-css */
+</style>
+<style id="wp-global-styles-placeholder-inline-css">
+:root { --wp-internal-comment: "Placeholder for wp_hoist_late_printed_styles() to replace with the global-styles printed at wp_footer." }
+/*# sourceURL=wp-global-styles-placeholder-inline-css */
+</style>
+<link rel='stylesheet' id='ijcai-main-css' href='https://ijcai.org/wp-content/themes/ijcai/assets/css/main.css?ver=1.0.17' media='all' />
+<link rel='stylesheet' id='ijcai-archive-css' href='https://ijcai.org/wp-content/themes/ijcai/assets/css/archive.css?ver=1.4.0' media='all' />
+<link rel="https://api.w.org/" href="https://ijcai.org/wp-json/" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://ijcai.org/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 7.2" />
+<link rel="icon" href="https://ijcai.org/wp-content/themes/ijcai/assets/img/favicon.ico?v=2" sizes="any">
+<link rel="icon" href="https://ijcai.org/wp-content/themes/ijcai/assets/img/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://ijcai.org/wp-content/themes/ijcai/assets/img/apple-touch-icon.png?v=2">
+</head>
+<body class="wp-theme-ijcai ijcai-archive ijcai-archive--article">
+
+<header class="site-header">
+    <div class="site-header__bar">
+        <span class="site-header__spacer"></span>
+        <a href="https://ijcai.org/" class="site-logo">
+            <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/logo.svg"
+                 width="247" height="105" alt="IJCAI">
+        </a>
+        <button class="nav-toggle" aria-label="Toggle navigation"
+                aria-expanded="false" aria-controls="nav-panel">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+    <nav id="nav-panel" class="nav-panel" aria-label="Primary Navigation">
+        <ul id="menu-primary" class="nav-panel__menu"><li id="menu-item-230" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-230"><a href="https://ijcai.org/future_conferences/">Conferences</a>
+<ul class="sub-menu">
+	<li id="menu-item-231" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-231"><a href="https://ijcai.org/future_conferences/">Future Conferences</a></li>
+	<li id="menu-item-232" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-232"><a href="https://ijcai.org/past_conferences/">Past Conferences</a></li>
+</ul>
+</li>
+<li id="menu-item-233" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-233"><a href="https://ijcai.org/ijcai_proceedings/">Proceedings</a>
+<ul class="sub-menu">
+	<li id="menu-item-235" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-235"><a href="https://ijcai.org/ijcai_proceedings/">IJCAI Proceedings</a></li>
+	<li id="menu-item-425" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-425"><a href="https://ijcai.org/ai_for_good_symposium/">AI for Good Symposium</a></li>
+</ul>
+</li>
+<li id="menu-item-236" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-236"><a href="https://ijcai.org/awards/">Awards</a></li>
+<li id="menu-item-237" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-237"><a href="https://ijcai.org/trustees/current_trustees/">Trustees/officers</a>
+<ul class="sub-menu">
+	<li id="menu-item-238" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-238"><a href="https://ijcai.org/trustees/current_trustees/">Current trustees</a></li>
+	<li id="menu-item-239" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-239"><a href="https://ijcai.org/trustees/trustees_elect/">Trustees Elect</a></li>
+	<li id="menu-item-240" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-240"><a href="https://ijcai.org/officers/ijcai_secretariat/">IJCAI Secretariat</a></li>
+	<li id="menu-item-241" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-241"><a href="https://ijcai.org/officers/sponsorship_publicity/">IJCAI Sponsorship and Publicity Officers</a></li>
+	<li id="menu-item-242" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-242"><a href="https://ijcai.org/officers/ijcai_team/">IJCAI Team</a></li>
+	<li id="menu-item-243" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-243"><a href="https://ijcai.org/officers/local_arrangements_chairs/">Local Arrangements Chairs</a></li>
+	<li id="menu-item-244" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-244"><a href="https://ijcai.org/trustees/former_trustees_serving_on_the_executive_committee/">Former Trustees serving on the Executive Committee</a></li>
+	<li id="menu-item-245" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-245"><a href="https://ijcai.org/officers/other_former_officers/">Other Former Officers</a></li>
+</ul>
+</li>
+<li id="menu-item-246" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-246"><a href="https://ijcai.org/aijd/">AI Journal</a></li>
+<li id="menu-item-247" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-247"><a href="https://ijcai.org/aboutijcai/">About</a>
+<ul class="sub-menu">
+	<li id="menu-item-248" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-248"><a href="https://ijcai.org/aboutijcai/">About IJCAI</a></li>
+	<li id="menu-item-314" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-314"><a href="https://ijcai.org/documents/">Documents</a></li>
+	<li id="menu-item-249" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-249"><a href="https://ijcai.org/contact/">Contact Information</a></li>
+</ul>
+</li>
+</ul>    </nav>
+</header>
+
+<main id="main" class="site-main" style="--vol-tint:rgb(205,219,231);--vol-ink:rgb(38,85,125)">
+    <header class="volume-head">
+    <details class="section-nav section-nav--overlay">
+    <summary>Proceedings</summary>
+    <ul>
+                    <li>
+                <a href="https://ijcai.org/ijcai_proceedings/">
+                    IJCAI Proceedings                </a>
+            </li>
+                    <li>
+                <a href="https://ijcai.org/ai_for_good_symposium/">
+                    AI for Good Symposium                </a>
+            </li>
+            </ul>
+</details>
+<nav class="volume-jump" aria-label="Papers">
+    <a class="volume-jump__prev" rel="prev" href="/proceedings/2026/10" aria-label="Previous paper: Adaptive TD-Lambda for Cooperative Multi-agent Reinforcement Learning" title="Previous paper: Adaptive TD-Lambda for Cooperative Multi-agent Reinforcement Learning"><span>Previous</span></a>    <a class="volume-jump__all" href="https://ijcai.org/proceedings/2026/#paper11" aria-label="All papers of IJCAI 2026"><span>IJCAI </span>2026</a>
+    <a class="volume-jump__next" rel="next" href="/proceedings/2026/12" aria-label="Next paper: CodeDelegator: Mitigating Context Pollution via Role Separation in Code-as-Action Agents" title="Next paper: CodeDelegator: Mitigating Context Pollution via Role Separation in Code-as-Action Agents"><span>Next</span></a></nav>
+    <div class="article-head entry-content">
+        <h1 class="article__title">I-EDI: Robust Self-Evolution Agents via Verifiable Counterfactual Simulation</h1>
+        <p class="article__authors">
+            <span title="College of Computer Science , Chongqing University"><a href="https://ijcai.org/authors/runze-fan/">Runze Fan</a></span>, <span title="College of Computer Science , Chongqing University"><a href="https://ijcai.org/authors/yong-li/">Yong Li</a></span>        </p>
+        <div class="article__actions">
+                            <a class="action" href="/proceedings/2026/0011.pdf"><span class="action__icon" aria-hidden="true">PDF</span>Download</a>
+                                    <a class="action" href="/proceedings/2026/bibtex/11"><span class="action__icon" aria-hidden="true">Bib</span>BibTeX</a>
+            <a class="action" href="#cite" data-tab-open="cite"><span class="action__icon" aria-hidden="true">“”</span>Cite</a>
+        </div>
+    </div>
+</header>
+    <article class="panel archive-record">
+        
+        <div class="entry-content">
+            <div class="article">
+    <div class="article__grid">
+        <section class="article__abstract">
+            <h2>Abstract</h2>
+                                                <p>Current self-evolution methods mostly chase recall, they learn from any trajectory that ends with the right answer, even when the path relies on a &quot;lucky guess&quot;. Such reasoning appears valid in-distribution but often fails the moment the task shifts slightly. We argue that robust evolution implies Structural Invariance: a reasoning path is valid only if its core dependency graph remains isomorphic under counterfactual perturbations. I-EDI enforces this with Verifiable Counterfactual Simulation (VCS). Instead of treating data generation as mere &quot;sample and filter,&quot; we treat it as an intervention. Unlike standard rejection sampling, VCS acts as a structural stress test: it accepts a reasoning trace only if it remains valid across generated counterfactuals (e.g., numerical perturbations, context shifts). While this strict filtering reduces the volume of training data (trading recall for precision), our experiments on MATH and GSM8K show it effectively prevents hallucination accumulation, achieving superior out-of-distribution generalization compared to baselines.</p>                                    </section>
+
+        <aside class="article__facts" aria-label="Publication details">
+            <p class="article__venue">
+                <a href="/proceedings/2026/">Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence</a>.
+                Main Track. Pages 90–98.             </p>
+                            <p class="article__doi"><a href="https://doi.org/10.24963/ijcai.2026/11">https://doi.org/10.24963/ijcai.2026/11</a></p>
+                                        <h2>Keywords</h2>
+                <ul>
+                                            <li>Agent-based and Multi-agent Systems: Agent communication</li>
+                                            <li>Natural Language Processing: Applications</li>
+                                            <li>Agent-based and Multi-agent Systems: Agent theories and models</li>
+                                            <li>Agent-based and Multi-agent Systems: Multi-agent learning</li>
+                                    </ul>
+                                    <p class="article__copyright">&copy; 2026 International Joint Conferences on Artificial Intelligence</p>
+        </aside>
+    </div>
+
+    <div class="article-tabs" data-tabs>
+        <div class="article-tabs__list" role="tablist">
+                            <button role="tab" id="tab-references" aria-controls="references" aria-selected="true">References (39)</button>
+                                        <button role="tab" id="tab-fulltext" aria-controls="fulltext" aria-selected="false">Full text</button>
+                                    <button role="tab" id="tab-cite" aria-controls="cite" aria-selected="false">Cite</button>
+            <button role="tab" id="tab-data" aria-controls="data" aria-selected="false">Data</button>
+        </div>
+
+                    <section role="tabpanel" id="references" aria-labelledby="tab-references">
+                <ol class="references">
+                                            <li value="1">
+                            [An et al., 2024] Shengnan An, Zexiong Ma, Siqi Cai, Zeqi Lin, Nanning Zheng, Jian-Guang Lou, and Weizhu Chen. Can llms learn from mistakes? an empirical study on rea- soning tasks. In Findings of the Association for Computa- tional Linguistics: EMNLP 2024, pages 833-854, 2024.                                                                                </li>
+                                            <li value="2">
+                            [Chen, 2021] Mark Chen. Evaluating large language models trained on code. arXiv preprint arXiv:2107.03374, 2021.                                                                                </li>
+                                            <li value="3">
+                            [Cobbe et al., 2021] Karl Cobbe, Vineet Kosaraju, Moham- mad Bavarian, Mark Chen, Heewoo Jun, Lukasz Kaiser, Matthias Plappert, Jerry Tworek, Jacob Hilton, Reiichiro Nakano, et al. Training verifiers to solve math word prob- lems. arXiv preprint arXiv:2110.14168, 2021.                                                                                </li>
+                                            <li value="4">
+                            [Do et al., 2025] Cong Thanh Do, Rama Sanand Doddipatla, and Kate Knill. Effectiveness of chain-of-thought in dis- tilling reasoning capability from large language models. In Proceedings of the 18th International Natural Language Generation Conference, pages 833-845, 2025.                                                                                </li>
+                                            <li value="5">
+                            [Du et al., 2025] Xinrun Du, Yifan Yao, Kaijing Ma, Bingli Wang, Tianyu Zheng, King Zhu, Minghao Liu, Yiming Liang, Xiaolong Jin, Zhenlin Wei, et al. Supergpqa: Scal- ing llm evaluation across 285 graduate disciplines. arXiv preprint arXiv:2502.14739, 2025.                                                                                </li>
+                                            <li value="6">
+                            [Gao et al., 2025] Huan-ang Gao, Jiayi Geng, Wenyue Hua, Mengkang Hu, Xinzhe Juan, Hongzhang Liu, Shilong Liu, Jiahao Qiu, Xuan Qi, Yiran Wu, et al. A survey of self- evolving agents: On path to artificial super intelligence. arXiv preprint arXiv:2507.21046, 1, 2025.                                                                                </li>
+                                            <li value="7">
+                            [He et al., 2024] Chaoqun He, Renjie Luo, Yuzhuo Bai, Shengding Hu, Zhen Thai, Junhao Shen, Jinyi Hu, Xu Han, Yujie Huang, Yuxiang Zhang, et al. Olympiad- bench: A challenging benchmark for promoting agi with olympiad-level bilingual multimodal scientific problems. In Proceedings of the 62nd Annual Meeting of the Associ- ation for Computational Linguistics (Volume 1: Long Pa- pers), pages 3828-3850, 2024.                                                                                </li>
+                                            <li value="8">
+                            [Hendrycks et al., 2021] Dan Hendrycks, Collin Burns, Saurav Kadavath, Akul Arora, Steven Basart, Eric Tang, Dawn Song, and Jacob Steinhardt. Measuring mathemati- cal problem solving with the math dataset. arXiv preprint arXiv:2103.03874, 2021.                                                                                </li>
+                                            <li value="9">
+                            [Huang et al., 2025] Chengsong Huang, Wenhao Yu, Xi- aoyang Wang, Hongming Zhang, Zongxia Li, Ruosen Li, Jiaxin Huang, Haitao Mi, and Dong Yu. R-zero: Self- evolving reasoning llm from zero data. arXiv preprint arXiv:2508.05004, 2025.                                                                                </li>
+                                            <li value="10">
+                            [Kazemi et al., 2025] Mehran Kazemi, Bahare Fatemi, Hri- tik Bansal, John Palowitch, Chrysovalantis Anastasiou, Sanket Vaibhav Mehta, Lalit K Jain, Virginia Aglietti, Disha Jindal, Yuanzhu Peter Chen, et al. Big-bench ex- tra hard. In Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 26473-26501, 2025.                                                                                </li>
+                                            <li value="11">
+                            [Lee et al., 2024] Hojae Lee, Junho Kim, and SangKeun Lee. Mentor-kd: Making small language models better multi-step reasoners. arXiv preprint arXiv:2410.09037, 2024.                                                                                </li>
+                                            <li value="12">
+                            [Lewkowycz et al., 2022] Aitor Lewkowycz, Anders An- dreassen, David Dohan, Ethan Dyer, Henryk Michalewski, Vinay Ramasesh, Ambrose Slone, Cem Anil, Imanol Schlag, Theo Gutman-Solo, et al. Solving quantitative rea- soning problems with language models. Advances in neu- ral information processing systems, 35:3843-3857, 2022.                                                                                </li>
+                                            <li value="13">
+                            [Liang et al., 2025] Xuechen Liang, Meiling Tao, Yinghui Xia, Jianhui Wang, Kun Li, Yijin Wang, Yangfan He, Jing- song Yang, Tianyu Shi, Yuantao Wang, et al. Sage: Self- evolving agents with reflective and memory-augmented abilities. Neurocomputing, page 130470, 2025.                                                                                </li>
+                                            <li value="14">
+                            [Lin et al., 2025] Xixun Lin, Yucheng Ning, Jingwen Zhang, Yan Dong, Yilong Liu, Yongxuan Wu, Xiaohua Qi, Nan Sun, Yanmin Shang, Kun Wang, et al. Llm-based agents suffer from hallucinations: A survey of taxonomy, meth- ods, and directions. arXiv preprint arXiv:2509.18970, 2025.                                                                                </li>
+                                            <li value="15">
+                            [Liu et al., 2025] Bo Liu, Leon Guertler, Simon Yu, Zichen Liu, Penghui Qi, Daniel Balcells, Mickel Liu, Che- ston Tan, Weiyan Shi, Min Lin, et al. Spiral: Self- play on zero-sum games incentivizes reasoning via multi- agent multi-turn reinforcement learning. arXiv preprint arXiv:2506.24119, 2025.                                                                                </li>
+                                            <li value="16">
+                            [Lu et al., 2023] Pan Lu, Hritik Bansal, Tony Xia, Jiacheng Liu, Chunyuan Li, Hannaneh Hajishirzi, Hao Cheng, Kai- Wei Chang, Michel Galley, and Jianfeng Gao. Mathvista: Evaluating mathematical reasoning of foundation models in visual contexts. arXiv preprint arXiv:2310.02255, 2023.                                                                                </li>
+                                            <li value="17">
+                            [Luo et al., 2025] Junyu Luo, Weizhi Zhang, Ye Yuan, Yusheng Zhao, Junwei Yang, Yiyang Gu, Bohan Wu, Binqi Chen, Ziyue Qiao, Qingqing Long, et al. Large language model agent: A survey on methodology, appli- cations and challenges. arXiv preprint arXiv:2503.21460, 2025.                                                                                </li>
+                                            <li value="18">
+                            [Pryzant et al., 2023] Reid Pryzant, Dan Iter, Jerry Li, Yin Tat Lee, Chenguang Zhu, and Michael Zeng. Au- tomatic prompt optimization with&quot; gradient descent&quot; and beam search. arXiv preprint arXiv:2305.03495, 2023.                                                                                </li>
+                                            <li value="19">
+                            [Qian et al., 2024] Chen Qian, Jiahao Li, Yufan Dang, Wei Liu, YiFei Wang, Zihao Xie, Weize Chen, Cheng Yang, Yingli Zhang, Zhiyuan Liu, et al. Iterative experience re- finement of software-developing agents. arXiv preprint arXiv:2405.04219, 2024.                                                                                </li>
+                                            <li value="20">
+                            [Qiu et al., 2025] Jiahao Qiu, Xuan Qi, Tongcheng Zhang, Xinzhe Juan, Jiacheng Guo, Yifu Lu, Yimin Wang, Zixin Yao, Qihan Ren, Xun Jiang, et al. Alita: Generalist agent enabling scalable agentic reasoning with minimal predefinition and maximal self-evolution. arXiv preprint arXiv:2505.20286, 2025.                                                                                </li>
+                                            <li value="21">
+                            [Rein et al., 2024] David Rein, Betty Li Hou, Asa Cooper Stickland, Jackson Petty, Richard Yuanzhe Pang, Julien Dirani, Julian Michael, and Samuel R Bowman. Gpqa: A graduate-level google-proof q&amp;a benchmark. In First Conference on Language Modeling, 2024.                                                                                </li>
+                                            <li value="22">
+                            [Shinn et al., 2023] Noah Shinn, Federico Cassano, Ashwin Gopinath, Karthik Narasimhan, and Shunyu Yao. Reflex- ion: Language agents with verbal reinforcement learn- ing. Advances in Neural Information Processing Systems, 36:8634-8652, 2023.                                                                                </li>
+                                            <li value="23">
+                            [Sumers et al., 2024] Theodore R. Sumers, Shunyu Yao, Karthik Narasimhan, and Thomas L. Griffiths. Cognitive architectures for language agents, 2024.                                                                                </li>
+                                            <li value="24">
+                            [Team et al., 2023] Gemini Team, Rohan Anil, Sebastian Borgeaud, Jean-Baptiste Alayrac, Jiahui Yu, Radu Soricut, Johan Schalkwyk, Andrew M Dai, Anja Hauth, Katie Mil- lican, et al. Gemini: a family of highly capable multimodal models. arXiv preprint arXiv:2312.11805, 2023.                                                                                </li>
+                                            <li value="25">
+                            [Wang et al., 2023a] Guanzhi Wang, Yuqi Xie, Yunfan Jiang, Ajay Mandlekar, Chaowei Xiao, Yuke Zhu, Linxi Fan, and Anima Anandkumar. Voyager: An open- ended embodied agent with large language models. arXiv preprint arXiv:2305.16291, 2023.                                                                                </li>
+                                            <li value="26">
+                            [Wang et al., 2023b] Xinyuan Wang, Chenxi Li, Zhen Wang, Fan Bai, Haotian Luo, Jiayou Zhang, Nebojsa Jojic, Eric P Xing, and Zhiting Hu. Promptagent: Strategic planning with language models enables expert-level prompt opti- mization. arXiv preprint arXiv:2310.16427, 2023.                                                                                </li>
+                                            <li value="27">
+                            [Wang et al., 2024] Yubo Wang, Xueguang Ma, Ge Zhang, Yuansheng Ni, Abhranil Chandra, Shiguang Guo, Weim- ing Ren, Aaran Arulraj, Xuan He, Ziyan Jiang, et al. Mmlu-pro: A more robust and challenging multi-task lan- guage understanding benchmark. Advances in Neural In- formation Processing Systems, 37:95266-95290, 2024.                                                                                </li>
+                                            <li value="28">
+                            [Wang et al., 2025a] Shaobo Wang, Zhengbo Jiao, Zifan Zhang, Yilang Peng, Xu Ze, Boyu Yang, Wei Wang, Hu Wei, and Linfeng Zhang. Socratic-zero: Bootstrapping reasoning via data-free agent co-evolution. arXiv preprint arXiv:2509.24726, 2025.                                                                                </li>
+                                            <li value="29">
+                            [Wang et al., 2025b] Wei Wang, Zhaowei Li, Qi Xu, Yiqing Cai, Hang Song, Qi Qi, Ran Zhou, Zhida Huang, Tao Wang, and Li Xiao. Qcrd: Quality-guided contrastive ra- tionale distillation for large language models. In Proceed- ings of the 2025 Conference on Empirical Methods in Nat- ural Language Processing, pages 14345-14356, 2025.                                                                                </li>
+                                            <li value="30">
+                            [Wei et al., 2022] Jason Wei, Xuezhi Wang, Dale Schuur- mans, Maarten Bosma, Fei Xia, Ed Chi, Quoc V Le, Denny Zhou, et al. Chain-of-thought prompting elicits reasoning in large language models. Advances in neural information processing systems, 35:24824-24837, 2022.                                                                                </li>
+                                            <li value="31">
+                            [Wu et al., 2024] Zhiyong Wu, Chengcheng Han, Zichen Ding, Zhenmin Weng, Zhoumianze Liu, Shunyu Yao, Tao Yu, and Lingpeng Kong. Os-copilot: Towards generalist computer agents with self-improvement. arXiv preprint arXiv:2402.07456, 2024.                                                                                </li>
+                                            <li value="32">
+                            [Wu et al., 2025a] Junde Wu, Jiayuan Zhu, Yuyuan Liu, Min Xu, and Yueming Jin. Agentic reasoning: A streamlined framework for enhancing llm reasoning with agentic tools. arXiv preprint arXiv:2502.04644, 2025.                                                                                </li>
+                                            <li value="33">
+                            [Wu et al., 2025b] Rong Wu, Xiaoman Wang, Jianbiao Mei, Pinlong Cai, Daocheng Fu, Cheng Yang, Licheng Wen, Xuemeng Yang, Yufan Shen, Yuxin Wang, et al. Evolver: Self-evolving llm agents through an experience-driven lifecycle. arXiv preprint arXiv:2510.16079, 2025.                                                                                </li>
+                                            <li value="34">
+                            [Xia et al., 2025] Peng Xia, Kaide Zeng, Jiaqi Liu, Can Qin, Fang Wu, Yiyang Zhou, Caiming Xiong, and Huaxiu Yao. Agent0: Unleashing self-evolving agents from zero data via tool-integrated reasoning. arXiv preprint arXiv:2511.16043, 2025.                                                                                </li>
+                                            <li value="35">
+                            [Yang et al., 2018] Zhilin Yang, Peng Qi, Saizheng Zhang, Yoshua Bengio, William Cohen, Ruslan Salakhutdinov, and Christopher D Manning. Hotpotqa: A dataset for di- verse, explainable multi-hop question answering. In Pro- ceedings of the 2018 conference on empirical methods in natural language processing, pages 2369-2380, 2018.                                                                                </li>
+                                            <li value="36">
+                            [Yang et al., 2025a] An Yang, Anfeng Li, Baosong Yang, Beichen Zhang, Binyuan Hui, Bo Zheng, Bowen Yu, Chang Gao, Chengen Huang, Chenxu Lv, et al. Qwen3 technical report. arXiv preprint arXiv:2505.09388, 2025.                                                                                </li>
+                                            <li value="37">
+                            [Yang et al., 2025b] Cheng Yang, Xuemeng Yang, Licheng Wen, Daocheng Fu, Jianbiao Mei, Rong Wu, Pinlong Cai, Yufan Shen, Nianchen Deng, Botian Shi, et al. Learn- ing on the job: An experience-driven self-evolving agent for long-horizon tasks. arXiv preprint arXiv:2510.08002, 2025.                                                                                </li>
+                                            <li value="38">
+                            [Zhao et al., 2025] Andrew Zhao, Yiran Wu, Yang Yue, Tong Wu, Quentin Xu, Matthieu Lin, Shenzhi Wang, Qingyun Wu, Zilong Zheng, and Gao Huang. Absolute zero: Reinforced self-play reasoning with zero data. arXiv preprint arXiv:2505.03335, 2025.                                                                                </li>
+                                            <li value="39">
+                            [Zhou et al., 2022] Yongchao Zhou, Andrei Ioan Muresanu, Ziwen Han, Keiran Paster, Silviu Pitis, Harris Chan, and Jimmy Ba. Large language models are human-level prompt engineers. In The eleventh international confer- ence on learning representations, 2022.                                                                                </li>
+                                    </ol>
+                <p class="tab-note">References were extracted automatically from the PDF and may contain errors.</p>
+            </section>
+        
+                    <section role="tabpanel" id="fulltext" aria-labelledby="tab-fulltext" hidden>
+                <p class="tab-note">Full text extracted automatically from the PDF; figures, tables and equations may differ. The PDF is the version of record.</p>
+                <div class="fulltext"><h2>1 Introduction</h2>
+<p>LLM agents[Team et al., 2023; Yang et al., 2025a] have gotten better at logic[Wu et al., 2025a] and tool use[Luo et al., 2025], largely because of Chain-of-Thought (CoT)[Wei et al., 2022] and self-correction. But the current approach to self-evolution has a blind spot: Most self-evolution methods still put too much faith in the final answer. Existing frameworks lean almost entirely on outcome supervision.[Rein et al., 2024; Lu et al., 2023; Chen, 2021]. If an agent lands on the correct answer, the system treats the reasoning path as valid-even if the logic was flawed or simply a "lucky guess"[Sumers et al., 2024]. Since standard rejection sampling only checks the last output, these structurally unsound trajectories slip into the training set. This isn't harmless noise, it's poison for the model. Instead of learning robust decision-making, the agent effectively memorizes bad heuristics, creating a brittle policy that falls apart the moment the data distribution shifts[An et al., 2024]. Recent work has pushed toward modular agent designs, trying to impose structure on reasoning[Wu et al., 2025b; Yang et al., 2025b], but structure isn't enough-verifying the internal logic of the generated data remains the bottleneck. However, defining "correct reasoning" in open-ended domains is messy and subjective. That is why we explicitly focus on Verifiable Domains (like Math and Code) where ground truth is unambiguous and failure is easy to detect. before agents take on fuzzy, ambiguous problems, they should prove they can maintain causal consistency in deterministic ones. They need to show they can isolate which steps are genuinely necessary and which are incidental. In other words, the logic should survive small perturbations to the input, not collapse because the agent memorized a single path that happened to work once.</p>
+<p>∗Corresponding author.</p>
+<p>We present Iterative Event-Driven Internalization (I-EDI), a closed-loop framework designed for enforcing structural consistency in self-evolution. Our main idea is that true understanding requires Structural Invariance. Verifiable Counterfactual Simulation (VCS) is our core mechanism. Instead of broadly accepting all correct trajectories, VCS subjects the agent's reasoning to a "stress test": we generate counterfactual variants of a problem (e.g., numerical perturbations, isomorphic context shifts) and require the agent to solve them with the same core action dependency graph. This acts as a strict filter: if an action sequence is truly causal, it must remain valid across such structural variations.</p>
+<p>Figure 1 gives a general picture of the cognitive changes brought by I-EDI, which shows how a novice agent that depends on wordy deliberation transforms into an expert agent with a skillful and precise tool-use mode after it accumulates experience. Unlike static distillation pipelines, I-EDI runs as a spiral loop rather than a one-shot process. Each cycle revisits and refines the agent's behavior through three recurring phases: (1) Active Boundary Probing: the agent creates adversarial tasks specifically designed to challenge its current intuitive policy, aiming at the "zone of proximal development." (2) Verifiable Counterfactual Simulation (VCS): to reduce hallucination, we use a deterministic verifier V over auditable outcomes and admit only trajectories that are strictly verified and structure-consistent. (3) Parsimonious Internalization: rather than replicating long thinking processes, agents distill verified trajectories into optimized actions, learning to bypass redundant computations and solve problems with the lowest cognitive load. Experiments show that I-EDI consistently outperforms strong selfevolution baselines, with the largest gains on frontier/hard subsets and improved out-of-distribution generalization. Importantly, I-EDI is intentionally built from three auditable primitives:(i) frontier targeting (find dissonance where πfast fails but πslow verifies), (ii) structural stress-test verification (VCS: Execution + TSC + NbD), and (iii) parsimonious projection from τslow to τopt. All other components (e.g., edit operators, dedup rules) are implementation-level choices that only instantiate these primitives; they are not additional conceptual modules. This reframing makes the method easy to audit: each primitive has a single, executable acceptance criterion.</p>
+<figure><figcaption><div class="caption">Figure 1: From Novice Deliberation to Expert Intuition via Iterative Event-Driven Internalization. It contrasts a baseline agent stuck in verbose System-2 reasoning and trial-and-error tool use with an I-EDI agent that distills verified experience into a lean, parametric intuition.</div></figcaption><img src="/proceedings/2026/fulltext/11/image_000000_25b0d9da631d5d7250300801cb797530d3adbe50f99e152cdaa899bc26ae1f48.png"></figure>
+<h2>2 RelatedWork</h2>
+<h2>2.1 Self-evolving Agent</h2>
+<p>Research has shifted from static models to agents that can adapt over time[Gao et al., 2025]. One stream formulates prompt engineering as black-box optimization[Zhou et al., 2022; Wang et al., 2023b; Pryzant et al., 2023], iteratively updating instructions to improve performance, while leaving the agent's parameters unchanged. Other approaches focus on accumulating experience, building structured skill libraries or curated toolsets for reuse[Wang et al., 2023a; Wu et al., 2024; Qian et al., 2024; Qiu et al., 2025]. Selfreflexive frameworks instead rely on feedback signals to iteratively correct errors.[Shinn et al., 2023; Liang et al., 2025]. While Agent0[Xia et al., 2025]/R-Zero[Huang et al., 2025]/Socratic-Zero[Wang et al., 2025a] primarily filter by final-answer correctness, I-EDI changes the object of verification: we verify auditable structure via (i) invariance across counterfactual stress tests (TSC) and (ii) operational necessity (NbD under deterministic replay). This targets a concrete failure mode-answer-correct but structurally spurious "lucky guesses"-that accumulates in outcome-only self-training. IEDI also rethinks what distillation should copy. Instead of imitating verbose rationales, accepted traces are projected to τopt, which makes training noticeably more stable across rounds.</p>
+<h2>2.2 Reasoning-Oriented, Distillation, and Efficiency-Driven Works</h2>
+<p>Much of the prior work improves LLM reasoning by adding CoT or structured planning at inference time, often by generating long multi-step traces. Knowledge distillation can transfer performance, and recent rationale-distillation methods attempt to inherit reasoning behaviors [Do et al., 2025; Wang et al., 2025b; Lee et al., 2024], but they largely perform inference-time scaffolding or imitate surface traces rather than the underlying decision logic. By comparison, hallucination mitigation is usually handled through post-hoc filtering or verification [Lin et al., 2025], not by folding verified experience back into the model.</p>
+<h2>3 Preliminaries</h2>
+<p>We consider an agent that solves reasoning tasks by interacting with an environment. Let X be the input space and Y the answer space. A policy πθ(at | st) produces a trajectory τ = (x, a1:T , o1:T , y), where at denotes an action (reasoning step or tool call) and ot is the resulting observation. We use the same model parameters θ but distinguish two inference modes by decoding: an intuitive policy πfast (greedy decoding) and a deliberate policy πslow that applies a deliberative decoding strategy Dslow (e.g., exploration and selfcorrection). Let V (y) ∈ {0, 1} be a deterministic verifier. Our goal is to internalize verified deliberation into fast inference by maximizing the likelihood of parsimonious verified trajectories τopt: θ∗ = argmaxθ Ex∼D [ logπfast(τopt | x)]</p>
+<h2>4 Methodology</h2>
+<p>We propose Iterative Event-Driven Internalization (I-EDI), a closed-loop framework for iterative improvement of the the reasoning capacity. It transfers πslow into the intuitive parameters of πfast. As shown in Figure 2, I-EDI is a Spiral Curriculum. The framework runs in three phases: (1) Active Boundary Probing, (2) Verifiable Counterfactual Simulation, and (3) Parsimonious Internalization. Importantly, NbD is meant to test necessity of auditable actions under a fixed interface, not to penalize free-form reasoning. If the agent were allowed to introduce new tool calls after a deletion, the notion of necessity would quickly break down. Any removed node could be reconstructed through an alternative tool path, turning NbD into a test of search ability rather than causal dependence. Our runner therefore freezes the auditable interface and asks a sharper question: given the same observable tool outputs and the same allowed calls, is node u dispensable? The result is a conservative, precision-first core. That conservatism is deliberate-it prevents shortcut structures from slipping through and accumulating over successive self-evolution rounds.</p>
+<h2>4.1 Generative Frontier Probing</h2>
+<p>We implement Gϕ as the same backbone LLM with an editoperator prompt that applies one of: numeric substitution, isomorphic context rewrite, constraint perturbation while preserving the task type. We reject trivial edits (near-paraphrases or no-operator-change) and enforce hard constraints (e.g., keep the same answer format and required tool type). We sample n variants with temperature T , deduplicate them using normalized string hashes and an embedding similarity threshold (&lt; ϵ), and monitor diversity via the distribution of applied edit operators.</p>
+<h2>4.2 Verifiable Counterfactual Simulation (VCS)</h2>
+<p>For each frontier instance x (fast fails, slow succeeds), we first obtain a verified seed trace τseed and extract its Core Action Structure S: a minimal auditable action-dependency graph (not free-form text). We then generate M structurepreserving counterfactuals ˜x and run πslow(˜x). A trace is admitted only if it passes: Execution V (τ) = 1, TSC (its auditable graph is isomorphic to S under the same canonicalization), and NbD (deleting any core node flips verification under no-recompute replay). Finally, the admitted trace is projected to a parsimonious supervision target τopt to update πfast .</p>
+<p>ExtractCoreStructure(τ). We define the core S as the smallest auditable subgraph that is (i) sufficient to pass the verifier and (ii) necessary under our replay protocol (NbD). Concretely, starting from the full auditable graph G(τ), we iteratively remove candidate nodes and keep a deletion only if the replayed trace still verifies. The pruning order is fixed only to guarantee reproducibility, not to claim a unique mathematical optimum; when multiple deletion orders yield different minimal cores, we retain all verified minimal cores as an equivalence class S(x) (below). Thus, verification never depends on one arbitrary template.</p>
+<p>Algorithm 1 VCS: Core Structure Extraction &amp; Verification</p>
+<pre><code>Require: Instance x′ , Policy π, Verifier V , Gen Gϕ, Count M Ensure: Dataset D 1: τ0 ← π(x′ ); if V (τ0) = 0 then return ∅ 2: S ← GETCORE(τ0); D ← ∅; N ← {Gϕ(x′ , PRESERVE(S))}Mm=1 3: for ˜x ∈ N do 4: τ ← π(˜x) 5: if V (τ ) ̸= 0andCONSISTENT(τ, S)andNBD(τ, S, V ) then 6: D←D∪ {(˜x, PARSIMONIOUS(τ))} 7: end if 8: end for 9: return D</code></pre>
+<p>TSC(τ, S). Extract G(τ) under the same canonicalization; accept iff there exists an isomorphism that matches all node signatures (t, name, args∗ , outs∗ ) and dependency edges. (QA uses set-equivalence for evidence chains.)</p>
+<p>NbD(τ, S, V ). For each u ∈ S, replay τ \ {u} under a deterministic no-recompute runner: (i) permit only the original auditable calls from τ excluding deleted nodes, in the same order; (ii) block any new auditable action not present in τ; (iii) additionally block any action a′ whose canonical signature collides with u, where σ(a) = (name,C(args),H(C(outs))) and collision is σ(a′ ) = σ(u). Declare u necessary iff V (τ ) = 1 but V (τ \ {u}) = 0. No-Recompute is an Attribution Test, not a Solvability Test. Allowing re-computation would merely verify if the problem can be solved (solvability), whereas NbD rigorously tests if the specific deleted node was statistically necessary for the current trajectory's success (causal attribution). This strict isolation is required to distill the exact winning logic.</p>
+<p>Core Action Structure. Figure2 ("Joy reading book") illustrates S. A standard agent may reach the correct answer ("0.5 hours") via spurious cancellations (e.g., unnecessary unit conversions). Definition: we define S as the minimal auditable dependency graph, not the full reasoning text. For "Joy", S contains only: Read Rate = 8/20 → Total Time = 120/Read Rate → Convert To Hours. Mechanism: VCS (i) extracts an inclusion-minimal S by NbD pruning under the no-recompute replay, and (ii) stresstests invariance with counterfactuals (e.g., "120 pages" → "200 pages"): a trace is admitted only if its auditable graph is isomorphic to S (TSC) and core deletions flip verification (NbD). Thus, answer-correct "lucky guesses" are rejected when their structure breaks under counterfactuals (TSC) or when deletion exposes hidden dependence (NbD); accepted traces are projected to the parsimonious target τopt to supervise πfast.</p>
+<p>Structure-Preserving Counterfactuals. A single frontier event is insufficient for robust internalization: themodel must learn that surface form can change while the auditable dependency structure remains invariant. So we create a Counterfactual Contrast Set (N(x′ ) = ˜x1, . . . , ˜xM) by changing the non-essential features (e.g., variable names, wording, distractors, or isomorphic context shifts),and we force the intended (S) to remain unchanged. Counterfactuals are intuitively as design (normalize within each node's args/outs only, without modifying cross-node dependencies). We instantiate S across domains (Table 1): symbolic ops (Math) and retrieval/evidence APIs (QA).</p>
+<figure><figcaption><div class="caption">Figure 2: Overview of I-EDI.</div></figcaption><img src="/proceedings/2026/fulltext/11/image_000001_97215813fc0dd0d80d8c61eaa0d7139a45726eaf55d8db682bcef6782ab09bd3.png"></figure>
+<table><caption><div class="caption">Table 1: Instantiations of auditable nodes and canonicalization C(·). †Evidence-supervised QA only (e.g., HotpotQA).</div></caption><tbody><tr><th>Domain</th><th>Auditable Node Signa- ture (u)</th><th>Canonicalization Rule C(·)</th></tr><tr><td>Math</td><td>Tool: symbolic ops (e.g., simplify); Commit: commit(ˆ y)</td><td>Term rewriting: Parse w/ SymPy, serialize via srepr; sort operands; norm precision. Ambigu- ous → distinct.</td></tr><tr><td>QA†</td><td>Retrieve: ⟨q, ids⟩; Select: ⟨d id, s id⟩; Commit: compose(ˆ y, evs)</td><td>Grounded QA: Sort doc IDs; evidence as ⟨d id, s id⟩; norm query whitespace. Set- equivalence for evidence.</td></tr></tbody></table>
+<p>Dependency Edge. For two nodes (u, v) add a directed edge (u → v) if (v)'s canonical arguments reference (u)'s canonical outputs:</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>where (Ref) is a domain-specific reference detector (defined per domain below), implemented via ID linking, variablebinding tables, or hash references (preferred), and falls back to exact token match if necessary. The Core Action Structure</p>
+<p>"near-boundary drills" around the same basic decision structure.</p>
+<p>Double Verification. A counterfactual candidate ˜x ∈ N(x′ ) is admitted only if its slow-policy trajectory τslow(˜x) passes: (i) Execution verification: a deterministic verifier returns V (τslow(˜x)) = 1; (ii) Structural verification: the trace must be consistent with the extracted core structure S (TSC), and deleting any core node aligned with S must flip verification to failure (NbD). See Algorithm 1 (gates) and Table 1 (canonical signatures); the Appendix only lists additional edge cases and examples. We employ the strict 'norecompute' constraint as a conservative precision-first. This intentionally trades recall for precision, ensuring that it can learn explicit dependencies rather than latent correlations or shortcuts. The resulting dataset (D(k) ∗ train) contains pairs ((˜x, τ ∗ opt)), where (τopt) is the optimized tight trajectory derived from verified (τslow).</p>
+<p>Given a slow-policy trace τ from πslow, an auditable node is a typed record</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>where i is the step index; t ∈ {tool, retrieve, select, check, commit}; name is the tool/API identifier; args∗ = C(args) and outs∗ = C(outs) are canonicalized arguments/outputs; and meta stores optional hashes/timestamps/status. S is defined only over auditable actions (not free-form CoT), making deletion/necessity tests well-posed. Canonicalization C(·) is deterministic and aims for stable equivalence when it is unambiguous; we use a conservative, locality-preserving is a directed attributed graph:</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>where U is a subset of auditable action nodes extracted from τ , E ⊆ U × U are dependency edges, and ψ stores node attributes (t, name, args∗, outs∗). We compute S by pruning non-essential nodes from the full auditable graph G(τ) using a verifier V . Informally, S contains the smallest set of nodes that are (i) sufficient to pass verification and (ii) necessary under deletion tests. We define S strictly over auditable actions rather than free-form natural-language steps. Table1 defines the auditable node signatures and canonicalization rules (per domain), and Algorithm 1 defines Ref/TSC/NbD operationally; the Appendix only adds extended rules and worked examples.</p>
+<p>Deterministic (dataset-grounded) verification for multihop QA. Our deterministic/semi-deterministic QA claims are restricted to evidence-supervised multi-hop datasets (e.g., HotpotQA) with gold supporting facts; we do not claim deterministic verification for open-domain QA without such annotations. For QA, we instantiate S as an auditable evidence-chain graph retrieve(query) → select evidence(doc id, sent id)→compose/commit (not free-form CoT), so TSC and NbD are executable. We define VQA(τ) = 1 iff the final answer matches and the selected evidence covers at least one gold supporting-fact set with threshold α, which is deterministic given dataset annotations and evidence IDs (Appendix for edge cases).</p>
+<p>To enforce structural invariance across counterfactuals, we require the extracted dependency graph to match the seed structure S under canonicalization C(·). Edges are defined by auditable data flow (Table 1): u→v iff Ref(outs∗u , args∗v ) = 1. We accept a candidate trace only if it matches S exactly; for QA we relax strict isomorphism to set-equivalence over valid evidence chains to accommodate order invariance, filtering answer-correct but structurally spurious traces.</p>
+<p>For a verified trajectory τ , NbD tests whether an auditable node u is operationally necessary under a fixed replay protocol: we replay τ \ u and declare u necessary iff the verifier flips, i.e.,V (τ) = 1 but V (τ \ u) = 0. For QA evidenceselection nodes, deleting u removes its (doc id, sent id) tuple from the composed evidence; VQA fails if either the answer is incorrect or the remaining evidence violates the supporting-fact check. Replay is enforced by a deterministic no-recompute runner to prevent recovery via alternative tool calls (details in Appendix). NbD deletes a node u and replays τ \{u} under a conservative runner that prevents 're-deriving' deleted evidence via alternate tool paths. Concretely, during replay we (i) permit only the original auditable calls from τ excluding deleted nodes, in the same order, plus freeform text; (ii) block any newly proposed auditable action not present in τ; and (iii) additionally block any action a′ whose canonical signature σ(a′ ) collides with the deleted node u, where σ(a) := (name(a),C(args(a)),H(C(outs(a)))) and collision is σ(a′ ) = σ(u) (exact match on name + normalized args; and, when outs exist, matching output-hash). This makes NbD a precision-first necessity test: if a solution still verifies under these constraints, the deleted node is not necessary; otherwise we conservatively keep it.</p>
+<p>Multiple valid cores (budgeted). We maintain an equivalence class S(x) = {Sr}Rr=1 of distinct minimal cores from trajectories that pass V/TSC/NbD. Cores are clustered by a canonical graph hash (node signatures + edges under the same canonicalization) and we keep top-R (default R=8) by frequency/parsimony. A trajectory is accepted if it matches any Sr (OR-over-cores); matching costs O(R· |E|) and Sec. 5 shows robustness to R.</p>
+<p>Canonicalization robustness. When equivalence is ambiguous we keep structures distinct (precision-first); a strictness sweep in Appendix shows Iter3 is stable, with expected admit/match trade-offs and reported per-gate rejection rates.</p>
+<h2>4.3 Parsimonious Internalization</h2>
+<p>Naively cloning τslow makes πfast imitate deliberation traces (trial-and-error) rather than internalize the underlying decision structure. We therefore train on a parsimonious trajectory that retains only auditable structure and the minimal bindings needed to execute it.</p>
+<p>Parsimonious trajectory τopt. We deterministically construct τopt = PROJ(τslow, S) by: (i) keeping all auditable actions in S (tool/retrieve/select/check/commit) in topological order; (ii) retaining only the minimal text spans that bind each action's canonical arguments (dropping alternatives and self-corrections); and (iii) keeping the final commit. In practice, we select the shortest contiguous spans that contain all symbols/IDs in the canonical argument set args∗ of actions in S (examples in Appendix).</p>
+<p>Training. πfast is updated by maximizing the likelihood of optimized trajectories:</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>Training on τopt teaches πfast to execute verified cores without reproducing the slow scaffolding. We iterate until validation performance plateaus; as πfast absorbs the current frontier, Active Probing naturally shifts to harder instances, yielding a spiral curriculum from novice to expert.</p>
+<h2>4.4 Experimental Setup</h2>
+<p>Implementation Details. We use Qwen3-4B-Base and Qwen3-8B-Base as the backbone. The intuitive policy πfast uses greedy decoding (T=0), while the slow teacher πslow follows a Plan-Execute-Critique-Repair protocol with T=0.7. We run K=3 evolution rounds; in each round, candidates must pass VCS (execution correctness and TSC) and only verified traces are used for NLL fine-tuning. Key hyperparameters are n=16, Tprobe=0.7, ε=0.92, M=8, R=8, and WL-iters= 2. Unless stated otherwise, each seed reruns the full pipeline (probing → VCS filtering → finetuning). The Appendix reports a light sensitivity sweep over (M, R, ε, Tprobe), showing stable Iter3 performance with predictable gate-rate trade-offs.</p>
+<figure><figcaption><div class="caption">Figure 3: Accuracy vs. inference token cost on MATH across evolution rounds; later rounds shift upward-left.</div></figcaption><img src="/proceedings/2026/fulltext/11/image_000002_49b385f27bd68a9c874e41de9a1341cd3ce934dd5cfa4d2fb1b08907819a9dd4.png"></figure>
+<p>Benchmarks and Baselines. We use datasets that have deterministic verifiers (GSM8K[Cobbe et al., 2021], Minerva[Lewkowycz et al., 2022], MATH[Hendrycks et al., 2021] and the math subset of Olympiad-Bench[He et al., 2024] and HotpotQA[Yang et al., 2018]) for seed generation. For evaluation, we also run out-of-domain benchmarks with no training exposure, including SuperGPQA[Du et al., 2025], MMLU-Pro[Wang et al., 2024], and BBEH[Kazemi et al., 2025]. We compare against standard base models and strong self-evolving agents: R-Zero[Huang et al., 2025], Absolute Zero[Zhao et al., 2025], SPIRAL[Liu et al., 2025], SocraticZero[Wang et al., 2025a], and Agent0[Xia et al., 2025] to keep controlled inference budgets for all methods.</p>
+<p>Decontamination. To prevent data leakage, we do a strict double-stage cleaning filter (exact hashing and semantic similarity checks) to remove the generated instances that align with test sets.</p>
+<h2>4.5 Main Result</h2>
+<p>We present results for mathematical reasoning and generaldomain reasoning in Table 2 and Table 3.</p>
+<p>Comparison with Baselines. I-EDI consistently outperforms strong baselines across model sizes. Notably, I-EDI (Iter 3) significantly surpasses the tool-integrated Agent0 on Qwen3-8B-Base. Its clear lead on Olympiad-Bench demonstrates robust complex problem-solving capability without test-time sampling. Furthermore, the performance gain from Iter 1 to 3 validates our evolutionary loop: active frontier internalization steadily enhances reasoning robustness.</p>
+<p>Generalization. Table 3 highlights impressive out-ofdomain results, where I-EDI achieves superior average scores on symbolic reasoning benchmarks. This confirms that IEDI learns transferable, structure-grounded behaviors rather than task-specific memorization, enabling robust generalization. Figure 3 plots accuracy-token trajectories across iterations for both Agent0 and I-EDI under matched evaluation (greedy decoding). Early iterations may increase average tokens due to exploration, while later iterations achieve the intended upward-left shift as πfast internalizes verified structure and relies less on verbose deliberation.</p>
+<table><caption><div class="caption">Table 2: Results on mathematical reasoning benchmarks (greedy decoding). Bold = training peak.</div></caption><tbody><tr><th>Model Name</th><th>Minerva</th><th>MATH</th><th>GSM8K</th><th>Olympiad</th></tr><tr><th>Qwen3-4B-Base Base</th><td>39.6</td><td>71.0</td><td>88.6</td><td>43.7</td></tr><tr><th>+ Absolute Zero</th><td>41.9</td><td>76.2</td><td>89.3</td><td>41.5</td></tr><tr><th>+ SPIRAL</th><td>42.4</td><td>76.4</td><td>91.0</td><td>38.4</td></tr><tr><th>+ R-Zero</th><td>52.9</td><td>79.6</td><td>92.1</td><td>44.6</td></tr><tr><th>+ Agent0</th><td>55.6</td><td>80.5</td><td>92.6</td><td>46.7</td></tr><tr><th>+ I-EDI(iter1)</th><td>56.2</td><td>81.1</td><td>92.4</td><td>47.8</td></tr><tr><th>+ I-EDI(iter2)</th><td>57.8</td><td>82.9</td><td>93.6</td><td>48.6</td></tr><tr><th>+ I-EDI(iter3)</th><td>58.6</td><td>84.0</td><td>95.1</td><td>50.5</td></tr><tr><th>Qwen3-8B-Base Base</th><td>54.9</td><td>79.2</td><td>90.7</td><td>47.9</td></tr><tr><th>+ Absolute Zero</th><td>52.9</td><td>76.6</td><td>92.0</td><td>47.8</td></tr><tr><th>+ R-Zero</th><td>60.7</td><td>82.0</td><td>94.1</td><td>48.9</td></tr><tr><th>+ Socratic-Zero</th><td>52.4</td><td>81.2</td><td>87.3</td><td>55.1</td></tr><tr><th>+ Agent0</th><td>61.3</td><td>82.4</td><td>94.5</td><td>54.0</td></tr><tr><th>+ I-EDI(iter1)</th><td>61.0</td><td>81.2</td><td>92.5</td><td>52.1</td></tr><tr><th>+ I-EDI(iter2)</th><td>62.8</td><td>83.1</td><td>95.4</td><td>54.8</td></tr><tr><th>+ I-EDI(iter3)</th><td>64.6</td><td>84.2</td><td>97.0</td><td>55.5</td></tr></tbody></table>
+<figure><figcaption><div class="caption">Figure 4: Capability Expansion on HotpotQA.</div></figcaption><img src="/proceedings/2026/fulltext/11/image_000003_88efeff2b9ee2367cd55f7e8913b2268f772c5a2afa323de75ce2cc23d86b8ef.png"></figure>
+<h2>4.6 Capability Frontier Expansion on HotpotQA</h2>
+<p>We investigate whether I-EDI gives rise to genuine capability expansion instead of simply distorting existing reasoning patterns with Qwen3-4B. As shown in Figure 4, I-EDI has achieved a significant improvement in all difficulty buckets of HotpotQA across multiple evolution rounds. The improvement performance on Hard instances is close to the overall improvement, which indicates that iterative internalization process helps to gradually expand the agent's ability to tackle more complex multi-hop reasoning problems, rather than causing it to overfit on simpler instances.</p>
+<h2>4.7 Ablation Study: Stability of Iterative Self-Evolution</h2>
+<p>Table 4 shows that only the complete I-EDI pipeline achieves consistent gains across three evolution rounds on MATH (Qwen3-4B), while the ablation studies show either saturation or degradation in the later rounds. Specifically: (i) w/o Active Boundary Probing quickly saturates, highlighting the necessity of frontier mining for targeted capability growth; (ii) w/o Structural Verification reveals the common failure mode in self-training-initial gains that are followed by a decline-indicating that simply verifying the final answers isn't enough, as shortcut trajectories tend to accumulate over rounds; (iii) w/o Parsimonious Internalization (training on τslow instead of τopt) reduces consolidation to imitation of deliberation artifacts, yielding weaker and less stable improvements. These findings bolster our argument that stable self-evolution requires a combination of frontier targeting, structure-preserving verification, and parsimonious internalization; the low variance is consistent with deterministic gating and fixed evaluation. Figure 5 confirms the same trend on HotpotQA-Hard: only I-EDI sustains steady growth; ablations either stagnate (no probing), regress late (no structural verification), or progress slowly (raw traces).</p>
+<table><caption><div class="caption">Table 3: Results on general-domain reasoning benchmarks.</div></caption><tbody><tr><th>Model Name</th><th>SuperGPQA</th><th>MMLU-Pro</th><th>BBEH</th></tr><tr><th>Qwen3-4B-Base Base</th><td>25.8</td><td>42.9</td><td>8.32</td></tr><tr><th>+ Absolute Zero</th><td>27.1</td><td>52.6</td><td>8.3</td></tr><tr><th>+ SPIRAL</th><td>27.1</td><td>53.2</td><td>9.57</td></tr><tr><th>+ R-Zero</th><td>27.6</td><td>51.5</td><td>10.4</td></tr><tr><th>+ Agent0</th><td>29.9</td><td>55.9</td><td>12.0</td></tr><tr><th>+ I-EDI(iter1)</th><td>30.4</td><td>56.4</td><td>12.5</td></tr><tr><th>+ I-EDI(iter2)</th><td>30.9</td><td>56.9</td><td>13.1</td></tr><tr><th>+ I-EDI(iter3)</th><td>31.5</td><td>57.3</td><td>13.4</td></tr><tr><th>Qwen3-8B-Base Base</th><td>29.5</td><td>54.8</td><td>9.37</td></tr><tr><th>+ Absolute Zero</th><td>33.5</td><td>62.5</td><td>10.8</td></tr><tr><th>+ R-Zero</th><td>31.4</td><td>58.2</td><td>10.6</td></tr><tr><th>+ Socratic-Zero</th><td>30.1</td><td>60.9</td><td>9.5</td></tr><tr><th>+ Agent0</th><td>33.0</td><td>63.4</td><td>13.7</td></tr><tr><th>+ I-EDI(iter1)</th><td>33.7</td><td>63.9</td><td>14.2</td></tr><tr><th>+ I-EDI(iter2)</th><td>34.6</td><td>64.3</td><td>14.8</td></tr><tr><th>+ I-EDI(iter3)</th><td>35.1</td><td>65.0</td><td>15.1</td></tr></tbody></table>
+<figure><figcaption><div class="caption">Figure 5: Hard-only capability frontier evolution on HotpotQA.</div></figcaption><img src="/proceedings/2026/fulltext/11/image_000004_0b30f8857ab132c0e1dd2e73e2d694850f4a7774bce97003caec5feb9f481c3d.png"></figure>
+<p>Figure 6 reports per-iteration generation-verification accounting: candidates shrink as πfast improves (fewer frontier cases survive), while the verified-acceptance ratio risesindicating cleaner data rather than filter overfitting, since the frontier rate and edit-operator entropy stay high across rounds.</p>
+<figure><figcaption><div class="caption">Figure 6: I-EDI generation-verification accounting (per iteration).</div></figcaption><img src="/proceedings/2026/fulltext/11/image_000005_cad2315c9aa00c72958b8b6dbfa09e893e58c112ce4584e9a73a28a0cc947351.png"></figure>
+<table><caption><div class="caption">Table 4: Ablation study on the stability of iterative self-evolution. Numbers are reported as mean±std over 5 random seeds, where each seed re-runs data generation (probing + VCS filtering) and finetuning. No-recompute: violations 56% deterministically blocked; stable NbD/verifier 96%.</div></caption><tbody><tr><th>Variant</th><th>Iter1</th><th>Iter2</th><th>Iter3</th></tr><tr><th>I-EDI (Full)</th><td>81.1±0.21</td><td>82.9±0.18</td><td>84.0±0.17</td></tr><tr><th>w/o Active Boundary Probing</th><td>81.0±0.29</td><td>81.4±0.31</td><td>81.6±0.34</td></tr><tr><th>w/o Structural Verification</th><td>81.2±0.26</td><td>82.0±0.28</td><td>81.7±0.33</td></tr><tr><th>w/o Counterfactual Genera- tion</th><td>80.8±0.30</td><td>81.0±0.32</td><td>81.3±0.35</td></tr><tr><th>w/o Parsimonious Trajectory (τopt )</th><td>81.3±0.24</td><td>81.7±0.27</td><td>82.0±0.29</td></tr><tr><th>Static Distillation</th><td>81.1±0.33</td><td>81.0±0.35</td><td>80.9±0.37</td></tr></tbody></table>
+<table><caption><div class="caption">Table 5: VCS counterfactual variants for a binomial-probability seed.</div></caption><tbody><tr><th>Tp</th><th>Transformation</th><th>Purpose</th></tr><tr><td>A</td><td>Param shift (5 tosses/2 heads → 4/3)</td><td>Prevent memorization; en- force re-instantiation.</td></tr><tr><td>B</td><td>Context switch (coins → 6 kids/2 girls)</td><td>Test isomorphic transfer across domains.</td></tr><tr><td>C</td><td>Edge case (exactly 0 heads)</td><td>Probe boundary robustness &amp; consistency.</td></tr></tbody></table>
+<h2>5 Conclusion</h2>
+<p>We presented I-EDI, a self-evolution framework that turns verified deliberation into compact parametric intuition by evolving on cognitive-dissonance events and enforcing antishortcut learning via verifiable counterfactual simulation. This yields stable capability growth across iterations, with pronounced gains on frontier instances and reduced redundant reasoning. Our current instantiations require auditable actions with deterministic or dataset-grounded verification, covering symbolic math and evidence-supervised multi-hop QA; extending structural verification beyond verifiable domains is future work.</p>
+<h2>Acknowledgments</h2>
+<p>This work is partly supported by the Project of Beijing Welinkirt DaoAI Tech-nologies Co., Ltd.</p></div>
+            </section>
+        
+        
+        <section role="tabpanel" id="cite" aria-labelledby="tab-cite" hidden>
+            <div class="cite" data-cite>
+                <div class="cite__formats" role="radiogroup" aria-label="Citation format">
+                                            <button type="button" data-format="acm" aria-pressed="true">ACM</button>
+                                            <button type="button" data-format="apa" aria-pressed="false">APA</button>
+                                            <button type="button" data-format="bibtex" aria-pressed="false">BibTeX</button>
+                                            <button type="button" data-format="ris" aria-pressed="false">RIS</button>
+                                    </div>
+                                    <div class="cite__text" data-format-text="acm" >Runze Fan, and Yong Li. 2026. I-EDI: Robust Self-Evolution Agents via Verifiable Counterfactual Simulation. In <i>Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence, IJCAI-26</i>. IJCAI, 90–98. https://doi.org/10.24963/ijcai.2026/11</div>
+                                    <div class="cite__text" data-format-text="apa" hidden>Fan, R., &amp; Li, Y. (2026). I-EDI: Robust Self-Evolution Agents via Verifiable Counterfactual Simulation. In <i>Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence, IJCAI-26</i> (pp. 90–98). IJCAI. https://doi.org/10.24963/ijcai.2026/11</div>
+                                                    <pre class="cite__text" data-format-text="bibtex" hidden>@inproceedings{ijcai2026p11,
+  title     = {I-EDI: Robust Self-Evolution Agents via Verifiable Counterfactual Simulation},
+  author    = {Fan, Runze and Li, Yong},
+  booktitle = {Proceedings of the Thirty-Fifth International Joint Conference on
+               Artificial Intelligence, {IJCAI-26}},
+  publisher = {International Joint Conferences on Artificial Intelligence Organization},
+  editor    = {Diego Calvanese},
+  pages     = {90--98},
+  year      = {2026},
+  month     = {8},
+  note      = {Main Track},
+  doi       = {10.24963/ijcai.2026/11},
+  url       = {https://doi.org/10.24963/ijcai.2026/11},
+}
+</pre>
+                                    <pre class="cite__text" data-format-text="ris" hidden>TY  - CPAPER
+TI  - I-EDI: Robust Self-Evolution Agents via Verifiable Counterfactual Simulation
+AU  - Fan, Runze
+AU  - Li, Yong
+T2  - Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence, IJCAI-26
+PB  - International Joint Conferences on Artificial Intelligence Organization
+PY  - 2026
+SP  - 90
+EP  - 98
+DO  - 10.24963/ijcai.2026/11
+UR  - https://doi.org/10.24963/ijcai.2026/11
+ER  - 
+</pre>
+                                <button type="button" class="button" data-copy>Copy</button>
+                <span class="cite__copied" role="status" hidden>Copied</span>
+            </div>
+        </section>
+
+        <section role="tabpanel" id="data" aria-labelledby="tab-data" hidden>
+            <p>Machine-readable versions of this paper, for tools and AI agents:</p>
+            <ul>
+                <li><a href="/proceedings/2026/11.md">Markdown</a> — metadata, abstract, full text and references</li>
+                <li><a href="/proceedings/2026/11.json">JSON</a> — metadata and structured references</li>
+                <li><a href="/proceedings/2026/bibtex/11">BibTeX</a></li>
+            </ul>
+        </section>
+    </div>
+
+            <nav class="volume-nav article-nav" aria-label="Previous and next paper">
+                            <a class="volume-nav__prev" rel="prev" href="/proceedings/2026/10"><span>Previous paper <strong>Adaptive TD-Lambda for Cooperative Multi-agent Reinforcement Learning</strong></span></a>
+                                        <a class="volume-nav__next" rel="next" href="/proceedings/2026/12"><span>Next paper <strong>CodeDelegator: Mitigating Context Pollution via Role Separation in Code-as-Action Agents</strong></span></a>
+                    </nav>
+    </div>
+        </div>
+    </article>
+</main>
+
+<section class="image-grid">
+            <a class="image-grid__tile" href="https://ijcai.org/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/welcome.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">Welcome</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/future_conferences/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/future-conferences.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">Future Conferences</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/aijd/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/ai-journal.png" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">AI Journal Division</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/ijcai_proceedings/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/proceedings.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">IJCAI Proceedings</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/aboutijcai/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/about.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">About IJCAI</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/awards/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/awards.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">IJCAI Awards</span>
+        </a>
+    </section>
+
+<footer class="site-footer">
+    <div class="site-footer__bottom">
+        <div class="container">
+            <div class="footer-columns">
+                                    <div class="footer-column">
+                        <ul id="menu-footer-1" class="footer-menu"><li id="menu-item-250" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-250"><a href="https://ijcai.org/future_conferences/">Conferences</a>
+<ul class="sub-menu">
+	<li id="menu-item-251" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-251"><a href="https://ijcai.org/future_conferences/">Future Conferences</a></li>
+	<li id="menu-item-252" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-252"><a href="https://ijcai.org/past_conferences/">Past Conferences</a></li>
+</ul>
+</li>
+<li id="menu-item-253" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-253"><a href="https://ijcai.org/ijcai_proceedings/">Proceedings</a>
+<ul class="sub-menu">
+	<li id="menu-item-255" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-255"><a href="https://ijcai.org/ijcai_proceedings/">IJCAI Proceedings</a></li>
+	<li id="menu-item-424" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-424"><a href="https://ijcai.org/ai_for_good_symposium/">AI for Good Symposium</a></li>
+</ul>
+</li>
+<li id="menu-item-256" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-256"><a href="https://ijcai.org/awards/">Awards</a></li>
+</ul>                    </div>
+                                    <div class="footer-column">
+                        <ul id="menu-footer-2" class="footer-menu"><li id="menu-item-257" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-257"><a href="https://ijcai.org/trustees/current_trustees/">Trustees/officers</a>
+<ul class="sub-menu">
+	<li id="menu-item-258" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-258"><a href="https://ijcai.org/trustees/current_trustees/">Current trustees</a></li>
+	<li id="menu-item-259" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-259"><a href="https://ijcai.org/trustees/trustees_elect/">Trustees Elect</a></li>
+	<li id="menu-item-260" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-260"><a href="https://ijcai.org/officers/ijcai_secretariat/">IJCAI Secretariat</a></li>
+	<li id="menu-item-261" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-261"><a href="https://ijcai.org/officers/sponsorship_publicity/">IJCAI Sponsorship and Publicity Officers</a></li>
+	<li id="menu-item-262" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-262"><a href="https://ijcai.org/officers/ijcai_team/">IJCAI Team</a></li>
+	<li id="menu-item-263" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-263"><a href="https://ijcai.org/officers/local_arrangements_chairs/">Local Arrangements Chairs</a></li>
+	<li id="menu-item-264" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-264"><a href="https://ijcai.org/trustees/former_trustees_serving_on_the_executive_committee/">Former Trustees serving on the Executive Committee</a></li>
+	<li id="menu-item-265" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-265"><a href="https://ijcai.org/officers/other_former_officers/">Other Former Officers</a></li>
+</ul>
+</li>
+</ul>                    </div>
+                                    <div class="footer-column">
+                        <ul id="menu-footer-3" class="footer-menu"><li id="menu-item-266" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-266"><a href="https://ijcai.org/aijd/">AI Journal</a></li>
+<li id="menu-item-267" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-267"><a href="https://ijcai.org/aboutijcai/">About</a>
+<ul class="sub-menu">
+	<li id="menu-item-268" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-268"><a href="https://ijcai.org/aboutijcai/">About IJCAI</a></li>
+	<li id="menu-item-313" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-313"><a href="https://ijcai.org/documents/">Documents</a></li>
+	<li id="menu-item-269" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-269"><a href="https://ijcai.org/contact/">Contact Information</a></li>
+</ul>
+</li>
+</ul>                    </div>
+                            </div>
+
+            <a href="#top" class="back-to-top">
+                <span class="back-to-top__triangle"></span>
+                <span>Back to top</span>
+            </a>
+
+            <div class="legal-row">
+                                <a href="https://ijcai.org/publication_ethics/">Publication Ethics</a>
+                                                    <a href="https://ijcai.org/privacy_policy/">Privacy</a>
+                                <span>&copy; 2026 International Joint Conferences on Artificial Intelligence</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/ijcai/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--text-shadow--light: 0.05em 0.05em 0.1em rgba(0, 0, 0, 0.3);--wp--preset--text-shadow--strong: 0.1em 0.1em 0.25em rgba(0, 0, 0, 0.5);--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}.has-light-text-shadow{text-shadow: var(--wp--preset--text-shadow--light) !important;}.has-strong-text-shadow{text-shadow: var(--wp--preset--text-shadow--strong) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+<script id="ijcai-archive-js" src="https://ijcai.org/wp-content/themes/ijcai/assets/js/archive.js?ver=1.3.0"></script>
+<script id="ijcai-main-js" src="https://ijcai.org/wp-content/themes/ijcai/assets/js/main.js?ver=1.0.2"></script>
+<script id="wp-emoji-settings" type="application/json">
+{"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"https://ijcai.org/wp-includes/js/wp-emoji-release.min.js?ver=7.2"}}
+</script>
+<script type="module">
+/*! This file is auto-generated */
+var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof HTMLScriptElement))throw new Error("Element missing: "+e);const o=JSON.parse(t.text),s=(window._wpemojiSettings=o,"wpEmojiSettingsSupports"),i=["flag","emoji"];function c(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(s,JSON.stringify(t))}catch(e){}}function p(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const r=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===r[t])}function f(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,r){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!r(e,"\ud83e\udec8")}}function l(e,t,n,r){let a;if(!(a=("undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0})))throw new Error("Unable to obtain a 2D context for the emoji support tests.");a.textBaseline="top",a.font="600 32px Arial";const o={};return e.forEach(e=>{o[e]=t(a,e,n,r)}),o}function g(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}o.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{var e=function(){try{var e=sessionStorage.getItem(s);if(null===e)return null;var t=JSON.parse(e);if("object"==typeof t&&"number"==typeof t.timestamp&&(new Date).valueOf()<t.timestamp+604800&&"object"==typeof t.supportTests)return t.supportTests}catch(e){}return null}();if(e)t(e);else{if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&"function"==typeof URL.createObjectURL&&"undefined"!=typeof Blob)try{var n="postMessage("+l.toString()+"("+[JSON.stringify(i),u.toString(),p.toString(),f.toString()].join(",")+"));",r=new Blob([n],{type:"text/javascript"});const a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=e=>{c(e.data),a.terminate(),t(e.data)})}catch(e){}e=l(i,u,p,f);c(e),t(e)}}).then(e=>{for(const a in e){var t=a,n=e[t];o.supports[t]=n,o.supports.everything=o.supports.everything&&n,"flag"!==t&&(o.supports.everythingExceptFlag=o.supports.everythingExceptFlag&&n)}var r;o.supports.everythingExceptFlag=o.supports.everythingExceptFlag&&!o.supports.flag,o.supports.everything||((r=o.source||{}).concatemoji?g(r.concatemoji):r.wpemoji&&r.twemoji&&(g(r.twemoji),g(r.wpemoji)))});
+//# sourceURL=https://ijcai.org/wp-includes/js/wp-emoji-loader.min.js
+</script>
+</body>
+</html>

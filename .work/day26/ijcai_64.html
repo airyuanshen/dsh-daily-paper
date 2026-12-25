@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tool Call Dependency Graphs Enable Deep LLM Reasoning Evaluation and Better Explanations | IJCAI</title>
+<meta name='robots' content='max-image-preview:large' />
+<meta name="citation_title" content="Tool Call Dependency Graphs Enable Deep LLM Reasoning Evaluation and Better Explanations">
+<meta name="citation_author" content="Ferguson, Nick">
+<meta name="citation_author_institution" content="School of Informatics , University of Edinburgh">
+<meta name="citation_author" content="Bundy, Alan">
+<meta name="citation_author_institution" content="School of Informatics , University of Edinburgh">
+<meta name="citation_author" content="Nuamah, Kwabena">
+<meta name="citation_author_institution" content="School of Informatics , University of Edinburgh">
+<meta name="citation_publication_date" content="2026">
+<meta name="citation_conference_title" content="Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence">
+<meta name="citation_publisher" content="International Joint Conferences on Artificial Intelligence Organization">
+<meta name="citation_firstpage" content="562">
+<meta name="citation_lastpage" content="570">
+<meta name="citation_doi" content="10.24963/ijcai.2026/64">
+<meta name="citation_pdf_url" content="https://ijcai.org/proceedings/2026/0064.pdf">
+<meta name="citation_abstract_html_url" content="https://ijcai.org/proceedings/2026/64">
+<link rel="canonical" href="https://ijcai.org/proceedings/2026/64">
+<link rel="alternate" type="text/markdown" href="https://ijcai.org/proceedings/2026/64.md">
+<link rel="alternate" type="application/json" href="https://ijcai.org/proceedings/2026/64.json">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"Tool Call Dependency Graphs Enable Deep LLM Reasoning Evaluation and Better Explanations","name":"Tool Call Dependency Graphs Enable Deep LLM Reasoning Evaluation and Better Explanations","abstract":"Evaluation of tool-augmented Large Language Models (LLMs) has not advanced far beyond final answer accuracy, and neglects in-depth evaluation of reasoning ability despite it being a central claim of recent models. We aim to address this gap by developing a dependency graph-based evaluation to give insight into meta-level reasoning ability. We create a two-stage algorithm to construct dependency graphs from a series of LLM-generated tool calls: in the first stage creating nodes for tool calls, then in the second creating edges where tool call results are identified as being used as arguments in subsequent calls. The resulting graph facilitates the development of graph-theoretic metrics which allows deeper evaluation of the reasoning ability of LLMs over the task in question. We also use the dependency graph to assist with the generation of natural language explanations of the question-answering process. We create a baseline explanation generated from the list of tool calls, and a graph-augmented explanation which incorporates information about information provenance. A human evaluation study shows that our graph-augmented explanations are preferred across three key explainability criteria, although the extra detail contained impacts ease of understanding.","author":[{"@type":"Person","name":"Nick Ferguson","url":"https://ijcai.org/authors/nick-ferguson/","affiliation":{"@type":"Organization","name":"School of Informatics , University of Edinburgh"}},{"@type":"Person","name":"Alan Bundy","url":"https://ijcai.org/authors/alan-bundy/","affiliation":{"@type":"Organization","name":"School of Informatics , University of Edinburgh"}},{"@type":"Person","name":"Kwabena Nuamah","url":"https://ijcai.org/authors/kwabena-nuamah/","affiliation":{"@type":"Organization","name":"School of Informatics , University of Edinburgh"}}],"datePublished":"2026","isPartOf":{"@type":"Book","name":"Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence","isbn":"978-1-956792-09-6","url":"https://ijcai.org/proceedings/2026/"},"publisher":{"@type":"Organization","name":"International Joint Conferences on Artificial Intelligence Organization"},"url":"https://ijcai.org/proceedings/2026/64","keywords":"Natural Language Processing: Question answering; AI Ethics, Trust, Fairnes: Trustworthy AI; AI Ethics, Trust, Fairnes: Explainability and interpretability","identifier":{"@type":"PropertyValue","propertyID":"DOI","value":"10.24963/ijcai.2026/64"},"sameAs":"https://doi.org/10.24963/ijcai.2026/64","pageStart":562,"pageEnd":570,"encoding":{"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":"https://ijcai.org/proceedings/2026/0064.pdf"}}</script>
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#3858e9;--wp-admin-theme-color--rgb:56,88,233;--wp-admin-theme-color-darker-10:#2145e6;--wp-admin-theme-color-darker-10--rgb:33.0384615385,68.7307692308,230.4615384615;--wp-admin-theme-color-darker-20:#183ad6;--wp-admin-theme-color-darker-20--rgb:23.6923076923,58.1538461538,214.3076923077;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}body.admin-color-fresh{--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){body.admin-color-fresh{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}:root .has-inline-color,:root .has-link-color a,:root .has-text-color{-webkit-text-fill-color:currentColor}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;overflow-wrap:normal!important;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}@supports (not (-webkit-backdrop-filter:blur(1px))) and (not (-moz-appearance:none)){mtd[columnalign=right]{text-align:-webkit-right}mtd[columnalign=left]{text-align:-webkit-left}menclose[notation~=top]{border-top:.065em solid;padding-top:.1em}menclose[notation~=bottom]{border-bottom:.065em solid;padding-bottom:.1em}}
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+<style id="wp-block-styles-placeholder-inline-css">
+:root { --wp-internal-comment: "Placeholder for wp_hoist_late_printed_styles() to replace with the block styles printed at wp_footer." }
+/*# sourceURL=wp-block-styles-placeholder-inline-css */
+</style>
+<style id="wp-global-styles-placeholder-inline-css">
+:root { --wp-internal-comment: "Placeholder for wp_hoist_late_printed_styles() to replace with the global-styles printed at wp_footer." }
+/*# sourceURL=wp-global-styles-placeholder-inline-css */
+</style>
+<link rel='stylesheet' id='ijcai-main-css' href='https://ijcai.org/wp-content/themes/ijcai/assets/css/main.css?ver=1.0.17' media='all' />
+<link rel='stylesheet' id='ijcai-archive-css' href='https://ijcai.org/wp-content/themes/ijcai/assets/css/archive.css?ver=1.4.0' media='all' />
+<link rel="https://api.w.org/" href="https://ijcai.org/wp-json/" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://ijcai.org/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 7.2" />
+<link rel="icon" href="https://ijcai.org/wp-content/themes/ijcai/assets/img/favicon.ico?v=2" sizes="any">
+<link rel="icon" href="https://ijcai.org/wp-content/themes/ijcai/assets/img/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://ijcai.org/wp-content/themes/ijcai/assets/img/apple-touch-icon.png?v=2">
+</head>
+<body class="wp-theme-ijcai ijcai-archive ijcai-archive--article">
+
+<header class="site-header">
+    <div class="site-header__bar">
+        <span class="site-header__spacer"></span>
+        <a href="https://ijcai.org/" class="site-logo">
+            <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/logo.svg"
+                 width="247" height="105" alt="IJCAI">
+        </a>
+        <button class="nav-toggle" aria-label="Toggle navigation"
+                aria-expanded="false" aria-controls="nav-panel">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+    <nav id="nav-panel" class="nav-panel" aria-label="Primary Navigation">
+        <ul id="menu-primary" class="nav-panel__menu"><li id="menu-item-230" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-230"><a href="https://ijcai.org/future_conferences/">Conferences</a>
+<ul class="sub-menu">
+	<li id="menu-item-231" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-231"><a href="https://ijcai.org/future_conferences/">Future Conferences</a></li>
+	<li id="menu-item-232" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-232"><a href="https://ijcai.org/past_conferences/">Past Conferences</a></li>
+</ul>
+</li>
+<li id="menu-item-233" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-233"><a href="https://ijcai.org/ijcai_proceedings/">Proceedings</a>
+<ul class="sub-menu">
+	<li id="menu-item-235" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-235"><a href="https://ijcai.org/ijcai_proceedings/">IJCAI Proceedings</a></li>
+	<li id="menu-item-425" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-425"><a href="https://ijcai.org/ai_for_good_symposium/">AI for Good Symposium</a></li>
+</ul>
+</li>
+<li id="menu-item-236" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-236"><a href="https://ijcai.org/awards/">Awards</a></li>
+<li id="menu-item-237" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-237"><a href="https://ijcai.org/trustees/current_trustees/">Trustees/officers</a>
+<ul class="sub-menu">
+	<li id="menu-item-238" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-238"><a href="https://ijcai.org/trustees/current_trustees/">Current trustees</a></li>
+	<li id="menu-item-239" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-239"><a href="https://ijcai.org/trustees/trustees_elect/">Trustees Elect</a></li>
+	<li id="menu-item-240" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-240"><a href="https://ijcai.org/officers/ijcai_secretariat/">IJCAI Secretariat</a></li>
+	<li id="menu-item-241" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-241"><a href="https://ijcai.org/officers/sponsorship_publicity/">IJCAI Sponsorship and Publicity Officers</a></li>
+	<li id="menu-item-242" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-242"><a href="https://ijcai.org/officers/ijcai_team/">IJCAI Team</a></li>
+	<li id="menu-item-243" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-243"><a href="https://ijcai.org/officers/local_arrangements_chairs/">Local Arrangements Chairs</a></li>
+	<li id="menu-item-244" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-244"><a href="https://ijcai.org/trustees/former_trustees_serving_on_the_executive_committee/">Former Trustees serving on the Executive Committee</a></li>
+	<li id="menu-item-245" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-245"><a href="https://ijcai.org/officers/other_former_officers/">Other Former Officers</a></li>
+</ul>
+</li>
+<li id="menu-item-246" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-246"><a href="https://ijcai.org/aijd/">AI Journal</a></li>
+<li id="menu-item-247" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-247"><a href="https://ijcai.org/aboutijcai/">About</a>
+<ul class="sub-menu">
+	<li id="menu-item-248" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-248"><a href="https://ijcai.org/aboutijcai/">About IJCAI</a></li>
+	<li id="menu-item-314" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-314"><a href="https://ijcai.org/documents/">Documents</a></li>
+	<li id="menu-item-249" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-249"><a href="https://ijcai.org/contact/">Contact Information</a></li>
+</ul>
+</li>
+</ul>    </nav>
+</header>
+
+<main id="main" class="site-main" style="--vol-tint:rgb(205,219,231);--vol-ink:rgb(38,85,125)">
+    <header class="volume-head">
+    <details class="section-nav section-nav--overlay">
+    <summary>Proceedings</summary>
+    <ul>
+                    <li>
+                <a href="https://ijcai.org/ijcai_proceedings/">
+                    IJCAI Proceedings                </a>
+            </li>
+                    <li>
+                <a href="https://ijcai.org/ai_for_good_symposium/">
+                    AI for Good Symposium                </a>
+            </li>
+            </ul>
+</details>
+<nav class="volume-jump" aria-label="Papers">
+    <a class="volume-jump__prev" rel="prev" href="/proceedings/2026/63" aria-label="Previous paper: Explaining Jailbreaks: Structured and Interpretable Safety Assessment for Large Language Models" title="Previous paper: Explaining Jailbreaks: Structured and Interpretable Safety Assessment for Large Language Models"><span>Previous</span></a>    <a class="volume-jump__all" href="https://ijcai.org/proceedings/2026/#paper64" aria-label="All papers of IJCAI 2026"><span>IJCAI </span>2026</a>
+    <a class="volume-jump__next" rel="next" href="/proceedings/2026/65" aria-label="Next paper: Unifying Perspectives: Plausible Counterfactual Explanations on Global, Group-wise, and Local Levels" title="Next paper: Unifying Perspectives: Plausible Counterfactual Explanations on Global, Group-wise, and Local Levels"><span>Next</span></a></nav>
+    <div class="article-head entry-content">
+        <h1 class="article__title">Tool Call Dependency Graphs Enable Deep LLM Reasoning Evaluation and Better Explanations</h1>
+        <p class="article__authors">
+            <span title="School of Informatics , University of Edinburgh"><a href="https://ijcai.org/authors/nick-ferguson/">Nick Ferguson</a></span>, <span title="School of Informatics , University of Edinburgh"><a href="https://ijcai.org/authors/alan-bundy/">Alan Bundy</a></span>, <span title="School of Informatics , University of Edinburgh"><a href="https://ijcai.org/authors/kwabena-nuamah/">Kwabena Nuamah</a></span>        </p>
+        <div class="article__actions">
+                            <a class="action" href="/proceedings/2026/0064.pdf"><span class="action__icon" aria-hidden="true">PDF</span>Download</a>
+                                    <a class="action" href="/proceedings/2026/bibtex/64"><span class="action__icon" aria-hidden="true">Bib</span>BibTeX</a>
+            <a class="action" href="#cite" data-tab-open="cite"><span class="action__icon" aria-hidden="true">“”</span>Cite</a>
+        </div>
+    </div>
+</header>
+    <article class="panel archive-record">
+        
+        <div class="entry-content">
+            <div class="article">
+    <div class="article__grid">
+        <section class="article__abstract">
+            <h2>Abstract</h2>
+                                                <p>Evaluation of tool-augmented Large Language Models (LLMs) has not advanced far beyond final answer accuracy, and neglects in-depth evaluation of reasoning ability despite it being a central claim of recent models. We aim to address this gap by developing a dependency graph-based evaluation to give insight into meta-level reasoning ability. We create a two-stage algorithm to construct dependency graphs from a series of LLM-generated tool calls: in the first stage creating nodes for tool calls, then in the second creating edges where tool call results are identified as being used as arguments in subsequent calls. The resulting graph facilitates the development of graph-theoretic metrics which allows deeper evaluation of the reasoning ability of LLMs over the task in question. We also use the dependency graph to assist with the generation of natural language explanations of the question-answering process. We create a baseline explanation generated from the list of tool calls, and a graph-augmented explanation which incorporates information about information provenance. A human evaluation study shows that our graph-augmented explanations are preferred across three key explainability criteria, although the extra detail contained impacts ease of understanding.</p>                                    </section>
+
+        <aside class="article__facts" aria-label="Publication details">
+            <p class="article__venue">
+                <a href="/proceedings/2026/">Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence</a>.
+                Main Track. Pages 562–570.             </p>
+                            <p class="article__doi"><a href="https://doi.org/10.24963/ijcai.2026/64">https://doi.org/10.24963/ijcai.2026/64</a></p>
+                                        <h2>Keywords</h2>
+                <ul>
+                                            <li>Natural Language Processing: Question answering</li>
+                                            <li>AI Ethics, Trust, Fairnes: Trustworthy AI</li>
+                                            <li>AI Ethics, Trust, Fairnes: Explainability and interpretability</li>
+                                    </ul>
+                                    <p class="article__copyright">&copy; 2026 International Joint Conferences on Artificial Intelligence</p>
+        </aside>
+    </div>
+
+    <div class="article-tabs" data-tabs>
+        <div class="article-tabs__list" role="tablist">
+                            <button role="tab" id="tab-references" aria-controls="references" aria-selected="true">References (39)</button>
+                                        <button role="tab" id="tab-fulltext" aria-controls="fulltext" aria-selected="false">Full text</button>
+                                    <button role="tab" id="tab-cite" aria-controls="cite" aria-selected="false">Cite</button>
+            <button role="tab" id="tab-data" aria-controls="data" aria-selected="false">Data</button>
+        </div>
+
+                    <section role="tabpanel" id="references" aria-labelledby="tab-references">
+                <ol class="references">
+                                            <li value="1">
+                            [Abdin et al., 2024] Marah Abdin, Jyoti Aneja, Harkirat Behl, Sébastien Bubeck, Ronen Eldan, Suriya Gunasekar, Michael Harrison, Russell J. Hewett, Mojan Javaheripi, Piero Kauffmann, James R. Lee, Yin Tat Lee, Yuanzhi Li, Weishung Liu, Caio C. T. Mendes, Anh Nguyen, Eric Price, Gustavo de Rosa, Olli Saarikivi, Adil Salim, Shital Shah, Xin Wang, Rachel Ward, Yue Wu, Dingli Yu, Cyril Zhang, and Yi Zhang. Phi-4 Technical Report, December 2024. arXiv:2412.08905 [cs].                                                                                </li>
+                                            <li value="2">
+                            [Brown et al., 2020] Tom Brown, Benjamin Mann, Nick Ry- der, Melanie Subbiah, Jared D Kaplan, Prafulla Dhari- wal, Arvind Neelakantan, Pranav Shyam, Girish Sastry, Amanda Askell, Sandhini Agarwal, Ariel Herbert-Voss, Gretchen Krueger, Tom Henighan, Rewon Child, Aditya Ramesh, Daniel Ziegler, Jeffrey Wu, Clemens Winter, Chris Hesse, Mark Chen, Eric Sigler, Mateusz Litwin, Scott Gray, Benjamin Chess, Jack Clark, Christopher Berner, Sam McCandlish, Alec Radford, Ilya Sutskever, and Dario Amodei. Language models are few-shot learn- ers. In Advances in neural information processing sys- tems, volume 33, pages 1877-1901.                                                                                </li>
+                                            <li value="3">
+                            Curran Associates, Inc., 2020.                                                                                </li>
+                                            <li value="4">
+                            [Bundy, 1983] Alan Bundy. The Computer Modelling of Mathematical Reasoning. Academic Press, 1983.                                                                                </li>
+                                            <li value="5">
+                            [Chen et al., 2025] Chen Chen, Xinlong Hao, Weiwen Liu, Xu Huang, Xingshan Zeng, Shuai Yu, Dexun Li, Yue- feng Huang, Xiangcheng Liu, Wang Xinzhi, and Wu Liu. ACEBench: A Comprehensive Evaluation of LLM Tool Usage. In Findings of the Association for Computational Linguistics: EMNLP 2025, pages 12970-12998, Suzhou, China, 2025. Association for Computational Linguistics.                                                                                </li>
+                                            <li value="6">
+                            [Cobbe et al., 2021] Karl Cobbe, Vineet Kosaraju, Moham- mad Bavarian, Mark Chen, Heewoo Jun, Lukasz Kaiser, Matthias Plappert, Jerry Tworek, Jacob Hilton, Reiichiro Nakano, Christopher Hesse, and John Schulman. Training Verifiers to Solve Math Word Problems, November 2021.                                                                                </li>
+                                            <li value="7">
+                            [Devlin et al., 2019] Jacob Devlin, Ming-Wei Chang, Ken- ton Lee, and Kristina Toutanova. BERT: Pre-training of Deep Bidirectional Transformers for Language Under- standing. In Proceedings of the 2019 Conference of the North, pages 4171-4186, Minneapolis, Minnesota, 2019. Association for Computational Linguistics.                                                                                </li>
+                                            <li value="8">
+                            [Ferguson et al., 2026] Nick Ferguson, Alan Bundy, and Kwabena Nuamah. Exploring the Meta-level Reasoning of Large Language Models via a Tool-based Multi-hop Tab- ular Question Answering Task, January 2026.                                                                                </li>
+                                            <li value="9">
+                            [Gao et al., 2023] Luyu Gao, Aman Madaan, Shuyan Zhou, Uri Alon, Pengfei Liu, Yiming Yang, Jamie Callan, and Graham Neubig. PAL: Program-aided language models. In Proceedings of the 40th International Conference on Machine Learning, volume 202 of Proceedings of Ma- chine Learning Research, pages 10764-10799. PMLR, July 2023.                                                                                </li>
+                                            <li value="10">
+                            [Gemini Team, 2025] Gemini Team. Gemini: A Family of Highly Capable Multimodal Models, May 2025.                                                                                </li>
+                                            <li value="11">
+                            [Geva et al., 2021] Mor Geva, Daniel Khashabi, Elad Segal, Tushar Khot, Dan Roth, and Jonathan Berant. Did Aristo- tle Use a Laptop? A Question Answering Benchmark with Implicit Reasoning Strategies. Transactions of the Asso- ciation for Computational Linguistics, 9:346-361, April 2021.                                                                                </li>
+                                            <li value="12">
+                            [Golovneva et al., 2023] Olga Golovneva, Moya Peng Chen, Spencer Poff, Martin Corredor, Luke Zettlemoyer, Maryam Fazel-Zarandi, and Asli Celikyilmaz. ROSCOE: A suite of metrics for scoring step-by-step reasoning. In The Eleventh International Conference on Learning Rep- resentations, 2023.                                                                                </li>
+                                            <li value="13">
+                            [Guo et al., 2024] Yue Guo, Wei Qiu, Gondy Leroy, Sheng Wang, and Trevor Cohen. Retrieval augmentation of large language models for lay language generation. Journal of Biomedical Informatics, 149:104580, January 2024.                                                                                </li>
+                                            <li value="14">
+                            [Hao et al., 2024] Shibo Hao, Yi Gu, Haotian Luo, Tianyang Liu, Xiyan Shao, Xinyuan Wang, Shuhua Xie, Haodi Ma, Adithya Samavedhi, Qiyue Gao, Zhen Wang, and Zhiting Hu. LLM reasoners: New evaluation, library, and analysis of step-by-step reasoning with large language models. In ICLR 2024 Workshop on Large Language Model (LLM) Agents, 2024.                                                                                </li>
+                                            <li value="15">
+                            [He et al., 2024] Hangfeng He, Hongming Zhang, and Dan Roth. SocREval: Large Language Models with the So- cratic Method for Reference-free Reasoning Evaluation. In Findings of the Association for Computational Linguis- tics: NAACL 2024, pages 2736-2764, Mexico City, Mex- ico, 2024. Association for Computational Linguistics.                                                                                </li>
+                                            <li value="16">
+                            [Hoffman et al., 2019] Robert R. Hoffman, Shane T. Mueller, Gary Klein, and Jordan Litman. Metrics for Explainable AI: Challenges and Prospects, February 2019.                                                                                </li>
+                                            <li value="17">
+                            [Krippendorff, 2018] Klaus Krippendorff. Content Analysis: An Introduction to Its Methodology. Sage publications, 2018.                                                                                </li>
+                                            <li value="18">
+                            [Li et al., 2022] Yujia Li, David Choi, Junyoung Chung, Nate Kushman, Julian Schrittwieser, Rémi Leblond, Tom Eccles, James Keeling, Felix Gimeno, Agustin Dal Lago, Thomas Hubert, Peter Choy, Cyprien De Mas- son d&#039;Autume, Igor Babuschkin, Xinyun Chen, Po-Sen Huang, Johannes Welbl, Sven Gowal, Alexey Cherepanov, James Molloy, Daniel J. Mankowitz, Esme Suther- land Robson, Pushmeet Kohli, Nando De Freitas, Koray Kavukcuoglu, and Oriol Vinyals. Competition-level code generation with AlphaCode. Science, 378(6624):1092- 1097, December 2022.                                                                                </li>
+                                            <li value="19">
+                            [Llama 3 Team, 2024] Llama 3 Team. The Llama 3 Herd of Models, August 2024. arXiv:2407.21783 [cs].                                                                                </li>
+                                            <li value="20">
+                            [Lu et al., 2025] Jiarui Lu, Thomas Holleis, Yizhe Zhang, Bernhard Aumayer, Feng Nan, Haoping Bai, Shuang Ma, Shen Ma, Mengyu Li, Guoli Yin, Zirui Wang, and Ruom- ing Pang. ToolSandbox: A Stateful, Conversational, Inter- active Evaluation Benchmark for LLM Tool Use Capabili- ties. In Findings of the Association for Computational Lin- guistics: NAACL 2025, pages 1160-1183, Albuquerque, New Mexico, 2025. Association for Computational Lin- guistics. [Mialon et al., 2023]                                                                                </li>
+                                            <li value="21">
+                            Grégoire Mialon, Roberto Dessi, Maria Lomeli, Christoforos Nalmpantis, Ramakanth Pasunuru, Roberta Raileanu, Baptiste Roziere, Timo Schick, Jane Dwivedi-Yu, Asli Celikyilmaz, Edouard Grave, Yann Le- Cun, and Thomas Scialom. Augmented language models: A survey. Transactions on Machine Learning Research, 2023.                                                                                </li>
+                                            <li value="22">
+                            [Miller, 2019] Tim Miller. Explanation in artificial intelli- gence: Insights from the social sciences. Artificial Intelli- gence, 267:1-38, February 2019.                                                                                </li>
+                                            <li value="23">
+                            [Mohseni et al., 2021] Sina Mohseni, Niloofar Zarei, and Eric D. Ragan. A Multidisciplinary Survey and Frame- work for Design and Evaluation of Explainable AI Sys- tems. ACM Transactions on Interactive Intelligent Sys- tems, 11:1-45, December 2021.                                                                                </li>
+                                            <li value="24">
+                            [Nuamah and Bundy, 2020] Kwabena Nuamah and Alan Bundy. Explainable Inference in the FRANK Query An- swering System. In European Conference on Artificial In- telligence (ECAI), volume 325 of Frontiers in Artificial Intelligence and Applications, pages 2441-2448, Spain, 2020. IOS Press.                                                                                </li>
+                                            <li value="25">
+                            [Parisi et al., 2022] Aaron Parisi, Yao Zhao, and Noah Fiedel. TALM: Tool Augmented Language Models, May 2022.                                                                                </li>
+                                            <li value="26">
+                            [Patil et al., 2024] Shishir G. Patil, Tianjun Zhang, Xin Wang, and Joseph E. Gonzalez. Gorilla: Large language model connected with massive apis. In Advances in Neural Information Processing Systems, volume 37.                                                                                </li>
+                                            <li value="27">
+                            [Patil et al., 2025] Shishir G Patil, Huanzhi Mao, Fanjia Yan, Charlie Cheng-Jie Ji, Vishnu Suresh, Ion Stoica, and Joseph E. Gonzalez. The berkeley function calling leader- board (BFCL): From tool use to agentic evaluation of large language models. In Forty-Second International Confer- ence on Machine Learning, 2025.                                                                                </li>
+                                            <li value="28">
+                            [Prasad et al., 2023] Archiki Prasad, Swarnadeep Saha, Xi- ang Zhou, and Mohit Bansal. ReCEval: Evaluating Rea- soning Chains via Correctness and Informativeness. In Proceedings of the 2023 Conference on Empirical Meth- ods in Natural Language Processing, pages 10066-10086, Singapore, 2023. Association for Computational Linguis- tics.                                                                                </li>
+                                            <li value="29">
+                            [Qin et al., 2024] Yujia Qin, Shihao Liang, Yining Ye, Kun- lun Zhu, Lan Yan, Yaxi Lu, Yankai Lin, Xin Cong, Xian- gru Tang, Bill Qian, Sihan Zhao, Lauren Hong, Runchu Tian, Ruobing Xie, Jie Zhou, Mark Gerstein, dahai li, Zhiyuan Liu, and Maosong Sun. ToolLLM: Facilitating large language models to master 16000+ real-world APIs. In The Twelfth International Conference on Learning Rep- resentations, 2024.                                                                                </li>
+                                            <li value="30">
+                            [Quan et al., 2025] Xin Quan, Marco Valentino, Danilo Car- valho, Dhairya Dalal, and Andre Freitas. PEIRCE: Uni- fying Material and Formal Reasoning via LLM-Driven Neuro-Symbolic Refinement. In Proceedings of the 63rd Annual Meeting of the Association for Computational Lin- guistics (Volume 3: System Demonstrations), pages 11- 21, Vienna, Austria, 2025. Association for Computational Linguistics.                                                                                </li>
+                                            <li value="31">
+                            [Radford et al., 2019] Alec Radford, Jeffrey Wu, Rewon Child, David Luan, Dario Amodei, and Ilya Sutskever. Language Models are Unsupervised Multitask Learners. 2019.                                                                                </li>
+                                            <li value="32">
+                            [Schick et al., 2023] Timo Schick, Jane Dwivedi-Yu, Roberto Dessí, Roberta Raileanu, Maria Lomeli, Eric Hambro, Luke Zettlemoyer, Nicola Cancedda, and Thomas Scialom. Toolformer: Language models can teach themselves to use tools. In Proceedings of the 37th International Conference on Neural Information Processing Systems, Nips &#039;23.                                                                                </li>
+                                            <li value="33">
+                            [Tyen et al., 2024] Gladys Tyen, Hassan Mansoor, Victor Carbune, Peter Chen, and Tony Mak. LLMs cannot find reasoning errors, but can correct them given the error loca- tion. In Findings of the Association for Computational Lin- guistics ACL 2024, pages 13894-13908, Bangkok, Thai- land and virtual meeting, 2024. Association for Computa- tional Linguistics.                                                                                </li>
+                                            <li value="34">
+                            [Wang et al., 2023a] Boshi Wang, Xiang Yue, and Huan Sun. Can ChatGPT Defend its Belief in Truth? Evaluating LLM Reasoning via Debate. In Findings of the Association for Computational Linguistics: EMNLP 2023, pages 11865- 11881, Singapore, 2023. Association for Computational Linguistics.                                                                                </li>
+                                            <li value="35">
+                            [Wang et al., 2023b] Xuezhi Wang, Jason Wei, Dale Schuur- mans, Quoc V Le, Ed H. Chi, Sharan Narang, Aakanksha Chowdhery, and Denny Zhou. Self-consistency improves chain of thought reasoning in language models. In The Eleventh International Conference on Learning Represen- tations, 2023.                                                                                </li>
+                                            <li value="36">
+                            [Wei et al., 2022] Jason Wei, Xuezhi Wang, Dale Schuur- mans, Maarten Bosma, brian ichter, Fei Xia, Ed Chi, Quoc V Le, and Denny Zhou. Chain-of-thought prompting elicits reasoning in large language models. In Advances in Neural Information Processing Systems, volume 35, pages 24824-24837.                                                                                </li>
+                                            <li value="37">
+                            Curran Associates, Inc., 2022.                                                                                </li>
+                                            <li value="38">
+                            [Yao et al., 2023] Shunyu Yao, Dian Yu, Jeffrey Zhao, Izhak Shafran, Tom Griffiths, Yuan Cao, and Karthik Narasimhan. Tree of thoughts: Deliberate problem solv- ing with large language models. In Advances in Neural In- formation Processing Systems, volume 36, pages 11809- 11822.                                                                                </li>
+                                            <li value="39">
+                            Curran Associates, Inc., 2023.                                                                                </li>
+                                    </ol>
+                <p class="tab-note">References were extracted automatically from the PDF and may contain errors.</p>
+            </section>
+        
+                    <section role="tabpanel" id="fulltext" aria-labelledby="tab-fulltext" hidden>
+                <p class="tab-note">Full text extracted automatically from the PDF; figures, tables and equations may differ. The PDF is the version of record.</p>
+                <div class="fulltext"><h2>1 Introduction</h2>
+<p>Large Language Models (LLMs), [Brown et al., 2020; Radford et al., 2019; Devlin et al., 2019] have evolved from general purpose text-generation models to hybrid systems with claims of advanced reasoning ability. While earlier LLMs required greater efforts to elicit performance at more complex tasks [Wei et al., 2022; Wang et al., 2023b] inter alia, reasoning ability is now a central claim of recent LLMs [Llama 3 Team, 2024; Abdin et al., 2024; Gemini Team, 2025]. Such models are now frequently augmented with capability to use external tools [Mialon et al., 2023; Gao et al., 2023; Parisi et al., 2022], which enables well-known weaknesses of LLMs such as arithmetic reasoning and data fabrication to be alleviated through interaction with reliable &amp; interpretable symbolic programs. Similarly, code generation models have been shown to provide a versatile problem-solving approach to many reasoning benchmarks [Li et al., 2022].</p>
+<p>Despite these advances, a major outstanding problem is the evaluation of the reasoning ability itself. Claims of the advanced reasoning ability of recent models is frequently inferred using basic metrics, such as final answer accuracy on popular multi-hop reasoning benchmarks like GSM8k [Cobbe et al., 2021] or StrategyQA [Geva et al., 2021]. While the term reasoning may take many forms, we focus on the problem of evaluating meta-level reasoning [Bundy, 1983], which can be understood as the problem of reasoning about the intermediate steps required to find a solution to a problem, and utilising appropriate object-level processes to complete such steps. We aim to address this gap by using the tool-calling paradigm as a lens through which we view the problem of evaluating meta-level reasoning. Tool calls serve as an intermediate representation of a meta-level reasoning process: interpretable, discretised steps which follow from a multi-step natural language plan.</p>
+<p>Evaluating the ability of LLMs to utilise tools to complete a task may take different forms depending on the difficulty or requirements of the task. For example, when evaluating the correctness of a single tool call, simple accuracy metrics may be appropriate. While this may indicate whether a model can select the correct tool in constrained task settings, a different approach is needed to understand LLM tool use (and by extension, reasoning) ability for more complex tasks; multiple conversation turns; and use of a variety of different tools.</p>
+<p>To address the problem of evaluating and explaining the reasoning ability of LLMs with tool use, in this paper we propose a reference-free method (i.e., not reliant on example solutions) for generating dependency graphs from a series of LLM-generated tool calls, which we use to define three graph-theoretic metrics aimed at providing tangible measures of meta-level reasoning quality. Additionally, we use information contained in the structure of the graph to improve natural language explanations of the quality of meta-level reasoning undertaken in the question-answering process, enabling better faulty reasoning detection. Our hypotheses are:</p>
+<ol>
+<li style="list-style-type: '1. ';">Creating a directed acyclic graph from a series of LLMgenerated tool calls provides a versatile platform that enables the use of graph-theoretic metrics to obtain deeper empirical analysis of the reasoning process compared to basic final answer accuracy.</li>
+</ol>
+<figure><figcaption><div class="caption">Figure 1: Overview of our graph generation and evaluation process. 1 We evaluate a range of LLMs on a multi-hop tabular QA dataset. (§3.1) 2 The list of tool calls and results is extracted into a single formatted list. (§3.1) 3 Dependency graphs which model tool use are created using our algorithm.(§3.2) 4 Graph-theoretic metrics are designed to quantify reasoning performance (§3.3). 5 Using the graph, natural language explanations are created and evaluated using human participants. (§4)</div></figcaption><img src="/proceedings/2026/fulltext/64/image_000000_bec44049690c5dacadd61411f7f31f96804dd9334f1a487f4b4a49a60df7a9ce.png"></figure>
+<ol>
+<li style="list-style-type: '2. ';">Information contained in such graphs improves the explanations of the meta-level reasoning process.</li>
+</ol>
+<p>In addressing these, we make the following contributions:</p>
+<ul>
+<li style="list-style-type: '· ';">A reference-free algorithm for creating dependency graphs from a series of LLM-generated tool calls, with each node representing a tool call, and each edge representing the use of one tool's result as the argument to a subsequent call.</li>
+<li style="list-style-type: '· ';">Three proposed graph-theoretic metrics which demonstrate the depth of evaluation and insight into reasoning ability which is enabled by the graph structure.</li>
+<li style="list-style-type: '· ';">A human evaluation study showing that human participants find natural language explanations incorporating information from the graph structure useful for judging the quality of the answer produced by the LLM.</li>
+</ul>
+<h2>2 Background &amp;RelatedWork</h2>
+<p>Evaluation of tool augmented language models has attracted much attention, with numerous datasets, benchmarks, and fine-tuned tool-use models released over recent years. However, despite innovations in the training of LLMs to utilise tools, evaluation of such approaches tends to be limited to accuracy, pass rate, or substring matching metrics. Substring matching over k generated words has been employed [Schick et al., 2023], even if over real, human-generated references [Patil et al., 2025; Patil et al., 2024]. Pass and win rates using an LLM-based evaluator can quantify preference for candidate approaches [Qin et al., 2024]. Domain experts to handcreate solutions over which a similarity score is computed between the LLM-generated tool calls [Lu et al., 2025], and plain accuracy is still employed even if a range of different tool-use scenarios are used [Chen et al., 2025].</p>
+<p>LLM-as-a-judge, in which LLM outputs are evaluated by one or more other LLMs, is a popular method of evaluating LLM reasoning more generally. A range of prompting methods demonstrates correlation with human judgements [He et al., 2024], localisation and correction of inconsistencies in reasoning chains can be performed [Tyen et al., 2024], while debate can probe reasoning strength [Wang et al., 2023a]. Alternatively, custom reasoning metrics may be defined to reflect the quality of reasoning undertaken [Hao et al., 2024];</p>
+<p>[Prasad et al., 2023] score reasoning chains on correctiveness and informativeness, while [Golovneva et al., 2023] define a range of custom reasoning quality metrics and train a model using synthetic- and human-labelled judgements.</p>
+<p>Design of good explanations has been extensively described [Miller, 2019; Mohseni et al., 2021; Hoffman et al., 2019] inter alia. While this area of explainable AI (XAI) was developed alongside systems which typically produce a single decision or prediction, systems which explain technical or structured processes still benefit from the same design principles. Examples include prompting LLMs to generate baseline explanations of biomedical literature, augmented with knowledge retrieval to create lay-explanations [Guo et al., 2024]; constructing explanations incrementally from a reasoning graph [Nuamah and Bundy, 2020]; and integrate prompting of LLMs and information retrieval for iterative refinement of natural language explanations [Quan et al., 2025].</p>
+<h2>3 Tool Call Dependency Graphs</h2>
+<p>In this section, we outline our methodology for evaluating the meta-level reasoning of LLMs, shown in parts 1-4 of figure 1. First, we describe the scenario which we use to develop our graph generation algorithm: outputs from LLMs evaluated on a multi-hop dataset requiring arithmetic reasoning over numeric tabular data. We then develop an algorithm to create a directed acyclic graph from the list of tool call messages output by the LLMs. These graphs, which we refer to as Tool Call Dependency Graphs (TCDGs), are created post-hoc using only lists of messages generated by the LLM. Each node on a TCDG represents a tool call, and each edge u → v highlights where the result of the tool call u is predicted to have been used as an argument in tool call v. This captures about information about the flow of data throughout the reasoning process, and creates a structured representation of the solution as a whole. We then define three graph-theoretic metrics which take a TCDG as input, and output values which give tangible impressions of meta-level reasoning-related criteria.</p>
+<p>Our TCDG is a tool for analysing the outputs of LLMs posthoc, and not an assistive workflow, plan generation method, or chain-of-thought-based reasoning aid designed to support LLMs at inference time.</p>
+<figure><figcaption><div class="caption">Figure 2: Illustration of a subgraph of a TCDG generated using our algorithm. The original question was &quot;What was the total population of Western Europe in 2019?&quot;. The LLM, as described in section 3.1 and figure 1, uses a set of tools to perform object-level reasoning. Here, two tool calls are performed which access data relating to country identification in a given region, and identifying a relevant indicator. A subsequent call uses the results of these calls as arguments, with labelled edges showing the flow of information.</div></figcaption><img src="/proceedings/2026/fulltext/64/image_000001_75e726eeb6fb81fb99b27f01e51490c858849e3ad560ac1505fedcbac8cbb565.png"></figure>
+<h2>3.1 Source Material and ProblemContext</h2>
+<p>The dataset which we use to develop our graph construction algorithm is derived from [Ferguson et al., 2026]. The authors evaluate several LLMs on a multi-hop question answering task requiring meta-level reasoning to create a plan to answer questions, and object-level reasoning to implement each step in the plan using arithmetic and tabular data retrieval. Question types are templated and are paired with gold standard answers against which the outputs of LLMs can be evaluated using final answer accuracy. To answer questions, object-level processes are implemented as elementary data retrieval and arithmetic tools which the LLM may call. Models are held in a loop in which models they are able to call tools and receive results before acting on the next step of the plan. This stage repeats, with the model making tool calls and receiving results, until a dedicated 'final answer' tool is called. As a test domain, questions are constructed around the values of World Bank indicator data across different countries and years 1 .</p>
+<p>However, to produce an answer, the LLMs may be required to perform upwards of 50 tool calls to obtain the necessary data and perform the required arithmetic. Therefore, evaluation of the system's meta-level reasoning ability using final answer accuracy alone cannot capture information about the actions taken in the intermediate process. This necessitates an alternative approach, embodied in our graph-theoretic solution which we describe below.</p>
+<h2>3.2 Algorithm</h2>
+<p>We create TCDGs using a two-stage algorithm. Inputs to the algorithm are an ordered list of tool call messages output from evaluation of LLMs on the above task. These are denoted C = [c1, . . . , ck], where ci = (ti, ai, ri), and ti is the ith tool call; ai is a tool argument-value mapping; and ri is the result of the call. The algorithm outputs a directed acyclic graph G(N,E), where N is the set of nodes and E the edges. While we evaluate on the above example domain, we argue that our algorithm generalises to other instances of tool-based QA which require multiple steps of numeric reasoning and data retrieval because the algorithm requires only the sequence of tool calls to produce the TCDG. We do acknowledge a core limitation of our current implementation and algorithm in that we are unable to model QA processes which contain natural language reasoning or non-tool-based object-level reasoning. While tool call-oriented evaluation is a strength of our work given the interpretability of tools, at the moment we are unable to address free-text reasoning chains.</p>
+<p><a href="https://data.worldbank.org/indicator">1 https://data.worldbank.org/indicator</a></p>
+<p>The first pass of the algorithm iterates through the tool call sequence and creates nodes for each call, as well as registering the values ri output by the tool, which we term the provenance mapping, P . ri may be a single element, or a list of values: if it is a list, we record each element separately in P. Stage 2 creates edges between nodes. For each argument value in each tool call node v, the most recent node u which produced this value is looked up using the provenance map. Then, if u is before the current node, an edge u → v is created. Each edge is labelled with the argument name and value which is produced by node u and used by node v . We are then left with a set of nodes representing each tool call, containing tool names, argument mappings, and results as node properties. These nodes are linked by edges which indicate where a value in the result of the tool call was consumed as an argument by a subsequent tool call, enabling explicit tracking of the information input to, and output by each tool call.</p>
+<h2>3.3 DerivingMetrics</h2>
+<p>Given the TCDG G(N, E), we define three metrics which allow us to infer the quality of meta-level reasoning demonstrated by the LLM over the QA process. These metrics are designed to be generalisable to any tool-based QA setup where the object-level reasoning is undertaken entirely through a series of tool calls. Metrics that derive from the TCDG are not limited to our proposed metrics. Other graphtheoretic metrics may be defined to suit different tasks, for example, quantifying the number of exploratory reasoning chains which did not contribute to the answer.</p>
+<p>When evaluating a model's performance across a dataset, the resulting metrics may be averaged across examples to report values to give a coarse-grained impression of reasoning performance. However, the strength of these metrics is that they reveal intricacies about the performance of models on single examples. Critically, the TCDG enables localisation of potential sources of error in individual examples, which would not be possible with the list of tool calls alone.</p>
+<h2>Final Answer Subgraph Ratio</h2>
+<p>Final Answer Subgraph Ratio, U, illustrates the efficiency of the model in terms of the proportion of tool calls which were explicitly used in the construction of the final answer. This gives an impression of the proportion of tool calls which 'mattered', and in consequence, the proportion which ultimately did not explicitly contribute to the final answer. Reasoning models may sometimes undertake alternative reasoning strategies [Yao et al., 2023; Wang et al., 2023b], which do not ultimately lead to a final answer. While small numbers of exploratory tool calls are expected, lowering U by a nominal amount, substantial proportions of the final TCDG dedicated to exploratory strategies indicates weaker meta-level reasoning compared to pursuing a correct initial strategy.</p>
+<p>Definition 1. Let n⋆ refer to the node which provides the final answer, anc(n) be the set of nodes which are ancestors to a node n, and |N| be the number of nodes in the graph. The final answer subgraph ratio, Ufinal is then given by</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>High values are good, indicating that most tool calls explicitly contributed to the final answer. This indicates strong meta-level reasoning, showing that the model followed a process highly-informed by its previous steps, minimal use of implicit object-level reasoning in place of explicit tool use, and little deliberation of the correct strategy. Low values indicate that the outputs of most tool calls are not directly informing the final answer, showing poor meta-level reasoning by virtue of improper utilisation of the tools available to the model. This indicates that few explicit tool calls contributed to the object-level reasoning, suggesting that objectlevel processes were undertaken implicitly by the LLM (e.g., arithmetic). This diminishes trustworthiness, requiring further validation that those operations were correct.</p>
+<h2>Redundant Identical Tool Call Ratio</h2>
+<p>Second, we propose the Redundant Identical Tool Call Ratio, R, which quantifies the proportion of tool calls that were unnecessarily repeated. In our evaluated setup, tool APIs are static, which is made clear in their docstrings, and so models should understand that identical tool calls serve no benefit. While alternative implementations of tool-based QA approach may utilise tools which retrieve live information, and therefore whose results may change between calls, strong meta-level reasoning would be still be required and demonstrated by use of such tools at appropriate times during the QA process, so a notion of improper timing remains.</p>
+<p>Definition 2. Two calls (ni, nj) are identical if (ti, ai) = (tj, aj). The number of occurrences of a given tool call is therefore S(t, a) = {i|(ti, ai) = (t, a)}. Since we want to count repeats of tool calls, with only one tool call being considered valid, the number of redundant calls is |S(t, a)| - 1. The redundant identical call ratio is then</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>High values are worse, indicating a large number of repeated tool calls. This demonstrates poorer meta-level reasoning by indicating a lack of awareness of APIs interacted with, or tracking of the state of the process. Low values are good, indicating that the model understands the relevance and significance of steps previously taken, and comfortably builds upon them to perform the next stage of the process.</p>
+<h2>Provenance Completeness</h2>
+<p>Our third proposed metric is Provenance Completeness. This quantifies proportion of argument values which are grounded in earlier tool call results. In addition to the list of messages, this metric requires a tool schema (i.e., tool names and function signatures.) to infer where edges should exist, but do not. Factors that lower provenance completeness include the LLM performing steps without using tools, but in its standard text generation output. These may include a simple addition, or attempted recalling of memorised data. Regardless of any ability to perform addition without the aid of tools, models are instructed to use tools if there is a suitable tool available for a given task, and so any violation of this requirement is recorded negatively. However, the relative severity of this violation may be subject to interpretation by the end-user depending on the operation. An additional cause of lower provenance completeness is unnecessary rounding of results from arithmetic tool calls before using such values as arguments to subsequent tool calls causes breaks in provenance, which is detrimental to accuracy and trustworthiness.</p>
+<p>Definition 3. Let V(x) be an operator which returns the set of atomic values in a structure x. This will be used for returning the constituent values in the argument mapping ai. We consider the set of all argument-value pairs for all tool calls:</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>Each argument in this set may be either grounded in a previous tool output (that is, have an edge from ni to nj) or ungrounded. Therefore, a node is used if it has at least one successor: |succ(ni)| &gt; 0. An argument has provenance if it originated from a tool call:</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>In other words, a value has provenance if there is an edge to it and that value is part of the results from the origin node's tool call. The provenance completeness is then given by</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>Provenance completeness relates to meta-level reasoning by indicating understanding of the relationship between different steps of the process, as well as demonstrating awareness of and proficiency using the available tools. High completeness indicates that most arguments are grounded and whose values can be trusted, indicating good meta-level reasoning, demonstrated by an understanding about how different stages of the process relate to each other, by virtue of the explicit use of tool results in subsequent calls, free of any prior rounding. Low completeness indicates that many arguments are ungrounded and not explicitly resulting from an earlier tool. This indicates poor meta-level reasoning by failing to grasp the importance of preserving information between steps of the process, and, depending on the circumstances, may result in lower accuracy and trustworthiness of the result of the process.</p>
+<h2>3.4 Results</h2>
+<p>Table 1 shows computed metrics for different model families and sizes on the QA task described in section 3.1 and [Ferguson et al., 2026]. Our metrics reveal additional modellevel performance insights, showing the potential of a TCDG platform in enabling deeper evaluation of meta-level reasoning, supporting hypothesis 1. Final answer subgraph ratio (U) show that high U is not an indicator of accuracy: while Llama</p>
+<table><caption><div class="caption">Table 1: Comparison of overall accuracy metrics to graph-derived metrics in section 3.3: final answer subgraph ratio U; redundant identical tool call ratio R; and provenance completeness C. Bold indicates the best performing model for that metric.</div></caption><tbody><tr><th>Model</th><th>Accuracy</th><th>U</th><th>R</th><th>C</th></tr><tr><th>Llama 3.3 70B Instruct</th><td>0.39</td><td>0.54±0.32</td><td>0.12±0.24</td><td>0.42±0.37</td></tr><tr><th>Qwen 3 4B</th><td>0.60</td><td>0.39±0.35</td><td>0.04±0.15</td><td>0.80±0.23</td></tr><tr><th>Qwen 3 14B</th><td>0.58</td><td>0.65±0.36</td><td>0.01±0.05</td><td>0.82±0.20</td></tr><tr><th>Qwen 3 32B</th><td>0.84</td><td>0.66±0.35</td><td>0.02±0.10</td><td>0.86±0.14</td></tr><tr><th>GPT 4.1 Mini</th><td>0.70</td><td>0.38±0.37</td><td>0.01±0.03</td><td>0.84±0.12</td></tr><tr><th>GPT 4o Mini</th><td>0.68</td><td>0.77±0.24</td><td>0.05±0.12</td><td>0.75±0.13</td></tr><tr><th>GPT 5 Nano</th><td>0.76</td><td>0.51±0.36</td><td>0.02±0.06</td><td>0.79±0.17</td></tr><tr><th>GPT 5 Mini</th><td>0.83</td><td>0.76±0.27</td><td>0.01±0.02</td><td>0.84±0.11</td></tr></tbody></table>
+<p>3.3 scored a low 39% accuracy, on average 54% of tool calls contributed to the answer. However, GPT 4.1 Mini's 70% accuracy was achieved with only 38% of tool calls explicitly contributing, suggesting a weaker understanding of the task and lack of continuity between reasoning steps.</p>
+<p>Low identical tool call (R) values are widely reported, yet higher variances are found for Llama 3.3, Qwen 3 4B/32B, and GPT 4o mini; showing that even when overall accuracy is high, models may still make numerous unnecessary tool calls, indicating weaker understanding of the functionality of tools and relationship to the process as a whole.</p>
+<p>Provenance completeness C appears generally high, but we report widespread incompleteness, with C values frequently showing that 15% of tool call arguments lacking grounding in any previous tool call. While the accuracy of, for example, Qwen 3 32B may be high, average C values of 86% raises questions about the fabrication of tool arguments, and therefore the reliability of such results. A single instance of missing provenance can be a critical weakness in the propagation of information: fabrication or early rounding of just one value can substantially alter the final answer, and so we must have a high threshold of acceptable C values.</p>
+<h2>4 TCDG-Augmented Explanations</h2>
+<p>We now build on our metrics by using provenance information derived from the TCDG to generate natural language explanations of the question answering process. This develops our above reflection that, while model-level statistics provide a coarse-grained overview, application to individual examples provides the greatest insight, particularly with respect to provenance completeness. We now demonstrate the ability of the TCDG to capture information about reasoning quality on an example-by-example level by incorporating such information into the generation of natural language explanations to describe the question-answering process.</p>
+<h2>4.1 Report Generation</h2>
+<p>Given the graph G(N,E) created via the algorithm introduced in section 3.2, we iterate over all vertices and edges to create a YAML-formatted report describing the TCDG. The YAML format was chosen due to its structured format, while still facilitating brief natural language statements for comments on provenance-related issues. Additional virtues include its wide popularity, leading to ease-of-interpretation by LLMs. Markdown formatting was considered, but its structure as strong as that provided by YAML.</p>
+<p>Top-level sections in the report are the nodes, edges, and what we refer to as issues. Each node's properties are provided, including tool name and result, then for each argument, its name, value, source node index and source tool name. The edges section shows the connections between nodes in terms of the origin node index, destination node index, and the value that the edge carries from the result of the origin node to the argument of the destination node. If any arguments in tool call nodes are not grounded, we collate these at the end of the report under the 'issues' heading, which summarises such information, highlighting cases where no origin node was found for a particular argument. Section B of the supplementary materials shows extracts from example nodes, edges, and issues sections.</p>
+<h2>4.2 Creating Explanations</h2>
+<p>Using the same list of tool call messages which are used to generate the TCDG in section 3.2, we prompt GPT-4.1 to create a natural language explanation of the process by which an answer was constructed. The prompt instructs a format of an opening sentence, five bullet points describing the process, and a closing summary sentence, encouraging the use of bold and italic text to draw attention to key aspects, breaking up the text into more digestible spans. This serves as our baseline.</p>
+<p>We then prompt with further instruction and the YAMLformatted report, modifying the baseline with information in the report. We instruct GPT-4.1 to perform a minimal modification, inserting provenance-related issues where they are relevant to existing content in the explanation. This results in our 'TCDG-augmented' explanation. We explored the creation of entirely new explanations rather than the augmentation method described above. While this method integrates provenance information more fluidly, it results in substantially different surface forms to the augmentation method. With the user study in mind, to reduce the chance that users would happen to select a preference for one explanation over another purely based on a preference for the surface form, we proceeded with the augmentation method to control for this event and isolate the effect of our method. Prompts for both stages are shown in supplementary materials section C, with example explanations shown in section D.</p>
+<h2>4.3 User Study</h2>
+<p>To evaluate hypotheses 2, we ran an online human participation study in which we presented pairs of explanations to participants. Participants were sourced from Prolific 2 and the study built with Qualtrics 3 . Each pair consisted of one baseline explanation and its corresponding TCDG-augmented explanation, presented to users side by side titled 'Explanation A' and 'Explanation B'. The relative left/right positions of the baseline and TCDG-augmented explanations were randomised for each example, such that sometimes the baseline explanation appears on the left as explanation A, and sometimes on the right, as explanation B.</p>
+<p>Participants were asked five questions about each pair (shown below) and instructed to indicate a preference for either explanation A, explanation B, or no preference. Participants were provided with annotation guidelines followed by a verification question confirming that the guidelines were understood. Guidelines were created to direct users to the relevant aspects of the explanation that we were evaluating, and instructed users not to consider aspects not under evaluation, such as the length of the explanation or the formatting. Participant questions were chosen to reflect key explainability criteria. These include focussing on whether the explanation has made it easier to understand if mistakes might have been made. Because trust is a difficult topic to evaluate, and given the potential for misplaced trust in an AI system, we avoid asking which explanation they trust the most. Instead, we ask about which explanation helps the user decide how much they trust the systems answer, that is, helps the user make a decision about whether to trust the answer.</p>
+<ul>
+<li>Q1 Which explanation most helps you understand if mistakes have been made?</li>
+<li>Q2 Which explanation most helps you decide how much you trust the system's answer?</li>
+<li>Q3 Which explanation most helps you make a judgement about whether the answer is likely to be correct?</li>
+<li>Q4 Which explanation is the easiest to read and understand?</li>
+<li>Q5 Overall, which explanation do you prefer?</li>
+</ul>
+<p>60 pairs of baseline/TCDG-augmented explanations were used in the study. 50 participants were recruited and shown 12 pairs each, resulting in 10 judgements per pair. No additional screeners other than English as a first language were applied to obtain a sample of the general population. To reflect the fact that explanations should be tailored to users' needs, future studies may examine the preference of certain types of explanation among different user groups, such as those with or without knowledge of AI systems or the domain at hand.</p>
+<h2>4.4 Results</h2>
+<p>We will now consider the extent to which we have support for hypothesis 2. To give an initial impression about the answers provided, figure 3 shows the proportion of votes for baseline and TCDG-augmented explanations across the five question blocks shown to participants. Preferences were not consistent across the different dimensions: for Q1-Q3, the majority of the votes were in favour of the TCDG-augmented explanations. However, for Q4, the majority vote was in favour of the baseline explanations, which tended to contain less information and had simpler surface forms. Q5 showed that opinion was more divided on overall preference, with approximately half of the votes for TCDG-augmented explanations.</p>
+<p><a href="https://www.prolific.com/">2 https://www.prolific.com/</a></p>
+<p><a href="https://www.qualtrics.com/">3 https://www.qualtrics.com/</a></p>
+<figure><figcaption><div class="caption">Figure 3: Proportion of votes for different response criteria.</div></figcaption><img src="/proceedings/2026/fulltext/64/image_000002_ae338bd7c25a09f50d3e5c4cc9728c52029ca4a9f8083222b16bf298396ffb89.png"></figure>
+<p>Krippendorff's alpha [Krippendorff, 2018] which measures the extent to which participants gave the same ratings to the same items, adjusted for the agreement expected by chance. Across questions, alpha values range from 0.28 to 0.49, indicating modest agreement. As this is a subjective preference task, we interpret these values as reflecting genuine differences in how participants evaluated individual example pairs, rather than a lack of any underlying tendency.</p>
+<p>TCDGs created from tool call sequences may exhibit a varying number of items in the issues section. In many cases, only one or two issues are present, whereas in others there may be over ten. For each issue in the TCDG, the baseline is modified to reference the issue. One question that arises from this is whether the number of issues in the TCDG, and therefore the number of statements which reference such issues in the explanation, affects preference towards either explanation. To assess whether the number of issues in each TCDG resulted in a stronger overall preference for baseline or TCDG-augmented explanations, we computed Spearman's rank for the number of issues and average preference per pair. Across Q1-Q5, we observed -0.95 &lt; ρ &lt; 0.23 with p &gt; 0.1, indicating no systematic correlation between the number of issues and the preference towards either explanation. Given no evidence to suggest that the number of issues influences the preference towards either explanation, we use this as a basis to treat all pairs as exchangeable. We do not claim the absence of any underlying relationship, and further study may show that the judgements are impacted by the number of issues in the given examples, but we observed no such impact.</p>
+<p>Finally, to test our core hypothesis that TCDG-augmented explanations are preferred by participants, we employed a one-sided exact binomial test. For the five blocks Q1-Q5, we summarised each participant's responses into a predominant response indicating which variant they preferred with the highest frequency: TCDG-augmented, no preference, or baseline, shown in table 2 as TCDG, Base., and No pref. respectively. TCDG pref. reports the proportion of participants favouring the TCDG-augmented explanation among participants with a directional preference, and we report a 95% confidence interval. As shown in the table by the high proportion of TCDG-preferring participants and the sufficiently small pvalue, we have evidence to show that TCDG-augmented explanations were strongly and significantly favoured by participants across the criteria evaluated in Q1-Q3. However, on Q4, the question of which explanation is easiest to read and understand, we have evidence in the opposite direction: few participants indicate preference for the TCDG-augmented explanations, and preferences overwhelmingly favoured the shorter baseline explanations. While 54.4% of participants indicated overall preference for TCDG-augmented explanations, the confidence interval is wide and the resulting p-value of the binomial test indicates that we do not have evidence that TCDG-augmented explanations were preferred overall.</p>
+<table><caption><div class="caption">Table 2: Participant responses expressed as the number of participants that preferred a given explanation variant for each question block.</div></caption><tbody><tr><th>Question</th><th>TCDG</th><th>Base.</th><th>No pref.</th><th>TCDG pref.</th><th>95%CI</th><th>p</th></tr><tr><th>Q1: Mistakes</th><td>47</td><td>0</td><td>3</td><td>100.0%</td><td>[92.5%, 100.0%]</td><td>≪ 0.01</td></tr><tr><th>Q2: Trust</th><td>41</td><td>4</td><td>5</td><td>91.1%</td><td>[78.8%, 97.5%]</td><td>≪ 0.01</td></tr><tr><th>Q3: Correct</th><td>40</td><td>5</td><td>5</td><td>88.9%</td><td>[75.9%, 96.3%]</td><td>≪ 0.01</td></tr><tr><th>Q4: Underst.</th><td>4</td><td>40</td><td>6</td><td>9.1%</td><td>[2.5%, 21.7%]</td><td>1</td></tr><tr><th>Q5: Prefer</th><td>24</td><td>20</td><td>6</td><td>54.5%</td><td>[38.8%, 69.6%]</td><td>0.33</td></tr></tbody></table>
+<h2>4.5 Discussion</h2>
+<p>TCDG-augmented explanations were strongly and significantly favoured by users for Q1-Q3, which concerned which explanation helped with understanding about mistakes that were made; deciding how much to trust the system; and judging whether an answer is likely to be correct. This provides a strong indication that information extracted from the TCDG is useful to users across these three key explainability criteria, showing that our TCDG-augmented explanations have strong utility for improving the explainability of answers containing long chains of tool-based reasoning.</p>
+<p>However, when assessing which of the candidates were easiest to read and understand, participants expressed a strong preference for baseline explanations. We expect this to be due to explanation lengths: incorporating provenance information into TCDG-augmented explanations resulted in average length increase of 1.5× compared to the corresponding baseline. Given that the TCDG provides additional information over the baseline explanation, TCDG-augmented explanations are unavoidably longer. However, a consequence of this increased length is a reduction in overall ease of understanding, so a trade-off between information gain and brevity is vital.</p>
+<p>Following on from this, opinion was more divided regarding the final 'overall preference' question. A weak, yet significant overall preference for TCDG-augmented explanations was observed, with approximately half of examples resulting in a majority vote for TCDG-augmented explanations. However, annotation of a substantial proportion of example pairs resulted in a majority vote for the baseline explanations. Evidence from the previous questions Q1-4 suggests that a possible reason for the baseline preference may be that, on balance, participants felt the additional information included in the TCDG-augmented explanation was not worth the trade-off in readability. Since participants overwhelmingly preferred the TCDG-augmented explanations along the above criteria, yet found them harder to read and understand, a trade-off is vital. We hypothesise that significant utility will be found in a graphical, interactive component to our explanations, and that a pure text medium is suboptimal for consuming the information contained in the explanation.</p>
+<h2>5 Conclusion and FutureWork</h2>
+<p>In this paper, we introduced the topic of evaluating the metalevel reasoning ability of LLMs, manifested in a multi-hop question-answering task requiring multiple steps of numeric reasoning and data retrieval. As a proxy for investigating meta-level reasoning ability, we utilise the tool-use paradigm as an interpretable intermediate representation of a natural language plan of the question-answering process. After extracting the list of tool calls made by models when answering the question, we develop an algorithm to create a directed acyclic graph modelling the calls, which we term a Tool Call Dependency Graph (TCDG). This captures how tool calls, represented as nodes, utilise results from previous tool calls as indicated by edges showing the flow of information. From this TCDG, we propose three graph-theoretic metrics, and show that they provide tangible insight into the meta-level reasoning ability beyond final answer accuracy. Following this, we utilise the information contained in the TCDG to modify a baseline explanation created solely from the list of tool call messages. We then run a user study and show that our TCDG-augmented explanations offer significant utility over the baseline. However, we note that a text-only medium is suboptimal for delivering such information. Future work on an interactive, graphical medium will realise the potential of the graph-theoretic approach as a real-world solution to monitoring and oversight of LLMs applied to complex, numericand data-oriented tasks. Additionally, the ability of the TCDG to inform the LLM of potential mistakes or faulty reasoning at inference time may facilitate correction of faulty reasoning, improving the trustworthiness of answers.</p>
+<h2>Acknowledgements</h2>
+<p>This work was supported in part by the UKRI Centre for Doctoral Training in Natural Language Processing, funded by the UKRI (grant EP/S022481/1) and the University of Edinburgh, School of Informatics and School of Philosophy, Psychology &amp; Language Sciences.</p></div>
+            </section>
+        
+        
+        <section role="tabpanel" id="cite" aria-labelledby="tab-cite" hidden>
+            <div class="cite" data-cite>
+                <div class="cite__formats" role="radiogroup" aria-label="Citation format">
+                                            <button type="button" data-format="acm" aria-pressed="true">ACM</button>
+                                            <button type="button" data-format="apa" aria-pressed="false">APA</button>
+                                            <button type="button" data-format="bibtex" aria-pressed="false">BibTeX</button>
+                                            <button type="button" data-format="ris" aria-pressed="false">RIS</button>
+                                    </div>
+                                    <div class="cite__text" data-format-text="acm" >Nick Ferguson, Alan Bundy, and Kwabena Nuamah. 2026. Tool Call Dependency Graphs Enable Deep LLM Reasoning Evaluation and Better Explanations. In <i>Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence, IJCAI-26</i>. IJCAI, 562–570. https://doi.org/10.24963/ijcai.2026/64</div>
+                                    <div class="cite__text" data-format-text="apa" hidden>Ferguson, N., Bundy, A., &amp; Nuamah, K. (2026). Tool Call Dependency Graphs Enable Deep LLM Reasoning Evaluation and Better Explanations. In <i>Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence, IJCAI-26</i> (pp. 562–570). IJCAI. https://doi.org/10.24963/ijcai.2026/64</div>
+                                                    <pre class="cite__text" data-format-text="bibtex" hidden>@inproceedings{ijcai2026p64,
+  title     = {Tool Call Dependency Graphs Enable Deep LLM Reasoning Evaluation and Better Explanations},
+  author    = {Ferguson, Nick and Bundy, Alan and Nuamah, Kwabena},
+  booktitle = {Proceedings of the Thirty-Fifth International Joint Conference on
+               Artificial Intelligence, {IJCAI-26}},
+  publisher = {International Joint Conferences on Artificial Intelligence Organization},
+  editor    = {Diego Calvanese},
+  pages     = {562--570},
+  year      = {2026},
+  month     = {8},
+  note      = {Main Track},
+  doi       = {10.24963/ijcai.2026/64},
+  url       = {https://doi.org/10.24963/ijcai.2026/64},
+}
+</pre>
+                                    <pre class="cite__text" data-format-text="ris" hidden>TY  - CPAPER
+TI  - Tool Call Dependency Graphs Enable Deep LLM Reasoning Evaluation and Better Explanations
+AU  - Ferguson, Nick
+AU  - Bundy, Alan
+AU  - Nuamah, Kwabena
+T2  - Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence, IJCAI-26
+PB  - International Joint Conferences on Artificial Intelligence Organization
+PY  - 2026
+SP  - 562
+EP  - 570
+DO  - 10.24963/ijcai.2026/64
+UR  - https://doi.org/10.24963/ijcai.2026/64
+ER  - 
+</pre>
+                                <button type="button" class="button" data-copy>Copy</button>
+                <span class="cite__copied" role="status" hidden>Copied</span>
+            </div>
+        </section>
+
+        <section role="tabpanel" id="data" aria-labelledby="tab-data" hidden>
+            <p>Machine-readable versions of this paper, for tools and AI agents:</p>
+            <ul>
+                <li><a href="/proceedings/2026/64.md">Markdown</a> — metadata, abstract, full text and references</li>
+                <li><a href="/proceedings/2026/64.json">JSON</a> — metadata and structured references</li>
+                <li><a href="/proceedings/2026/bibtex/64">BibTeX</a></li>
+            </ul>
+        </section>
+    </div>
+
+            <nav class="volume-nav article-nav" aria-label="Previous and next paper">
+                            <a class="volume-nav__prev" rel="prev" href="/proceedings/2026/63"><span>Previous paper <strong>Explaining Jailbreaks: Structured and Interpretable Safety Assessment for Large Language Models</strong></span></a>
+                                        <a class="volume-nav__next" rel="next" href="/proceedings/2026/65"><span>Next paper <strong>Unifying Perspectives: Plausible Counterfactual Explanations on Global, Group-wise, and Local Levels</strong></span></a>
+                    </nav>
+    </div>
+        </div>
+    </article>
+</main>
+
+<section class="image-grid">
+            <a class="image-grid__tile" href="https://ijcai.org/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/welcome.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">Welcome</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/future_conferences/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/future-conferences.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">Future Conferences</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/aijd/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/ai-journal.png" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">AI Journal Division</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/ijcai_proceedings/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/proceedings.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">IJCAI Proceedings</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/aboutijcai/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/about.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">About IJCAI</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/awards/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/awards.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">IJCAI Awards</span>
+        </a>
+    </section>
+
+<footer class="site-footer">
+    <div class="site-footer__bottom">
+        <div class="container">
+            <div class="footer-columns">
+                                    <div class="footer-column">
+                        <ul id="menu-footer-1" class="footer-menu"><li id="menu-item-250" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-250"><a href="https://ijcai.org/future_conferences/">Conferences</a>
+<ul class="sub-menu">
+	<li id="menu-item-251" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-251"><a href="https://ijcai.org/future_conferences/">Future Conferences</a></li>
+	<li id="menu-item-252" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-252"><a href="https://ijcai.org/past_conferences/">Past Conferences</a></li>
+</ul>
+</li>
+<li id="menu-item-253" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-253"><a href="https://ijcai.org/ijcai_proceedings/">Proceedings</a>
+<ul class="sub-menu">
+	<li id="menu-item-255" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-255"><a href="https://ijcai.org/ijcai_proceedings/">IJCAI Proceedings</a></li>
+	<li id="menu-item-424" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-424"><a href="https://ijcai.org/ai_for_good_symposium/">AI for Good Symposium</a></li>
+</ul>
+</li>
+<li id="menu-item-256" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-256"><a href="https://ijcai.org/awards/">Awards</a></li>
+</ul>                    </div>
+                                    <div class="footer-column">
+                        <ul id="menu-footer-2" class="footer-menu"><li id="menu-item-257" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-257"><a href="https://ijcai.org/trustees/current_trustees/">Trustees/officers</a>
+<ul class="sub-menu">
+	<li id="menu-item-258" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-258"><a href="https://ijcai.org/trustees/current_trustees/">Current trustees</a></li>
+	<li id="menu-item-259" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-259"><a href="https://ijcai.org/trustees/trustees_elect/">Trustees Elect</a></li>
+	<li id="menu-item-260" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-260"><a href="https://ijcai.org/officers/ijcai_secretariat/">IJCAI Secretariat</a></li>
+	<li id="menu-item-261" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-261"><a href="https://ijcai.org/officers/sponsorship_publicity/">IJCAI Sponsorship and Publicity Officers</a></li>
+	<li id="menu-item-262" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-262"><a href="https://ijcai.org/officers/ijcai_team/">IJCAI Team</a></li>
+	<li id="menu-item-263" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-263"><a href="https://ijcai.org/officers/local_arrangements_chairs/">Local Arrangements Chairs</a></li>
+	<li id="menu-item-264" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-264"><a href="https://ijcai.org/trustees/former_trustees_serving_on_the_executive_committee/">Former Trustees serving on the Executive Committee</a></li>
+	<li id="menu-item-265" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-265"><a href="https://ijcai.org/officers/other_former_officers/">Other Former Officers</a></li>
+</ul>
+</li>
+</ul>                    </div>
+                                    <div class="footer-column">
+                        <ul id="menu-footer-3" class="footer-menu"><li id="menu-item-266" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-266"><a href="https://ijcai.org/aijd/">AI Journal</a></li>
+<li id="menu-item-267" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-267"><a href="https://ijcai.org/aboutijcai/">About</a>
+<ul class="sub-menu">
+	<li id="menu-item-268" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-268"><a href="https://ijcai.org/aboutijcai/">About IJCAI</a></li>
+	<li id="menu-item-313" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-313"><a href="https://ijcai.org/documents/">Documents</a></li>
+	<li id="menu-item-269" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-269"><a href="https://ijcai.org/contact/">Contact Information</a></li>
+</ul>
+</li>
+</ul>                    </div>
+                            </div>
+
+            <a href="#top" class="back-to-top">
+                <span class="back-to-top__triangle"></span>
+                <span>Back to top</span>
+            </a>
+
+            <div class="legal-row">
+                                <a href="https://ijcai.org/publication_ethics/">Publication Ethics</a>
+                                                    <a href="https://ijcai.org/privacy_policy/">Privacy</a>
+                                <span>&copy; 2026 International Joint Conferences on Artificial Intelligence</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/ijcai/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--text-shadow--light: 0.05em 0.05em 0.1em rgba(0, 0, 0, 0.3);--wp--preset--text-shadow--strong: 0.1em 0.1em 0.25em rgba(0, 0, 0, 0.5);--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}.has-light-text-shadow{text-shadow: var(--wp--preset--text-shadow--light) !important;}.has-strong-text-shadow{text-shadow: var(--wp--preset--text-shadow--strong) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+<script id="ijcai-archive-js" src="https://ijcai.org/wp-content/themes/ijcai/assets/js/archive.js?ver=1.3.0"></script>
+<script id="ijcai-main-js" src="https://ijcai.org/wp-content/themes/ijcai/assets/js/main.js?ver=1.0.2"></script>
+<script id="wp-emoji-settings" type="application/json">
+{"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"https://ijcai.org/wp-includes/js/wp-emoji-release.min.js?ver=7.2"}}
+</script>
+<script type="module">
+/*! This file is auto-generated */
+var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof HTMLScriptElement))throw new Error("Element missing: "+e);const o=JSON.parse(t.text),s=(window._wpemojiSettings=o,"wpEmojiSettingsSupports"),i=["flag","emoji"];function c(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(s,JSON.stringify(t))}catch(e){}}function p(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const r=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===r[t])}function f(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,r){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!r(e,"\ud83e\udec8")}}function l(e,t,n,r){let a;if(!(a=("undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0})))throw new Error("Unable to obtain a 2D context for the emoji support tests.");a.textBaseline="top",a.font="600 32px Arial";const o={};return e.forEach(e=>{o[e]=t(a,e,n,r)}),o}function g(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}o.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{var e=function(){try{var e=sessionStorage.getItem(s);if(null===e)return null;var t=JSON.parse(e);if("object"==typeof t&&"number"==typeof t.timestamp&&(new Date).valueOf()<t.timestamp+604800&&"object"==typeof t.supportTests)return t.supportTests}catch(e){}return null}();if(e)t(e);else{if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&"function"==typeof URL.createObjectURL&&"undefined"!=typeof Blob)try{var n="postMessage("+l.toString()+"("+[JSON.stringify(i),u.toString(),p.toString(),f.toString()].join(",")+"));",r=new Blob([n],{type:"text/javascript"});const a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=e=>{c(e.data),a.terminate(),t(e.data)})}catch(e){}e=l(i,u,p,f);c(e),t(e)}}).then(e=>{for(const a in e){var t=a,n=e[t];o.supports[t]=n,o.supports.everything=o.supports.everything&&n,"flag"!==t&&(o.supports.everythingExceptFlag=o.supports.everythingExceptFlag&&n)}var r;o.supports.everythingExceptFlag=o.supports.everythingExceptFlag&&!o.supports.flag,o.supports.everything||((r=o.source||{}).concatemoji?g(r.concatemoji):r.wpemoji&&r.twemoji&&(g(r.twemoji),g(r.wpemoji)))});
+//# sourceURL=https://ijcai.org/wp-includes/js/wp-emoji-loader.min.js
+</script>
+</body>
+</html>

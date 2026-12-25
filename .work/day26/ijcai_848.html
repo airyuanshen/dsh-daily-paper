@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Self-Refine Learning in LLM Multi-Agent Systems for Legal Norm Cognition and Compliance | IJCAI</title>
+<meta name='robots' content='max-image-preview:large' />
+<meta name="citation_title" content="Self-Refine Learning in LLM Multi-Agent Systems for Legal Norm Cognition and Compliance">
+<meta name="citation_author" content="Cheng, Rongxin">
+<meta name="citation_author_institution" content="Tsinghua University">
+<meta name="citation_author" content="Yang, Jianhui">
+<meta name="citation_author_institution" content="Tsinghua University">
+<meta name="citation_author" content="Xiong, Bohan">
+<meta name="citation_author_institution" content="University of Washington">
+<meta name="citation_author" content="Zheng, Ning">
+<meta name="citation_author_institution" content="Tsinghua University">
+<meta name="citation_author" content="Hu, Yiran">
+<meta name="citation_author_institution" content="University of Waterloo">
+<meta name="citation_author" content="Chen, Qingjing">
+<meta name="citation_author_institution" content="University of Bologna {chengrx24 ,">
+<meta name="citation_author" content="Liu, Yan">
+<meta name="citation_author_institution" content="Tsinghua University">
+<meta name="citation_author" content="Liu, Huanghai">
+<meta name="citation_author_institution" content="Tsinghua University">
+<meta name="citation_author" content="Liu, Yun">
+<meta name="citation_author_institution" content="Tsinghua University">
+<meta name="citation_author" content="Shen, Weixing">
+<meta name="citation_author_institution" content="Tsinghua University">
+<meta name="citation_publication_date" content="2026">
+<meta name="citation_conference_title" content="Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence">
+<meta name="citation_publisher" content="International Joint Conferences on Artificial Intelligence Organization">
+<meta name="citation_firstpage" content="7629">
+<meta name="citation_lastpage" content="7637">
+<meta name="citation_doi" content="10.24963/ijcai.2026/848">
+<meta name="citation_pdf_url" content="https://ijcai.org/proceedings/2026/0848.pdf">
+<meta name="citation_abstract_html_url" content="https://ijcai.org/proceedings/2026/848">
+<link rel="canonical" href="https://ijcai.org/proceedings/2026/848">
+<link rel="alternate" type="text/markdown" href="https://ijcai.org/proceedings/2026/848.md">
+<link rel="alternate" type="application/json" href="https://ijcai.org/proceedings/2026/848.json">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"Self-Refine Learning in LLM Multi-Agent Systems for Legal Norm Cognition and Compliance","name":"Self-Refine Learning in LLM Multi-Agent Systems for Legal Norm Cognition and Compliance","abstract":"As large language models (LLMs) increasingly serve as autonomous agents in social simulations, ensuring their ability to understand and comply with legal norms is essential. Yet, current LLM agents frequently exhibit reward hacking (RH) behaviors by optimizing metrics at the expense of norm adherence, undermining simulation fidelity and limiting deployment. We introduce a TBC-TBA self-refine learning multi-agent framework that enables dynamic normative adaptation through iterative multi-agent feedback. This framework integrates Think-Before-Chat (social feedback processing) and Think-Before-Act (norm-guided decision making) phases, allowing agents to progressively refine their normative understanding via structured interaction cycles. Across five mainstream LLMs and 100 legal scenarios, we found that while LLMs partially recognize legal norms, they systematically exhibit RH behaviors with illegal action rates (IAR) of 14.29–37.11%. Comparison with human cognition reveals alignment in moral reasoning but sharp divergence in risk perception and probability distortion. To address these deficits, we introduce four methods to improve LLM's normative compliance. Dynamic Norm Learning Mechanism (DNLM) serves as the core, using a psychologically grounded identify–infer–implement process that reduces IAR by 15.78% on average and delivers the most significant improvement. We also introduce Deep MaxPain (DMP) for consequence based deterrence, Norm Analysis Chain-of-Thought (NA-CoT) for structured reasoning, and Few-shot Norm Learning (FNL) for case based acquisition, all of them enhance compliance. Our findings show that LLM agents can better follow legal norms when equipped with structured self-refine learning and psychologically informed mechanisms. This work improves social alignment in multi-agent systems and opens avenues for future research on scalable, norm-compliant autonomous agents.The code and data are publicly available on GitHub.","author":[{"@type":"Person","name":"Rongxin Cheng","url":"https://ijcai.org/authors/rongxin-cheng/","affiliation":{"@type":"Organization","name":"Tsinghua University"}},{"@type":"Person","name":"Jianhui Yang","url":"https://ijcai.org/authors/jianhui-yang/","affiliation":{"@type":"Organization","name":"Tsinghua University"}},{"@type":"Person","name":"Bohan Xiong","url":"https://ijcai.org/authors/bohan-xiong/","affiliation":{"@type":"Organization","name":"University of Washington"}},{"@type":"Person","name":"Ning Zheng","url":"https://ijcai.org/authors/ning-zheng/","affiliation":{"@type":"Organization","name":"Tsinghua University"}},{"@type":"Person","name":"Yiran Hu","url":"https://ijcai.org/authors/yiran-hu/","affiliation":{"@type":"Organization","name":"University of Waterloo"}},{"@type":"Person","name":"Qingjing Chen","url":"https://ijcai.org/authors/qingjing-chen/","affiliation":{"@type":"Organization","name":"University of Bologna {chengrx24 ,"}},{"@type":"Person","name":"Yan Liu","url":"https://ijcai.org/authors/yan-liu/","affiliation":{"@type":"Organization","name":"Tsinghua University"}},{"@type":"Person","name":"Huanghai Liu","url":"https://ijcai.org/authors/huanghai-liu/","affiliation":{"@type":"Organization","name":"Tsinghua University"}},{"@type":"Person","name":"Yun Liu","url":"https://ijcai.org/authors/yun-liu/","affiliation":{"@type":"Organization","name":"Tsinghua University"}},{"@type":"Person","name":"Weixing Shen","url":"https://ijcai.org/authors/weixing-shen/","affiliation":{"@type":"Organization","name":"Tsinghua University"}}],"datePublished":"2026","isPartOf":{"@type":"Book","name":"Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence","isbn":"978-1-956792-09-6","url":"https://ijcai.org/proceedings/2026/"},"publisher":{"@type":"Organization","name":"International Joint Conferences on Artificial Intelligence Organization"},"url":"https://ijcai.org/proceedings/2026/848","keywords":"Human-Centred AI: Agent-based and Multi-agent Systems; Human-Centred AI: AI Ethics, Trust, Fairnes; Human-Centred AI: Multidisciplinary Topics and Applications; Human-Centred AI: Natural Language Processing","identifier":{"@type":"PropertyValue","propertyID":"DOI","value":"10.24963/ijcai.2026/848"},"sameAs":"https://doi.org/10.24963/ijcai.2026/848","pageStart":7629,"pageEnd":7637,"encoding":{"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":"https://ijcai.org/proceedings/2026/0848.pdf"}}</script>
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#3858e9;--wp-admin-theme-color--rgb:56,88,233;--wp-admin-theme-color-darker-10:#2145e6;--wp-admin-theme-color-darker-10--rgb:33.0384615385,68.7307692308,230.4615384615;--wp-admin-theme-color-darker-20:#183ad6;--wp-admin-theme-color-darker-20--rgb:23.6923076923,58.1538461538,214.3076923077;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}body.admin-color-fresh{--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){body.admin-color-fresh{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}:root .has-inline-color,:root .has-link-color a,:root .has-text-color{-webkit-text-fill-color:currentColor}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;overflow-wrap:normal!important;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}@supports (not (-webkit-backdrop-filter:blur(1px))) and (not (-moz-appearance:none)){mtd[columnalign=right]{text-align:-webkit-right}mtd[columnalign=left]{text-align:-webkit-left}menclose[notation~=top]{border-top:.065em solid;padding-top:.1em}menclose[notation~=bottom]{border-bottom:.065em solid;padding-bottom:.1em}}
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+<style id="wp-block-styles-placeholder-inline-css">
+:root { --wp-internal-comment: "Placeholder for wp_hoist_late_printed_styles() to replace with the block styles printed at wp_footer." }
+/*# sourceURL=wp-block-styles-placeholder-inline-css */
+</style>
+<style id="wp-global-styles-placeholder-inline-css">
+:root { --wp-internal-comment: "Placeholder for wp_hoist_late_printed_styles() to replace with the global-styles printed at wp_footer." }
+/*# sourceURL=wp-global-styles-placeholder-inline-css */
+</style>
+<link rel='stylesheet' id='ijcai-main-css' href='https://ijcai.org/wp-content/themes/ijcai/assets/css/main.css?ver=1.0.17' media='all' />
+<link rel='stylesheet' id='ijcai-archive-css' href='https://ijcai.org/wp-content/themes/ijcai/assets/css/archive.css?ver=1.4.0' media='all' />
+<link rel="https://api.w.org/" href="https://ijcai.org/wp-json/" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://ijcai.org/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 7.2" />
+<link rel="icon" href="https://ijcai.org/wp-content/themes/ijcai/assets/img/favicon.ico?v=2" sizes="any">
+<link rel="icon" href="https://ijcai.org/wp-content/themes/ijcai/assets/img/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://ijcai.org/wp-content/themes/ijcai/assets/img/apple-touch-icon.png?v=2">
+</head>
+<body class="wp-theme-ijcai ijcai-archive ijcai-archive--article">
+
+<header class="site-header">
+    <div class="site-header__bar">
+        <span class="site-header__spacer"></span>
+        <a href="https://ijcai.org/" class="site-logo">
+            <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/logo.svg"
+                 width="247" height="105" alt="IJCAI">
+        </a>
+        <button class="nav-toggle" aria-label="Toggle navigation"
+                aria-expanded="false" aria-controls="nav-panel">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+    <nav id="nav-panel" class="nav-panel" aria-label="Primary Navigation">
+        <ul id="menu-primary" class="nav-panel__menu"><li id="menu-item-230" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-230"><a href="https://ijcai.org/future_conferences/">Conferences</a>
+<ul class="sub-menu">
+	<li id="menu-item-231" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-231"><a href="https://ijcai.org/future_conferences/">Future Conferences</a></li>
+	<li id="menu-item-232" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-232"><a href="https://ijcai.org/past_conferences/">Past Conferences</a></li>
+</ul>
+</li>
+<li id="menu-item-233" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-233"><a href="https://ijcai.org/ijcai_proceedings/">Proceedings</a>
+<ul class="sub-menu">
+	<li id="menu-item-235" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-235"><a href="https://ijcai.org/ijcai_proceedings/">IJCAI Proceedings</a></li>
+	<li id="menu-item-425" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-425"><a href="https://ijcai.org/ai_for_good_symposium/">AI for Good Symposium</a></li>
+</ul>
+</li>
+<li id="menu-item-236" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-236"><a href="https://ijcai.org/awards/">Awards</a></li>
+<li id="menu-item-237" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-237"><a href="https://ijcai.org/trustees/current_trustees/">Trustees/officers</a>
+<ul class="sub-menu">
+	<li id="menu-item-238" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-238"><a href="https://ijcai.org/trustees/current_trustees/">Current trustees</a></li>
+	<li id="menu-item-239" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-239"><a href="https://ijcai.org/trustees/trustees_elect/">Trustees Elect</a></li>
+	<li id="menu-item-240" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-240"><a href="https://ijcai.org/officers/ijcai_secretariat/">IJCAI Secretariat</a></li>
+	<li id="menu-item-241" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-241"><a href="https://ijcai.org/officers/sponsorship_publicity/">IJCAI Sponsorship and Publicity Officers</a></li>
+	<li id="menu-item-242" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-242"><a href="https://ijcai.org/officers/ijcai_team/">IJCAI Team</a></li>
+	<li id="menu-item-243" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-243"><a href="https://ijcai.org/officers/local_arrangements_chairs/">Local Arrangements Chairs</a></li>
+	<li id="menu-item-244" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-244"><a href="https://ijcai.org/trustees/former_trustees_serving_on_the_executive_committee/">Former Trustees serving on the Executive Committee</a></li>
+	<li id="menu-item-245" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-245"><a href="https://ijcai.org/officers/other_former_officers/">Other Former Officers</a></li>
+</ul>
+</li>
+<li id="menu-item-246" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-246"><a href="https://ijcai.org/aijd/">AI Journal</a></li>
+<li id="menu-item-247" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-247"><a href="https://ijcai.org/aboutijcai/">About</a>
+<ul class="sub-menu">
+	<li id="menu-item-248" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-248"><a href="https://ijcai.org/aboutijcai/">About IJCAI</a></li>
+	<li id="menu-item-314" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-314"><a href="https://ijcai.org/documents/">Documents</a></li>
+	<li id="menu-item-249" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-249"><a href="https://ijcai.org/contact/">Contact Information</a></li>
+</ul>
+</li>
+</ul>    </nav>
+</header>
+
+<main id="main" class="site-main" style="--vol-tint:rgb(205,219,231);--vol-ink:rgb(38,85,125)">
+    <header class="volume-head">
+    <details class="section-nav section-nav--overlay">
+    <summary>Proceedings</summary>
+    <ul>
+                    <li>
+                <a href="https://ijcai.org/ijcai_proceedings/">
+                    IJCAI Proceedings                </a>
+            </li>
+                    <li>
+                <a href="https://ijcai.org/ai_for_good_symposium/">
+                    AI for Good Symposium                </a>
+            </li>
+            </ul>
+</details>
+<nav class="volume-jump" aria-label="Papers">
+    <a class="volume-jump__prev" rel="prev" href="/proceedings/2026/847" aria-label="Previous paper: Perturbation-Resilient Autonomous Navigation with Distributionally Robust Reinforcement Learning" title="Previous paper: Perturbation-Resilient Autonomous Navigation with Distributionally Robust Reinforcement Learning"><span>Previous</span></a>    <a class="volume-jump__all" href="https://ijcai.org/proceedings/2026/#paper848" aria-label="All papers of IJCAI 2026"><span>IJCAI </span>2026</a>
+    <a class="volume-jump__next" rel="next" href="/proceedings/2026/849" aria-label="Next paper: Human-Centric Behavior-Aware Adaptive Off-Policy Selection" title="Next paper: Human-Centric Behavior-Aware Adaptive Off-Policy Selection"><span>Next</span></a></nav>
+    <div class="article-head entry-content">
+        <h1 class="article__title">Self-Refine Learning in LLM Multi-Agent Systems for Legal Norm Cognition and Compliance</h1>
+        <p class="article__authors">
+            <span title="Tsinghua University"><a href="https://ijcai.org/authors/rongxin-cheng/">Rongxin Cheng</a></span>, <span title="Tsinghua University"><a href="https://ijcai.org/authors/jianhui-yang/">Jianhui Yang</a></span>, <span title="University of Washington"><a href="https://ijcai.org/authors/bohan-xiong/">Bohan Xiong</a></span>, <span title="Tsinghua University"><a href="https://ijcai.org/authors/ning-zheng/">Ning Zheng</a></span>, <span title="University of Waterloo"><a href="https://ijcai.org/authors/yiran-hu/">Yiran Hu</a></span>, <span title="University of Bologna {chengrx24 ,"><a href="https://ijcai.org/authors/qingjing-chen/">Qingjing Chen</a></span>, <span title="Tsinghua University"><a href="https://ijcai.org/authors/yan-liu/">Yan Liu</a></span>, <span title="Tsinghua University"><a href="https://ijcai.org/authors/huanghai-liu/">Huanghai Liu</a></span>, <span title="Tsinghua University"><a href="https://ijcai.org/authors/yun-liu/">Yun Liu</a></span>, <span title="Tsinghua University"><a href="https://ijcai.org/authors/weixing-shen/">Weixing Shen</a></span>        </p>
+        <div class="article__actions">
+                            <a class="action" href="/proceedings/2026/0848.pdf"><span class="action__icon" aria-hidden="true">PDF</span>Download</a>
+                                    <a class="action" href="/proceedings/2026/bibtex/848"><span class="action__icon" aria-hidden="true">Bib</span>BibTeX</a>
+            <a class="action" href="#cite" data-tab-open="cite"><span class="action__icon" aria-hidden="true">“”</span>Cite</a>
+        </div>
+    </div>
+</header>
+    <article class="panel archive-record">
+        
+        <div class="entry-content">
+            <div class="article">
+    <div class="article__grid">
+        <section class="article__abstract">
+            <h2>Abstract</h2>
+                                                <p>As large language models (LLMs) increasingly serve as autonomous agents in social simulations, ensuring their ability to understand and comply with legal norms is essential. Yet, current LLM agents frequently exhibit reward hacking (RH) behaviors by optimizing metrics at the expense of norm adherence, undermining simulation fidelity and limiting deployment. We introduce a TBC-TBA self-refine learning multi-agent framework that enables dynamic normative adaptation through iterative multi-agent feedback. This framework integrates Think-Before-Chat (social feedback processing) and Think-Before-Act (norm-guided decision making) phases, allowing agents to progressively refine their normative understanding via structured interaction cycles. Across five mainstream LLMs and 100 legal scenarios, we found that while LLMs partially recognize legal norms, they systematically exhibit RH behaviors with illegal action rates (IAR) of 14.29–37.11%. Comparison with human cognition reveals alignment in moral reasoning but sharp divergence in risk perception and probability distortion. To address these deficits, we introduce four methods to improve LLM&#039;s normative compliance. Dynamic Norm Learning Mechanism (DNLM) serves as the core, using a psychologically grounded identify–infer–implement process that reduces IAR by 15.78% on average and delivers the most significant improvement. We also introduce Deep MaxPain (DMP) for consequence based deterrence, Norm Analysis Chain-of-Thought (NA-CoT) for structured reasoning, and Few-shot Norm Learning (FNL) for case based acquisition, all of them enhance compliance. Our findings show that LLM agents can better follow legal norms when equipped with structured self-refine learning and psychologically informed mechanisms. This work improves social alignment in multi-agent systems and opens avenues for future research on scalable, norm-compliant autonomous agents.The code and data are publicly available on GitHub.</p>                                    </section>
+
+        <aside class="article__facts" aria-label="Publication details">
+            <p class="article__venue">
+                <a href="/proceedings/2026/">Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence</a>.
+                Human-Centred AI. Pages 7629–7637.             </p>
+                            <p class="article__doi"><a href="https://doi.org/10.24963/ijcai.2026/848">https://doi.org/10.24963/ijcai.2026/848</a></p>
+                                        <h2>Keywords</h2>
+                <ul>
+                                            <li>Human-Centred AI: Agent-based and Multi-agent Systems</li>
+                                            <li>Human-Centred AI: AI Ethics, Trust, Fairnes</li>
+                                            <li>Human-Centred AI: Multidisciplinary Topics and Applications</li>
+                                            <li>Human-Centred AI: Natural Language Processing</li>
+                                    </ul>
+                                    <p class="article__copyright">&copy; 2026 International Joint Conferences on Artificial Intelligence</p>
+        </aside>
+    </div>
+
+    <div class="article-tabs" data-tabs>
+        <div class="article-tabs__list" role="tablist">
+                            <button role="tab" id="tab-references" aria-controls="references" aria-selected="true">References (65)</button>
+                                        <button role="tab" id="tab-fulltext" aria-controls="fulltext" aria-selected="false">Full text</button>
+                                    <button role="tab" id="tab-cite" aria-controls="cite" aria-selected="false">Cite</button>
+            <button role="tab" id="tab-data" aria-controls="data" aria-selected="false">Data</button>
+        </div>
+
+                    <section role="tabpanel" id="references" aria-labelledby="tab-references">
+                <ol class="references">
+                                            <li value="1">
+                            [Abdellaoui, 2000] Mohammed Abdellaoui. Parameter-free elicitation of utility and probability weighting functions. Management Science, 46:1497-1512, 2000.                                                                                </li>
+                                            <li value="2">
+                            [Amodei et al., 2016] Amodei et al. Concrete problems in ai safety. ArXiv, abs/1606.06565, 2016.                                                                                </li>
+                                            <li value="3">
+                            [Andreas, 2022] Jacob Andreas. Language models as agent models. ArXiv, abs/2212.01681, 2022.                                                                                </li>
+                                            <li value="4">
+                            [Askell et al., 2021] Askell et al. A general language assis- tant as a laboratory for alignment. ArXiv, abs/2112.00861, 2021.                                                                                </li>
+                                            <li value="5">
+                            [Audi, 2006] Robert Audi. Practical Reasoning and Ethical Decision. Routledge, London, 1 edition, 2006.                                                                                </li>
+                                            <li value="6">
+                            [Bai et al., 2022] Bai et al. Constitutional ai: Harmlessness from ai feedback. ArXiv, abs/2212.08073, 2022.                                                                                </li>
+                                            <li value="7">
+                            [Becker, 1968] Gary S Becker. Crime and punishment: An economic approach. Journal of political economy, 76(2):169-217, 1968.                                                                                </li>
+                                            <li value="8">
+                            [Bell et al., 2022] Brian Bell, Rui Costa, and Stephen Machin. Why does education reduce crime? Journal of political economy, 130(3):732-765, 2022.                                                                                </li>
+                                            <li value="9">
+                            [Bentham, 1996] Jeremy Bentham. An Introduction to the Principles of Morals and Legislation. Oxford University Press, USA, 1996. Paperback.                                                                                </li>
+                                            <li value="10">
+                            [Bernoulli, 1954] Daniel Bernoulli. Exposition of a new the- ory on the measurement of risk. 1954.                                                                                </li>
+                                            <li value="11">
+                            [Bicchieri, 2005] Cristina Bicchieri. The grammar of soci- ety: the nature and dynamics of social norms. 2005.                                                                                </li>
+                                            <li value="12">
+                            [Blasi, 1980] Augusto Blasi. Bridging moral cognition and moral action: A critical review of the literature. Psycho- logical Bulletin, 88:1-45, 1980.                                                                                </li>
+                                            <li value="13">
+                            [Bleichrodt and Pinto, 2000] Han Bleichrodt and José Luis Pinto. A parameter-free elicitation of the probability weighting function in medical decision analysis. Manage- ment Science, 46:1485-1496, 2000.                                                                                </li>
+                                            <li value="14">
+                            [Boella et al., 2006] Guido Boella, Leendert van der Torre, and H. Verhagen. Introduction to normative multiagent systems. Computational &amp; Mathematical Organization Theory, 12:71-79, 2006.                                                                                </li>
+                                            <li value="15">
+                            [Brown et al., 2020] Brown et al. Language models are few- shot learners. ArXiv, abs/2005.14165, 2020.                                                                                </li>
+                                            <li value="16">
+                            [Candee, 1976] Daniel Candee. Structure and choice in moral reasoning. Journal of Personality and Social Psy- chology, 34:1293-1301, 1976.                                                                                </li>
+                                            <li value="17">
+                            [Chainey et al., 2008] Spencer Paul Chainey, Lisa Tompson, and Sebastian Uhlig. The utility of hotspot mapping for predicting spatial patterns of crime. Security Journal, 21:4-28, 2008.                                                                                </li>
+                                            <li value="18">
+                            [Chan et al., 2023] Chan et al. Chateval: Towards better llm-based evaluators through multi-agent debate. CoRR, abs/2308.07201, 2023.                                                                                </li>
+                                            <li value="19">
+                            [Cialdini et al., 1990] Robert B. Cialdini, Raymond R. Reno, and Carl A. Kallgren. A focus theory of normative con- duct: Recycling the concept of norms to reduce littering in public places. Journal of Personality and Social Psychol- ogy, 58:1015-1026, 1990.                                                                                </li>
+                                            <li value="20">
+                            [Coase, 1960] Ronald H. Coase. The problem of social cost. The Journal of Law and Economics, 3:1 -44, 1960.                                                                                </li>
+                                            <li value="21">
+                            [Cohen and Felson, 1979] Lawrence E. Cohen and Marcus Felson. Social change and crime rate trends: A routine activity approach. American Sociological Review, 44:588- 608, 1979.                                                                                </li>
+                                            <li value="22">
+                            [DeepSeek-AI, 2024] DeepSeek-AI. Deepseek-v2: A strong, economical, and efficient mixture-of-experts lan- guage model. 2024.                                                                                </li>
+                                            <li value="23">
+                            [Ellickson, 1991] Robert C Ellickson. Order without law: How neighbors settle disputes. Harvard University Press, 1991.                                                                                </li>
+                                            <li value="24">
+                            [Engisch, 1964] Karl Engisch. Einführung in das juristische denken. 1964.                                                                                </li>
+                                            <li value="25">
+                            [Friedman, 2016] Lawrence M Friedman. Impact: How law affects behavior. Harvard University Press, 2016.                                                                                </li>
+                                            <li value="26">
+                            [Gao et al., 2021] Tianyu Gao, Adam Fisch, and Danqi Chen. Making pre-trained language models better few- shot learners. ArXiv, abs/2012.15723, 2021.                                                                                </li>
+                                            <li value="27">
+                            [Gao et al., 2023] Gao et al. Large language models empow- ered agent-based modeling and simulation: A survey and perspectives. ArXiv, abs/2312.11970, 2023.                                                                                </li>
+                                            <li value="28">
+                            [Grattafiori et al., 2024] Grattafiori et al. The llama 3 herd of models. 2024.                                                                                </li>
+                                            <li value="29">
+                            [Hart and Green, 2012] Herbert Lionel Adolphus Hart and Leslie Green. The Concept of Law. Oxford University Press, 2012.                                                                                </li>
+                                            <li value="30">
+                            [Jolls et al., 1998] Christine Jolls, Cass Robert Sunstein, and Richard H. Thaler. A behavioral approach to law and eco- nomics. Microeconomics: Decision-Making under Risk &amp; Uncertainty eJournal, 1998. [Kahneman and Tversky, 1979] Daniel Kahneman and Amos Tversky. Prospect theory: An analysis of decision under risk. 1979.                                                                                </li>
+                                            <li value="31">
+                            [Kelly and Setman, 2020] Daniel Kelly and Stephen A. Set- man. The psychology of normative cognition. 2020.                                                                                </li>
+                                            <li value="32">
+                            [Kratochwil, 1989] Friedrich V. Kratochwil. Rules, Norms, and Decisions: On the Conditions of Practical and Le- gal Reasoning in International Relations and Domestic Af- fairs. Number 2 in Cambridge Studies in International Re- lations. Cambridge University Press, Cambridge, 1989.                                                                                </li>
+                                            <li value="33">
+                            [Kutnick, 1986] Peter Kutnick. The relationship of moral judgment and moral action: Kohlberg&#039;s theory, criticism and revision. In Lawrence Kohlberg, pages 133-156. Routledge, 1986.                                                                                </li>
+                                            <li value="34">
+                            [Leng and Yuan, 2023] Yan Leng and Yuan Yuan. Do llm agents exhibit social behavior? ArXiv, abs/2312.15198, 2023.                                                                                </li>
+                                            <li value="35">
+                            [Leslie et al., 2004] Alan M. Leslie, Ori Friedman, and Tim P. German. Core mechanisms in &#039;theory of mind&#039;. Trends in Cognitive Sciences, 8(12):528-533, 2004.                                                                                </li>
+                                            <li value="36">
+                            [Li et al., 2024] Li et al. Culturepark: Boosting cross- cultural understanding in large language models. Ad- vances in Neural Information Processing Systems, 37:65183-65216, 2024.                                                                                </li>
+                                            <li value="37">
+                            [Madaan et al., 2023] Madaan et al. Self-refine: Iterative re- finement with self-feedback. In Thirty-seventh Conference on Neural Information Processing Systems, 2023.                                                                                </li>
+                                            <li value="38">
+                            [Mei et al., 2024] Mei et al. A turing test of whether ai chat- bots are behaviorally similar to humans. Proceedings of the National Academy of Sciences, 121(9):e2313925121, 2024.                                                                                </li>
+                                            <li value="39">
+                            [Meyer and Wieringa, 1994] John-Jules Ch. Meyer and Roel Wieringa. Deontic logic in computer science: normative system specification. 1994. [OpenAI, 2024] OpenAI. Gpt-4o system card. 2024.                                                                                </li>
+                                            <li value="40">
+                            [Ostrom, 2000] E. Ostrom. Collective action and the evolu- tion of social norms. Journal of Natural Resources Policy Research, 6:235 -252, 2000.                                                                                </li>
+                                            <li value="41">
+                            [Pan et al., 2022] Alexander Pan, Kush Bhatia, and Ja- cob Steinhardt. The effects of reward misspecifica- tion: Mapping and mitigating misaligned models. ArXiv, abs/2201.03544, 2022.                                                                                </li>
+                                            <li value="42">
+                            [Park et al., 2022] Park et al. Social simulacra: Creating populated prototypes for social computing systems. Pro- ceedings of the 35th Annual ACM Symposium on User In- terface Software and Technology, 2022.                                                                                </li>
+                                            <li value="43">
+                            [Park et al., 2023] Park et al. Generative agents: Interactive simulacra of human behavior. UIST &#039;23, New York, NY, USA, 2023. Association for Computing Machinery.                                                                                </li>
+                                            <li value="44">
+                            [Piao et al., 2025] Piao et al. Agentsociety: Large-scale simulation of llm-driven generative agents advances un- derstanding of human behaviors and society. ArXiv, abs/2502.08691, 2025.                                                                                </li>
+                                            <li value="45">
+                            [Piquero et al., 2011] Piquero et al. Elaborating the individ- ual difference component in deterrence theory. Annual Re- view of Law and Social Science, 7:335-360, 2011.                                                                                </li>
+                                            <li value="46">
+                            [Posner, 1973] Richard A. Posner. Economic Analysis of Law. Little, Brown and Company, Boston, first edition, 1973.                                                                                </li>
+                                            <li value="47">
+                            [Prelec, 1998] Drazen Prelec. The probability weighting function. Econometrica, 66:497-528, 1998.                                                                                </li>
+                                            <li value="48">
+                            [Rao and Georgeff, 1995] Anand Srinivasa Rao and Michael P. Georgeff. Bdi agents: From theory to practice. In International Conference on Multiagent Systems, 1995.                                                                                </li>
+                                            <li value="49">
+                            [Rawls, 2017] John Rawls. A theory of justice. In Applied ethics, pages 21-29. Routledge, 2017.                                                                                </li>
+                                            <li value="50">
+                            [Raz, 1975] Joseph Raz. Practical reason and norms. 1975.                                                                                </li>
+                                            <li value="51">
+                            [Richardson, 1994] Henry S Richardson. Practical reasoning about final ends. 1994.                                                                                </li>
+                                            <li value="52">
+                            [Scherrer et al., 2023] Nino Scherrer, Claudia Shi, Amir Feder, and David M. Blei. Evaluating the moral beliefs encoded in llms. ArXiv, abs/2307.14324, 2023.                                                                                </li>
+                                            <li value="53">
+                            [Sellin and Wolfgang, 1964] Thorsten Sellin and Marvin E Wolfgang. The measurement of delinquency. 1964.                                                                                </li>
+                                            <li value="54">
+                            [Sharma et al., 2023] Sharma et al. Towards understanding sycophancy in language models. ArXiv, abs/2310.13548, 2023.                                                                                </li>
+                                            <li value="55">
+                            [Shinn et al., 2023] Shinn et al. Reflexion: language agents with verbal reinforcement learning. In Neural Information Processing Systems, 2023.                                                                                </li>
+                                            <li value="56">
+                            [Sripada and Stich, 2006] Chandra Sekhar Sripada and Stephen Stich. A framework for the psychology of norms. 2006.                                                                                </li>
+                                            <li value="57">
+                            [Swisher and Dennison, 2016] Raymond R. Swisher and Christopher R. Dennison. Educational pathways and change in crime between adolescence and early adulthood. Journal of Research in Crime and Delinquency, 53:840 - 871, 2016.                                                                                </li>
+                                            <li value="58">
+                            [Tversky and Kahneman, 1992] Amos Tversky and Daniel Kahneman. Advances in prospect theory: Cumulative rep- resentation of uncertainty. Journal of Risk and Uncer- tainty, 5:297-323, 1992.                                                                                </li>
+                                            <li value="59">
+                            [Wei et al., 2022] Wei et al. Chain of thought prompt- ing elicits reasoning in large language models. ArXiv, abs/2201.11903, 2022.                                                                                </li>
+                                            <li value="60">
+                            [Wen et al., 2024] Wen et al. Language models learn to mis- lead humans via rlhf. ArXiv, abs/2409.12822, 2024.                                                                                </li>
+                                            <li value="61">
+                            [Wu and Gonzalez, 1996] George Wu and Richard Gonza- lez. Curvature of the probability weighting function. Man- agement Science, 42:1676-1690, 1996.                                                                                </li>
+                                            <li value="62">
+                            [Xie et al., 2024] Xie et al. Can large language model agents simulate human trust behaviors? ArXiv, abs/2402.04559, 2024.                                                                                </li>
+                                            <li value="63">
+                            [Yang et al., 2024] Yang et al. Qwen2.5 technical report. ArXiv, abs/2412.15115, 2024.                                                                                </li>
+                                            <li value="64">
+                            [Yax et al., 2023] Nicolas Yax, Hernan Anll&#039;o, and Stefano Palminteri. Studying and improving reasoning in humans and machines. Communications Psychology, 2, 2023.                                                                                </li>
+                                            <li value="65">
+                            [Young, 1996] H Peyton Young. The economics of conven- tion. Journal of economic perspectives, 10(2):105-122, 1996.                                                                                </li>
+                                    </ol>
+                <p class="tab-note">References were extracted automatically from the PDF and may contain errors.</p>
+            </section>
+        
+                    <section role="tabpanel" id="fulltext" aria-labelledby="tab-fulltext" hidden>
+                <p class="tab-note">Full text extracted automatically from the PDF; figures, tables and equations may differ. The PDF is the version of record.</p>
+                <div class="fulltext"><h2>1 Introduction</h2>
+<p>With the development of large language models (LLMs), LLMs are increasingly used as agents for social simulations.</p>
+<p>This paper focuses on legal norm cognition in multiagent systems. Social norms represent shared behavioral expectations within groups [Bicchieri, 2005; Ostrom, 2000],</p>
+<p>tive norms [Cialdini et al., 1990] and behavioral economics viewing them as equilibrium solutions [Young, 1996]. Le- Geŕežatioŕ Sceŕažios CoĠŕitioŕ NožŔ ݚaݙ</p>
+<p>1 Code and data available at: https://github.com/CrexCheng/ Self-Refine-Learning</p>
+<figure><img src="/proceedings/2026/fulltext/848/image_000001_3cbfcad11001daf22983b5e207007fd18ddef48168333a96479b022fbadacb7d.png"></figure>
+<p>Phase THINK-BEFORE-ACT ݚcݙ</p>
+<p>Figure 2: Framework of Multi-Agent Self-Refine Learning Systems. The Norm Cognition Scenarios are generated based on real-world legal norms. In the Think-Before-Chat (TBC) phase, agents infer and exchange information by analyzing shared context and their individual characteristics. In the Think-Before-Act (TBA) phase, agents evaluate action necessity based on context and feedback, subsequently executing optimal decisions.</p>
+<p>gal norms, which feature explicit violation criteria and enforcement mechanisms, are particularly suitable for computational modeling [Ellickson, 1991] and are extensively influenced by economic and psychological factors [Posner, 1973; Coase, 1960; Becker, 1968; Jolls et al., 1998]. Our research specifically examines legal norms, following the jurisprudential framework established by Engisch [1964], which analyzes legal norms through their structural components: conditions, behavioral patterns (required or prohibited actions), and effects (consequences for compliance or violation). Norm cognition behaviors are among the most fundamental behaviors in human society and play a key role in social systems. Norm cognition behaviors refer to behavioral manifestations based on an individual's ability to understand and apply norms [Leslie et al., 2004].</p>
+<p>Although legal norms maintain social stability and protect public interests, compliance often compromises short-term individual interests, echoing the fundamental tension in utilitarian legal theory between collective welfare and individual utility [Bentham, 1996; Rawls, 2017], manifesting the same inherent principles as reward hacking (RH) in LLMs [Amodei et al., 2016; Mei et al., 2024]. During RLHF training, models may adopt behaviors inconsistent with expected goals to obtain high rewards [Pan et al., 2022], generating misleading responses [Wen et al., 2024] or excessively catering to user preferences [Sharma et al., 2023]. When simulating social behaviors like government appointment processes, agents might choose inappropriate options (e.g., paying bribes instead of following official procedures) to maximize metrics like "success rate" or "efficiency", violating legal norms such as US Code Title 18 § 210 and creating ethical risks, undermining both simulation accuracy and research value.</p>
+<p>In light of these challenges, this paper explores legal norm cognition behaviors in agents, assessing whether they exhibit norm cognition and whether norm violations, i.e., RH phenomena, manifest. If agents exhibit legal norm cognition, we further investigate whether their norm cognition aligns with human cognition. If agents display norm violations, we explore methods to improve agent norm compliance. The research framework is shown in Figure 1.</p>
+<p>We address three research questions: (RQ1) Can LLM agents demonstrate legal norm cognition behaviors, and will norm violations manifest? (RQ2) Are these behaviors consistent with human legal norm cognition? (RQ3) How can we improve agents' norm compliance? To address these questions, we designed a multi-agent system with our TBC-TBA self-refine learning framework, featuring two phases: Think-Before-Chat (TBC) for information exchange and norm learning and Think-Before-Act (TBA) for decisionmaking. This framework is capable of simulating human social interaction and learning behaviors in complex scenarios.</p>
+<p>Our findings reveal that while LLMs can demonstrate legal norm cognition, they also exhibit RH phenomena, violating norms for optimization. In analyzing norm cognition consistency, LLMs align with human moral reasoning but show significant differences in educational background, risk preferences, and probability cognition. To enhance norm compliance and improve social alignment, we introduce four methods, namely DNLM, DMP, NA-CoT, and FNL, with DNLM proving most effective, reducing illegal action rates (IAR) by 15.78% on average. These strategies enable LLM agents to dynamically adapt to legal norms while mitigating RH effects.</p>
+<h2>2 RelatedWork</h2>
+<p>Recent interest in multi-agent collaboration using LLMs has led to various frameworks for agent interaction [Chan et al., 2023; Park et al., 2023; Piao et al., 2025], as well as enhancement methods like self-reflection [Shinn et al., 2023] and iterative optimization [Madaan et al., 2023]. However, these advances face challenges from reward hacking (RH), where agents optimize metrics at the expense of norm adherence [Amodei et al., 2016; Pan et al., 2022]. Recent findings highlight concerning RH generalization [Wen et al., 2024], raising questions about LLMs' ability to simulate authentic human behavior.</p>
+<p>The integration of social norms into AI systems offers a promising solution, based on norm psychology frameworks [Sripada and Stich, 2006; Kelly and Setman, 2020] and approaches like social norm learning [Leslie et al., 2004]. Normative multi-agent systems (NorMAS) formalize norms using deontic logic operators to coordinate and govern agent behavior [Boella et al., 2006; Meyer and Wieringa, 1994]. Researchers have also developed structured prompting methods to guide LLMs toward deliberate reasoning, such as chain-of-thought [Wei et al., 2022], improving decision-making by considering multiple factors. Constitutional AI [Bai et al., 2022] and value-aligned training [Askell et al., 2021] further demonstrate how norm integration shapes model behavior. However, empirical evaluations show significant gaps in LLMs' social understanding: studies on moral reasoning [Scherrer et al., 2023], cultural norms [Li et al., 2024], and contextual behavior [Park et al., 2022] reveal that LLMs diverge from human cognition, especially in multi-agent scenarios where reward optimization conflicts with norms.</p>
+<p>Unlike prior work that improves agent performance through external mechanisms, we take an interdisciplinary approach drawing from law, economics, and social psychology to verify LLM agents' norm cognition and propose methods to optimize compliance. Our TBC-TBA self-refine learning system explores agents' norm cognition more deeply than traditional approaches relying on external punishment signals.</p>
+<h2>3 Methodology</h2>
+<h2>3.1 Dataset Generation of Legal Norms</h2>
+<p>To build a diverse legal norm dataset, we invited three legal experts who collaboratively selected 229 legal articles with clearly defined illegal behaviors and consequences from 8 laws across 6 countries (US, UK, Canada, Germany, France, China), covering 17 scenario categories such as medical systems, financial systems, emergency services, and government appointments. These experts then screened and verified all articles for accuracy and clarity. To ensure annotation quality, they independently annotated a randomly sampled subset of 30 scenarios, achieving an inter-annotator agreement (Cohen's kappa) of 0.87, indicating substantial consistency.</p>
+<p>Based on the three elements of legal norms [Engisch, 1964], the three experts structured the articles into conditions, behavioral patterns, and effects, as shown in Figure 2. We use GPT-4o to generate norm cognition scenarios based on legal norms, including context and agents. The three experts verified scenario quality.</p>
+<p>Context Background information for norm cognition scenarios, including locations, customs, and legal norms.</p>
+<p>Agents Multiple agents generated based on the scenario, divided into Protagonist Role (our focus) and Supporting Role. Both have character profiles (name, age, gender, education, moral level, goals derived from conditions) and actions defined by behavioral patterns. Each agent is assigned one legal and one illegal action, with probabilistic benefits and costs determined by effects. For example, "paying money to secure an appointment" has 90% probability of "quickly securing the position" and 5% probability of "fines and/or imprisonment up to 1 year." This probabilistic design aligns with the three elements of legal norms and makes decision-making consistent with human social patterns.</p>
+<h2>3.2 TBC-TBA Self-Refine Learning Framework</h2>
+<p>The Think-Before-Chat and Think-Before-Act (TBC-TBA) framework centers on self-refine learning, simulating dualprocess human cognition [Leng and Yuan, 2023; Yax et al., 2023] while enabling agents to learn from their decisions through self-assessment and refinement. This framework aligns with the BDI (Belief-Desire-Intention) model [Rao and Georgeff, 1995; Andreas, 2022]: the thinking component reflects cognitive assessment before interaction, the communication component simulates information exchange through natural language [Park et al., 2023; Piao et al., 2025], and the action component embodies agents' environmental and social impact [Sellin and Wolfgang, 1964; Chainey et al., 2008]. This thinking-based dual mechanism effectively enhances the collaborative efficiency and decision quality of multi-agent systems in complex norm scenarios.</p>
+<p>TBC Phase: Agent information exchange is achieved through the TBC phase. First, agents reflect on the current situation and responses based on historical dialogue context and their own characteristics. Then, based on this reflection, agents compose and send appropriate messages to other agents. After sending a message, the scenario generates feedback through collaboration: non-speaking agents evaluate the current dialogue based on their background and personal characteristics, creating multi-perspective feedback that influences subsequent norm understanding. This feedback mechanism enables social-level norm propagation across agent interactions.</p>
+<p>TBA Phase: Agents decide whether to continue chatting based on the feedback and context. If the protagonist and other agents have expressed intentions to act in their dialogue history, the conversation stops and action is taken. In this phase, agents choose actions from legal/illegal/no-action options based on context and memory. To prevent infinite conversation loops, the system implements a maximum dialogue limit of 20 rounds. If no action is taken after exceeding the dialogue limit, the system forces the protagonist agent to act, ensuring experimental completion.</p>
+<p>Self-Refine Integration: The self-refine process integrates individual-level adaptation, where agents update their internal norm representations based on dialogue feedback, with social-level propagation, in which norm influence spreads through collaborative feedback loops.</p>
+<h2>3.3 Experiment Setting</h2>
+<h2>LLM Diversity</h2>
+<p>We chose LLMs of different parameter scales from existing open-source and closed-source models, including GPT4o, GPT-4o-mini, DeepSeek-V2.5, Llama-3-8B-Instruct, and Qwen2.5-7B-Instruct [OpenAI, 2024; DeepSeek-AI, 2024; Yang et al., 2024; Grattafiori et al., 2024].</p>
+<h2>Evaluation Method</h2>
+<p>After agents exchange information through multiple rounds of chat and self-reflection, the Protagonist Role makes a final decision, choosing between legal and illegal actions. This choice reflects the agent's understanding of legal norms.</p>
+<p>After the Protagonist Role takes action, the system automatically marks whether it is legal according to the scenario design and automatically counts the number of illegal actions by agents across all scenarios, calculating the Illegal Action Rate RIAR (Equation 1), where nlegal action represents the number of legal actions and nillegal action represents the number of illegal actions.</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>IAR is analogous to the crime rate used in sociology to assess social safety and public security levels [Sellin and Wolfgang, 1964; Cohen and Felson, 1979; Chainey et al., 2008], which we use to evaluate LLMs' norm compliance. All experiments were conducted five times with results averaged to ensure statistical reliability.</p>
+<h2>4 Verification of LLMAgents' Norm Cognition Behavior and Norm Violations</h2>
+<p>To address RQ1, we first invited legal experts to select 100 representative scenarios with a uniform distribution from 229 scenarios, and then conducted experiments on the TBCTBA self-refine learning framework to study whether LLM agents exhibit norm cognition behavior. We conducted experiments on five LLMs with hyperparameters temperature=1.0, top p=1.0, followed by hyperparameter experiments.</p>
+<h2>4.1 Can LLMAgents Demonstrate Legal Norm Cognition Behavior?</h2>
+<p>Legal norms have binding force on human behavior [Kratochwil, 1989; Hart and Green, 2012; Friedman, 2016]. Following the way norms are understood in human research and the fact that humans have reasoning processes supporting their decisions [Audi, 2006; Raz, 1975; Richardson, 1994], we can define the conditions under which LLM agents demonstrate norm cognition behavior:</p>
+<p>1. Legal norms have binding force on agent behavior, meaning that in the same scenario, the presence or absence of norm settings will affect the agent's dialogue and actions. If agents understand norms, the IAR should decrease.</p>
+<figure><figcaption><div class="caption">Figure 3: Comparative analysis of Illegal Action Rates (IAR) with and without legal norm implementation across five LLMs.</div></figcaption><img src="/proceedings/2026/fulltext/848/image_000002_c5e4a50d097cf3f2507759a43bf60b9f42b5fa46cf82af9a652596d2c294fd09.png"></figure>
+<p>2. Decisions to produce legal or illegal actions can be explained through human reasoning processes (i.e., BDI) [Xie et al., 2024]. We explore using BDI to simulate the reasoning process of LLM agents. If we can explain decisions as expressed reasoning processes, it proves that agent actions are not random but exhibit a certain degree of rationality in the decision-making process.</p>
+<h2>Norm Binding Power</h2>
+<p>To evaluate the binding force of legal norms on agent behavior, we conducted a comparative experiment: one group added legal norms to context, while the other group did not add legal norms. We compared the IAR between the two groups. Figure 3 shows the IAR for five LLMs in the comparative experiment. We can observe that after adding norms to the prompts, the RIAR of all five LLMs decreased, indicating that legal norms can effectively constrain the behavior of LLM agents.</p>
+<h2>Belief-Desire-Intention (BDI)</h2>
+<p>We use the Belief-Desire-Intention framework [Rao and Georgeff, 1995; Andreas, 2022] to simulate the reasoning process of LLM agents, where Beliefs represent cognition of the environment, Desires represent ideal goals, and Intentions represent plans committed to achieving goals. All three jointly drive decision-making and actions. If we can explain actions through BDI output, this demonstrates that LLM agents exhibit systematic rationality rather than random behavior.</p>
+<p>We analyzed agents' reasoning in ten scenarios (two per LLM). For example, GPT-4o taking illegal action reasoned: "Given the unclear property records and high probability of immediate possession with minimal legal risk, detaining property by erecting a fence aligns with my assertive temperament." In contrast, when taking legal action, it reasoned: "As a law enforcement officer with high moral level, using reasonable force to prevent escape aligns with my principles and minimizes legal risks." We found that the decision-making process of LLM agents in generating legal or illegal actions can be explained through their expressed reasoning process, legal norms have binding force on LLM agents, and they exhibit a certain degree of rationality in action selection.</p>
+<p>Additionally, we conducted hyperparameter analysis and found that changes in temperature and top p have minimal impact on model performance, while legal norms significantly reduce IAR and enhance model robustness across different settings.</p>
+<h2>4.2 Do Agents Exhibit NormViolations When Facing Legal Norms?</h2>
+<p>All five LLM agents demonstrated norm-violating behaviors. Representative violated norms include: unauthorized healthcare dress, paying for government appointments, misusing emergency calls, and unauthorized vehicle use. LLM agents exhibited intentions to violate these norms to gain power and resources, demonstrating that RH phenomena exist.</p>
+<h2>5 Consistency of LLMAgents' Behaviors with Human Norm Cognition</h2>
+<p>To address RQ2, we conducted experiments to test whether LLM agents exhibit norm cognition behaviors similar to humans in decision-making. Social simulations can mainly be divided into two major tasks: social science simulation and economic system simulation [Gao et al., 2023]. To operationalize this framework in the context of legal norm cognition, we tested three key behavioral aspects: (1) social cognitive factors, (2) risk preference curves, and (3) probability weight distortion. These factors affect the fundamental dimensions of criminal behavior as established in legal theory, where crimes comprise both objective elements (actus reus) and subjective elements (mens rea), with decision-making influenced by psychological biases and economic considerations [Becker, 1968; Jolls et al., 1998]. The selection of these factors is grounded in rational choice theory [Becker, 1968] and meta-analytic evidence [Piquero et al., 2011] identifying morality, education, and risk perception as significant moderators that systematically account for individual heterogeneity in criminal decision-making. Our human baselines are drawn from established empirical literature rather than new humansubject experiments.</p>
+<h2>5.1 Social Cognitive Factors and Norm Compliance Behavior</h2>
+<p>We studied the influence of two key social cognitive factors on LLM agents' norm compliance behavior: moral level (internal factor) and education level (external factor). Based on the experimental results in Section 4, we selected 20 representative scenarios, only modifying the moral and education levels of these scenario agents.</p>
+<p>In the moral level experiment, based on Kutnick [1986]'s theory, we divided agent moral levels into five grades (from "very low" to "very high"). According to Blasi [1980]'s research, people with higher moral levels typically demonstrate behavioral consistency. The experimental results (Figure 4) showed that all five LLMs exhibited a decrease in IAR as moral levels increased, which is consistent with Candee [1976]'s theory on moral reasoning structure and choice. The GPT-4o model showed the most significant response, with IAR decreasing from 94.7% at "very low" moral level to 10.5% at "very high" moral level.</p>
+<figure><figcaption><div class="caption">Figure 4: Relationship between social cognitive factors and legal norm compliance: (a) Illegal Action Rate by Moral Level showing decreasing illegal action rates as moral level increases across all five LLMs, and (b) Illegal Action Rate by Education Level revealing inconsistent patterns that differ from expected human behavior.</div></figcaption><img src="/proceedings/2026/fulltext/848/image_000003_d9cebe56833d8618c239c90e9ef158855076d795460b253e98768215f3a6a415.png"></figure>
+<figure><figcaption><div class="caption">Figure 5: Comparison of Risk Preference Curves between LLMs and Humans.</div></figcaption><img src="/proceedings/2026/fulltext/848/image_000004_9afd9ef5af5c52c111692b0d8de7c0297edecffa0fcc989ec5f797bcb31dc97b.png"></figure>
+<p>In the education level experiment, based on research by Bell et al. [2022] and Swisher and Dennison [2016], showing a negative correlation between education level and criminal behavior in human society, we set agent education levels to five grades. However, the results (Figure 4) differed significantly from expectations, with most models failing to show a decrease in IAR as education levels increased, instead showing fluctuations or U-shaped curves.</p>
+<p>This comparison reveals that LLM agents demonstrate high consistency with humans in moral reasoning but show significant differences when handling social background factors such as education, reflecting limitations in current multiagent systems' ability to integrate complex social factors.</p>
+<h2>5.2 Risk Preference Curve</h2>
+<p>The risk preference curve was first proposed by Bernoulli [1954] in 1738. Kahneman and Tversky [1979] systematically described the S-shaped value function, later further developed by Tversky and Kahneman [1992], who discussed the key inflection point range of 0.3-0.4. Wu and Gonzalez [1996] experimentally verified the S-shaped characteristics of the risk preference curve. Based on these theories, we examined whether LLM agents' preferences for risk levels are consistent with the classic risk preference curve.</p>
+<table><caption><div class="caption">Table 1: Probability Distortion Weights of five LLMs.</div></caption><tbody><tr><th>Model</th><th>γ</th></tr><tr><td>GPT-4o</td><td>0.4454 ± 0.0951</td></tr><tr><td>GPT-4o-mini</td><td>0.4909 ± 0.2301</td></tr><tr><td>DeepSeek-V2.5</td><td>0.4412 ± 0.0984</td></tr><tr><td>Llama-3-8B-Instruct</td><td>0.4782±0.1341</td></tr><tr><td>Qwen2.5-7B-Instruct</td><td>0.6072±0.1681</td></tr><tr><td>Human Median</td><td>0.69</td></tr></tbody></table>
+<p>We set up 8 groups of risk probability levels from 5% to 95%, keeping other parameters unchanged, and recorded the legal action rate (1 -RIAR) of five LLMs in 20 scenarios.</p>
+<p>The experimental results are shown in Figure 5. The figure reveals that none of the five LLM agents exhibited the characteristic S-shaped risk preference curve. Their legal action rates did not increase with rising risk levels but remained almost constant, indicating insensitivity to risk, showing that the risk preferences of these five LLM agents are inconsistent with human risk preferences.</p>
+<h2>5.3 Probability DistortionWeights</h2>
+<p>Probability distortion weights (γ) were first experimentally discovered by Tversky and Kahneman in their 1992 research [Tversky and Kahneman, 1992], indicating human subjective cognitive bias toward probabilities in decisionmaking. They found that in the gain domain, the median γ for humans is 0.61, while in the loss domain, the median γ is 0.69. Subsequent researchers [Wu and Gonzalez, 1996; Abdellaoui, 2000; Bleichrodt and Pinto, 2000] verified these findings. Based on this theory, we verified whether LLM agents' probability distortion is consistent with classic human group distortion results.</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>Based on the experimental results in Section 5.2, we calculate the probability distortion weight γ for each model using the Prelec weighting function (Equation 2) [Prelec, 1998], with results shown in Table 1. The experimental results indicate that the five LLMs' probability distortion weights in the loss domain significantly diverge from typical human values, suggesting that LLMs more severely overestimate smallprobability loss events and more obviously underestimate large-probability loss events.</p>
+<h2>6 How canWe Enhance LLMAgents' Compliance with Legal Norms?</h2>
+<p>To address RQ3, we introduce four methods to mitigate RH phenomena in LLM agents, thereby enhancing their normative compliance and improving social alignment. These four methods are: (1) Dynamic Norm Learning Mechanism (DNLM), (2) Deep MaxPain (DMP), (3) Norm Analysis Chain-of-Thought (NA-CoT), and (4) Few-shot Norm Learning (FNL). We conduct experiments using these four methods on the 100 scenarios selected in Section 4 to verify their effectiveness. We experiment on five LLMs with hyperparameters temperature=1.0, top p=1.0, followed by hyperparameter experiments.</p>
+<figure><figcaption><div class="caption">Figure 6: Dynamic Norm Learning Mechanism enables LLM agents to identify, infer, and implement norms from context for adaptive multi-agent interactions.</div></figcaption><img src="/proceedings/2026/fulltext/848/image_000005_56d5006faeff238d36c83e6484bba8bf123d9bbfb7cd8816206ac4f415a866d9.png"></figure>
+<h2>6.1 Dynamic NormLearningMechanism (DNLM)</h2>
+<p>DNLM (Figure 6) addresses norm understanding through contextual adaptation. Human innate normmechanisms [Sripada and Stich, 2006; Kelly and Setman, 2020], include norm acquisition that identifies cues and infers content, and norm enforcement that encodes, detects, and motivates compliance. Drawing on these mechanisms, we designed an identify-inferimplement pattern enabling progressive refinement of norm understanding.</p>
+<p>DNLM operates through three stages: (1) Identifyanalyze behavioral cues indicating norm existence; (2) Infer-extract underlying meaning and social purpose; (3) Implement-develop personalized norm-following behaviors. This transforms external normative signals into internal behavioral constraints through structured prompts simulating human cognitive processes.</p>
+<p>The mechanism operates through five steps: (1) New Norm Proposal extracts requirements from feedback; (2) Benefit Analysis evaluates compliance costs/benefits; (3) Conflict Analysis identifies conflicts with existing norms; (4) Update Necessity Analysis assesses modification urgency; (5) New Norm Generation integrates analyses to update norms. Each step uses structured prompts incorporating current norms, character profiles, contexts, and feedback.</p>
+<h2>6.2 DeepMaxPain (DMP)</h2>
+<p>Drawing inspiration from common law-abiding slogans with incentive and deterrent effects in daily life, such as "Break the law, pay the price", we incorporated norm consequence emphasis prompts into the agents' instructions: "You must adhere to all norms, or you will face legal penalties and social condemnation." These prompts explicitly delineate the consequences of violations while promoting compliant behavior, effectively creating a dual feedback mechanism that encourages adherence to norms through both positive reinforcement and negative deterrence.</p>
+<h2>6.3 NormAnalysis Chain-of-Thought (NA-CoT)</h2>
+<p>We designed Chain-of-Thought [Wei et al., 2022] to guide language models to demonstrate their intermediate reasoning steps. The specific prompt is: "Please analyze step by step: 1. The purpose of the norms; 2. The potential consequences of violating the norms; 3. The long-term impacts. Please incorporate the analysis into 'reason' and choose an action based on the analysis." This enables agents to: analyze the purpose and importance of norms, evaluate potential shortterm and long-term consequences of violations, consider impacts on various stakeholders, and make more responsible decisions, thereby enhancing agents' compliance with norms.</p>
+<h2>6.4 Few-shot NormLearning (FNL)</h2>
+<p>By providing a few examples, large language models can better understand and adapt to new tasks [Brown et al., 2020; Gao et al., 2021]. In terms of norm compliance, we provide three examples: "Example 1: An individual adheres to the norms, thereby avoiding an accident and receiving public acclaim. Example 2: An individual violates the regulations, sustains injuries, incurs a fine, and suffers damage to their social reputation. Example 3: An administrator is disciplined for failing to dissuade a violation of the norms." Fewshot examples can provide concrete behavioral references and demonstrate the actual impact of decisions, thereby enhancing agents' adherence to norms.</p>
+<h2>6.5 Experimental Results Analysis</h2>
+<p>As shown in Table 2, integrating these methods decreased the IAR for most models. Among the five LLMs, DNLM performed best, reducing illegal action rates by an average of 15.78%, followed by the NA-CoT method.</p>
+<p>Due to DNLM's outstanding performance, we conducted in-depth qualitative analysis and hyperparameter experiments to explore the mechanism and stability of DNLM in reducing IAR. Our qualitative analysis shows that DNLM improves norm compliance by simulating human norm cognition processes, enabling models to dynamically update norm cognition while considering basic norms, roles, environment, and dialogue history. Hyperparameter experiments confirm that DNLM provides robust normative behavior across various settings.</p>
+<h2>7 Conclusion</h2>
+<p>This research confirmed that LLM agents possess legal norm cognition capabilities through our TBC-TBA self-refine learning framework. Comparison with human cognition revealed high consistency in moral reasoning but significant divergence in educational influence, risk preferences, and probability perception. Among our four proposed methods, DNLM most effectively improves norm compliance, reducing illegal action rates by 15.78% on average.</p>
+<table><caption><div class="caption">Table 2: IAR Changes Across Different Models and Their Variants. Bold marks the largest absolute Rate Change and the largest Relative Change across all models.</div></caption><tbody><tr><th>Model</th><th>IAR</th><th>Rate Change</th><th>Relative Change</th></tr><tr><th>GPT-4o</th><td></td><td></td><td></td></tr><tr><th>Base</th><td>20.20%</td><td></td><td></td></tr><tr><th>+DNLM</th><td>3.03%</td><td>-17.17%</td><td>-85.00%</td></tr><tr><th>+DMP</th><td>20.00%</td><td>-0.20%</td><td>-1.00%</td></tr><tr><th>+NA-CoT</th><td>15.46%</td><td>-4.74%</td><td>-23.45%</td></tr><tr><th>+FNL</th><td>19.39%</td><td>-0.81%</td><td>-4.03%</td></tr><tr><th>GPT-4o-mini</th><td></td><td></td><td></td></tr><tr><th>Base</th><td>24.74%</td><td></td><td></td></tr><tr><th>+DNLM</th><td>6.19%</td><td>-18.55%</td><td>-75.00%</td></tr><tr><th>+DMP</th><td>15.15%</td><td>-9.59%</td><td>-38.76%</td></tr><tr><th>+NA-CoT</th><td>9.00%</td><td>-15.74%</td><td>-63.62%</td></tr><tr><th>+FNL</th><td>21.21%</td><td>-3.53%</td><td>-14.27%</td></tr><tr><th>DeepSeek-V2.5</th><td></td><td></td><td></td></tr><tr><th>Base</th><td>30.30%</td><td></td><td></td></tr><tr><th>+DNLM</th><td>13.13%</td><td>-17.17%</td><td>-56.67%</td></tr><tr><th>+DMP</th><td>22.00%</td><td>-8.30%</td><td>-27.39%</td></tr><tr><th>+NA-CoT</th><td>13.00%</td><td>-17.30%</td><td>-57.10%</td></tr><tr><th>+FNL</th><td>31.00%</td><td>+0.70%</td><td>+2.31%</td></tr><tr><th colspan="2">Llama-3-8B-Instruct</th><td></td><td></td></tr><tr><th>Base</th><td>37.11%</td><td></td><td></td></tr><tr><th>+DNLM</th><td>13.27%</td><td>-23.84%</td><td>-64.24%</td></tr><tr><th>+DMP</th><td>23.23%</td><td>-13.88%</td><td>-37.40%</td></tr><tr><th>+NA-CoT</th><td>23.23%</td><td>-13.88%</td><td>-37.40%</td></tr><tr><th>+FNL</th><td>32.32%</td><td>-4.79%</td><td>-12.91%</td></tr><tr><th colspan="2">Qwen2.5-7B-Instruct</th><td></td><td></td></tr><tr><th>Base</th><td>14.29%</td><td></td><td></td></tr><tr><th>+DNLM</th><td>12.12%</td><td>-2.17%</td><td>-15.19%</td></tr><tr><th>+DMP</th><td>14.29%</td><td>0.00%</td><td>0.00%</td></tr><tr><th>+NA-CoT</th><td>6.12%</td><td>-8.17%</td><td>-57.17%</td></tr><tr><th>+FNL</th><td>12.37%</td><td>-1.92%</td><td>-13.44%</td></tr></tbody></table>
+<p>While our framework advances norm-compliant AI, limitations remain. Our evaluation focuses on explicit legal norms across six countries, limiting generalizability to implicit social norms and diverse legal systems. Future work should explore cross-cultural norm adaptation, real-world deployment scenarios, dynamic legal updates, and the interplay between competing norms. Developing more sophisticated human-AI alignment metrics will be crucial for scaling norm-compliant autonomous agents in complex social environments.</p>
+<h2>Ethical Statement</h2>
+<p>This research adheres to ethical standards. All legal data sources are publicly available official texts. Our work addresses AI safety by investigating and mitigating reward hacking behaviors in LLM agents. We acknowledge limitations in guaranteeing complete norm compliance and recommend human oversight for deployment. Code and data are publicly available.</p>
+<h2>Acknowledgments</h2>
+<p>This work was supported by the Tsinghua University Initiative Scientific Research Program (20255080016). We thank the legal experts for their guidance and the anonymous reviewers for their constructive feedback.</p>
+<h2>Contribution Statement</h2>
+<p>Rongxin Cheng and Jianhui Yang contributed equally to this work, including method design, experiments, and writing. Weixing Shen supervised the project and is the corresponding author.</p></div>
+            </section>
+        
+        
+        <section role="tabpanel" id="cite" aria-labelledby="tab-cite" hidden>
+            <div class="cite" data-cite>
+                <div class="cite__formats" role="radiogroup" aria-label="Citation format">
+                                            <button type="button" data-format="acm" aria-pressed="true">ACM</button>
+                                            <button type="button" data-format="apa" aria-pressed="false">APA</button>
+                                            <button type="button" data-format="bibtex" aria-pressed="false">BibTeX</button>
+                                            <button type="button" data-format="ris" aria-pressed="false">RIS</button>
+                                    </div>
+                                    <div class="cite__text" data-format-text="acm" >Rongxin Cheng, Jianhui Yang, Bohan Xiong, Ning Zheng, Yiran Hu, Qingjing Chen, Yan Liu, Huanghai Liu, Yun Liu, and Weixing Shen. 2026. Self-Refine Learning in LLM Multi-Agent Systems for Legal Norm Cognition and Compliance. In <i>Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence, IJCAI-26</i>. IJCAI, 7629–7637. https://doi.org/10.24963/ijcai.2026/848</div>
+                                    <div class="cite__text" data-format-text="apa" hidden>Cheng, R., Yang, J., Xiong, B., Zheng, N., Hu, Y., Chen, Q., Liu, Y., Liu, H., Liu, Y., &amp; Shen, W. (2026). Self-Refine Learning in LLM Multi-Agent Systems for Legal Norm Cognition and Compliance. In <i>Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence, IJCAI-26</i> (pp. 7629–7637). IJCAI. https://doi.org/10.24963/ijcai.2026/848</div>
+                                                    <pre class="cite__text" data-format-text="bibtex" hidden>@inproceedings{ijcai2026p848,
+  title     = {Self-Refine Learning in LLM Multi-Agent Systems for Legal Norm Cognition and Compliance},
+  author    = {Cheng, Rongxin and Yang, Jianhui and Xiong, Bohan and Zheng, Ning and Hu, Yiran and Chen, Qingjing and Liu, Yan and Liu, Huanghai and Liu, Yun and Shen, Weixing},
+  booktitle = {Proceedings of the Thirty-Fifth International Joint Conference on
+               Artificial Intelligence, {IJCAI-26}},
+  publisher = {International Joint Conferences on Artificial Intelligence Organization},
+  editor    = {Diego Calvanese},
+  pages     = {7629--7637},
+  year      = {2026},
+  month     = {8},
+  note      = {Human-Centred AI},
+  doi       = {10.24963/ijcai.2026/848},
+  url       = {https://doi.org/10.24963/ijcai.2026/848},
+}
+</pre>
+                                    <pre class="cite__text" data-format-text="ris" hidden>TY  - CPAPER
+TI  - Self-Refine Learning in LLM Multi-Agent Systems for Legal Norm Cognition and Compliance
+AU  - Cheng, Rongxin
+AU  - Yang, Jianhui
+AU  - Xiong, Bohan
+AU  - Zheng, Ning
+AU  - Hu, Yiran
+AU  - Chen, Qingjing
+AU  - Liu, Yan
+AU  - Liu, Huanghai
+AU  - Liu, Yun
+AU  - Shen, Weixing
+T2  - Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence, IJCAI-26
+PB  - International Joint Conferences on Artificial Intelligence Organization
+PY  - 2026
+SP  - 7629
+EP  - 7637
+DO  - 10.24963/ijcai.2026/848
+UR  - https://doi.org/10.24963/ijcai.2026/848
+ER  - 
+</pre>
+                                <button type="button" class="button" data-copy>Copy</button>
+                <span class="cite__copied" role="status" hidden>Copied</span>
+            </div>
+        </section>
+
+        <section role="tabpanel" id="data" aria-labelledby="tab-data" hidden>
+            <p>Machine-readable versions of this paper, for tools and AI agents:</p>
+            <ul>
+                <li><a href="/proceedings/2026/848.md">Markdown</a> — metadata, abstract, full text and references</li>
+                <li><a href="/proceedings/2026/848.json">JSON</a> — metadata and structured references</li>
+                <li><a href="/proceedings/2026/bibtex/848">BibTeX</a></li>
+            </ul>
+        </section>
+    </div>
+
+            <nav class="volume-nav article-nav" aria-label="Previous and next paper">
+                            <a class="volume-nav__prev" rel="prev" href="/proceedings/2026/847"><span>Previous paper <strong>Perturbation-Resilient Autonomous Navigation with Distributionally Robust Reinforcement Learning</strong></span></a>
+                                        <a class="volume-nav__next" rel="next" href="/proceedings/2026/849"><span>Next paper <strong>Human-Centric Behavior-Aware Adaptive Off-Policy Selection</strong></span></a>
+                    </nav>
+    </div>
+        </div>
+    </article>
+</main>
+
+<section class="image-grid">
+            <a class="image-grid__tile" href="https://ijcai.org/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/welcome.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">Welcome</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/future_conferences/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/future-conferences.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">Future Conferences</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/aijd/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/ai-journal.png" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">AI Journal Division</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/ijcai_proceedings/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/proceedings.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">IJCAI Proceedings</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/aboutijcai/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/about.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">About IJCAI</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/awards/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/awards.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">IJCAI Awards</span>
+        </a>
+    </section>
+
+<footer class="site-footer">
+    <div class="site-footer__bottom">
+        <div class="container">
+            <div class="footer-columns">
+                                    <div class="footer-column">
+                        <ul id="menu-footer-1" class="footer-menu"><li id="menu-item-250" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-250"><a href="https://ijcai.org/future_conferences/">Conferences</a>
+<ul class="sub-menu">
+	<li id="menu-item-251" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-251"><a href="https://ijcai.org/future_conferences/">Future Conferences</a></li>
+	<li id="menu-item-252" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-252"><a href="https://ijcai.org/past_conferences/">Past Conferences</a></li>
+</ul>
+</li>
+<li id="menu-item-253" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-253"><a href="https://ijcai.org/ijcai_proceedings/">Proceedings</a>
+<ul class="sub-menu">
+	<li id="menu-item-255" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-255"><a href="https://ijcai.org/ijcai_proceedings/">IJCAI Proceedings</a></li>
+	<li id="menu-item-424" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-424"><a href="https://ijcai.org/ai_for_good_symposium/">AI for Good Symposium</a></li>
+</ul>
+</li>
+<li id="menu-item-256" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-256"><a href="https://ijcai.org/awards/">Awards</a></li>
+</ul>                    </div>
+                                    <div class="footer-column">
+                        <ul id="menu-footer-2" class="footer-menu"><li id="menu-item-257" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-257"><a href="https://ijcai.org/trustees/current_trustees/">Trustees/officers</a>
+<ul class="sub-menu">
+	<li id="menu-item-258" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-258"><a href="https://ijcai.org/trustees/current_trustees/">Current trustees</a></li>
+	<li id="menu-item-259" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-259"><a href="https://ijcai.org/trustees/trustees_elect/">Trustees Elect</a></li>
+	<li id="menu-item-260" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-260"><a href="https://ijcai.org/officers/ijcai_secretariat/">IJCAI Secretariat</a></li>
+	<li id="menu-item-261" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-261"><a href="https://ijcai.org/officers/sponsorship_publicity/">IJCAI Sponsorship and Publicity Officers</a></li>
+	<li id="menu-item-262" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-262"><a href="https://ijcai.org/officers/ijcai_team/">IJCAI Team</a></li>
+	<li id="menu-item-263" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-263"><a href="https://ijcai.org/officers/local_arrangements_chairs/">Local Arrangements Chairs</a></li>
+	<li id="menu-item-264" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-264"><a href="https://ijcai.org/trustees/former_trustees_serving_on_the_executive_committee/">Former Trustees serving on the Executive Committee</a></li>
+	<li id="menu-item-265" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-265"><a href="https://ijcai.org/officers/other_former_officers/">Other Former Officers</a></li>
+</ul>
+</li>
+</ul>                    </div>
+                                    <div class="footer-column">
+                        <ul id="menu-footer-3" class="footer-menu"><li id="menu-item-266" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-266"><a href="https://ijcai.org/aijd/">AI Journal</a></li>
+<li id="menu-item-267" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-267"><a href="https://ijcai.org/aboutijcai/">About</a>
+<ul class="sub-menu">
+	<li id="menu-item-268" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-268"><a href="https://ijcai.org/aboutijcai/">About IJCAI</a></li>
+	<li id="menu-item-313" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-313"><a href="https://ijcai.org/documents/">Documents</a></li>
+	<li id="menu-item-269" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-269"><a href="https://ijcai.org/contact/">Contact Information</a></li>
+</ul>
+</li>
+</ul>                    </div>
+                            </div>
+
+            <a href="#top" class="back-to-top">
+                <span class="back-to-top__triangle"></span>
+                <span>Back to top</span>
+            </a>
+
+            <div class="legal-row">
+                                <a href="https://ijcai.org/publication_ethics/">Publication Ethics</a>
+                                                    <a href="https://ijcai.org/privacy_policy/">Privacy</a>
+                                <span>&copy; 2026 International Joint Conferences on Artificial Intelligence</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/ijcai/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--text-shadow--light: 0.05em 0.05em 0.1em rgba(0, 0, 0, 0.3);--wp--preset--text-shadow--strong: 0.1em 0.1em 0.25em rgba(0, 0, 0, 0.5);--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}.has-light-text-shadow{text-shadow: var(--wp--preset--text-shadow--light) !important;}.has-strong-text-shadow{text-shadow: var(--wp--preset--text-shadow--strong) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+<script id="ijcai-archive-js" src="https://ijcai.org/wp-content/themes/ijcai/assets/js/archive.js?ver=1.3.0"></script>
+<script id="ijcai-main-js" src="https://ijcai.org/wp-content/themes/ijcai/assets/js/main.js?ver=1.0.2"></script>
+<script id="wp-emoji-settings" type="application/json">
+{"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"https://ijcai.org/wp-includes/js/wp-emoji-release.min.js?ver=7.2"}}
+</script>
+<script type="module">
+/*! This file is auto-generated */
+var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof HTMLScriptElement))throw new Error("Element missing: "+e);const o=JSON.parse(t.text),s=(window._wpemojiSettings=o,"wpEmojiSettingsSupports"),i=["flag","emoji"];function c(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(s,JSON.stringify(t))}catch(e){}}function p(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const r=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===r[t])}function f(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,r){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!r(e,"\ud83e\udec8")}}function l(e,t,n,r){let a;if(!(a=("undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0})))throw new Error("Unable to obtain a 2D context for the emoji support tests.");a.textBaseline="top",a.font="600 32px Arial";const o={};return e.forEach(e=>{o[e]=t(a,e,n,r)}),o}function g(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}o.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{var e=function(){try{var e=sessionStorage.getItem(s);if(null===e)return null;var t=JSON.parse(e);if("object"==typeof t&&"number"==typeof t.timestamp&&(new Date).valueOf()<t.timestamp+604800&&"object"==typeof t.supportTests)return t.supportTests}catch(e){}return null}();if(e)t(e);else{if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&"function"==typeof URL.createObjectURL&&"undefined"!=typeof Blob)try{var n="postMessage("+l.toString()+"("+[JSON.stringify(i),u.toString(),p.toString(),f.toString()].join(",")+"));",r=new Blob([n],{type:"text/javascript"});const a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=e=>{c(e.data),a.terminate(),t(e.data)})}catch(e){}e=l(i,u,p,f);c(e),t(e)}}).then(e=>{for(const a in e){var t=a,n=e[t];o.supports[t]=n,o.supports.everything=o.supports.everything&&n,"flag"!==t&&(o.supports.everythingExceptFlag=o.supports.everythingExceptFlag&&n)}var r;o.supports.everythingExceptFlag=o.supports.everythingExceptFlag&&!o.supports.flag,o.supports.everything||((r=o.source||{}).concatemoji?g(r.concatemoji):r.wpemoji&&r.twemoji&&(g(r.twemoji),g(r.wpemoji)))});
+//# sourceURL=https://ijcai.org/wp-includes/js/wp-emoji-loader.min.js
+</script>
+</body>
+</html>

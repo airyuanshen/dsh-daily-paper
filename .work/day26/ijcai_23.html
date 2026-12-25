@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JURIS: Bringing the Jury System to Multi-Agent Summarization | IJCAI</title>
+<meta name='robots' content='max-image-preview:large' />
+<meta name="citation_title" content="JURIS: Bringing the Jury System to Multi-Agent Summarization">
+<meta name="citation_author" content="Li, Ziling">
+<meta name="citation_author_institution" content="Hangzhou Institute of Medicine , Chinese Academy of Sciences , Hangzhou , China; Hangzhou Institute for Advanced Study , University of Chinese Academy of Sciences , Hangzhou , China">
+<meta name="citation_author" content="Zhang, Junwei">
+<meta name="citation_author_institution" content="Hangzhou Institute of Medicine , Chinese Academy of Sciences , Hangzhou , China">
+<meta name="citation_author" content="Yang, Yixuan">
+<meta name="citation_author_institution" content="Hangzhou Institute of Medicine , Chinese Academy of Sciences , Hangzhou , China">
+<meta name="citation_author" content="Han, Yuqiang">
+<meta name="citation_author_institution" content="Hangzhou Institute of Medicine , Chinese Academy of Sciences , Hangzhou , China">
+<meta name="citation_author" content="Li, Xiaolin">
+<meta name="citation_author_institution" content="Hangzhou Institute of Medicine , Chinese Academy of Sciences , Hangzhou , China; Hangzhou Institute for Advanced Study , University of Chinese Academy of Sciences , Hangzhou , China; School of Statistics and Data Science , School of Information and Electronic Engineering , Zhejiang AIX College , Zhejiang Gongshang University , Hangzhou , China">
+<meta name="citation_publication_date" content="2026">
+<meta name="citation_conference_title" content="Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence">
+<meta name="citation_publisher" content="International Joint Conferences on Artificial Intelligence Organization">
+<meta name="citation_firstpage" content="199">
+<meta name="citation_lastpage" content="207">
+<meta name="citation_doi" content="10.24963/ijcai.2026/23">
+<meta name="citation_pdf_url" content="https://ijcai.org/proceedings/2026/0023.pdf">
+<meta name="citation_abstract_html_url" content="https://ijcai.org/proceedings/2026/23">
+<link rel="canonical" href="https://ijcai.org/proceedings/2026/23">
+<link rel="alternate" type="text/markdown" href="https://ijcai.org/proceedings/2026/23.md">
+<link rel="alternate" type="application/json" href="https://ijcai.org/proceedings/2026/23.json">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"JURIS: Bringing the Jury System to Multi-Agent Summarization","name":"JURIS: Bringing the Jury System to Multi-Agent Summarization","abstract":"Agents implemented using Large Language Models (LLMs) offer novel solutions for tasks such as document summarization. However, single-agent systems, limited by their own knowledge base, often exhibit information omissions or inconsistencies with the facts, while multi-agent systems lacking effective organization can fall into the trap of social cognitive defects such as flattery and premature consensus. Inspired by the U.S. jury system, we propose JURIS, a judicial-decision-inspired multi-agent collaborative framework. Specifically, the document summarization process simulates a lawsuit scenario: multiple generator agents condense the target text into multiple sentences from different perspectives, much like lawyers on both sides providing different evidence; multiple decision-making agents consider the overall picture based on defense and voting mechanisms to select candidate sentences, much like a jury adopting different evidence; finally, a chief editor agent compiles a summary of all selected sentences, much like a secretary summarizing a plan and a judge giving a final verdict. Extensive experiments on in-domain news and cross-domain benchmarks demonstrate that JURIS consistently and significantly outperforms strong single-agent and multi-agent baselines across automatic evaluation metrics, multi-dimensional quality assessments, and human judgments, validating the effectiveness of decision-driven structured multi-agent collaboration for document summarization.","author":[{"@type":"Person","name":"Ziling Li","url":"https://ijcai.org/authors/ziling-li/","affiliation":{"@type":"Organization","name":"Hangzhou Institute of Medicine , Chinese Academy of Sciences , Hangzhou , China; Hangzhou Institute for Advanced Study , University of Chinese Academy of Sciences , Hangzhou , China"}},{"@type":"Person","name":"Junwei Zhang","url":"https://ijcai.org/authors/junwei-zhang/","affiliation":{"@type":"Organization","name":"Hangzhou Institute of Medicine , Chinese Academy of Sciences , Hangzhou , China"}},{"@type":"Person","name":"Yixuan Yang","url":"https://ijcai.org/authors/yixuan-yang/","affiliation":{"@type":"Organization","name":"Hangzhou Institute of Medicine , Chinese Academy of Sciences , Hangzhou , China"}},{"@type":"Person","name":"Yuqiang Han","url":"https://ijcai.org/authors/yuqiang-han/","affiliation":{"@type":"Organization","name":"Hangzhou Institute of Medicine , Chinese Academy of Sciences , Hangzhou , China"}},{"@type":"Person","name":"Xiaolin Li","url":"https://ijcai.org/authors/xiaolin-li/","affiliation":{"@type":"Organization","name":"Hangzhou Institute of Medicine , Chinese Academy of Sciences , Hangzhou , China; Hangzhou Institute for Advanced Study , University of Chinese Academy of Sciences , Hangzhou , China; School of Statistics and Data Science , School of Information and Electronic Engineering , Zhejiang AIX College , Zhejiang Gongshang University , Hangzhou , China"}}],"datePublished":"2026","isPartOf":{"@type":"Book","name":"Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence","isbn":"978-1-956792-09-6","url":"https://ijcai.org/proceedings/2026/"},"publisher":{"@type":"Organization","name":"International Joint Conferences on Artificial Intelligence Organization"},"url":"https://ijcai.org/proceedings/2026/23","keywords":"Agent-based and Multi-agent Systems: Other; Agent-based and Multi-agent Systems: Normative systems; Agent-based and Multi-agent Systems: Multi-agent planning","identifier":{"@type":"PropertyValue","propertyID":"DOI","value":"10.24963/ijcai.2026/23"},"sameAs":"https://doi.org/10.24963/ijcai.2026/23","pageStart":199,"pageEnd":207,"encoding":{"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":"https://ijcai.org/proceedings/2026/0023.pdf"}}</script>
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#3858e9;--wp-admin-theme-color--rgb:56,88,233;--wp-admin-theme-color-darker-10:#2145e6;--wp-admin-theme-color-darker-10--rgb:33.0384615385,68.7307692308,230.4615384615;--wp-admin-theme-color-darker-20:#183ad6;--wp-admin-theme-color-darker-20--rgb:23.6923076923,58.1538461538,214.3076923077;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}body.admin-color-fresh{--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){body.admin-color-fresh{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}:root .has-inline-color,:root .has-link-color a,:root .has-text-color{-webkit-text-fill-color:currentColor}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;overflow-wrap:normal!important;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}@supports (not (-webkit-backdrop-filter:blur(1px))) and (not (-moz-appearance:none)){mtd[columnalign=right]{text-align:-webkit-right}mtd[columnalign=left]{text-align:-webkit-left}menclose[notation~=top]{border-top:.065em solid;padding-top:.1em}menclose[notation~=bottom]{border-bottom:.065em solid;padding-bottom:.1em}}
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+<style id="wp-block-styles-placeholder-inline-css">
+:root { --wp-internal-comment: "Placeholder for wp_hoist_late_printed_styles() to replace with the block styles printed at wp_footer." }
+/*# sourceURL=wp-block-styles-placeholder-inline-css */
+</style>
+<style id="wp-global-styles-placeholder-inline-css">
+:root { --wp-internal-comment: "Placeholder for wp_hoist_late_printed_styles() to replace with the global-styles printed at wp_footer." }
+/*# sourceURL=wp-global-styles-placeholder-inline-css */
+</style>
+<link rel='stylesheet' id='ijcai-main-css' href='https://ijcai.org/wp-content/themes/ijcai/assets/css/main.css?ver=1.0.17' media='all' />
+<link rel='stylesheet' id='ijcai-archive-css' href='https://ijcai.org/wp-content/themes/ijcai/assets/css/archive.css?ver=1.4.0' media='all' />
+<link rel="https://api.w.org/" href="https://ijcai.org/wp-json/" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://ijcai.org/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 7.2" />
+<link rel="icon" href="https://ijcai.org/wp-content/themes/ijcai/assets/img/favicon.ico?v=2" sizes="any">
+<link rel="icon" href="https://ijcai.org/wp-content/themes/ijcai/assets/img/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://ijcai.org/wp-content/themes/ijcai/assets/img/apple-touch-icon.png?v=2">
+</head>
+<body class="wp-theme-ijcai ijcai-archive ijcai-archive--article">
+
+<header class="site-header">
+    <div class="site-header__bar">
+        <span class="site-header__spacer"></span>
+        <a href="https://ijcai.org/" class="site-logo">
+            <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/logo.svg"
+                 width="247" height="105" alt="IJCAI">
+        </a>
+        <button class="nav-toggle" aria-label="Toggle navigation"
+                aria-expanded="false" aria-controls="nav-panel">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+    <nav id="nav-panel" class="nav-panel" aria-label="Primary Navigation">
+        <ul id="menu-primary" class="nav-panel__menu"><li id="menu-item-230" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-230"><a href="https://ijcai.org/future_conferences/">Conferences</a>
+<ul class="sub-menu">
+	<li id="menu-item-231" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-231"><a href="https://ijcai.org/future_conferences/">Future Conferences</a></li>
+	<li id="menu-item-232" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-232"><a href="https://ijcai.org/past_conferences/">Past Conferences</a></li>
+</ul>
+</li>
+<li id="menu-item-233" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-233"><a href="https://ijcai.org/ijcai_proceedings/">Proceedings</a>
+<ul class="sub-menu">
+	<li id="menu-item-235" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-235"><a href="https://ijcai.org/ijcai_proceedings/">IJCAI Proceedings</a></li>
+	<li id="menu-item-425" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-425"><a href="https://ijcai.org/ai_for_good_symposium/">AI for Good Symposium</a></li>
+</ul>
+</li>
+<li id="menu-item-236" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-236"><a href="https://ijcai.org/awards/">Awards</a></li>
+<li id="menu-item-237" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-237"><a href="https://ijcai.org/trustees/current_trustees/">Trustees/officers</a>
+<ul class="sub-menu">
+	<li id="menu-item-238" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-238"><a href="https://ijcai.org/trustees/current_trustees/">Current trustees</a></li>
+	<li id="menu-item-239" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-239"><a href="https://ijcai.org/trustees/trustees_elect/">Trustees Elect</a></li>
+	<li id="menu-item-240" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-240"><a href="https://ijcai.org/officers/ijcai_secretariat/">IJCAI Secretariat</a></li>
+	<li id="menu-item-241" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-241"><a href="https://ijcai.org/officers/sponsorship_publicity/">IJCAI Sponsorship and Publicity Officers</a></li>
+	<li id="menu-item-242" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-242"><a href="https://ijcai.org/officers/ijcai_team/">IJCAI Team</a></li>
+	<li id="menu-item-243" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-243"><a href="https://ijcai.org/officers/local_arrangements_chairs/">Local Arrangements Chairs</a></li>
+	<li id="menu-item-244" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-244"><a href="https://ijcai.org/trustees/former_trustees_serving_on_the_executive_committee/">Former Trustees serving on the Executive Committee</a></li>
+	<li id="menu-item-245" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-245"><a href="https://ijcai.org/officers/other_former_officers/">Other Former Officers</a></li>
+</ul>
+</li>
+<li id="menu-item-246" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-246"><a href="https://ijcai.org/aijd/">AI Journal</a></li>
+<li id="menu-item-247" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-247"><a href="https://ijcai.org/aboutijcai/">About</a>
+<ul class="sub-menu">
+	<li id="menu-item-248" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-248"><a href="https://ijcai.org/aboutijcai/">About IJCAI</a></li>
+	<li id="menu-item-314" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-314"><a href="https://ijcai.org/documents/">Documents</a></li>
+	<li id="menu-item-249" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-249"><a href="https://ijcai.org/contact/">Contact Information</a></li>
+</ul>
+</li>
+</ul>    </nav>
+</header>
+
+<main id="main" class="site-main" style="--vol-tint:rgb(205,219,231);--vol-ink:rgb(38,85,125)">
+    <header class="volume-head">
+    <details class="section-nav section-nav--overlay">
+    <summary>Proceedings</summary>
+    <ul>
+                    <li>
+                <a href="https://ijcai.org/ijcai_proceedings/">
+                    IJCAI Proceedings                </a>
+            </li>
+                    <li>
+                <a href="https://ijcai.org/ai_for_good_symposium/">
+                    AI for Good Symposium                </a>
+            </li>
+            </ul>
+</details>
+<nav class="volume-jump" aria-label="Papers">
+    <a class="volume-jump__prev" rel="prev" href="/proceedings/2026/22" aria-label="Previous paper: Phi-Actor-Critic: Steering General-Sum Games to Pareto-Efficient Correlated Equilibria" title="Previous paper: Phi-Actor-Critic: Steering General-Sum Games to Pareto-Efficient Correlated Equilibria"><span>Previous</span></a>    <a class="volume-jump__all" href="https://ijcai.org/proceedings/2026/#paper23" aria-label="All papers of IJCAI 2026"><span>IJCAI </span>2026</a>
+    <a class="volume-jump__next" rel="next" href="/proceedings/2026/24" aria-label="Next paper: Stay in Character, Stay Safe: Dual-Cycle Adversarial Self-Evolution for Role-Playing Agents" title="Next paper: Stay in Character, Stay Safe: Dual-Cycle Adversarial Self-Evolution for Role-Playing Agents"><span>Next</span></a></nav>
+    <div class="article-head entry-content">
+        <h1 class="article__title">JURIS: Bringing the Jury System to Multi-Agent Summarization</h1>
+        <p class="article__authors">
+            <span title="Hangzhou Institute of Medicine , Chinese Academy of Sciences , Hangzhou , China; Hangzhou Institute for Advanced Study , University of Chinese Academy of Sciences , Hangzhou , China"><a href="https://ijcai.org/authors/ziling-li/">Ziling Li</a></span>, <span title="Hangzhou Institute of Medicine , Chinese Academy of Sciences , Hangzhou , China"><a href="https://ijcai.org/authors/junwei-zhang/">Junwei Zhang</a></span>, <span title="Hangzhou Institute of Medicine , Chinese Academy of Sciences , Hangzhou , China"><a href="https://ijcai.org/authors/yixuan-yang/">Yixuan Yang</a></span>, <span title="Hangzhou Institute of Medicine , Chinese Academy of Sciences , Hangzhou , China"><a href="https://ijcai.org/authors/yuqiang-han/">Yuqiang Han</a></span>, <span title="Hangzhou Institute of Medicine , Chinese Academy of Sciences , Hangzhou , China; Hangzhou Institute for Advanced Study , University of Chinese Academy of Sciences , Hangzhou , China; School of Statistics and Data Science , School of Information and Electronic Engineering , Zhejiang AIX College , Zhejiang Gongshang University , Hangzhou , China"><a href="https://ijcai.org/authors/xiaolin-li/">Xiaolin Li</a></span>        </p>
+        <div class="article__actions">
+                            <a class="action" href="/proceedings/2026/0023.pdf"><span class="action__icon" aria-hidden="true">PDF</span>Download</a>
+                                    <a class="action" href="/proceedings/2026/bibtex/23"><span class="action__icon" aria-hidden="true">Bib</span>BibTeX</a>
+            <a class="action" href="#cite" data-tab-open="cite"><span class="action__icon" aria-hidden="true">“”</span>Cite</a>
+        </div>
+    </div>
+</header>
+    <article class="panel archive-record">
+        
+        <div class="entry-content">
+            <div class="article">
+    <div class="article__grid">
+        <section class="article__abstract">
+            <h2>Abstract</h2>
+                                                <p>Agents implemented using Large Language Models (LLMs) offer novel solutions for tasks such as document summarization. However, single-agent systems, limited by their own knowledge base, often exhibit information omissions or inconsistencies with the facts, while multi-agent systems lacking effective organization can fall into the trap of social cognitive defects such as flattery and premature consensus. Inspired by the U.S. jury system, we propose JURIS, a judicial-decision-inspired multi-agent collaborative framework. Specifically, the document summarization process simulates a lawsuit scenario: multiple generator agents condense the target text into multiple sentences from different perspectives, much like lawyers on both sides providing different evidence; multiple decision-making agents consider the overall picture based on defense and voting mechanisms to select candidate sentences, much like a jury adopting different evidence; finally, a chief editor agent compiles a summary of all selected sentences, much like a secretary summarizing a plan and a judge giving a final verdict. Extensive experiments on in-domain news and cross-domain benchmarks demonstrate that JURIS consistently and significantly outperforms strong single-agent and multi-agent baselines across automatic evaluation metrics, multi-dimensional quality assessments, and human judgments, validating the effectiveness of decision-driven structured multi-agent collaboration for document summarization.</p>                                    </section>
+
+        <aside class="article__facts" aria-label="Publication details">
+            <p class="article__venue">
+                <a href="/proceedings/2026/">Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence</a>.
+                Main Track. Pages 199–207.             </p>
+                            <p class="article__doi"><a href="https://doi.org/10.24963/ijcai.2026/23">https://doi.org/10.24963/ijcai.2026/23</a></p>
+                                        <h2>Keywords</h2>
+                <ul>
+                                            <li>Agent-based and Multi-agent Systems: Other</li>
+                                            <li>Agent-based and Multi-agent Systems: Normative systems</li>
+                                            <li>Agent-based and Multi-agent Systems: Multi-agent planning</li>
+                                    </ul>
+                                    <p class="article__copyright">&copy; 2026 International Joint Conferences on Artificial Intelligence</p>
+        </aside>
+    </div>
+
+    <div class="article-tabs" data-tabs>
+        <div class="article-tabs__list" role="tablist">
+                            <button role="tab" id="tab-references" aria-controls="references" aria-selected="true">References (35)</button>
+                                        <button role="tab" id="tab-fulltext" aria-controls="fulltext" aria-selected="false">Full text</button>
+                                    <button role="tab" id="tab-cite" aria-controls="cite" aria-selected="false">Cite</button>
+            <button role="tab" id="tab-data" aria-controls="data" aria-selected="false">Data</button>
+        </div>
+
+                    <section role="tabpanel" id="references" aria-labelledby="tab-references">
+                <ol class="references">
+                                            <li value="1">
+                            [Adams et al., 2023] Griffin Adams, Alex Fabbri, Faisal Lad- hak, Eric Lehman, and Noémie Elhadad. From sparse to dense: Gpt-4 summarization with chain of density prompt- ing. In Proceedings of the 4th New Frontiers in Summariza- tion Workshop, pages 68-74, 2023.                                                                                </li>
+                                            <li value="2">
+                            [Belém et al., 2025] Catarina G Belém, Pouya Pezeshkpour, Hayate Iso, Seiji Maekawa, Nikita Bhutani, and Estevam Hruschka. From single to multi: How llms hallucinate in multi-document summarization. In Findings of the Associ- ation for Computational Linguistics: NAACL 2025, pages 5276-5309, 2025.                                                                                </li>
+                                            <li value="3">
+                            [Chan et al., 2023] Chi-Min Chan, Weize Chen, Yusheng Su, Jianxuan Yu, Wei Xue, Shanghang Zhang, Jie Fu, and Zhiyuan Liu. Chateval: Towards better llm-based evaluators through multi-agent debate. arXiv preprint arXiv:2308.07201, 2023.                                                                                </li>
+                                            <li value="4">
+                            [Chen et al., 2024] Weize Chen, Yusheng Su, Jingwei Zuo, Cheng Yang, Chenfei Yuan, Chi-Min Chan, Heyang Yu, Yaxi Lu, Yi-Hsin Hung, Chen Qian, et al. Agentverse: Fa- cilitating multi-agent collaboration and exploring emergent behaviors. In ICLR, 2024.                                                                                </li>
+                                            <li value="5">
+                            [Cohen et al., 2023] Roi Cohen, May Hamri, Mor Geva, and Amir Globerson. Lm vs lm: Detecting factual errors via cross examination. arXiv preprint arXiv:2305.13281, 2023.                                                                                </li>
+                                            <li value="6">
+                            [Dubey et al., 2024] Abhimanyu Dubey, Abhinav Jauhri, Ab- hinav Pandey, Abhishek Kadian, Ahmad Al-Dahle, Aiesha Letman, Akhil Mathur, Alan Schelten, Amy Yang, Angela Fan, et al. The llama 3 herd of models. arXiv e-prints, pages arXiv-2407, 2024.                                                                                </li>
+                                            <li value="7">
+                            [Feng et al., 2024] Huawen Feng, Yan Fan, Xiong Liu, Ting- En Lin, Zekun Yao, Yuchuan Wu, Fei Huang, Yongbin Li, and Qianli Ma. Improving factual consistency of news summarization by contrastive preference optimization. In Findings of the Association for Computational Linguistics: EMNLP 2024, pages 11084-11100, 2024.                                                                                </li>
+                                            <li value="8">
+                            [GLM et al., 2024] Team GLM, Aohan Zeng, Bin Xu, Bowen Wang, Chenhui Zhang, Da Yin, Dan Zhang, Diego Rojas, Guanyu Feng, Hanlin Zhao, et al. Chatglm: A family of large language models from glm-130b to glm-4 all tools. arXiv preprint arXiv:2406.12793, 2024.                                                                                </li>
+                                            <li value="9">
+                            [Guo et al., 2025] Daya Guo, Dejian Yang, Haowei Zhang, Junxiao Song, Ruoyu Zhang, Runxin Xu, Qihao Zhu, Shi- rong Ma, Peiyi Wang, Xiao Bi, et al. Deepseek-r1: In- centivizing reasoning capability in llms via reinforcement learning. arXiv preprint arXiv:2501.12948, 2025.                                                                                </li>
+                                            <li value="10">
+                            [Harman et al., 2024] Joel Harman, Alessandro Soro, and Se- len Türkay. Unmasking metadata bias: Evaluating the im- pact on large language model text analysis. In Proceedings of the 36th Australasian Conference on Human-Computer Interaction, pages 525-536, 2024.                                                                                </li>
+                                            <li value="11">
+                            [Hermann et al., 2015] Karl Moritz Hermann, Tomas Ko- cisky, Edward Grefenstette, Lasse Espeholt, Will Kay, Mustafa Suleyman, and Phil Blunsom. Teaching machines to read and comprehend. Advances in neural information processing systems, 28, 2015.                                                                                </li>
+                                            <li value="12">
+                            [Huang et al., 2025] Lei Huang, Weijiang Yu, Weitao Ma, Weihong Zhong, Zhangyin Feng, Haotian Wang, Qiang- long Chen, Weihua Peng, Xiaocheng Feng, Bing Qin, et al. A survey on hallucination in large language models: Prin- ciples, taxonomy, challenges, and open questions. ACM Transactions on Information Systems, 43(2):1-55, 2025.                                                                                </li>
+                                            <li value="13">
+                            [Ji et al., 2023] Ziwei Ji, Nayeon Lee, Rita Frieske, Tiezheng Yu, Dan Su, Yan Xu, Etsuko Ishii, Ye Jin Bang, Andrea Madotto, and Pascale Fung. Survey of hallucination in natu- ral language generation. ACM computing surveys, 55(12):1- 38, 2023.                                                                                </li>
+                                            <li value="14">
+                            [Jiang et al., 2023] Albert Q. Jiang, Alexandre Sablayrolles, Arthur Mensch, Chris Bamford, Devendra Singh Chaplot, Diego de las Casas, Florian Bressand, Gianna Lengyel, Guillaume Lample, Lucile Saulnier, Lélio Renard Lavaud, Marie-Anne Lachaux, Pierre Stock, Teven Le Scao, Thibaut Lavril, Thomas Wang, Timothée Lacroix, and William El Sayed. Mistral 7b, 2023.                                                                                </li>
+                                            <li value="15">
+                            [Kamoi et al., 2023] Ryo Kamoi, Tanya Goyal, Juan Diego Rodriguez, and Greg Durrett. Wice: Real-world entailment for claims in wikipedia. arXiv preprint arXiv:2303.01432, 2023.                                                                                </li>
+                                            <li value="16">
+                            [Lee et al., 2024] Yuho Lee, Taewon Yun, Jason Cai, Hang Su, and Hwanjun Song. Unisumeval: Towards unified, fine- grained, multi-dimensional summarization evaluation for llms. arXiv preprint arXiv:2409.19898, 2024.                                                                                </li>
+                                            <li value="17">
+                            [Liang et al., 2024] Tian Liang, Zhiwei He, Wenxiang Jiao, Xing Wang, Yan Wang, Rui Wang, Yujiu Yang, Shuming Shi, and Zhaopeng Tu. Encouraging divergent thinking in large language models through multi-agent debate. In Proceedings of the 2024 conference on empirical methods in natural language processing, pages 17889-17904, 2024.                                                                                </li>
+                                            <li value="18">
+                            [Liu et al., 2023a] Yang Liu, Dan Iter, Yichong Xu, Shuo- hang Wang, Ruochen Xu, and Chenguang Zhu. G-eval: Nlg evaluation using gpt-4 with better human alignment. arXiv preprint arXiv:2303.16634, 2023.                                                                                </li>
+                                            <li value="19">
+                            [Liu et al., 2023b] Zijun Liu, Yanzhe Zhang, Peng Li, Yang Liu, and Diyi Yang. Dynamic llm-agent network: An llm-agent collaboration framework with agent team opti- mization. arXiv preprint arXiv:2310.02170, 2023.                                                                                </li>
+                                            <li value="20">
+                            [Liu et al., 2024] Nelson F Liu, Kevin Lin, John Hewitt, Ash- win Paranjape, Michele Bevilacqua, Fabio Petroni, and Percy Liang. Lost in the middle: How language models use long contexts. Transactions of the Association for Compu- tational Linguistics, 12:157-173, 2024.                                                                                </li>
+                                            <li value="21">
+                            [Min et al., 2025] Hyangsuk Min, Yuho Lee, Minjeong Ban, Jiaqi Deng, Nicole Hee-Yeon Kim, Taewon Yun, Hang Su, Jason Cai, and Hwanjun Song. Towards multi-dimensional evaluation of llm summarization across domains and lan- guages. arXiv preprint arXiv:2506.00549, 2025.                                                                                </li>
+                                            <li value="22">
+                            [Penny, 1986] Nii H Penny. Blackboard systems: The black- board model of problem solving and the evolution of black- board architectures. The AI Magazine, 1986.                                                                                </li>
+                                            <li value="23">
+                            [Ramprasad et al., 2024] Sanjana Ramprasad, Elisa Ferra- cane, and Zachary C Lipton. Analyzing llm behavior in dialogue summarization: Unveiling circumstantial halluci- nation trends. arXiv preprint arXiv:2406.03487, 2024.                                                                                </li>
+                                            <li value="24">
+                            [Sharma et al., 2023] Mrinank Sharma, Meg Tong, Tomasz Korbak, David Duvenaud, Amanda Askell, Samuel R Bow- man, Newton Cheng, Esin Durmus, Zac Hatfield-Dodds, Scott R Johnston, et al. Towards understanding sycophancy in language models. arXiv preprint arXiv:2310.13548, 2023.                                                                                </li>
+                                            <li value="25">
+                            [Sinha, 2025] Neelabh Sinha. Qa-prompting: Improving sum- marization with large language models using question- answering. arXiv preprint arXiv:2505.14347, 2025.                                                                                </li>
+                                            <li value="26">
+                            [Team et al., 2025] Gemma Team, Aishwarya Kamath, Jo- han Ferret, Shreya Pathak, Nino Vieillard, Ramona Merhej, Sarah Perrin, Tatiana Matejovicova, Alexandre Ramé, Mor- gane Rivière, et al. Gemma 3 technical report. arXiv preprint arXiv:2503.19786, 2025.                                                                                </li>
+                                            <li value="27">
+                            [Team, 2024] Qwen Team. Qwen2.5: A party of foundation models, September 2024.                                                                                </li>
+                                            <li value="28">
+                            [Tran et al., 2025] Khanh-Tung Tran, Dung Dao, Minh- Duong Nguyen, Quoc-Viet Pham, Barry O&#039;Sullivan, and Hoang D Nguyen. Multi-agent collaboration mechanisms: A survey of llms. arXiv preprint arXiv:2501.06322, 2025.                                                                                </li>
+                                            <li value="29">
+                            [Wan et al., 2025] David Wan, Justin Chen, Elias Stengel- Eskin, and Mohit Bansal. Mamm-refine: A recipe for improving faithfulness in generation with multi-agent col- laboration. In Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technolo- gies (Volume 1: Long Papers), pages 9882-9901, 2025.                                                                                </li>
+                                            <li value="30">
+                            [Wang et al., 2024] Xinpeng Wang, Bolei Ma, Chengzhi Hu, Leon Weber-Genzel, Paul Röttger, Frauke Kreuter, Dirk Hovy, and Barbara Plank. My Answer is C: First-token probabilities do not match text answers in instruction-tuned language models. arXiv preprint arXiv:2402.14499, 2024.                                                                                </li>
+                                            <li value="31">
+                            [Wang et al., 2025] Weixuan Wang, Minghao Wu, Barry Had- dow, and Alexandra Birch. Learning to summarize by learn- ing to quiz: Adversarial agentic collaboration for long doc- ument summarization. arXiv preprint arXiv:2509.20900, 2025.                                                                                </li>
+                                            <li value="32">
+                            [Xiao et al., 2023] Guangxuan Xiao, Yuandong Tian, Beidi Chen, Song Han, and Mike Lewis. Efficient streaming language models with attention sinks. arXiv preprint arXiv:2309.17453, 2023.                                                                                </li>
+                                            <li value="33">
+                            [Yao et al., 2025] Binwei Yao, Chao Shang, Wanyu Du, Jian- feng He, Ruixue Lian, Yi Zhang, Hang Su, Sandesh Swamy, and Yanjun Qi. Peacemaker or troublemaker: How sycophancy shapes multi-agent debate. arXiv preprint arXiv:2509.23055, 2025.                                                                                </li>
+                                            <li value="34">
+                            [Zhang et al., 2023] Haopeng Zhang, Xiao Liu, and Jiawei Zhang. Summit: Iterative text summarization via chatgpt. arXiv preprint arXiv:2305.14835, 2023.                                                                                </li>
+                                            <li value="35">
+                            [Zhang et al., 2024] Tianyi Zhang, Faisal Ladhak, Esin Dur- mus, Percy Liang, Kathleen McKeown, and Tatsunori B Hashimoto. Benchmarking large language models for news summarization. Transactions of the Association for Com- putational Linguistics, 12:39-57, 2024.                                                                                </li>
+                                    </ol>
+                <p class="tab-note">References were extracted automatically from the PDF and may contain errors.</p>
+            </section>
+        
+                    <section role="tabpanel" id="fulltext" aria-labelledby="tab-fulltext" hidden>
+                <p class="tab-note">Full text extracted automatically from the PDF; figures, tables and equations may differ. The PDF is the version of record.</p>
+                <div class="fulltext"><h2>1 Introduction</h2>
+<p>Document summarization aims to produce a concise and coherent representation of source documents while preserving essential information and factual consistency. Despite the rapid progress of LLMs, abstractive document summarization still faces persistent reliability challenges. Generated summaries frequently suffer from information omission, coverage imbalance, or factual inconsistency, limiting their applicability in knowledge-intensive and high-stakes scenarios [Feng et al., 2024; Ramprasad et al., 2024].</p>
+<p>* Corresponding author</p>
+<figure><figcaption><div class="caption">Figure 1: Comparison of summarization paradigms: (a) single-agent; (b) unstructured multi-agent; (c) judicial-decision-inspired JURIS with jury deliberation and chief editor agent refinement.</div></figcaption><img src="/proceedings/2026/fulltext/23/image_000000_8d07ec41c9a1f547b8b059657d9cd6e90893ca6b7319266800db5d5497605405.png"></figure>
+<p>A key source of these limitations lies in the single-agent generation paradigm. When both content selection and surface realization are handled by a single model, the summarization process follows a single generative trajectory with limited external scrutiny. Once an incomplete or biased content selection is made at an early stage, subsequent generation often expands upon this partial interpretation, as the model lacks mechanisms to challenge or revise its own decisions from alternative perspectives [Bel´em et al., 2025; Ji et al., 2023]. As illustrated in Fig. 1(a), single-agent summaries tend to reflect a narrow viewpoint rather than a balanced synthesis of the source document.</p>
+<p>To overcome these issues, recent studies have explored multi-agent collaboration, introducing multiple agents with diverse prompts or model backbones to improve robustness. Many of these approaches implicitly assume that increasing the number of participating agents leads to broader coverage and higher reliability [Wan et al., 2025; Wang et al., 2025]. However, empirical evidence shows that unstructured multiagent interaction does not consistently yield robust improvements [Sharma et al., 2023; Chan et al., 2023]. As illustrated in Fig. 1(b), open-ended dialogue among agents is vulnerable to sociocognitive failure modes such as sycophancy, conformity bias, and premature consensus, where dominant opinions suppress minority yet valid information [Yao et al., 2025].</p>
+<p>In the absence of explicit decision structures, the potential benefits of agent diversity can be diminished or even negated. Consequently, simply increasing the number of interacting agents is insufficient to guarantee faithful and comprehensive summaries.</p>
+<p>We argue that the core challenge is not the involvement of multiple agents, but how collective decisions are made. As shown in Fig. 1(c), we advocate a judicial-decision-inspired framework that introduces explicit deliberation and structured verdict formation. This perspective draws inspiration from the U.S. jury system, a well-established institution emphasizing independent judgment, adversarial evaluation, and verdict formation through structured critique and voting. Based on these principles, we propose JURIS (Joint Understanding and Reasoning via Iterative Selection), a multi-agent collaborative framework inspired by judicial decision-making, simulating a lawsuit scenario. In this framework, generator agents function like lawyers on opposing sides, offering candidate sentences from different perspectives as evidence. A group of decisionmaking agents, acting as the jury, evaluates the overall picture and selects sentences through defense and voting. Finally, a chief editor agent consolidates and polishes the selected sentences, akin to a judge issuing the final verdict and crafting the final summary.</p>
+<p>To evaluate the effectiveness of the proposed framework, we conduct extensive experiments on standard in-domain news benchmarks and a challenging cross-domain dataset. Our contributions are threefold:</p>
+<ol>
+<li style="list-style-type: '1. ';">We propose JURIS, a decision-centric structured framework for organizing multi-agent collaboration, enabling systematic coordination of multiple agents to perform effective collective decision making;</li>
+<li style="list-style-type: '2. ';">We instantiate JURIS in the abstractive summarization setting by drawing inspiration from judicial jury deliberation and introducing sentence-level critique and selection to support balanced and reliable content aggregation;</li>
+<li style="list-style-type: '3. ';">Through comprehensive automatic, multi-dimensional, and human evaluations, we demonstrate that JURIS consistently outperforms strong single-agent and multi-agent baselines in terms of factual faithfulness, information coverage, and overall summary quality.</li>
+</ol>
+<h2>2 RelatedWork</h2>
+<p>LLM-based Summarization. Abstractive summarization has increasingly shifted toward in-context learning with large language models [Zhang et al., 2024]. Recent promptengineering methods aim to improve information density and coverage, including recursive strategies such as Chainof-Density [Adams et al., 2023], as well as decompositionbased approaches that verify atomic claims through question answering [Sinha, 2025; Kamoi et al., 2023]. However, a growing body of evidence indicates that single-agent summarization remains fragile, particularly under cross-domain conditions. Empirical analyses show that LLMs exhibit uneven attention allocation, systematically overlooking salient information located away from attention sinks [Liu et al., 2024; Xiao et al., 2023]. This limitation is further compounded by hallucination tendencies, where models rely on parametric knowledge rather than source-grounded evidence [Huang et al., 2025]. In addition, alignment-focused fine-tuning often induces stylistic homogenization, resulting in summaries that are fluent but formulaic and lacking discourse variability [Wang et al., 2024]. Collectively, these observations suggest that improving summarization reliability cannot be achieved solely through stronger prompting or isolated self-correction.</p>
+<p>Complementing prior verification-oriented approaches, our work introduces a structured, decision-centric multi-agent formulation that emphasizes explicit selection and deliberation as part of the summarization process.</p>
+<p>Multi-Agent Collaboration. Collaborative intelligence has emerged as an effective paradigm for addressing complex reasoning tasks. Frameworks such as AgentVerse [Chen et al., 2024] and DyLAN [Liu et al., 2023b] demonstrate that dynamic agent topologies can outperform monolithic models, while debate-based mechanisms encourage inter-agent critique to improve decision quality [Liang et al., 2024; Chan et al., 2023]. Despite these advances, recent studies increasingly report that unstructured collaboration is vulnerable to sociocognitive failure modes. Agents often exhibit sycophantic behavior, aligning with dominant or persuasive peers rather than factual evidence, which can lead to disagreement collapse and premature consensus [Sharma et al., 2023; Yao et al., 2025]. Such conformity effects are further amplified in homogeneous agent groups, giving rise to epistemic echo chambers in which correlated errors propagate systematically [Harman et al., 2024; Cohen et al., 2023]. In addition, loosely coupled dialogue-based interaction frequently incurs substantial inference latency without providing guarantees of convergence or stability [Tran et al., 2025]. Together, these findings suggest that effective multi-agent collaboration requires explicit mechanisms to preserve independent judgment and constrain socially induced error reinforcement.</p>
+<p>JURIS is also related to classical blackboard systems, in which multiple knowledge sources cooperatively contribute partial solutions to a shared problem-solving space [Penny, 1986]. While blackboard systems provide a general coordination paradigm for decomposed expertise and shared intermediate representations, JURIS adapts this idea to LLM-based summarization by replacing unconstrained shared-state updates with sentence-level candidate generation, jury-based critique and voting, and final editorial consolidation. This decisioncentric design is tailored to improving factuality, coverage, and coherence in abstractive summarization.</p>
+<p>In contrast to prior approaches centered on open-ended discussion, our work adopts a decision-centric view of multiagent cooperation, emphasizing structured evaluation and aggregation over conversational consensus.</p>
+<h2>3 Methodology</h2>
+<h2>3.1 Motivation</h2>
+<p>Judicial Jury Deliberation as Decision-Making Paradigm: Jury deliberation provides a well-established institutional framework for collective decision making in high-stakes settings. In criminal and civil trials, jurors are typically drawn at random from a broad population pool and are explicitly screened to exclude individuals with relevant professional expertise or conflicts of interest. This design is intended to prevent judgments from being dominated by specialized paradigms or authoritative viewpoints, and instead promotes independent assessment by multiple decision makers operating under the same evidentiary constraints.</p>
+<figure><figcaption><div class="caption">Figure 2: Overview of JURIS: heterogeneous jury planning, iterative sentence-level deliberation with generator agents providing candidates, and chief editor agent consolidation for coherent final summaries.</div></figcaption><img src="/proceedings/2026/fulltext/23/image_000001_9ffe2daf132dae227b1ce1bc7ed22ad220db2ee4fd844e3bb70511c844296a4a.png"></figure>
+<p>Within this framework, jurors do not generate facts or legal arguments. Competing interpretations of the evidence are presented by opposing parties, and jurors are tasked with evaluating these alternatives based on credibility, consistency, and alignment with admissible evidence. Deliberation proceeds through reasoned discussion grounded in shared evidence, and the final verdict is produced through an explicit aggregation rule, most commonly majority voting. The resulting decision is therefore collective, auditable, and not reducible to informal conversational agreement.</p>
+<p>An additional characteristic of jury deliberation is the separation between decision formation and decision articulation. While the verdict reflects the collective judgment of the jury, its final expression is often consolidated by a designated foreperson, whose role is to organize and communicate the outcome without altering the substance of the decision itself. This separation contributes to clarity and stability in the final outcome.</p>
+<p>Implications for Multi-Agent LLMCollaboration: These characteristics motivate a decision-centric formulation of multi-agent collaboration with large language models. Different LLMs, due to variations in pre-training data, architecture, parameter scale, and alignment objectives, exhibit systematically different inductive biases. JURIS leverages this heterogeneity to construct a jury of agents whose diverse priors parallel the diversity of perspectives arising from jurors' distinct life experiences, while maintaining shared evaluative constraints.</p>
+<p>JURIS uses two different language models as generator agents to independently produce candidate summary sentences for subsequent review and selection. Jury agents do not participate in generation; instead, they assess candidate sentences by grounding their judgments in the source document and applying a shared evaluation protocol. Candidate selection is performed through explicit voting, converting multiple assessments into a single decision at each step.</p>
+<p>Because sentence-level decisions alone do not guarantee global discourse quality, JURIS further introduces a Chief Editor Agent to consolidate the selected summary sentences. In contrast to purely surface-level rewriting, this stage performs supplementary correction and revision over the chosen sentences, including necessary completion, clarification, and adjustment, while remaining consistent with the jury's decisions. Together, these components form a structured decisionmaking pipeline that operationalizes key principles of jury deliberation in the context of abstractive summarization.</p>
+<p>Task Definition: Given a source document D, the goal of abstractive summarization is to generate a summary S = {s1, s2, . . . , sN} consisting of N sentences. The objective is to maximize factual consistency with D and global discourse coherence, while reducing information omission and hallucination commonly observed in single-agent generation.</p>
+<h2>3.2 The JURIS Framework</h2>
+<p>JURIS casts document summarization as a structured collective decision-making process. Rather than relying on openended agent interaction, it explicitly decomposes summarization into three coordinated stages: (1) heterogeneous jury construction and planning, (2) iterative sentence-level deliberation with jury-based selection, and (3) global consolidation via a chief editor agent. Algorithm 1 summarizes the overall procedure.</p>
+<h2>Heterogeneous Jury Construction and Planning</h2>
+<p>To mitigate the inductive bias of any single language model, JURIS constructs a heterogeneous jury J = {J1, . . . , JK} composed of agents instantiated from different model backbones, where K controls the jury size. The use of heterogeneous jurors introduces diverse priors arising from variations in pre-training data, architecture, and alignment objectives, enabling multi-perspective evaluation under shared evidentiary constraints. In the global jury assessment stage, the jury analyzes the source document D to estimate the target number of summary sentences N. Each juror independently proposes a candidate length based on document complexity and information density. The final target length is determined by aggregating these proposals using a majority-based rule, with optional truncation to remain within a predefined length range. This planning stage constrains the scope of subsequent generation and prevents uncontrolled summary expansion.</p>
+<h2>Iterative Sentence-Level Deliberation</h2>
+<p>Instead of generating the entire summary in a single pass, JURIS performs iterative sentence-level deliberation. At each step t ∈ {1, . . . ,N}, the framework executes a structured cycle of candidate generation, jury evaluation, and decision aggregation.</p>
+<p>Candidate Generation: Two generator agents, GA and GB, instantiated from different language models, independently propose candidate sentences conditioned on the source document D and the previously accepted context St-1:</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>Using distinct model backbones encourages diverse candidate proposals and reduces the likelihood that systematic biases shared by a single model dominate early content selection.</p>
+<p>Jury Critique and Voting: Each juror Ji ∈ J evaluates the candidate sentences by producing a textual critique grounded in evidence from D and casting a discrete vote indicating preference. Jurors do not participate in generation and are restricted to assessment only, ensuring a clear separation between proposal and evaluation. This design preserves independent judgment and limits social influence among agents.</p>
+<p>Majority-Based Selection: The accepted sentence st is selected via majority voting over juror preferences:</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>In the event of a tie, selection defaults to the candidate supported by stronger document grounding. The chosen sentence</p>
+<h2>Algorithm 1 JURIS Iterative Deliberation</h2>
+<p>Input: Document D, Jury J , Generators GA, GB, Chief Editor E</p>
+<p>Output: Final Summary S ∗</p>
+<ul>
+<li>1: Initialize S0 ← ∅</li>
+<li>2: Jury determines target length N based on D</li>
+<li>3: for t = 1 to N do</li>
+<li>4: cAt ←GA(D, St-1)</li>
+<li>5: cBt ←GB(D, St-1)</li>
+<li>6: for each juror Ji ∈ J do</li>
+<li>7: Ri ←Critique(Ji,D, cAt , cBt )</li>
+<li>8: vi ← Vote(Ji, Ri)</li>
+<li>9: end for</li>
+<li>10: st ←MajorityVote({vi})</li>
+<li>11: St ←St-1 ⊕ st</li>
+<li>12: end for</li>
+<li>13: S ∗ ←GlobalRefinement(E, SN,D)</li>
+<li>14: return S ∗</li>
+</ul>
+<p>is appended to the summary context, forming St, and propagated to the next deliberation step. This explicit decision mechanism filters unsupported or low-quality candidates before they can influence subsequent generation.</p>
+<h2>Global Coherence Optimization via Chief Editor Agent</h2>
+<p>While sentence-level deliberation ensures local factual reliability, the resulting sequence SN may still exhibit fragmented discourse structure. To address this limitation, JURIS employs a dedicated Chief Editor Agent, denoted as E, to perform a final global refinement pass.</p>
+<p>The chief editor operates exclusively on the jury-validated sentence sequence and is constrained to remain faithful to the source document D. Its role is to perform supplementary correction and revision, including sentence completion, clarification, coreference resolution, and necessary local adjustments that improve coherence and readability. Crucially, this stage is not permitted to introduce unsupported facts or alter decisions previously endorsed through jury deliberation.</p>
+<p>The output of this stage is the final summary S ∗ , which integrates locally validated decisions into a coherent global narrative.</p>
+<h2>4 Experiments</h2>
+<p>We conduct extensive experiments to systematically evaluate the effectiveness, robustness, and generalization capability of the proposed JURIS framework. Our experimental design covers both in-domain and cross-domain summarization scenarios, and compares JURIS against strong single-agent and multi-agent baselines.</p>
+<p>Specifically, we evaluate performance on news-domain benchmarks as well as a multi-domain summarization benchmark to assess generalization beyond news-style texts. We report results using standard automatic evaluation metrics, together with multi-dimensional quality assessments and human evaluation, in order to provide a comprehensive analysis of summarization quality. In addition, we perform ablation studies and parameter analyses to examine the contribution of individual components and design choices within JURIS.</p>
+<h2>4.1 Experimental Setup</h2>
+<h2>Datasets</h2>
+<p>CNN/DailyMail: We use the CNN/DailyMail dataset as the primary in-domain benchmark for news summarization [Hermann et al., 2015]. To ensure controlled and reproducible evaluation, we randomly sample 2,000 document-summary pairs from the original corpus and partition them into two non-overlapping subsets of equal size, denoted as CNNDM1 and CNNDM2. This split enables robustness analysis across independent samples drawn from the same distribution and mitigates potential sampling bias.</p>
+<p>MSumBench: To assess cross-domain generalization, we conduct experiments on the English subset of MSumBench [Min et al., 2025]. This benchmark spans multiple domains, including news, medical texts, literature, reports, meetings, and interviews, and presents heterogeneous discourse structures beyond news-style summarization.</p>
+<h2>Baselines</h2>
+<p>Single-agent LLMs: We evaluate two widely adopted opensource LLMs, Mistral-7B [Jiang et al., 2023] and Gemma312B-IT [Team et al., 2025], as single-agent baselines. These models represent complementary design choices in terms of parameter scale and architectural focus, and are commonly used in recent summarization studies. Both models are prompted in a zero-shot setting without external verification or refinement, reflecting the performance of standalone LLM-based summarization. Using the same backbone models in both single-agent and multi-agent settings enables controlled comparisons and isolates the impact of structured collaboration from model capacity.</p>
+<p>Multi-agent Summarization Methods: We further compare JURIS with representative multi-agent summarization approaches that rely on iterative reasoning or question-driven decomposition. Specifically, we include SummIt [Zhang et al., 2023], which performs iterative refinement through conversational interactions among agents, and QA-Prompt [Sinha, 2025], which decomposes summarization into a sequence of question-answering steps to improve coverage and factual consistency. These methods represent commonly adopted strategies for enhancing summarization quality via multi-agent or multi-step prompting, but lack an explicit jury-based verification mechanism.</p>
+<h2>Implementation Details</h2>
+<p>We instantiate JURIS using a modular multi-agent architecture. All agents are instantiated from open-source language models and accessed through a unified inference interface.</p>
+<p>Agent Configuration andModel Backbones. To promote model heterogeneity, we assign distinct model backbones to different agent roles:</p>
+<ul>
+<li style="list-style-type: '· ';">Generators (GA, GB): We employ a dual-stream generation strategy using Mistral-7B and Gemma3-12B-IT. This combination pairs a lightweight model with a highercapacity model, encouraging complementary generation behaviors and diverse content proposals.</li>
+<li style="list-style-type: '· ';">Jury Panel (J ): The jury consists of a fixed set of five heterogeneous models: Qwen2.5-7B [Team, 2024],</li>
+</ul>
+<p>Llama-3.1-8B [Dubey et al., 2024], DeepSeek-R1Distill-Llama-8B [Guo et al., 2025], GLM-4-9B [GLM et al., 2024], and Gemma3-12B-IT. This selection spans a range of parameter scales (7B-12B) and pre-training corpora, reducing correlated errors and mitigating the risk of shared bias during deliberation. The jury size is fixed to K = 5, which is determined based on an empirical trade-off between performance and computational cost; as shown in the ablation study in Section 4.3.</p>
+<ul>
+<li style="list-style-type: '· ';">Refiner: The final global refinement stage is performed by Mistral-7B, acting as a Chief Editor Agent. We choose Mistral-7B as the Chief Editor Agent since it is already employed as one of the generator backbones and exhibits stable instruction-following behavior. This agent focuses on improving discourse coherence and resolving coreference issues in the jury-assembled summary sequence, while preserving all content previously validated through jury deliberation.</li>
+</ul>
+<h2>Evaluation Metrics</h2>
+<p>To comprehensively assess summarization quality, we adopt a multi-level evaluation protocol combining automatic metrics, fine-grained quality assessment, and human evaluation.</p>
+<p>Automatic Metrics: We report standard automatic metrics for summarization evaluation, including ROUGE-1/2/L to measure lexical overlap with reference summaries, BLEU, reported for completeness as a precision-oriented lexical metric, and BERTScore to capture semantic similarity based on contextual embeddings.</p>
+<p>Multi-dimensional Evaluation: To go beyond surface-level overlap metrics, we employ UniSumEval [Lee et al., 2024], a fine-grained evaluation framework for summarization. Following the G-Eval protocol [Liu et al., 2023a], a GPT-4-based evaluator scores generated summaries along three core dimensions: Faithfulness, Completeness, and Conciseness.</p>
+<p>Human Evaluation: We further conduct a ranking-based human evaluation protocol (denoted as P-Eval), where annotators with NLP backgrounds compare summaries in terms of overall quality, readability, and factual plausibility.</p>
+<h2>4.2 Main Results</h2>
+<h2>Performance on Traditional Automatic Metrics</h2>
+<p>The left portion of Table 1 reports results on conventional automatic metrics, including ROUGE, BLEU, and BERTScore. Across all datasets, JURIS achieves the highest or near-highest ROUGE-1, ROUGE-2, and ROUGE-L scores among all compared methods. This indicates that JURIS effectively captures salient content and produces summaries that align well with reference texts at the lexical level.</p>
+<p>JURIS also maintains competitive BLEU and BERTScore results, suggesting that its improvements extend beyond surface-level n-gram overlap to semantic similarity. Nevertheless, it is well recognized that overlap-based metrics alone are insufficient to fully assess factual reliability and information coverage in abstractive summarization. High ROUGE or BLEU scores do not necessarily imply faithful content selection, nor do they reveal whether critical information has been omitted or distorted. These limitations are particularly pronounced in multi-agent generation settings, motivating the use of more fine-grained evaluation criteria.</p>
+<table><caption><div class="caption">Table 1: Main results on in-domain (CNNDM1, CNNDM2) and cross-domain (MSUM) benchmarks. We report ROUGE-1/2/L, BLEU (n-gram overlap), and BERTScore. Quality-oriented evaluation includes UniSumEval (Faithfulness, Completeness, Conciseness; 0-100 scale) and human preference (P-Eval).</div></caption><tbody><tr><th rowspan="2">Dataset</th><th rowspan="2">Model</th><th colspan="3">Lexical Overlap (ROUGE)</th><th>Precision</th><th>Semantic</th><th colspan="4">Quality-oriented Evaluation</th></tr><tr><th>R-1</th><th>R-2</th><th>R-L</th><th>BLEU</th><th>BERTScore</th><th>Faith.</th><th>Comp.</th><th>Conc.</th><th>P-Eval</th></tr><tr><td></td><th>Mistral-7B</th><td>0.3295</td><td>0.1196</td><td>0.2013</td><td>0.0631</td><td>0.8655</td><td>95.95</td><td>46.87</td><td>94.00</td><td>87.3</td></tr><tr><td></td><th>Gemma3-12B</th><td>0.3495</td><td>0.1162</td><td>0.2115</td><td>0.0663</td><td>0.8655</td><td>88.27</td><td>44.97</td><td>87.76</td><td>82.6</td></tr><tr><td></td><th>CNNDM1 SummIt</th><td>0.3211</td><td>0.1129</td><td>0.1970</td><td>0.0612</td><td>0.8625</td><td>93.51</td><td>16.43</td><td>60.91</td><td>85.5</td></tr><tr><td></td><th>QA-Prompt</th><td>0.3397</td><td>0.1036</td><td>0.2108</td><td>0.0702</td><td>0.8677</td><td>97.79</td><td>15.15</td><td>61.67</td><td>87.9</td></tr><tr><td></td><th>JURIS (Ours)</th><td>0.3575</td><td>0.1202</td><td>0.2195</td><td>0.0756</td><td>0.8685</td><td>99.63</td><td>50.25</td><td>95.96</td><td>90.2</td></tr><tr><td></td><th>Mistral-7B</th><td>0.3222</td><td>0.1197</td><td>0.1988</td><td>0.0623</td><td>0.8654</td><td>98.34</td><td>46.85</td><td>92.39</td><td>84.6</td></tr><tr><td></td><th>Gemma3-12B</th><td>0.3475</td><td>0.1134</td><td>0.2085</td><td>0.0647</td><td>0.8650</td><td>88.42</td><td>48.47</td><td>80.06</td><td>81.4</td></tr><tr><td></td><th>CNNDM2 SummIt</th><td>0.3190</td><td>0.1108</td><td>0.1948</td><td>0.0605</td><td>0.8622</td><td>94.01</td><td>13.22</td><td>38.65</td><td>82.3</td></tr><tr><td></td><th>QA-Prompt</th><td>0.3367</td><td>0.1002</td><td>0.2088</td><td>0.0684</td><td>0.8672</td><td>97.69</td><td>15.06</td><td>60.77</td><td>87.7</td></tr><tr><td></td><th>JURIS (Ours)</th><td>0.3527</td><td>0.1176</td><td>0.2174</td><td>0.0745</td><td>0.8679</td><td>99.05</td><td>51.41</td><td>95.82</td><td>88.3</td></tr><tr><td></td><th>Mistral-7B</th><td>0.3069</td><td>0.1186</td><td>0.1832</td><td>0.0593</td><td>0.8506</td><td>97.30</td><td>14.63</td><td>47.45</td><td>83.4</td></tr><tr><td></td><th>Gemma3-12B</th><td>0.2967</td><td>0.0966</td><td>0.1712</td><td>0.0480</td><td>0.8463</td><td>95.34</td><td>19.18</td><td>60.17</td><td>81.7</td></tr><tr><td></td><th>MSUM SummIt</th><td>0.3090</td><td>0.1200</td><td>0.1843</td><td>0.0573</td><td>0.8515</td><td>92.20</td><td>19.09</td><td>78.82</td><td>85.3</td></tr><tr><td></td><th>QA-Prompt</th><td>0.3055</td><td>0.1203</td><td>0.1841</td><td>0.0576</td><td>0.8528</td><td>97.12</td><td>12.91</td><td>51.91</td><td>88.4</td></tr><tr><td></td><th>JURIS (Ours)</th><td>0.3187</td><td>0.1257</td><td>0.1941</td><td>0.0636</td><td>0.8550</td><td>98.17</td><td>19.94</td><td>79.00</td><td>89.1</td></tr></tbody></table>
+<h2>Quality-oriented Evaluation</h2>
+<p>The right portion of Table 1 reports quality-oriented evaluation results, including Faithfulness, Completeness, Conciseness, and human preference scores. Across all datasets, JURIS consistently outperforms both single-agent baselines and existing multi-agent methods on all four dimensions.</p>
+<p>Substantial gains are observed in Faithfulness and Completeness, indicating that JURIS more effectively suppresses hallucinations and reduces information omission during content selection. At the same time, strong Conciseness scores demonstrate that improved coverage is achieved without introducing excessive redundancy. The advantages of JURIS are further amplified on the cross-domain MSUM benchmark, highlighting its robustness under domain shifts.</p>
+<p>Human evaluation results exhibit trends consistent with quality-oriented automatic metrics, suggesting that the improvements achieved by JURIS are also perceptible to human readers. Taken together, these results provide strong evidence that decision-centric, jury-guided deliberation enables more reliable and stable multi-agent summarization across domains.</p>
+<h2>4.3 Ablation Study</h2>
+<h2>Impact of the Chief Editor</h2>
+<p>To evaluate the contribution of the Chief Editor, we remove this module from JURIS while keeping all other components unchanged. As illustrated in Figure 3, the variant equipped with the Chief Editor consistently outperforms its counterpart without this module across datasets and evaluation metrics. On the in-domain CNNDM benchmarks, the gains are stable and uniform, indicating that global refinement improves the integration of sentence-level decisions without altering their factual content. On the cross-domain MSUM dataset, the improvements are substantially larger, reflecting the increased difficulty of maintaining discourse coherence and content consistency under heterogeneous domain distributions.</p>
+<table><caption><div class="caption">Table 2: Performance comparison between Fixed Jury and Dynamic Jury.</div></caption><tbody><tr><th>Metric</th><th colspan="2">In-Domain (News)</th><th colspan="2">Cross-Domain (MSUM)</th></tr><tr><td></td><th>Fixed</th><th>Dyn.</th><th>Fixed</th><th>Dyn.</th></tr><tr><td>ROUGE-1</td><td>0.3575</td><td>0.3684</td><td>0.3187</td><td>0.3168</td></tr><tr><td>ROUGE-2</td><td>0.1202</td><td>0.1233</td><td>0.1257</td><td>0.1145</td></tr><tr><td>ROUGE-L</td><td>0.2195</td><td>0.2333</td><td>0.1941</td><td>0.1972</td></tr><tr><td>BLEU</td><td>0.0756</td><td>0.0840</td><td>0.0636</td><td>0.0638</td></tr><tr><td>BertScore</td><td>0.8685</td><td>0.8720</td><td>0.8550</td><td>0.8571</td></tr></tbody></table>
+<p>These results indicate that the Chief Editor contributes beyond surface-level fluency enhancement. In addition to improving global coherence, it performs corrective and integrative refinement over previously validated content. Specifically, the Chief Editor resolves local inconsistencies, clarifies referential ambiguity, and supplements missing but already jury-approved information during global consolidation. By operating strictly on sentence-level outputs that have passed jury deliberation, this module enhances completeness and correctness without introducing unverified facts. This mechanism mitigates discourse fragmentation and residual inconsistencies that arise from directly concatenating independently validated content, highlighting the necessity of global consolidation in decision-centric summarization.</p>
+<h2>Effect of Jury Composition on Deliberation Stability</h2>
+<p>We further examine the effect of jury composition by comparing the proposed Fixed Jury strategy with a Dynamic Jury variant, in which jurors are randomly resampled at each deliberation step. As shown in Table 2, different jury composition strategies exhibit a clear trade-off between semantic diversity and decision stability. On the in-domain news benchmark, the Dynamic Jury variant achieves modest gains on semantic similarity metrics, suggesting that frequent resampling of jurors can introduce additional evaluative perspectives when document structure and information distribution are relatively homogeneous. However, on the more challenging cross-domain MSUM dataset, Dynamic Jury leads to consistent degradation on precision-oriented metrics. This performance drop indicates that, in complex summarization scenarios, frequent changes in the evaluation panel disrupt fine-grained factual continuity across generated sentences. As jurors are replaced at each deliberation step, evaluation criteria may vary implicitly, weakening consistency in content selection and verification. In contrast, the Fixed Jury strategy provides a stable evaluation environment that preserves coherent decision standards across deliberation rounds. By maintaining a consistent set of evaluators, the framework better supports fact-level alignment and cross-sentence consistency, which are crucial in heterogeneous and information-dense documents.</p>
+<figure><figcaption><div class="caption">Figure 3: Ablation results across three datasets. The Left Axis denotes ROUGE/BLEU scores, while the Right Axis denotes BERTScore. The Chief Editor consistently improves performance, with more pronounced gains on the heterogeneous MSUM dataset.</div></figcaption><img src="/proceedings/2026/fulltext/23/image_000002_2936c500730f1b3a35595a50b07429120c70c5ae7434dba8ba50cc6c89bc1195.png"></figure>
+<p>These findings highlight an inherent trade-off between diversity and stability in multi-agent evaluation. While dynamic resampling may enhance semantic diversity under simpler conditions, a fixed jury configuration offers more robust and reliable decision making in complex summarization settings.</p>
+<h2>Parameter Analysis: Jury Size</h2>
+<p>We analyze the effect of jury size by progressively increasing the number of jurors to identify the optimal trade-off between performance and efficiency. This analysis is conducted on the CNNDM1 subset. Two aggregated indicators are considered: (1) The Combined Quality Score, defined as the sum of Faithfulness, Completeness, and Conciseness; and (2) CostEffectiveness, measured as the quality score divided by the total inference time. Since the computational overhead scales linearly with the number of jurors, this metric serves as a proxy for marginal utility, quantifying whether the incremental quality gains justify the additional latency.</p>
+<p>Figure 4 illustrates the impact of jury size on both summary quality and computational efficiency. As the number of jurors increases, the Combined Quality Score consistently improves, indicating that larger juries strengthen collective decision-making and reduce individual model bias. However, the Cost-Effectiveness curve shows a clear diminishing-returns pattern. While small increases in jury size bring noticeable quality gains, further expansion leads to much higher computational cost with only marginal additional improvement. Based on this trade-off, we set the jury size to K = 5, which provides a balanced compromise between performance and efficiency.</p>
+<figure><figcaption><div class="caption">Figure 4: Trade-off analysis of jury size. The figure illustrates the relationship between summary quality and computational efficiency as the number of jurors increases.</div></figcaption><img src="/proceedings/2026/fulltext/23/image_000003_aa10b7e4c8690956721f7827fb3f08dc7bd2bef92251433b43424782eb69a3cf.png"></figure>
+<h2>5 Conclusion</h2>
+<p>We proposed JURIS, a judicial-decision-inspired multi-agent framework that formulates abstractive document summarization as a structured collective decision-making process. By decomposing summarization into adversarial candidate generation, sentence-level deliberation, and global refinement, JURIS addresses key limitations of existing single-agent and unstructured multi-agent approaches, particularly in terms of factual consistency, content coverage, and discourse coherence. Extensive experiments on both in-domain and cross-domain benchmarks show that JURIS consistently outperforms strong baselines under automatic metrics, fine-grained quality evaluations, and human judgments, validating the effectiveness of explicit deliberation and role specialization in improving summarization reliability. More broadly, our work reframes multi-agent summarization from heuristic collaboration to a principled, decision-centric paradigm, where generation is guided by explicit evidence assessment and structured consensus building.</p>
+<h2>Ethical Statement</h2>
+<p>The authors declare that this study adheres to ethical standards. All data used for quantitative and qualitative analysis were obtained from publicly available online sources. The models used are based on authors' open-source code and are appropriately cited. Additionally, Google Gemini and Google Translate were employed solely for language polishing and translation to enhance the manuscript's clarity.</p>
+<h2>Acknowledgements</h2>
+<p>This work was supported in part by the National Key Research and Development Program of China (2022YFC3600902), the Key Research and Development Program of Zhejiang Province (2025C01129), and the National Science and Technology Major Project (2023ZD0509706).</p></div>
+            </section>
+        
+        
+        <section role="tabpanel" id="cite" aria-labelledby="tab-cite" hidden>
+            <div class="cite" data-cite>
+                <div class="cite__formats" role="radiogroup" aria-label="Citation format">
+                                            <button type="button" data-format="acm" aria-pressed="true">ACM</button>
+                                            <button type="button" data-format="apa" aria-pressed="false">APA</button>
+                                            <button type="button" data-format="bibtex" aria-pressed="false">BibTeX</button>
+                                            <button type="button" data-format="ris" aria-pressed="false">RIS</button>
+                                    </div>
+                                    <div class="cite__text" data-format-text="acm" >Ziling Li, Junwei Zhang, Yixuan Yang, Yuqiang Han, and Xiaolin Li. 2026. JURIS: Bringing the Jury System to Multi-Agent Summarization. In <i>Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence, IJCAI-26</i>. IJCAI, 199–207. https://doi.org/10.24963/ijcai.2026/23</div>
+                                    <div class="cite__text" data-format-text="apa" hidden>Li, Z., Zhang, J., Yang, Y., Han, Y., &amp; Li, X. (2026). JURIS: Bringing the Jury System to Multi-Agent Summarization. In <i>Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence, IJCAI-26</i> (pp. 199–207). IJCAI. https://doi.org/10.24963/ijcai.2026/23</div>
+                                                    <pre class="cite__text" data-format-text="bibtex" hidden>@inproceedings{ijcai2026p23,
+  title     = {JURIS: Bringing the Jury System to Multi-Agent Summarization},
+  author    = {Li, Ziling and Zhang, Junwei and Yang, Yixuan and Han, Yuqiang and Li, Xiaolin},
+  booktitle = {Proceedings of the Thirty-Fifth International Joint Conference on
+               Artificial Intelligence, {IJCAI-26}},
+  publisher = {International Joint Conferences on Artificial Intelligence Organization},
+  editor    = {Diego Calvanese},
+  pages     = {199--207},
+  year      = {2026},
+  month     = {8},
+  note      = {Main Track},
+  doi       = {10.24963/ijcai.2026/23},
+  url       = {https://doi.org/10.24963/ijcai.2026/23},
+}
+</pre>
+                                    <pre class="cite__text" data-format-text="ris" hidden>TY  - CPAPER
+TI  - JURIS: Bringing the Jury System to Multi-Agent Summarization
+AU  - Li, Ziling
+AU  - Zhang, Junwei
+AU  - Yang, Yixuan
+AU  - Han, Yuqiang
+AU  - Li, Xiaolin
+T2  - Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence, IJCAI-26
+PB  - International Joint Conferences on Artificial Intelligence Organization
+PY  - 2026
+SP  - 199
+EP  - 207
+DO  - 10.24963/ijcai.2026/23
+UR  - https://doi.org/10.24963/ijcai.2026/23
+ER  - 
+</pre>
+                                <button type="button" class="button" data-copy>Copy</button>
+                <span class="cite__copied" role="status" hidden>Copied</span>
+            </div>
+        </section>
+
+        <section role="tabpanel" id="data" aria-labelledby="tab-data" hidden>
+            <p>Machine-readable versions of this paper, for tools and AI agents:</p>
+            <ul>
+                <li><a href="/proceedings/2026/23.md">Markdown</a> — metadata, abstract, full text and references</li>
+                <li><a href="/proceedings/2026/23.json">JSON</a> — metadata and structured references</li>
+                <li><a href="/proceedings/2026/bibtex/23">BibTeX</a></li>
+            </ul>
+        </section>
+    </div>
+
+            <nav class="volume-nav article-nav" aria-label="Previous and next paper">
+                            <a class="volume-nav__prev" rel="prev" href="/proceedings/2026/22"><span>Previous paper <strong>Phi-Actor-Critic: Steering General-Sum Games to Pareto-Efficient Correlated Equilibria</strong></span></a>
+                                        <a class="volume-nav__next" rel="next" href="/proceedings/2026/24"><span>Next paper <strong>Stay in Character, Stay Safe: Dual-Cycle Adversarial Self-Evolution for Role-Playing Agents</strong></span></a>
+                    </nav>
+    </div>
+        </div>
+    </article>
+</main>
+
+<section class="image-grid">
+            <a class="image-grid__tile" href="https://ijcai.org/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/welcome.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">Welcome</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/future_conferences/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/future-conferences.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">Future Conferences</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/aijd/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/ai-journal.png" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">AI Journal Division</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/ijcai_proceedings/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/proceedings.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">IJCAI Proceedings</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/aboutijcai/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/about.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">About IJCAI</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/awards/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/awards.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">IJCAI Awards</span>
+        </a>
+    </section>
+
+<footer class="site-footer">
+    <div class="site-footer__bottom">
+        <div class="container">
+            <div class="footer-columns">
+                                    <div class="footer-column">
+                        <ul id="menu-footer-1" class="footer-menu"><li id="menu-item-250" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-250"><a href="https://ijcai.org/future_conferences/">Conferences</a>
+<ul class="sub-menu">
+	<li id="menu-item-251" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-251"><a href="https://ijcai.org/future_conferences/">Future Conferences</a></li>
+	<li id="menu-item-252" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-252"><a href="https://ijcai.org/past_conferences/">Past Conferences</a></li>
+</ul>
+</li>
+<li id="menu-item-253" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-253"><a href="https://ijcai.org/ijcai_proceedings/">Proceedings</a>
+<ul class="sub-menu">
+	<li id="menu-item-255" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-255"><a href="https://ijcai.org/ijcai_proceedings/">IJCAI Proceedings</a></li>
+	<li id="menu-item-424" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-424"><a href="https://ijcai.org/ai_for_good_symposium/">AI for Good Symposium</a></li>
+</ul>
+</li>
+<li id="menu-item-256" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-256"><a href="https://ijcai.org/awards/">Awards</a></li>
+</ul>                    </div>
+                                    <div class="footer-column">
+                        <ul id="menu-footer-2" class="footer-menu"><li id="menu-item-257" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-257"><a href="https://ijcai.org/trustees/current_trustees/">Trustees/officers</a>
+<ul class="sub-menu">
+	<li id="menu-item-258" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-258"><a href="https://ijcai.org/trustees/current_trustees/">Current trustees</a></li>
+	<li id="menu-item-259" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-259"><a href="https://ijcai.org/trustees/trustees_elect/">Trustees Elect</a></li>
+	<li id="menu-item-260" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-260"><a href="https://ijcai.org/officers/ijcai_secretariat/">IJCAI Secretariat</a></li>
+	<li id="menu-item-261" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-261"><a href="https://ijcai.org/officers/sponsorship_publicity/">IJCAI Sponsorship and Publicity Officers</a></li>
+	<li id="menu-item-262" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-262"><a href="https://ijcai.org/officers/ijcai_team/">IJCAI Team</a></li>
+	<li id="menu-item-263" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-263"><a href="https://ijcai.org/officers/local_arrangements_chairs/">Local Arrangements Chairs</a></li>
+	<li id="menu-item-264" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-264"><a href="https://ijcai.org/trustees/former_trustees_serving_on_the_executive_committee/">Former Trustees serving on the Executive Committee</a></li>
+	<li id="menu-item-265" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-265"><a href="https://ijcai.org/officers/other_former_officers/">Other Former Officers</a></li>
+</ul>
+</li>
+</ul>                    </div>
+                                    <div class="footer-column">
+                        <ul id="menu-footer-3" class="footer-menu"><li id="menu-item-266" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-266"><a href="https://ijcai.org/aijd/">AI Journal</a></li>
+<li id="menu-item-267" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-267"><a href="https://ijcai.org/aboutijcai/">About</a>
+<ul class="sub-menu">
+	<li id="menu-item-268" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-268"><a href="https://ijcai.org/aboutijcai/">About IJCAI</a></li>
+	<li id="menu-item-313" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-313"><a href="https://ijcai.org/documents/">Documents</a></li>
+	<li id="menu-item-269" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-269"><a href="https://ijcai.org/contact/">Contact Information</a></li>
+</ul>
+</li>
+</ul>                    </div>
+                            </div>
+
+            <a href="#top" class="back-to-top">
+                <span class="back-to-top__triangle"></span>
+                <span>Back to top</span>
+            </a>
+
+            <div class="legal-row">
+                                <a href="https://ijcai.org/publication_ethics/">Publication Ethics</a>
+                                                    <a href="https://ijcai.org/privacy_policy/">Privacy</a>
+                                <span>&copy; 2026 International Joint Conferences on Artificial Intelligence</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/ijcai/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--text-shadow--light: 0.05em 0.05em 0.1em rgba(0, 0, 0, 0.3);--wp--preset--text-shadow--strong: 0.1em 0.1em 0.25em rgba(0, 0, 0, 0.5);--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}.has-light-text-shadow{text-shadow: var(--wp--preset--text-shadow--light) !important;}.has-strong-text-shadow{text-shadow: var(--wp--preset--text-shadow--strong) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+<script id="ijcai-archive-js" src="https://ijcai.org/wp-content/themes/ijcai/assets/js/archive.js?ver=1.3.0"></script>
+<script id="ijcai-main-js" src="https://ijcai.org/wp-content/themes/ijcai/assets/js/main.js?ver=1.0.2"></script>
+<script id="wp-emoji-settings" type="application/json">
+{"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"https://ijcai.org/wp-includes/js/wp-emoji-release.min.js?ver=7.2"}}
+</script>
+<script type="module">
+/*! This file is auto-generated */
+var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof HTMLScriptElement))throw new Error("Element missing: "+e);const o=JSON.parse(t.text),s=(window._wpemojiSettings=o,"wpEmojiSettingsSupports"),i=["flag","emoji"];function c(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(s,JSON.stringify(t))}catch(e){}}function p(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const r=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===r[t])}function f(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,r){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!r(e,"\ud83e\udec8")}}function l(e,t,n,r){let a;if(!(a=("undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0})))throw new Error("Unable to obtain a 2D context for the emoji support tests.");a.textBaseline="top",a.font="600 32px Arial";const o={};return e.forEach(e=>{o[e]=t(a,e,n,r)}),o}function g(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}o.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{var e=function(){try{var e=sessionStorage.getItem(s);if(null===e)return null;var t=JSON.parse(e);if("object"==typeof t&&"number"==typeof t.timestamp&&(new Date).valueOf()<t.timestamp+604800&&"object"==typeof t.supportTests)return t.supportTests}catch(e){}return null}();if(e)t(e);else{if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&"function"==typeof URL.createObjectURL&&"undefined"!=typeof Blob)try{var n="postMessage("+l.toString()+"("+[JSON.stringify(i),u.toString(),p.toString(),f.toString()].join(",")+"));",r=new Blob([n],{type:"text/javascript"});const a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=e=>{c(e.data),a.terminate(),t(e.data)})}catch(e){}e=l(i,u,p,f);c(e),t(e)}}).then(e=>{for(const a in e){var t=a,n=e[t];o.supports[t]=n,o.supports.everything=o.supports.everything&&n,"flag"!==t&&(o.supports.everythingExceptFlag=o.supports.everythingExceptFlag&&n)}var r;o.supports.everythingExceptFlag=o.supports.everythingExceptFlag&&!o.supports.flag,o.supports.everything||((r=o.source||{}).concatemoji?g(r.concatemoji):r.wpemoji&&r.twemoji&&(g(r.twemoji),g(r.wpemoji)))});
+//# sourceURL=https://ijcai.org/wp-includes/js/wp-emoji-loader.min.js
+</script>
+</body>
+</html>

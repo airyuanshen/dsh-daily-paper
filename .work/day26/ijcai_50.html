@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DIRECT: Decentralized Intention and Latent Rule Emergence for Multi-Agent Cooperation Under Intermittent Communication | IJCAI</title>
+<meta name='robots' content='max-image-preview:large' />
+<meta name="citation_title" content="DIRECT: Decentralized Intention and Latent Rule Emergence for Multi-Agent Cooperation Under Intermittent Communication">
+<meta name="citation_author" content="Yao, Enguang">
+<meta name="citation_author_institution" content="School of Computer Science and Artificial Intelligence , Zhengzhou University , Zhengzhou , China">
+<meta name="citation_author" content="Liu, Qidong">
+<meta name="citation_author_institution" content="School of Computer Science and Artificial Intelligence , Zhengzhou University , Zhengzhou , China; Artificial Intelligence and Robotics Institute , Zhengzhou University , Zhengzhou , China">
+<meta name="citation_author" content="Sun, Jialu">
+<meta name="citation_author_institution" content="School of Computer Science and Artificial Intelligence , Zhengzhou University , Zhengzhou , China">
+<meta name="citation_author" content="Huang, Kaibo">
+<meta name="citation_author_institution" content="School of Computer Science and Artificial Intelligence , Zhengzhou University , Zhengzhou , China; Artificial Intelligence and Robotics Institute , Zhengzhou University , Zhengzhou , China">
+<meta name="citation_author" content="Xu, Mingliang">
+<meta name="citation_author_institution" content="School of Computer Science and Artificial Intelligence , Zhengzhou University , Zhengzhou , China; Artificial Intelligence and Robotics Institute , Zhengzhou University , Zhengzhou , China">
+<meta name="citation_publication_date" content="2026">
+<meta name="citation_conference_title" content="Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence">
+<meta name="citation_publisher" content="International Joint Conferences on Artificial Intelligence Organization">
+<meta name="citation_firstpage" content="437">
+<meta name="citation_lastpage" content="445">
+<meta name="citation_doi" content="10.24963/ijcai.2026/50">
+<meta name="citation_pdf_url" content="https://ijcai.org/proceedings/2026/0050.pdf">
+<meta name="citation_abstract_html_url" content="https://ijcai.org/proceedings/2026/50">
+<link rel="canonical" href="https://ijcai.org/proceedings/2026/50">
+<link rel="alternate" type="text/markdown" href="https://ijcai.org/proceedings/2026/50.md">
+<link rel="alternate" type="application/json" href="https://ijcai.org/proceedings/2026/50.json">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"DIRECT: Decentralized Intention and Latent Rule Emergence for Multi-Agent Cooperation Under Intermittent Communication","name":"DIRECT: Decentralized Intention and Latent Rule Emergence for Multi-Agent Cooperation Under Intermittent Communication","abstract":"Most of the existing decentralized multi-agent systems facilitate coordination by achieving consensus. However, reaching global consensus among a large number of agents in complex settings is challenging because resolving a local disagreement often triggers cascading adjustments across the system. This problem is further exacerbated under intermittent communication. In the field of transportation, human drivers usually rely on intentions (e.g., turn signals) in conjunction with traffic rules (such as \"yielding to through traffic\") to achieve efficient cooperation, instead of establishing consensus with all surrounding vehicles. Inspired by this observation, we propose the Intention \\otimes Latent Rule paradigm to facilitate coordination beyond consensus, which is instantiated by DIRECT (Decentralized Intention and Latent Rule Emergence Cooperation). Within this framework, agents forecast their intentions based on current actions, and the latent rule inference module derives latent-rule representations from available information to regulate competing intentions, enabling cooperative action selection even when communication is disrupted. Extensive experiments on challenging StarCraft II micromanagement and Multi-Agent Particle Environments demonstrate that DIRECT consistently outperforms state-of-the-art methods, achieving more robust coordination across a range of communication-degraded scenarios. Our code is available at https://github.com/AAI-ZZU/DIRECT-master.","author":[{"@type":"Person","name":"Enguang Yao","url":"https://ijcai.org/authors/enguang-yao/","affiliation":{"@type":"Organization","name":"School of Computer Science and Artificial Intelligence , Zhengzhou University , Zhengzhou , China"}},{"@type":"Person","name":"Qidong Liu","url":"https://ijcai.org/authors/qidong-liu/","affiliation":{"@type":"Organization","name":"School of Computer Science and Artificial Intelligence , Zhengzhou University , Zhengzhou , China; Artificial Intelligence and Robotics Institute , Zhengzhou University , Zhengzhou , China"}},{"@type":"Person","name":"Jialu Sun","url":"https://ijcai.org/authors/jialu-sun/","affiliation":{"@type":"Organization","name":"School of Computer Science and Artificial Intelligence , Zhengzhou University , Zhengzhou , China"}},{"@type":"Person","name":"Kaibo Huang","url":"https://ijcai.org/authors/kaibo-huang/","affiliation":{"@type":"Organization","name":"School of Computer Science and Artificial Intelligence , Zhengzhou University , Zhengzhou , China; Artificial Intelligence and Robotics Institute , Zhengzhou University , Zhengzhou , China"}},{"@type":"Person","name":"Mingliang Xu","url":"https://ijcai.org/authors/mingliang-xu/","affiliation":{"@type":"Organization","name":"School of Computer Science and Artificial Intelligence , Zhengzhou University , Zhengzhou , China; Artificial Intelligence and Robotics Institute , Zhengzhou University , Zhengzhou , China"}}],"datePublished":"2026","isPartOf":{"@type":"Book","name":"Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence","isbn":"978-1-956792-09-6","url":"https://ijcai.org/proceedings/2026/"},"publisher":{"@type":"Organization","name":"International Joint Conferences on Artificial Intelligence Organization"},"url":"https://ijcai.org/proceedings/2026/50","keywords":"Agent-based and Multi-agent Systems: Coordination and cooperation; Machine Learning: Multiagent Reinforcement Learning; Agent-based and Multi-agent Systems: Multi-agent learning","identifier":{"@type":"PropertyValue","propertyID":"DOI","value":"10.24963/ijcai.2026/50"},"sameAs":"https://doi.org/10.24963/ijcai.2026/50","pageStart":437,"pageEnd":445,"encoding":{"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":"https://ijcai.org/proceedings/2026/0050.pdf"}}</script>
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#3858e9;--wp-admin-theme-color--rgb:56,88,233;--wp-admin-theme-color-darker-10:#2145e6;--wp-admin-theme-color-darker-10--rgb:33.0384615385,68.7307692308,230.4615384615;--wp-admin-theme-color-darker-20:#183ad6;--wp-admin-theme-color-darker-20--rgb:23.6923076923,58.1538461538,214.3076923077;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}body.admin-color-fresh{--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){body.admin-color-fresh{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}:root .has-inline-color,:root .has-link-color a,:root .has-text-color{-webkit-text-fill-color:currentColor}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;overflow-wrap:normal!important;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}@supports (not (-webkit-backdrop-filter:blur(1px))) and (not (-moz-appearance:none)){mtd[columnalign=right]{text-align:-webkit-right}mtd[columnalign=left]{text-align:-webkit-left}menclose[notation~=top]{border-top:.065em solid;padding-top:.1em}menclose[notation~=bottom]{border-bottom:.065em solid;padding-bottom:.1em}}
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+<style id="wp-block-styles-placeholder-inline-css">
+:root { --wp-internal-comment: "Placeholder for wp_hoist_late_printed_styles() to replace with the block styles printed at wp_footer." }
+/*# sourceURL=wp-block-styles-placeholder-inline-css */
+</style>
+<style id="wp-global-styles-placeholder-inline-css">
+:root { --wp-internal-comment: "Placeholder for wp_hoist_late_printed_styles() to replace with the global-styles printed at wp_footer." }
+/*# sourceURL=wp-global-styles-placeholder-inline-css */
+</style>
+<link rel='stylesheet' id='ijcai-main-css' href='https://ijcai.org/wp-content/themes/ijcai/assets/css/main.css?ver=1.0.17' media='all' />
+<link rel='stylesheet' id='ijcai-archive-css' href='https://ijcai.org/wp-content/themes/ijcai/assets/css/archive.css?ver=1.4.0' media='all' />
+<link rel="https://api.w.org/" href="https://ijcai.org/wp-json/" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://ijcai.org/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 7.2" />
+<link rel="icon" href="https://ijcai.org/wp-content/themes/ijcai/assets/img/favicon.ico?v=2" sizes="any">
+<link rel="icon" href="https://ijcai.org/wp-content/themes/ijcai/assets/img/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://ijcai.org/wp-content/themes/ijcai/assets/img/apple-touch-icon.png?v=2">
+</head>
+<body class="wp-theme-ijcai ijcai-archive ijcai-archive--article">
+
+<header class="site-header">
+    <div class="site-header__bar">
+        <span class="site-header__spacer"></span>
+        <a href="https://ijcai.org/" class="site-logo">
+            <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/logo.svg"
+                 width="247" height="105" alt="IJCAI">
+        </a>
+        <button class="nav-toggle" aria-label="Toggle navigation"
+                aria-expanded="false" aria-controls="nav-panel">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+    <nav id="nav-panel" class="nav-panel" aria-label="Primary Navigation">
+        <ul id="menu-primary" class="nav-panel__menu"><li id="menu-item-230" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-230"><a href="https://ijcai.org/future_conferences/">Conferences</a>
+<ul class="sub-menu">
+	<li id="menu-item-231" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-231"><a href="https://ijcai.org/future_conferences/">Future Conferences</a></li>
+	<li id="menu-item-232" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-232"><a href="https://ijcai.org/past_conferences/">Past Conferences</a></li>
+</ul>
+</li>
+<li id="menu-item-233" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-233"><a href="https://ijcai.org/ijcai_proceedings/">Proceedings</a>
+<ul class="sub-menu">
+	<li id="menu-item-235" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-235"><a href="https://ijcai.org/ijcai_proceedings/">IJCAI Proceedings</a></li>
+	<li id="menu-item-425" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-425"><a href="https://ijcai.org/ai_for_good_symposium/">AI for Good Symposium</a></li>
+</ul>
+</li>
+<li id="menu-item-236" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-236"><a href="https://ijcai.org/awards/">Awards</a></li>
+<li id="menu-item-237" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-237"><a href="https://ijcai.org/trustees/current_trustees/">Trustees/officers</a>
+<ul class="sub-menu">
+	<li id="menu-item-238" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-238"><a href="https://ijcai.org/trustees/current_trustees/">Current trustees</a></li>
+	<li id="menu-item-239" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-239"><a href="https://ijcai.org/trustees/trustees_elect/">Trustees Elect</a></li>
+	<li id="menu-item-240" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-240"><a href="https://ijcai.org/officers/ijcai_secretariat/">IJCAI Secretariat</a></li>
+	<li id="menu-item-241" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-241"><a href="https://ijcai.org/officers/sponsorship_publicity/">IJCAI Sponsorship and Publicity Officers</a></li>
+	<li id="menu-item-242" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-242"><a href="https://ijcai.org/officers/ijcai_team/">IJCAI Team</a></li>
+	<li id="menu-item-243" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-243"><a href="https://ijcai.org/officers/local_arrangements_chairs/">Local Arrangements Chairs</a></li>
+	<li id="menu-item-244" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-244"><a href="https://ijcai.org/trustees/former_trustees_serving_on_the_executive_committee/">Former Trustees serving on the Executive Committee</a></li>
+	<li id="menu-item-245" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-245"><a href="https://ijcai.org/officers/other_former_officers/">Other Former Officers</a></li>
+</ul>
+</li>
+<li id="menu-item-246" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-246"><a href="https://ijcai.org/aijd/">AI Journal</a></li>
+<li id="menu-item-247" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-247"><a href="https://ijcai.org/aboutijcai/">About</a>
+<ul class="sub-menu">
+	<li id="menu-item-248" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-248"><a href="https://ijcai.org/aboutijcai/">About IJCAI</a></li>
+	<li id="menu-item-314" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-314"><a href="https://ijcai.org/documents/">Documents</a></li>
+	<li id="menu-item-249" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-249"><a href="https://ijcai.org/contact/">Contact Information</a></li>
+</ul>
+</li>
+</ul>    </nav>
+</header>
+
+<main id="main" class="site-main" style="--vol-tint:rgb(205,219,231);--vol-ink:rgb(38,85,125)">
+    <header class="volume-head">
+    <details class="section-nav section-nav--overlay">
+    <summary>Proceedings</summary>
+    <ul>
+                    <li>
+                <a href="https://ijcai.org/ijcai_proceedings/">
+                    IJCAI Proceedings                </a>
+            </li>
+                    <li>
+                <a href="https://ijcai.org/ai_for_good_symposium/">
+                    AI for Good Symposium                </a>
+            </li>
+            </ul>
+</details>
+<nav class="volume-jump" aria-label="Papers">
+    <a class="volume-jump__prev" rel="prev" href="/proceedings/2026/49" aria-label="Previous paper: Focus Like a Human: Efficient GUI Grounding via Coarse-to-Fine Visual Attention and Parallel Verification" title="Previous paper: Focus Like a Human: Efficient GUI Grounding via Coarse-to-Fine Visual Attention and Parallel Verification"><span>Previous</span></a>    <a class="volume-jump__all" href="https://ijcai.org/proceedings/2026/#paper50" aria-label="All papers of IJCAI 2026"><span>IJCAI </span>2026</a>
+    <a class="volume-jump__next" rel="next" href="/proceedings/2026/51" aria-label="Next paper: Credit Fairness: Online Fairness in Shared Resource Pools" title="Next paper: Credit Fairness: Online Fairness in Shared Resource Pools"><span>Next</span></a></nav>
+    <div class="article-head entry-content">
+        <h1 class="article__title">DIRECT: Decentralized Intention and Latent Rule Emergence for Multi-Agent Cooperation Under Intermittent Communication</h1>
+        <p class="article__authors">
+            <span title="School of Computer Science and Artificial Intelligence , Zhengzhou University , Zhengzhou , China"><a href="https://ijcai.org/authors/enguang-yao/">Enguang Yao</a></span>, <span title="School of Computer Science and Artificial Intelligence , Zhengzhou University , Zhengzhou , China; Artificial Intelligence and Robotics Institute , Zhengzhou University , Zhengzhou , China"><a href="https://ijcai.org/authors/qidong-liu/">Qidong Liu</a></span>, <span title="School of Computer Science and Artificial Intelligence , Zhengzhou University , Zhengzhou , China"><a href="https://ijcai.org/authors/jialu-sun/">Jialu Sun</a></span>, <span title="School of Computer Science and Artificial Intelligence , Zhengzhou University , Zhengzhou , China; Artificial Intelligence and Robotics Institute , Zhengzhou University , Zhengzhou , China"><a href="https://ijcai.org/authors/kaibo-huang/">Kaibo Huang</a></span>, <span title="School of Computer Science and Artificial Intelligence , Zhengzhou University , Zhengzhou , China; Artificial Intelligence and Robotics Institute , Zhengzhou University , Zhengzhou , China"><a href="https://ijcai.org/authors/mingliang-xu/">Mingliang Xu</a></span>        </p>
+        <div class="article__actions">
+                            <a class="action" href="/proceedings/2026/0050.pdf"><span class="action__icon" aria-hidden="true">PDF</span>Download</a>
+                                    <a class="action" href="/proceedings/2026/bibtex/50"><span class="action__icon" aria-hidden="true">Bib</span>BibTeX</a>
+            <a class="action" href="#cite" data-tab-open="cite"><span class="action__icon" aria-hidden="true">“”</span>Cite</a>
+        </div>
+    </div>
+</header>
+    <article class="panel archive-record">
+        
+        <div class="entry-content">
+            <div class="article">
+    <div class="article__grid">
+        <section class="article__abstract">
+            <h2>Abstract</h2>
+                                                <p>Most of the existing decentralized multi-agent systems facilitate coordination by achieving consensus. However, reaching global consensus among a large number of agents in complex settings is challenging because resolving a local disagreement often triggers cascading adjustments across the system. This problem is further exacerbated under intermittent communication. In the field of transportation, human drivers usually rely on intentions (e.g., turn signals) in conjunction with traffic rules (such as &quot;yielding to through traffic&quot;) to achieve efficient cooperation, instead of establishing consensus with all surrounding vehicles. Inspired by this observation, we propose the Intention \otimes Latent Rule paradigm to facilitate coordination beyond consensus, which is instantiated by DIRECT (Decentralized Intention and Latent Rule Emergence Cooperation). Within this framework, agents forecast their intentions based on current actions, and the latent rule inference module derives latent-rule representations from available information to regulate competing intentions, enabling cooperative action selection even when communication is disrupted. Extensive experiments on challenging StarCraft II micromanagement and Multi-Agent Particle Environments demonstrate that DIRECT consistently outperforms state-of-the-art methods, achieving more robust coordination across a range of communication-degraded scenarios. Our code is available at https://github.com/AAI-ZZU/DIRECT-master.</p>                                    </section>
+
+        <aside class="article__facts" aria-label="Publication details">
+            <p class="article__venue">
+                <a href="/proceedings/2026/">Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence</a>.
+                Main Track. Pages 437–445.             </p>
+                            <p class="article__doi"><a href="https://doi.org/10.24963/ijcai.2026/50">https://doi.org/10.24963/ijcai.2026/50</a></p>
+                                        <h2>Keywords</h2>
+                <ul>
+                                            <li>Agent-based and Multi-agent Systems: Coordination and cooperation</li>
+                                            <li>Machine Learning: Multiagent Reinforcement Learning</li>
+                                            <li>Agent-based and Multi-agent Systems: Multi-agent learning</li>
+                                    </ul>
+                                    <p class="article__copyright">&copy; 2026 International Joint Conferences on Artificial Intelligence</p>
+        </aside>
+    </div>
+
+    <div class="article-tabs" data-tabs>
+        <div class="article-tabs__list" role="tablist">
+                            <button role="tab" id="tab-references" aria-controls="references" aria-selected="true">References (34)</button>
+                                        <button role="tab" id="tab-fulltext" aria-controls="fulltext" aria-selected="false">Full text</button>
+                                    <button role="tab" id="tab-cite" aria-controls="cite" aria-selected="false">Cite</button>
+            <button role="tab" id="tab-data" aria-controls="data" aria-selected="false">Data</button>
+        </div>
+
+                    <section role="tabpanel" id="references" aria-labelledby="tab-references">
+                <ol class="references">
+                                            <li value="1">
+                            [Chen et al., 2025] Jinchao Chen, Qiuhao Shu, Yantao Lu, and et al. Qctf: A quantized communication and transfer- able fusion framework for multi-agent collaborative per- ception. IEEE Transactions on Intelligent Transportation Systems, 26:15013 -15027, 2025.                                                                                </li>
+                                            <li value="2">
+                            [Clausewitz, 2003] Carl Clausewitz. On war. Penguin UK, 2003.                                                                                </li>
+                                            <li value="3">
+                            [Dann et al., 2023] Michael Dann, Yuan Yao, Natasha Alechina, and et al. Multi-agent intention recognition and progression. In IJCAI, pages 91-99, 2023.                                                            <a class="ref-link ref-link--ijcai" href="/proceedings/2023/11">IJCAI</a>
+                                                                                </li>
+                                            <li value="4">
+                            [Du et al., 2024] Wei Du, Shifei Ding, Lili Guo, and et al. Expressive multi-agent communication via identity-aware learning. In AAAI, pages 17354-17361, 2024.                                                                                </li>
+                                            <li value="5">
+                            [Du et al., 2025] Wei Du, Shifei Ding, Wei Guo, and et al. Multi-agent communication with information preserving graph contrastive learning. In IJCAI, pages 64-71, 2025.                                                            <a class="ref-link ref-link--ijcai" href="/proceedings/2025/8">IJCAI</a>
+                                                                                </li>
+                                            <li value="6">
+                            [Fang et al., 2023] Yuchen Fang, Zhenggang Tang, Kan Ren, and et al. Learning multi-agent intention-aware commu- nication for optimal multi-order execution in finance. In KDD, pages 4003-4012, 2023.                                                                                </li>
+                                            <li value="7">
+                            [Guan et al., 2022] Cong Guan, Feng Chen, Lei Yuan, and et al. Efficient multi-agent communication via self- supervised information aggregation. In NeurIPS, pages 1020-1033, 2022.                                                                                </li>
+                                            <li value="8">
+                            [Guo et al., 2023] Xudong Guo, Daming Shi, and Wenhui Fan. Scalable communication for multi-agent reinforce- ment learning via transformer-based email mechanism. In IJCAI, pages 126-134, 2023.                                                            <a class="ref-link ref-link--ijcai" href="/proceedings/2023/15">IJCAI</a>
+                                                                                </li>
+                                            <li value="9">
+                            [Hu et al., 2024] Shengchao Hu, Li Shen, Ya Zhang, and et al. Learning multi-agent communication from graph modeling perspective. In ICLR, 2024.                                                                                </li>
+                                            <li value="10">
+                            [Kim et al., 2021] Woojun Kim, Jongeui Park, and Youngchul Sung. Communication in multi-agent re- inforcement learning: intention sharing. In ICLR, 2021.                                                                                </li>
+                                            <li value="11">
+                            [Li et al., 2025] Dapeng Li, Na Lou, Zhiwei Xu, and et al. Efficient communication in multi-agent reinforcement learning with implicit consensus generation. AAAI, pages 23240-23248, 2025.                                                                                </li>
+                                            <li value="12">
+                            [Lin et al., 2021] Toru Lin, Jacob Huh, Christopher Stauffer, and et al. Learning to ground multi-agent communication with autoencoders. NeurIPS, pages 15230-15242, 2021.                                                                                </li>
+                                            <li value="13">
+                            [Liu et al., 2025] Qidong Liu, Shaoyao Niu, Chaoyue Liu, and et al. Llt: Learning latent tactics in uncertainty coop- erative multi-agent reinforcement learning. In YAC, pages 1326-1332, 2025.                                                                                </li>
+                                            <li value="14">
+                            [Lo et al., 2024] Yat Long Lo, Biswa Sengupta, Jakob Nico- laus Foerster, and et al. Learning multi-agent communica- tion with contrastive learning. In ICLR, 2024.                                                                                </li>
+                                            <li value="15">
+                            [Meng and Tan, 2024] Xiangrui Meng and Ying Tan. Pmac: Personalized multi-agent communication. In AAAI, pages 17505-17513, 2024.                                                                                </li>
+                                            <li value="16">
+                            [Mordatch and Abbeel, 2018] Igor Mordatch and Pieter Abbeel. Emergence of grounded compositional language in multi-agent populations. In AAAI, pages 1495-1502, 2018.                                                                                </li>
+                                            <li value="17">
+                            [Rashid et al., 2020] Tabish Rashid, Mikayel Samvelyan, Christian Schroeder De Witt, and et al. Monotonic value function factorisation for deep multi-agent reinforce- ment learning. Journal of Machine Learning Research, 21(178):1-51, 2020.                                                                                </li>
+                                            <li value="18">
+                            [Roth et al., 2006] Maayan Roth, Reid G. Simmons, and Manuela Veloso. What to communicate? execution- time decision in multi-agent pomdps. In Distributed Au- tonomous Robotic Systems 7, pages 177-186, 2006.                                                                                </li>
+                                            <li value="19">
+                            [Saleh and Rayna, 2025] Soudijani Saleh and Dimitrova Rayna. Synthesis of communication policies for multi- agent systems robust to communication restrictions. In IJ- CAI, pages 257-266, 2025.                                                                                </li>
+                                            <li value="20">
+                            [Samvelyan et al., 2019] Mikayel Samvelyan, Tabish Rashid, Christian Schroeder de Witt, and et al. The star- craft multi-agent challenge. In AAMAS, pages 2186-2188, 2019.                                                                                </li>
+                                            <li value="21">
+                            [Song et al., 2025] Shoucheng Song, Youfang Lin, Sheng Han, and et al. Code: Communication delay-tolerant multi-agent collaboration via dual alignment of intent and timeliness. In AAAI, pages 23304-23312, 2025.                                                                                </li>
+                                            <li value="22">
+                            [Sun et al., 2024a] Chuxiong Sun, Peng He, Qirui Ji, Zehua Zang, Jiangmeng Li, Rui Wang, and Wei Wang. M2i2: Learning efficient multi-agent communication via masked state modeling and intention inference. arXiv preprint arXiv:2501.00312, 2024.                                                                                </li>
+                                            <li value="23">
+                            [Sun et al., 2024b] Qingshuang Sun, Denis Steckelmacher, and Yuan et al. Yao. Dynamic size message scheduling for multi-agent communication under limited bandwidth. IEEE Transactions on Mobile Computing, 23:15080- 15097, 2024.                                                                                </li>
+                                            <li value="24">
+                            [Udagawa and Aizawa, 2019] Takuma Udagawa and Akiko Aizawa. A natural language corpus of common ground- ing under continuous and partially-observable context. In AAAI, pages 7120-7127, 2019.                                                                                </li>
+                                            <li value="25">
+                            [Wang et al., 2020] Tonghan Wang, Jianhao Wang, Chongyi Zheng, and et al. Learning nearly decomposable value functions via communication minimization. In ICLR, 2020.                                                                                </li>
+                                            <li value="26">
+                            [Wang et al., 2021] Tonghan Wang, Tarun Gupta, Anuj Ma- hajan, and et al. Rode: Learning roles to decompose multi- agent tasks. In ICLR, 2021.                                                                                </li>
+                                            <li value="27">
+                            [Xie et al., 2025] Zaipeng Xie, Sitong Shen, Yaowu Wang, and et al. Roco: Role-oriented communication for efficient multi-agent reinforcement learning. Expert Systems with Applications, page 129421, 2025.                                                                                </li>
+                                            <li value="28">
+                            [Xu et al., 2023a] Zhiwei Xu, Bin Zhang, Dapeng Li, and et al. Consensus learning for cooperative multi-agent rein- forcement learning. In AAAI, pages 11726-11734, 2023.                                                                                </li>
+                                            <li value="29">
+                            [Xu et al., 2023b] Zhiwei Xu, Bin Zhang, Dapeng Li, and et al. Deep hierarchical communication graph in multi- agent reinforcement learning. In IJCAI, pages 208-216, 2023.                                                                                </li>
+                                            <li value="30">
+                            [Yao et al., 2025] Enguang Yao, Qidong Liu, Jiajia Hou, and et al. Latac: Latent tactics for robust multi-agent coordi- nation under intermittent communication. Science China Information Sciences, 2025. http://engine.scichina.com/ doi/10.1007/s11432-025-4724-0.                                                                                        <a class="ref-link" href="https://doi.org/10.1007/s11432-025-4724-0">DOI</a>
+                                                    </li>
+                                            <li value="31">
+                            [Yu et al., 2024] Lebin Yu, Qiexiang Wang, Yunbo Qiu, and et al. Effective multi-agent communication under lim- ited bandwidth. IEEE Transactions on Mobile Computing, 23:7771-7784, 2024.                                                                                </li>
+                                            <li value="32">
+                            [Yuan et al., 2022] Lei Yuan, Jianhao Wang, Fuxiang Zhang, and et al. Multi-agent incentive communication via decen- tralized teammate modeling. In AAAI, pages 9466-9474, 2022.                                                                                </li>
+                                            <li value="33">
+                            [Yuan et al., 2023] Tingting Yuan, Hwei-Ming Chung, Jie Yuan, and et al. Dacom: Learning delay-aware commu- nication for multi-agent reinforcement learning. In AAAI, pages 11763-11771, 2023.                                                                                </li>
+                                            <li value="34">
+                            [Zhang et al., 2025] Zeren Zhang, Zhiwei Xu, Guangchong Zhou, and et al. Unveiling decision intention for coopera- tive multi-agent reinforcement learning. In AAMAS, pages 2345-2354, 2025.                                                                                </li>
+                                    </ol>
+                <p class="tab-note">References were extracted automatically from the PDF and may contain errors.</p>
+            </section>
+        
+                    <section role="tabpanel" id="fulltext" aria-labelledby="tab-fulltext" hidden>
+                <p class="tab-note">Full text extracted automatically from the PDF; figures, tables and equations may differ. The PDF is the version of record.</p>
+                <div class="fulltext"><h2>1 Introduction</h2>
+<p>The Centralized Training with Decentralized Execution (CTDE) is a widely adopted paradigm for cooperative multiagent reinforcement learning. Despite its progress, CTDE relies on purely local observations during execution, which introduces uncertainty about the state and teammates' information. This uncertainty frequently results in ineffective coordination and suboptimal joint strategies. Recently, more and more approaches increasingly incorporate explicit inter-agent communication into their algorithms to enhance coordination [Du et al., 2025; Meng and Tan, 2024; Du et al., 2024]. We divide these methods into two categories: i) state-aware coordination, where agents exchange their local observations or embeddings [Hu et al., 2024; Guo et al., 2023], and ii) intention-aware coordination, where agents communicate their long-term objectives [Xu et al., 2023b; Song et al., 2025] or sub-goals [Zhang et al., 2025; Dann et al., 2023] to teammates to enable strategic alignment. In this work, we focus on the latter strategy, as the former is often constrained by high communication costs, limiting its effectiveness in real-world applications with stringent bandwidth and real-time requirements [Roth et al., 2006]. Moreover, excessive communication can introduce irrelevant or even harmful information [Guan et al., 2022], potentially undermining the convergence of the learning process.</p>
+<p>∗Corresponding authors</p>
+<figure><img src="/proceedings/2026/fulltext/50/image_000000_49f3cbe3224067e89f517009f734f53d3e0f3fac69396115ec5ad9d5f2ad6988.png"></figure>
+<figure><figcaption><div class="caption">Figure 1: Left: A traffic scenario illustrating that decentralized coordination requires the interplay of communicated intentions (turn signals) and traffic rules (yielding). Right: A simplified overview of the proposed framework, comprising two key components: the Intention Forecaster Module (Intent) and the Latent Rule Inference Module (Rule).</div></figcaption><img src="/proceedings/2026/fulltext/50/image_000001_aba7ec3b38c89de4e2ab3eb226cb747118a57d58182865517dfbf9e27ff0eb1d.png"></figure>
+<p>Although intention-aware approaches have achieved strong performance in several cooperative settings, their applicability becomes limited in denied environments. First, existing approaches assume reliable communication, whereas in denied environments characterized by the "fog of war" [Clausewitz, 2003], agents must coordinate under intermittent information [Yao et al., 2025; Liu et al., 2025]. Second, existing approaches generally encourage agents to reach global consensus to improve coordination [Li et al., 2025; Xu et al., 2023a]. However, achieving such agreement among all agents is often difficult. Resolving a local disagreement between two agents may trigger cascading conflicts with the actions of others. To address these issues, we propose a novel Intention ⊗Latent Rule paradigm. Our inspiration is drawn from human cooperative practices in traffic systems, as illustrated in the left panel of Fig. 1, where the agent efficiently resolves the local conflicts by coupling an intention (turn signal) with a shared traffic rule (yielding to through traffic), under which the turning vehicle yields unilaterally.</p>
+<p>As shown in the right panel of Fig. 1, our method is driven by two core components. The Intention Forecaster Module maps the agent's local action history into a predictive intention signal, thereby establishing a communication grounding for future behavior [Lo et al., 2024; Lin et al., 2021; Udagawa and Aizawa, 2019]. Moreover, the Latent Rule Inference Module treats the communication link as a timevarying topology. By employing a gating mechanism to selectively process fragmentary signals from currently available neighbors, this module facilitates the emergence of the latent rules. Our main contributions are summarized as follows:</p>
+<ul>
+<li style="list-style-type: '· ';">We propose a beyond-consensus paradigm for decentralized multi-agent coordination, formalized as Intention⊗Latent Rule. This paradigm leverages latent rules to mitigate conflicts among shared intentions, thereby bypassing the need for global consensus.</li>
+<li style="list-style-type: '· ';">We develop DIRECT (Decentralized Intention and Latent Rule-Emergent CooperaTion), a framework that employs an action-grounded Intention Forecaster Module to project the agent's plan into a shared semantic space, ensuring that communicated intentions remain behaviorally grounded. These intentions are processed by an attention-based Latent Rule Inference Module, which jointly considers their temporal freshness and semantic relevance, thereby inferring latent-rule representations that facilitate coordinated decision-making.</li>
+<li style="list-style-type: '· ';">Empirical results on StarCraft II and MPE benchmarks demonstrate that DIRECT significantly outperforms state-of-the-art baselines, exhibiting coordination under varying levels of intermittent communication.</li>
+</ul>
+<h2>2 RelatedWork</h2>
+<p>Research on communication-enabled MARL can be broadly organized along several dimensions: when communication is triggered based on its expected utility [Guo et al., 2023], who communicates through structured or graph-based topologies [Du et al., 2025; Hu et al., 2024; Xu et al., 2023b; Xie et al., 2025], how received information is integrated into decision-making [Sun et al., 2024a], and what information is exchanged, including compact semantic representations of local observations or latent features [Meng and Tan, 2024; Du et al., 2024]. In this line of work, intention-based communication has emerged as a prominent paradigm, focusing on sharing representations of anticipated future behavior.</p>
+<p>Recent intention-based approaches adopt diverse representations, ranging from explicit forecasts of future trajectories or action sequences [Kim et al., 2021; Fang et al., 2023], to more abstract sub-goals or task-critical intermediate states [Zhang et al., 2025], as well as consensus-driven formulations that infer shared group-level guidance without transmitting explicit plans [Li et al., 2025; Xu et al., 2023a]. These methods generally assume stable communication and promote coordination by driving agents toward global consensus. In contrast, our approach grounds communicated intentions in agents' executed actions and leverages an emergent latent rule to regulate conflicts among intentions, enabling coordination under intermittent communication.</p>
+<p>From the perspective of communication constraints, another line of recent work studies multi-agent coordination under imperfect communication conditions, such as limited bandwidth and temporal delays. Bandwidth-oriented methods address transmission budgets and semantic compression [Saleh and Rayna, 2025; Yu et al., 2024; Chen et al., 2025; Sun et al., 2024b], while latency- and asynchronyaware approaches focus on mitigating delayed or misaligned information arrivals [Yuan et al., 2023; Song et al., 2025]. These methods improve robustness to compressed or delayed communication, but generally assume persistent link availability, where information eventually arrives. In contrast, our work considers nonpersistent connectivity, in which communication links may fail entirely and information can be absent for extended periods.</p>
+<h2>3 Preliminary</h2>
+<p>A Decentralized Partially Observable Markov Decision Process (Dec-POMDP) is defined by the tuple G = ⟨N, S,O,Ω,A,P,R, γ⟩, where N = {1, . . . , n} denotes the set of agents, and s ∈ S is the global state. At each timestep t, each agent i ∈ N receives a local observation oit ∼ Ω(· | st, i) and selects an action ait ∈ Ai . The resulting joint action at = ⟨a1t , . . . , ant ⟩ ∈ A, where A = ∏i∈N Ai , induces a state transition st+1 ∼ P(· | st, at) and yields a shared reward rt = R(st, at). The objective is to maximize the expected discounted return E [∑∞t=0 γ t rt].</p>
+<p>In this paper, we formalize intermittent communication as a time-varying connectivity process, extending the standard formulation to an Intermittent Communication Dec-POMDP (IC-Dec-POMDP). This is defined by the augmented tuple GIC = ⟨N, S,O,Ω,A,P,R, γ, C⟩, where C characterizes the stochastic availability of communication links. Specifically, the connectivity for each directed pair (j → i) at timestep t is modeled as an independent Bernoulli process: C ji t ∼ Bernoulli(1 -ω). Here, C ji t = 1 denotes successful transmission, 0 indicates link failure, and ω ∈ [0, 1] represents the failure probability. Accordingly, the communication configuration C is formalized as C = {Cji t : t ≥ 0; i, j ∈ N}.</p>
+<h2>4 Method</h2>
+<p>In this section, we introduce DIRECT, a framework that realizes the Intention ⊗ Latent Rule formulation for decentralized coordination under intermittent communication. The key idea is to mitigate the impact of conflicting intentions via the emergent latent rule, rather than relying on a hand-crafted fixed rule. As illustrated in Fig. 2, DIRECT comprises two core components: an Intention Forecaster Module, which derives a communicated intention representation for each agent from its recent behavior and temporal context, and a Latent Rule Inference Module, which instantiates this shared logic into a context-dependent local representation to regulate how these intentions influence local decision-making.</p>
+<figure><figcaption><div class="caption">Figure 2: Overview of the proposed DIRECT framework. The top panel illustrates the recurrent information flow across timesteps, while the bottom panel details the architectural workflow at timestep t under the Intention ⊗Latent Rule formulation. Specifically, the Intention Forecaster Module predicts an intention embedding mit for each agent based on its recent action ait-1. To handle communication volatility, the Latent Rule Inference Module maintains an episodic memory (M i t , T i t ) of received information and applies time-decay weighting to account for the varying recency and contextual relevance of stored intentions. Based on this memory, the module generates a local latent-rule representation for agent i, which serves as a coordination prior for the Agent Policy Network to adjust local action selection.</div></figcaption><img src="/proceedings/2026/fulltext/50/image_000002_90695cd75554cc122901bed0f8ca95b2246efcd61b897bd05b9c0a7d805b6029.png"></figure>
+<h2>4.1 Intention Forecaster Module</h2>
+<p>The Intention Forecaster Module is designed to derive an intention from the agent's executed action. At timestep t, the module conditions on the agent's immediate history by concatenating the recurrent hidden state hit-1 with the executed action ait-1 . The resulting vector xit = [hit-1 , ait-1 ] encodes a compact representation of the agent's recent behavior. This context vector xit is then passed through a non-linear encoder ϕenc to obtain a feature representation eit = ϕenc(xit ), which is used to parameterize the diagonal Gaussian distribution over the intention space via two linear heads ϕµ and ϕσ:</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>Then, the intention is obtained via the reparameterization trick to enable gradient-based optimization:</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>To regularize the intention distribution, we minimize the Kullback-Leibler (KL) divergence between the predicted distribution q(mit | xit ) and a standard Gaussian prior p(mit ):</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>To ensure a shared semantic interpretation of intentions, we construct a unified action embedding space that serves as a grounding interface between intentions and executable actions. Specifically, following the design of RODE [Wang et al., 2021], we pre-train a single action encoder ϕe that maps each action a ∈ A to a d-dimensional embedding za = ϕe(a). The resulting embedding matrix Z ∈ R|A|×d is shared by all agents. The encoder ϕe is trained within a predictive model to capture the dynamical and reward consequences of actions by jointly predicting the next local observation and the global reward, encouraging the embeddings to capture the functional effects of actions on environment dynamics. After pre-training, ϕe is frozen and used as a fixed semantic reference.</p>
+<p>With the shared encoder ϕe frozen, we project the predicted intention mit ∈ R|A| into the shared action embedding space, yielding a grounded intention embedding mit ∈ Rd . Specifically, mit is calculated as the expected action embedding under the softmax distribution defined by mit :</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>where mit (a) denotes the logit score associated with action a, and τ is a temperature parameter.</p>
+<h2>4.2 Latent Rule Inference Module</h2>
+<p>The Latent Rule Inference Module operates under the intermittent communication setting defined in Sec. 3. In this setting, each agent i maintains an intention memory Mit = (M i t , T i t ), consisting of a content component M i t and a temporal index component T i t . For each teammate j, M i t [j] stores the most recently received grounded intention from agent j, while T i t [j] records the timestep at which that entry was received. This memory is updated according to the communication protocol C. Whenever information from agent j is successfully delivered to agent i at timestep t, the corresponding memory entry is refreshed; otherwise, the memory entry remains unchanged:</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>Building on the intention memory Mit , we derive rit as a local instantiation of the latent rule. In our framework, the latent rule is defined as a globally shared coordination logic parameterized by the Latent Rule Inference Module, while rit represents its private, context-dependent realization for agent i at timestep t. By weighting teammate intentions based on their current context and recency, this module allows each agent to adaptively modulate how diverse intentions influence local decision-making under intermittent communication. Specifically, the relevance score is computed as:</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>where WQ, WK ∈ Rd×d are learnable projections, and β &gt; 0 controls temporal decay. The normalized weights are obtained via:</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>The resulting latent representation rit for agent i is then represented as a weighted combination of teammate intentions:</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>where WV ∈ Rd×d maps intentions into the latent rule space. Rather than a fixed rule, rit serves as a coordination prior that biases the agent's subsequent decision-making toward mitigating inter-agent conflicts.</p>
+<h2>4.3 Agent Policy Network</h2>
+<p>To incorporate the inferred latent rule representation into local decision-making, the agent conditions its policy on both the representation rit and the observation oit . Specifically, rit and oit are concatenated and passed through an MLP for feature projection, and the resulting representation is then used to update the internal hidden state at each timestep t as:</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>from which per-action value estimates are produced via:</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>During decentralized execution, the agent selects its action according to:</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>while centralized training aggregates individual action-value functions through the QMIX mixer [Rashid et al., 2020].</p>
+<h2>4.4 Training</h2>
+<p>The overall training objective augments the standard QMIX loss with an auxiliary regularization term on the latent intention space. Specifically, the global reinforcement learning objective minimizes the temporal-difference (TD) error:</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>where yt = rt+γ maxat+1 ¯Qtot(st+1, at+1) is the TD target, ¯Qtot is the target network, and D denotes the replay buffer of collected transitions.</p>
+<p>The complete training objective is then given by:</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>where LKL is the auxiliary KL regularization term defined in Sec. 4.1, and λKL controls its relative contribution.</p>
+<h2>5 Experiment</h2>
+<p>In this section, we empirically evaluate DIRECT on two diverse benchmarks: the StarCraft II micromanagement (SMAC) benchmark [Samvelyan et al., 2019] and the MultiAgent Particle Environment (MPE) [Mordatch and Abbeel, 2018]. Through these experiments, we aim to answer three core questions regarding the framework's effectiveness: (1) Does DIRECT outperform state-of-the-art communicationand intention-based baselines, particularly in complex cooperative scenarios? (See Sec. 5.1). (2) Can the Intention ⊗ Latent Rule paradigm effectively translate communicated intentions into coordinated behavior? (See Sec. 5.2). (3) Can DIRECT robustly sustain coordinated behavior across different degrees of intermittent communication? (See Sec. 5.3).</p>
+<p>Baselines. We compare DIRECT against a set of baseline methods drawn from three representative categories. First, we consider intention- and consensus-oriented methods, including M2I2 [Sun et al., 2024a], which models teammate intentions via masked state prediction, and COLA [Xu et al., 2023a], which learns the implicit consensus from local observations. Second, we further include general communication frameworks that focus on learning structured and efficient information exchange, such as ROCO [Xie et al., 2025], MAIC [Yuan et al., 2022], and NDQ [Wang et al., 2020]. Third, as non-communicative baselines, we adopt QMIX [Rashid et al., 2020] to assess the necessity of explicit information exchange.</p>
+<h2>5.1 Performance Comparison</h2>
+<p>To ensure fair robustness, each experiment was repeated with five random seeds, and we report the mean performance with 95% confidence intervals. Besides, to simulate intermittent communication, we set the link failure probability ω to 0.6 across all experiments. For the baselines, M2I2, COLA, ROCO, MAIC, and NDQ were implemented based on the open-source PyMARL framework. Additionally, we adapted QMIX to accommodate the communication setting by concatenating received information with their local observations. This ensures they operate under the same information availability constraints as other baselines.</p>
+<figure><figcaption><div class="caption">Figure 3: Performance comparison between DIRECT and baselines on the SMAC and MPE benchmarks.</div></figcaption><img src="/proceedings/2026/fulltext/50/image_000003_48a1bba60459bd872b5d4b16de6a595e5df0fff80fdbb2278966f75e7219b2bd.png"></figure>
+<figure><figcaption><div class="caption">Figure 4: Intention conflict resolution via latent rule emergence in the SMAC 6h vs 8z scenario. (a-b) Consecutive timesteps showing conflicting intentions at t and coordinated action adjustment at t+1. (c) Attention weight heatmap at t+1, illustrating how agents selectively attend to teammates&#x27; intentions when resolving conflicts.</div></figcaption><img src="/proceedings/2026/fulltext/50/image_000004_8bf701aa441343272b4deffae394d2c290dfebbc74e37233e20625d6beacac8b.png"></figure>
+<p>The top row of Fig. 3 presents the performance on the SMAC benchmark. DIRECT consistently outperforms baselines across all maps, achieving higher final win rates and more stable training behavior. This advantage is most pronounced on the heterogeneous map 6h vs 8z, a scenario demanding precise coordination among agents with heterogeneous unit capabilities. While baselines struggle near a zero win rate-likely due to their inability to resolve conflicting intentions without regulation-DIRECT achieves a 60% win rate. This validates the efficacy of the latent rule in modulating disparate action-grounded signals. On symmetric maps like 5m vs 6m and 8m vs 9m, DIRECT similarly maintains its lead through more stable learning dynamics.</p>
+<p>The bottom row of Fig. 3 reports results on continuous control tasks. Across all evaluated environments, DIRECT consistently achieves higher episode rewards than the baseline methods. In contrast, approaches such as COLA and ROCO exhibit pronounced performance oscillations, particularly under intermittent communication, whereas DIRECT maintains smoother reward trajectories throughout training. This consistent behavior indicates greater robustness to inconsistent teammate information and demonstrates that the overall design of DIRECT supports stable coordination in continuous control tasks, enabling agents to learn reliable policies even when communication is intermittent.</p>
+<figure><figcaption><div class="caption">Figure 5: Representative snapshots and timeline analysis from the 6h vs 8z scenario. The top panels visualize selected timesteps, showing communicated action-grounded intentions as dashed arrows and the corresponding executed actions at the subsequent timestep as solid arrows. The bottom panel summarizes, for each agent, the temporal sequences of communicated intentions (upper row) and executed actions (lower row) over the latter half of a selected episode.</div></figcaption><img src="/proceedings/2026/fulltext/50/image_000005_ed5b29f9457593dc819e5011acd27a1d218ab188304b98d64c6e8baad872c0d3.png"></figure>
+<h2>5.2 Case Study</h2>
+<p>To answer the second question, we use two visual case studies to show how the Intention ⊗ Latent Rule paradigm enables effective coordination from communicated intentions. Fig. 4 illustrates how coordination in DIRECT emerges through a latent rule in the SMAC 6h vs 8z scenario. At timestep t, allied Hydralisk 5 and Hydralisk 6 communicate retreat intentions, while Hydralisk 4 is surrounded by enemy Zealots. At timestep t + 1, Hydralisk 5 and Hydralisk 6 adjust their actions from retreat to attack, converging on a compatible response that alleviates the local disadvantage. This coordinated adjustment indicates that an emergent latent rule mitigates conflicting intentions by incorporating both communicated information and dynamic environmental state. The attention heatmap further shows that, during action selection, agents place higher emphasis on teammates whose communicated intentions are potentially incompatible with their own, indicating that the latent rule guides agents to adjust their actions when faced with incompatible teammate intentions, producing coherent joint actions.</p>
+<p>Fig. 5 offers several interesting insights on how latent rules mediate the translation from communicated intentions to coordinated actions under intermittent communication. First, temporary mismatches between intentions and actions naturally arise from sudden changes in the environment, and the latent rule helps agents adjust their actions accordingly while preserving coordinated team behavior. At t = 32, allied Hydralisk 6 communicates an intention to pursue enemy Zealot 9, while Hydralisk 5 initially targets Zealot 12. As Zealot 12 moves out of favorable engagement range, Hydralisk 5 reallocates its target to Zealot 9 at t = 33, reflecting a coordinated adjustment driven by both teammate intention and updated local state. Second, when agents infer mutually compatible intentions, the latent rule reinforces this alignment and induces coordinated execution. At t = 45, allied Hydralisk 1 and Hydralisk 5 communicate aligned intentions toward enemy Zealot 13, which are directly realized at t = 46 as a coordinated joint attack. Third, over the latter half of the selected episode, communicated intentions exhibit a clear alignment with executed actions over time. As shown in the bottom panel of Fig. 5, this alignment is reflected by the dominant color correspondence between intention and action sequences, indicating that intentions serve as high-level behavioral abstractions that guide coordination without constraining execution. Together, these insights show that the latent rule both stabilizes coordination under local perturbations and accelerates alignment when shared objectives emerge.</p>
+<figure><figcaption><div class="caption">Figure 6: Ablation study on the core components of DIRECT. DIRECT a removes the pretrained action encoder in Intention Forecaster Module, eliminating the action-grounded intention representation. DIRECT b removes the Latent Rule Inference Module, directly using communicated intentions for action selection without latent rule emergence.</div></figcaption><img src="/proceedings/2026/fulltext/50/image_000006_37b34c2086cfc3f80db835e36735c24682569bdb6ceecbbf1afd0e76e44a4dc2.png"></figure>
+<figure><figcaption><div class="caption">Figure 7: Sensitivity analysis of DIRECT under varying link failure probabilities ω on the SMAC and MPE benchmarks.</div></figcaption><img src="/proceedings/2026/fulltext/50/image_000007_0ca6f58bac36c4c9fe55745ef7359f0705aa06a9e9008a377569cb47f495b629.png"></figure>
+<h2>5.3 Ablation and Sensitivity Analysis</h2>
+<p>We evaluate the impact of key components in Fig. 6. Removing the pre-trained action encoder (DIRECT a) leads to a significant performance collapse on the complex 6h vs 8z map, indicating that grounding communicated information in actions is essential for effective coordination. Without this grounding, agents struggle to interpret the intention behind information received from teammates. In contrast, removing the Latent Rule Inference Module (DIRECT b) results also degrades performance on complex tasks, showing that actiongrounded intentions alone are not sufficient. Without a mechanism to account for outdated information, coordination becomes unstable. By combining both components, DIRECT achieves consistently strong performance, demonstrating that action grounding and latent rule regulation play complementary roles in supporting robust coordination.</p>
+<p>As shown in Fig. 7, we evaluate the robustness of DIRECT under varying link failure probabilities ω. As ω decreases, agents receive intention more frequently, which generally corresponds to better coordination performance. Interestingly, highly intermittent communication does not consistently outperform the no-communication setting with ω = 100%. One possible explanation is that sporadic intention updates can lead to mismatches between communicated intentions and the actions agents actually execute, causing the exchanged information to act as noise. In contrast, when communication is entirely absent, agents rely on a consistent local information stream, which can result in more stable learning behavior. Importantly, DIRECT does not exhibit noticeable performance degradation under such noisy communication conditions. Its performance remains comparable to the stable baseline, suggesting that the framework can effectively tolerate intention-action mismatches without compromising learning stability.</p>
+<h2>6 Conclusion</h2>
+<p>In this paper, we proposed DIRECT, a decentralized communication framework for cooperative multi-agent reinforcement learning under intermittent communication. Bypassing the need for global agreement, DIRECT follows the Intention ⊗ Latent Rule paradigm, in which agents share behavior-grounded intentions, and an emergent latent rule is used to mitigate conflicts among these communicated intentions when making decisions. By grounding intentions in executed actions and adapting to partial and temporally fragmented information, DIRECT ensures robust cooperation even in intermittent communication environments. Extensive empirical analyses demonstrate that DIRECT achieves robust coordination under intermittent communication. Rather than enforcing global consensus, the results show that coordination emerges from how the latent rule mitigates conflicts among communicated intentions during decision-making. In particular, when communicated intentions temporarily diverge from subsequent actions due to dynamic state changes, coordinated behavior is maintained despite these discrepancies. A promising direction for future work is to integrate Vision-Language-Action (VLA) models as a shared grounding interface for intentions. By aligning DIRECT's intention embeddings with the pre-trained action representations of VLA, the Intention ⊗ Latent Rule paradigm could be extended to open-ended embodied settings, enabling zero-shot coordination with previously unseen partners.</p>
+<h2>Acknowledgments</h2>
+<p>This work is supported by National Natural Science Foundation of China (Grant No. 62276238, U24A20326, 62325602, 62036010), the Foundation of Henan Educational Committee (Grant No. 25HASTIT034), the Natural Science Foundation of Henan (Grant No. 232300421095).</p></div>
+            </section>
+        
+        
+        <section role="tabpanel" id="cite" aria-labelledby="tab-cite" hidden>
+            <div class="cite" data-cite>
+                <div class="cite__formats" role="radiogroup" aria-label="Citation format">
+                                            <button type="button" data-format="acm" aria-pressed="true">ACM</button>
+                                            <button type="button" data-format="apa" aria-pressed="false">APA</button>
+                                            <button type="button" data-format="bibtex" aria-pressed="false">BibTeX</button>
+                                            <button type="button" data-format="ris" aria-pressed="false">RIS</button>
+                                    </div>
+                                    <div class="cite__text" data-format-text="acm" >Enguang Yao, Qidong Liu, Jialu Sun, Kaibo Huang, and Mingliang Xu. 2026. DIRECT: Decentralized Intention and Latent Rule Emergence for Multi-Agent Cooperation Under Intermittent Communication. In <i>Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence, IJCAI-26</i>. IJCAI, 437–445. https://doi.org/10.24963/ijcai.2026/50</div>
+                                    <div class="cite__text" data-format-text="apa" hidden>Yao, E., Liu, Q., Sun, J., Huang, K., &amp; Xu, M. (2026). DIRECT: Decentralized Intention and Latent Rule Emergence for Multi-Agent Cooperation Under Intermittent Communication. In <i>Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence, IJCAI-26</i> (pp. 437–445). IJCAI. https://doi.org/10.24963/ijcai.2026/50</div>
+                                                    <pre class="cite__text" data-format-text="bibtex" hidden>@inproceedings{ijcai2026p50,
+  title     = {DIRECT: Decentralized Intention and Latent Rule Emergence for Multi-Agent Cooperation Under Intermittent Communication},
+  author    = {Yao, Enguang and Liu, Qidong and Sun, Jialu and Huang, Kaibo and Xu, Mingliang},
+  booktitle = {Proceedings of the Thirty-Fifth International Joint Conference on
+               Artificial Intelligence, {IJCAI-26}},
+  publisher = {International Joint Conferences on Artificial Intelligence Organization},
+  editor    = {Diego Calvanese},
+  pages     = {437--445},
+  year      = {2026},
+  month     = {8},
+  note      = {Main Track},
+  doi       = {10.24963/ijcai.2026/50},
+  url       = {https://doi.org/10.24963/ijcai.2026/50},
+}
+</pre>
+                                    <pre class="cite__text" data-format-text="ris" hidden>TY  - CPAPER
+TI  - DIRECT: Decentralized Intention and Latent Rule Emergence for Multi-Agent Cooperation Under Intermittent Communication
+AU  - Yao, Enguang
+AU  - Liu, Qidong
+AU  - Sun, Jialu
+AU  - Huang, Kaibo
+AU  - Xu, Mingliang
+T2  - Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence, IJCAI-26
+PB  - International Joint Conferences on Artificial Intelligence Organization
+PY  - 2026
+SP  - 437
+EP  - 445
+DO  - 10.24963/ijcai.2026/50
+UR  - https://doi.org/10.24963/ijcai.2026/50
+ER  - 
+</pre>
+                                <button type="button" class="button" data-copy>Copy</button>
+                <span class="cite__copied" role="status" hidden>Copied</span>
+            </div>
+        </section>
+
+        <section role="tabpanel" id="data" aria-labelledby="tab-data" hidden>
+            <p>Machine-readable versions of this paper, for tools and AI agents:</p>
+            <ul>
+                <li><a href="/proceedings/2026/50.md">Markdown</a> — metadata, abstract, full text and references</li>
+                <li><a href="/proceedings/2026/50.json">JSON</a> — metadata and structured references</li>
+                <li><a href="/proceedings/2026/bibtex/50">BibTeX</a></li>
+            </ul>
+        </section>
+    </div>
+
+            <nav class="volume-nav article-nav" aria-label="Previous and next paper">
+                            <a class="volume-nav__prev" rel="prev" href="/proceedings/2026/49"><span>Previous paper <strong>Focus Like a Human: Efficient GUI Grounding via Coarse-to-Fine Visual Attention and Parallel Verification</strong></span></a>
+                                        <a class="volume-nav__next" rel="next" href="/proceedings/2026/51"><span>Next paper <strong>Credit Fairness: Online Fairness in Shared Resource Pools</strong></span></a>
+                    </nav>
+    </div>
+        </div>
+    </article>
+</main>
+
+<section class="image-grid">
+            <a class="image-grid__tile" href="https://ijcai.org/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/welcome.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">Welcome</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/future_conferences/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/future-conferences.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">Future Conferences</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/aijd/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/ai-journal.png" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">AI Journal Division</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/ijcai_proceedings/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/proceedings.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">IJCAI Proceedings</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/aboutijcai/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/about.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">About IJCAI</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/awards/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/awards.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">IJCAI Awards</span>
+        </a>
+    </section>
+
+<footer class="site-footer">
+    <div class="site-footer__bottom">
+        <div class="container">
+            <div class="footer-columns">
+                                    <div class="footer-column">
+                        <ul id="menu-footer-1" class="footer-menu"><li id="menu-item-250" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-250"><a href="https://ijcai.org/future_conferences/">Conferences</a>
+<ul class="sub-menu">
+	<li id="menu-item-251" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-251"><a href="https://ijcai.org/future_conferences/">Future Conferences</a></li>
+	<li id="menu-item-252" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-252"><a href="https://ijcai.org/past_conferences/">Past Conferences</a></li>
+</ul>
+</li>
+<li id="menu-item-253" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-253"><a href="https://ijcai.org/ijcai_proceedings/">Proceedings</a>
+<ul class="sub-menu">
+	<li id="menu-item-255" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-255"><a href="https://ijcai.org/ijcai_proceedings/">IJCAI Proceedings</a></li>
+	<li id="menu-item-424" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-424"><a href="https://ijcai.org/ai_for_good_symposium/">AI for Good Symposium</a></li>
+</ul>
+</li>
+<li id="menu-item-256" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-256"><a href="https://ijcai.org/awards/">Awards</a></li>
+</ul>                    </div>
+                                    <div class="footer-column">
+                        <ul id="menu-footer-2" class="footer-menu"><li id="menu-item-257" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-257"><a href="https://ijcai.org/trustees/current_trustees/">Trustees/officers</a>
+<ul class="sub-menu">
+	<li id="menu-item-258" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-258"><a href="https://ijcai.org/trustees/current_trustees/">Current trustees</a></li>
+	<li id="menu-item-259" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-259"><a href="https://ijcai.org/trustees/trustees_elect/">Trustees Elect</a></li>
+	<li id="menu-item-260" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-260"><a href="https://ijcai.org/officers/ijcai_secretariat/">IJCAI Secretariat</a></li>
+	<li id="menu-item-261" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-261"><a href="https://ijcai.org/officers/sponsorship_publicity/">IJCAI Sponsorship and Publicity Officers</a></li>
+	<li id="menu-item-262" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-262"><a href="https://ijcai.org/officers/ijcai_team/">IJCAI Team</a></li>
+	<li id="menu-item-263" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-263"><a href="https://ijcai.org/officers/local_arrangements_chairs/">Local Arrangements Chairs</a></li>
+	<li id="menu-item-264" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-264"><a href="https://ijcai.org/trustees/former_trustees_serving_on_the_executive_committee/">Former Trustees serving on the Executive Committee</a></li>
+	<li id="menu-item-265" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-265"><a href="https://ijcai.org/officers/other_former_officers/">Other Former Officers</a></li>
+</ul>
+</li>
+</ul>                    </div>
+                                    <div class="footer-column">
+                        <ul id="menu-footer-3" class="footer-menu"><li id="menu-item-266" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-266"><a href="https://ijcai.org/aijd/">AI Journal</a></li>
+<li id="menu-item-267" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-267"><a href="https://ijcai.org/aboutijcai/">About</a>
+<ul class="sub-menu">
+	<li id="menu-item-268" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-268"><a href="https://ijcai.org/aboutijcai/">About IJCAI</a></li>
+	<li id="menu-item-313" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-313"><a href="https://ijcai.org/documents/">Documents</a></li>
+	<li id="menu-item-269" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-269"><a href="https://ijcai.org/contact/">Contact Information</a></li>
+</ul>
+</li>
+</ul>                    </div>
+                            </div>
+
+            <a href="#top" class="back-to-top">
+                <span class="back-to-top__triangle"></span>
+                <span>Back to top</span>
+            </a>
+
+            <div class="legal-row">
+                                <a href="https://ijcai.org/publication_ethics/">Publication Ethics</a>
+                                                    <a href="https://ijcai.org/privacy_policy/">Privacy</a>
+                                <span>&copy; 2026 International Joint Conferences on Artificial Intelligence</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/ijcai/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--text-shadow--light: 0.05em 0.05em 0.1em rgba(0, 0, 0, 0.3);--wp--preset--text-shadow--strong: 0.1em 0.1em 0.25em rgba(0, 0, 0, 0.5);--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}.has-light-text-shadow{text-shadow: var(--wp--preset--text-shadow--light) !important;}.has-strong-text-shadow{text-shadow: var(--wp--preset--text-shadow--strong) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+<script id="ijcai-archive-js" src="https://ijcai.org/wp-content/themes/ijcai/assets/js/archive.js?ver=1.3.0"></script>
+<script id="ijcai-main-js" src="https://ijcai.org/wp-content/themes/ijcai/assets/js/main.js?ver=1.0.2"></script>
+<script id="wp-emoji-settings" type="application/json">
+{"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"https://ijcai.org/wp-includes/js/wp-emoji-release.min.js?ver=7.2"}}
+</script>
+<script type="module">
+/*! This file is auto-generated */
+var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof HTMLScriptElement))throw new Error("Element missing: "+e);const o=JSON.parse(t.text),s=(window._wpemojiSettings=o,"wpEmojiSettingsSupports"),i=["flag","emoji"];function c(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(s,JSON.stringify(t))}catch(e){}}function p(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const r=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===r[t])}function f(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,r){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!r(e,"\ud83e\udec8")}}function l(e,t,n,r){let a;if(!(a=("undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0})))throw new Error("Unable to obtain a 2D context for the emoji support tests.");a.textBaseline="top",a.font="600 32px Arial";const o={};return e.forEach(e=>{o[e]=t(a,e,n,r)}),o}function g(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}o.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{var e=function(){try{var e=sessionStorage.getItem(s);if(null===e)return null;var t=JSON.parse(e);if("object"==typeof t&&"number"==typeof t.timestamp&&(new Date).valueOf()<t.timestamp+604800&&"object"==typeof t.supportTests)return t.supportTests}catch(e){}return null}();if(e)t(e);else{if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&"function"==typeof URL.createObjectURL&&"undefined"!=typeof Blob)try{var n="postMessage("+l.toString()+"("+[JSON.stringify(i),u.toString(),p.toString(),f.toString()].join(",")+"));",r=new Blob([n],{type:"text/javascript"});const a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=e=>{c(e.data),a.terminate(),t(e.data)})}catch(e){}e=l(i,u,p,f);c(e),t(e)}}).then(e=>{for(const a in e){var t=a,n=e[t];o.supports[t]=n,o.supports.everything=o.supports.everything&&n,"flag"!==t&&(o.supports.everythingExceptFlag=o.supports.everythingExceptFlag&&n)}var r;o.supports.everythingExceptFlag=o.supports.everythingExceptFlag&&!o.supports.flag,o.supports.everything||((r=o.source||{}).concatemoji?g(r.concatemoji):r.wpemoji&&r.twemoji&&(g(r.twemoji),g(r.wpemoji)))});
+//# sourceURL=https://ijcai.org/wp-includes/js/wp-emoji-loader.min.js
+</script>
+</body>
+</html>

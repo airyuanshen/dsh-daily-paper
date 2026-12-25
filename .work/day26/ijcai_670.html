@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mitigating Tool Overuse for LLMs via Active Knowledge Boundary Probing | IJCAI</title>
+<meta name='robots' content='max-image-preview:large' />
+<meta name="citation_title" content="Mitigating Tool Overuse for LLMs via Active Knowledge Boundary Probing">
+<meta name="citation_author" content="Yang, Zhaoyu">
+<meta name="citation_author_institution" content="School of Computer Science and Engineering , Southeast University , China">
+<meta name="citation_author" content="Ke, Wenjun">
+<meta name="citation_author_institution" content="School of Computer Science and Engineering , Southeast University , China; Key Laboratory of New Generation Artificial Intelligence Technology and Its Interdisciplinary Applications (Southeast University) , Ministry of Education , China">
+<meta name="citation_author" content="Li, Yuanyao">
+<meta name="citation_author_institution" content="Huawei Technologies , China">
+<meta name="citation_author" content="Liu, Yuchen">
+<meta name="citation_author_institution" content="Huawei Technologies , China">
+<meta name="citation_author" content="Xu, Junqi">
+<meta name="citation_author_institution" content="Soochow University , China">
+<meta name="citation_author" content="Wang, Peng">
+<meta name="citation_author_institution" content="School of Computer Science and Engineering , Southeast University , China; Key Laboratory of New Generation Artificial Intelligence Technology and Its Interdisciplinary Applications (Southeast University) , Ministry of Education , China">
+<meta name="citation_author" content="Xu, Hengyuan">
+<meta name="citation_author_institution" content="College of Software Engineering , Southeast University , China">
+<meta name="citation_publication_date" content="2026">
+<meta name="citation_conference_title" content="Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence">
+<meta name="citation_publisher" content="International Joint Conferences on Artificial Intelligence Organization">
+<meta name="citation_firstpage" content="6018">
+<meta name="citation_lastpage" content="6026">
+<meta name="citation_doi" content="10.24963/ijcai.2026/670">
+<meta name="citation_pdf_url" content="https://ijcai.org/proceedings/2026/0670.pdf">
+<meta name="citation_abstract_html_url" content="https://ijcai.org/proceedings/2026/670">
+<link rel="canonical" href="https://ijcai.org/proceedings/2026/670">
+<link rel="alternate" type="text/markdown" href="https://ijcai.org/proceedings/2026/670.md">
+<link rel="alternate" type="application/json" href="https://ijcai.org/proceedings/2026/670.json">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"Mitigating Tool Overuse for LLMs via Active Knowledge Boundary Probing","name":"Mitigating Tool Overuse for LLMs via Active Knowledge Boundary Probing","abstract":"Tool-augmented methods aim to enhance the reasoning capabilities of large language models (LLMs) by invoking external tools, which can be broadly categorized into training-free and training-based methods. Training-free methods can directly instruct LLMs to invoke external tools, but they exhibit limited generalization in dynamic environments. In contrast, training-based methods use a teacher model to generate tool-use trajectories and fine-tune a student model to distill the trajectories that can generalize across tasks. However, they still face two major challenges: (1) Knowledge boundary mismatch: teacher trajectories may contain steps that the student cannot execute without tools due to their mismatch of knowledge boundaries. (2) Tool overuse propagation: the student inherits the misaligned tool-use strategy from teacher model. To address these challenges, we propose RADAR, an automated framework for knowledge boundary discovery and tool overuse mitigation. First, RADAR performs semantic anchoring to select representative seeds. Second, simulated annealing probing is employed to actively explore the student model’s tool-use boundary and acquire sparse, verified student-aware labels. Third, it globally propagates these labels and rewrites conflicts, yielding deployment-aligned decisions with fewer unnecessary tool calls. We conduct experiments on multiple benchmarks, compared to SOTA method, RADAR reduces average tool-use by 52.7% while improving accuracy by 3.2% across three models.","author":[{"@type":"Person","name":"Zhaoyu Yang","url":"https://ijcai.org/authors/zhaoyu-yang/","affiliation":{"@type":"Organization","name":"School of Computer Science and Engineering , Southeast University , China"}},{"@type":"Person","name":"Wenjun Ke","url":"https://ijcai.org/authors/wenjun-ke/","affiliation":{"@type":"Organization","name":"School of Computer Science and Engineering , Southeast University , China; Key Laboratory of New Generation Artificial Intelligence Technology and Its Interdisciplinary Applications (Southeast University) , Ministry of Education , China"}},{"@type":"Person","name":"Yuanyao Li","url":"https://ijcai.org/authors/yuanyao-li/","affiliation":{"@type":"Organization","name":"Huawei Technologies , China"}},{"@type":"Person","name":"Yuchen Liu","url":"https://ijcai.org/authors/yuchen-liu/","affiliation":{"@type":"Organization","name":"Huawei Technologies , China"}},{"@type":"Person","name":"Junqi Xu","url":"https://ijcai.org/authors/junqi-xu/","affiliation":{"@type":"Organization","name":"Soochow University , China"}},{"@type":"Person","name":"Peng Wang","url":"https://ijcai.org/authors/peng-wang/","affiliation":{"@type":"Organization","name":"School of Computer Science and Engineering , Southeast University , China; Key Laboratory of New Generation Artificial Intelligence Technology and Its Interdisciplinary Applications (Southeast University) , Ministry of Education , China"}},{"@type":"Person","name":"Hengyuan Xu","url":"https://ijcai.org/authors/hengyuan-xu/","affiliation":{"@type":"Organization","name":"College of Software Engineering , Southeast University , China"}}],"datePublished":"2026","isPartOf":{"@type":"Book","name":"Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence","isbn":"978-1-956792-09-6","url":"https://ijcai.org/proceedings/2026/"},"publisher":{"@type":"Organization","name":"International Joint Conferences on Artificial Intelligence Organization"},"url":"https://ijcai.org/proceedings/2026/670","keywords":"Natural Language Processing: Resources and evaluation; Natural Language Processing: Interpretability and analysis of models for NLP; Natural Language Processing: Tools","identifier":{"@type":"PropertyValue","propertyID":"DOI","value":"10.24963/ijcai.2026/670"},"sameAs":"https://doi.org/10.24963/ijcai.2026/670","pageStart":6018,"pageEnd":6026,"encoding":{"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":"https://ijcai.org/proceedings/2026/0670.pdf"}}</script>
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#3858e9;--wp-admin-theme-color--rgb:56,88,233;--wp-admin-theme-color-darker-10:#2145e6;--wp-admin-theme-color-darker-10--rgb:33.0384615385,68.7307692308,230.4615384615;--wp-admin-theme-color-darker-20:#183ad6;--wp-admin-theme-color-darker-20--rgb:23.6923076923,58.1538461538,214.3076923077;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}body.admin-color-fresh{--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){body.admin-color-fresh{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}:root .has-inline-color,:root .has-link-color a,:root .has-text-color{-webkit-text-fill-color:currentColor}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;overflow-wrap:normal!important;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}@supports (not (-webkit-backdrop-filter:blur(1px))) and (not (-moz-appearance:none)){mtd[columnalign=right]{text-align:-webkit-right}mtd[columnalign=left]{text-align:-webkit-left}menclose[notation~=top]{border-top:.065em solid;padding-top:.1em}menclose[notation~=bottom]{border-bottom:.065em solid;padding-bottom:.1em}}
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+<style id="wp-block-styles-placeholder-inline-css">
+:root { --wp-internal-comment: "Placeholder for wp_hoist_late_printed_styles() to replace with the block styles printed at wp_footer." }
+/*# sourceURL=wp-block-styles-placeholder-inline-css */
+</style>
+<style id="wp-global-styles-placeholder-inline-css">
+:root { --wp-internal-comment: "Placeholder for wp_hoist_late_printed_styles() to replace with the global-styles printed at wp_footer." }
+/*# sourceURL=wp-global-styles-placeholder-inline-css */
+</style>
+<link rel='stylesheet' id='ijcai-main-css' href='https://ijcai.org/wp-content/themes/ijcai/assets/css/main.css?ver=1.0.17' media='all' />
+<link rel='stylesheet' id='ijcai-archive-css' href='https://ijcai.org/wp-content/themes/ijcai/assets/css/archive.css?ver=1.4.0' media='all' />
+<link rel="https://api.w.org/" href="https://ijcai.org/wp-json/" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://ijcai.org/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 7.2" />
+<link rel="icon" href="https://ijcai.org/wp-content/themes/ijcai/assets/img/favicon.ico?v=2" sizes="any">
+<link rel="icon" href="https://ijcai.org/wp-content/themes/ijcai/assets/img/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://ijcai.org/wp-content/themes/ijcai/assets/img/apple-touch-icon.png?v=2">
+</head>
+<body class="wp-theme-ijcai ijcai-archive ijcai-archive--article">
+
+<header class="site-header">
+    <div class="site-header__bar">
+        <span class="site-header__spacer"></span>
+        <a href="https://ijcai.org/" class="site-logo">
+            <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/logo.svg"
+                 width="247" height="105" alt="IJCAI">
+        </a>
+        <button class="nav-toggle" aria-label="Toggle navigation"
+                aria-expanded="false" aria-controls="nav-panel">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+    <nav id="nav-panel" class="nav-panel" aria-label="Primary Navigation">
+        <ul id="menu-primary" class="nav-panel__menu"><li id="menu-item-230" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-230"><a href="https://ijcai.org/future_conferences/">Conferences</a>
+<ul class="sub-menu">
+	<li id="menu-item-231" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-231"><a href="https://ijcai.org/future_conferences/">Future Conferences</a></li>
+	<li id="menu-item-232" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-232"><a href="https://ijcai.org/past_conferences/">Past Conferences</a></li>
+</ul>
+</li>
+<li id="menu-item-233" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-233"><a href="https://ijcai.org/ijcai_proceedings/">Proceedings</a>
+<ul class="sub-menu">
+	<li id="menu-item-235" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-235"><a href="https://ijcai.org/ijcai_proceedings/">IJCAI Proceedings</a></li>
+	<li id="menu-item-425" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-425"><a href="https://ijcai.org/ai_for_good_symposium/">AI for Good Symposium</a></li>
+</ul>
+</li>
+<li id="menu-item-236" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-236"><a href="https://ijcai.org/awards/">Awards</a></li>
+<li id="menu-item-237" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-237"><a href="https://ijcai.org/trustees/current_trustees/">Trustees/officers</a>
+<ul class="sub-menu">
+	<li id="menu-item-238" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-238"><a href="https://ijcai.org/trustees/current_trustees/">Current trustees</a></li>
+	<li id="menu-item-239" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-239"><a href="https://ijcai.org/trustees/trustees_elect/">Trustees Elect</a></li>
+	<li id="menu-item-240" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-240"><a href="https://ijcai.org/officers/ijcai_secretariat/">IJCAI Secretariat</a></li>
+	<li id="menu-item-241" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-241"><a href="https://ijcai.org/officers/sponsorship_publicity/">IJCAI Sponsorship and Publicity Officers</a></li>
+	<li id="menu-item-242" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-242"><a href="https://ijcai.org/officers/ijcai_team/">IJCAI Team</a></li>
+	<li id="menu-item-243" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-243"><a href="https://ijcai.org/officers/local_arrangements_chairs/">Local Arrangements Chairs</a></li>
+	<li id="menu-item-244" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-244"><a href="https://ijcai.org/trustees/former_trustees_serving_on_the_executive_committee/">Former Trustees serving on the Executive Committee</a></li>
+	<li id="menu-item-245" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-245"><a href="https://ijcai.org/officers/other_former_officers/">Other Former Officers</a></li>
+</ul>
+</li>
+<li id="menu-item-246" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-246"><a href="https://ijcai.org/aijd/">AI Journal</a></li>
+<li id="menu-item-247" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-247"><a href="https://ijcai.org/aboutijcai/">About</a>
+<ul class="sub-menu">
+	<li id="menu-item-248" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-248"><a href="https://ijcai.org/aboutijcai/">About IJCAI</a></li>
+	<li id="menu-item-314" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-314"><a href="https://ijcai.org/documents/">Documents</a></li>
+	<li id="menu-item-249" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-249"><a href="https://ijcai.org/contact/">Contact Information</a></li>
+</ul>
+</li>
+</ul>    </nav>
+</header>
+
+<main id="main" class="site-main" style="--vol-tint:rgb(205,219,231);--vol-ink:rgb(38,85,125)">
+    <header class="volume-head">
+    <details class="section-nav section-nav--overlay">
+    <summary>Proceedings</summary>
+    <ul>
+                    <li>
+                <a href="https://ijcai.org/ijcai_proceedings/">
+                    IJCAI Proceedings                </a>
+            </li>
+                    <li>
+                <a href="https://ijcai.org/ai_for_good_symposium/">
+                    AI for Good Symposium                </a>
+            </li>
+            </ul>
+</details>
+<nav class="volume-jump" aria-label="Papers">
+    <a class="volume-jump__prev" rel="prev" href="/proceedings/2026/669" aria-label="Previous paper: ChemKGL: Bridging Knowledge Graphs and Large Language Models for Chemical Multi-Step Reaction Pathway Inference" title="Previous paper: ChemKGL: Bridging Knowledge Graphs and Large Language Models for Chemical Multi-Step Reaction Pathway Inference"><span>Previous</span></a>    <a class="volume-jump__all" href="https://ijcai.org/proceedings/2026/#paper670" aria-label="All papers of IJCAI 2026"><span>IJCAI </span>2026</a>
+    <a class="volume-jump__next" rel="next" href="/proceedings/2026/671" aria-label="Next paper: SeMi-LoRA: Enhancing Low-Rank Adaptation via Separation and Mixing" title="Next paper: SeMi-LoRA: Enhancing Low-Rank Adaptation via Separation and Mixing"><span>Next</span></a></nav>
+    <div class="article-head entry-content">
+        <h1 class="article__title">Mitigating Tool Overuse for LLMs via Active Knowledge Boundary Probing</h1>
+        <p class="article__authors">
+            <span title="School of Computer Science and Engineering , Southeast University , China"><a href="https://ijcai.org/authors/zhaoyu-yang/">Zhaoyu Yang</a></span>, <span title="School of Computer Science and Engineering , Southeast University , China; Key Laboratory of New Generation Artificial Intelligence Technology and Its Interdisciplinary Applications (Southeast University) , Ministry of Education , China"><a href="https://ijcai.org/authors/wenjun-ke/">Wenjun Ke</a></span>, <span title="Huawei Technologies , China"><a href="https://ijcai.org/authors/yuanyao-li/">Yuanyao Li</a></span>, <span title="Huawei Technologies , China"><a href="https://ijcai.org/authors/yuchen-liu/">Yuchen Liu</a></span>, <span title="Soochow University , China"><a href="https://ijcai.org/authors/junqi-xu/">Junqi Xu</a></span>, <span title="School of Computer Science and Engineering , Southeast University , China; Key Laboratory of New Generation Artificial Intelligence Technology and Its Interdisciplinary Applications (Southeast University) , Ministry of Education , China"><a href="https://ijcai.org/authors/peng-wang/">Peng Wang</a></span>, <span title="College of Software Engineering , Southeast University , China"><a href="https://ijcai.org/authors/hengyuan-xu/">Hengyuan Xu</a></span>        </p>
+        <div class="article__actions">
+                            <a class="action" href="/proceedings/2026/0670.pdf"><span class="action__icon" aria-hidden="true">PDF</span>Download</a>
+                                    <a class="action" href="/proceedings/2026/bibtex/670"><span class="action__icon" aria-hidden="true">Bib</span>BibTeX</a>
+            <a class="action" href="#cite" data-tab-open="cite"><span class="action__icon" aria-hidden="true">“”</span>Cite</a>
+        </div>
+    </div>
+</header>
+    <article class="panel archive-record">
+        
+        <div class="entry-content">
+            <div class="article">
+    <div class="article__grid">
+        <section class="article__abstract">
+            <h2>Abstract</h2>
+                                                <p>Tool-augmented methods aim to enhance the reasoning capabilities of large language models (LLMs) by invoking external tools, which can be broadly categorized into training-free and training-based methods. Training-free methods can directly instruct LLMs to invoke external tools, but they exhibit limited generalization in dynamic environments. In contrast, training-based methods use a teacher model to generate tool-use trajectories and fine-tune a student model to distill the trajectories that can generalize across tasks. However, they still face two major challenges: (1) Knowledge boundary mismatch: teacher trajectories may contain steps that the student cannot execute without tools due to their mismatch of knowledge boundaries. (2) Tool overuse propagation: the student inherits the misaligned tool-use strategy from teacher model. To address these challenges, we propose RADAR, an automated framework for knowledge boundary discovery and tool overuse mitigation. First, RADAR performs semantic anchoring to select representative seeds. Second, simulated annealing probing is employed to actively explore the student model’s tool-use boundary and acquire sparse, verified student-aware labels. Third, it globally propagates these labels and rewrites conflicts, yielding deployment-aligned decisions with fewer unnecessary tool calls. We conduct experiments on multiple benchmarks, compared to SOTA method, RADAR reduces average tool-use by 52.7% while improving accuracy by 3.2% across three models.</p>                                    </section>
+
+        <aside class="article__facts" aria-label="Publication details">
+            <p class="article__venue">
+                <a href="/proceedings/2026/">Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence</a>.
+                Main Track. Pages 6018–6026.             </p>
+                            <p class="article__doi"><a href="https://doi.org/10.24963/ijcai.2026/670">https://doi.org/10.24963/ijcai.2026/670</a></p>
+                                        <h2>Keywords</h2>
+                <ul>
+                                            <li>Natural Language Processing: Resources and evaluation</li>
+                                            <li>Natural Language Processing: Interpretability and analysis of models for NLP</li>
+                                            <li>Natural Language Processing: Tools</li>
+                                    </ul>
+                                    <p class="article__copyright">&copy; 2026 International Joint Conferences on Artificial Intelligence</p>
+        </aside>
+    </div>
+
+    <div class="article-tabs" data-tabs>
+        <div class="article-tabs__list" role="tablist">
+                            <button role="tab" id="tab-references" aria-controls="references" aria-selected="true">References (39)</button>
+                                        <button role="tab" id="tab-fulltext" aria-controls="fulltext" aria-selected="false">Full text</button>
+                                    <button role="tab" id="tab-cite" aria-controls="cite" aria-selected="false">Cite</button>
+            <button role="tab" id="tab-data" aria-controls="data" aria-selected="false">Data</button>
+        </div>
+
+                    <section role="tabpanel" id="references" aria-labelledby="tab-references">
+                <ol class="references">
+                                            <li value="1">
+                            [Asai et al., 2024] Akari Asai, Zeqiu Wu, Yizhong Wang, Avirup Sil, and Hannaneh Hajishirzi. Self-rag: Learning to retrieve, generate, and critique through self-reflection. In Proceedings of the International Conference on Learning Representations (ICLR), 2024.                                                                                </li>
+                                            <li value="2">
+                            [Chen et al., 2023] Baian Chen, Chang Shu, Ehsan Shareghi, Nigel Collier, Karthik Narasimhan, and Shunyu Yao. Fire- act: Toward language agent fine-tuning. arXiv preprint arXiv:2310.05915, 2023.                                                                                </li>
+                                            <li value="3">
+                            [Didolkar et al., 2024] Aniket Didolkar, Anirudh Goyal, Nan Rosemary Ke, Siyuan Guo, Michal Valko, Timo- thy Lillicrap, Danilo Jimenez Rezende, Yoshua Bengio, Michael C Mozer, and Sanjeev Arora. Metacognitive ca- pabilities of LLMs: An exploration in mathematical prob- lem solving. Advances in Neural Information Processing Systems (NeurIPS), 37:19783-19812, 2024.                                                                                </li>
+                                            <li value="4">
+                            [Fang et al., 2025] Wei Fang, Yang Zhang, Kaizhi Qian, James R. Glass, and Yada Zhu. PLAY2PROMPT: Zero- shot tool instruction optimization for LLM agents via tool play. In Findings of the Association for Computational Linguistics (ACL), pages 26274-26290, 2025.                                                                                </li>
+                                            <li value="5">
+                            [Gao et al., 2023] Luyu Gao, Aman Madaan, Shuyan Zhou, Uri Alon, Pengfei Liu, Yiming Yang, Jamie Callan, and Graham Neubig. Pal: Program-aided language models. In Proceedings of the International Conference on Machine Learning (ICML), pages 10764-10799. PMLR, 2023.                                                                                </li>
+                                            <li value="6">
+                            [Hao et al., 2023] Shibo Hao, Tianyang Liu, Zhen Wang, and Zhiting Hu. Toolkengpt: Augmenting frozen language models with massive tools via tool embeddings. Advances in Neural Information Processing Systems (NeurIPS), 36:45870-45894, 2023.                                                                                </li>
+                                            <li value="7">
+                            [Harnad, 2024] Stevan Harnad. Language writ large: Llms, chatgpt, grounding, meaning and understanding. arXiv preprint arXiv:2402.02243, 2024.                                                                                </li>
+                                            <li value="8">
+                            [Hendrycks et al., 2021] Dan Hendrycks, Collin Burns, Saurav Kadavath, Akul Arora, Steven Basart, Eric Tang, Dawn Song, and Jacob Steinhardt. Measuring mathemat- ical problem solving with the MATH dataset. Advances in Neural Information Processing Systems (NeurIPS), 34:1584-1603, 2021.                                                                                </li>
+                                            <li value="9">
+                            [Jiang et al., 2023] Zhengbao Jiang, Frank Xu, Luyu Gao, Zhiqing Sun, Qian Liu, Jane Dwivedi-Yu, Yiming Yang, Jamie Callan, and Graham Neubig. Active retrieval aug- mented generation. In Proceedings of the 2023 Confer- ence on Empirical Methods in Natural Language Process- ing (EMNLP), pages 7969-7992, 2023.                                                                                </li>
+                                            <li value="10">
+                            [Jin et al., 2025] Bowen Jin, Hansi Zeng, Zhenrui Yue, Jin- sung Yoon, Sercan Arik, Dong Wang, Hamed Zamani, and Jiawei Han. Search-r1: Training llms to reason and lever- age search engines with reinforcement learning. arXiv preprint arXiv:2503.09516, 2025.                                                                                </li>
+                                            <li value="11">
+                            [Kadavath et al., 2022] Saurav Kadavath, Tom Conerly, Amanda Askell, Tom Henighan, Dawn Drain, Ethan Perez, Nicholas Schiefer, Zac Hatfield-Dodds, Nova Das- Sarma, Eli Tran-Johnson, et al. Language models (mostly) know what they know. arXiv preprint arXiv:2207.05221, 2022.                                                                                </li>
+                                            <li value="12">
+                            [Kojima et al., 2022] Takeshi Kojima, Shixiang Shane Gu, Machel Reid, Yutaka Matsuo, and Yusuke Iwasawa. Large language models are zero-shot reasoners. Advances in Neural Information Processing Systems (NeurIPS), 35:22199-22213, 2022.                                                                                </li>
+                                            <li value="13">
+                            [Kong et al., 2024] Yilun Kong, Jingqing Ruan, YiHong Chen, Bin Zhang, Tianpeng Bao, Shi Shiwei, Du Guo Qing, Xiaoru Hu, Hangyu Mao, Ziyue Li, Xingyu Zeng, Rui Zhao, and Xueqian Wang. TPTU-v2: Boosting task planning and tool usage of large language model-based agents in real-world industry systems. In Proceedings of the 2024 Conference on Empirical Methods in Natu- ral Language Processing: Industry Track (EMNLP), pages 371-385, 2024.                                                                                </li>
+                                            <li value="14">
+                            [Li et al., 2025a] Moxin Li, Yong Zhao, Wenxuan Zhang, Shuaiyi Li, Wenya Xie, See-Kiong Ng, Tat-Seng Chua, and Yang Deng. Knowledge boundary of large language models: A survey. In Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (ACL), pages 5131-5157, 2025.                                                                                </li>
+                                            <li value="15">
+                            [Li et al., 2025b] Xuefeng Li, Haoyang Zou, and Pengfei Liu. Torl: Scaling tool-integrated rl. arXiv preprint arXiv:2503.23383, 2025.                                                                                </li>
+                                            <li value="16">
+                            [Liu et al., 2024] Xukun Liu, Zhiyuan Peng, Xiaoyuan Yi, Xing Xie, Lirong Xiang, Yuchen Liu, and Dongkuan Xu. Toolnet: Connecting large language models with massive tools via tool graph. arXiv preprint arXiv:2403.00839, 2024.                                                                                </li>
+                                            <li value="17">
+                            [Lu et al., 2025] Hailun Lu, Xingming Li, Xuanyu Ji, Zhi- gang Kan, and Qingyong Hu. Toolfive: Enhancing tool- augmented llms via tool filtering and verification. In ICASSP 2025-2025 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP), pages 1-5. IEEE, 2025.                                                                                </li>
+                                            <li value="18">
+                            [Luo et al., 2025] Haipeng Luo, Huawen Feng, Qingfeng Sun, Can Xu, Kai Zheng, Yufei Wang, Tao Yang, Han Hu, Yansong Tang, and Di Wang. Agentmath: Empower- ing mathematical reasoning for large language models via tool-augmented agent. arXiv preprint arXiv:2512.20745, 2025.                                                                                </li>
+                                            <li value="19">
+                            [Manakul et al., 2023] Potsawee Manakul, Adian Liusie, and Mark Gales. SelfCheckGPT: Zero-resource black-box hallucination detection for generative large language mod- els. In Proceedings of the 2023 Conference on Empiri- cal Methods in Natural Language Processing (EMNLP), pages 9004-9017, 2023.                                                                                </li>
+                                            <li value="20">
+                            [McInnes et al., 2018] Leland McInnes, John Healy, Nathaniel Saul, and Lukas Großberger. UMAP: Uniform manifold approximation and projection. Journal of Open Source Software, 3(29):861, 2018.                                                                                </li>
+                                            <li value="21">
+                            [Mialon et al., 2023] Grégoire Mialon, Roberto Dessì, Maria Lomeli, Christoforos Nalmpantis, Ram Pasunuru, Roberta Raileanu, Baptiste Rozière, Timo Schick, Jane Dwivedi- Yu, Asli Celikyilmaz, et al. Augmented language models: a survey. arXiv preprint arXiv:2302.07842, 2023.                                                                                </li>
+                                            <li value="22">
+                            [Patil et al., 2024] Shishir G Patil, Tianjun Zhang, Xin Wang, and Joseph E Gonzalez. Gorilla: Large language model connected with massive apis. Advances in Neural Information Processing Systems (NeurIPS), 37:126544- 126565, 2024.                                                                                </li>
+                                            <li value="23">
+                            [Qian et al., 2025a] Cheng Qian, Emre Can Acikgoz, Qi He, Hongru Wang, Xiusi Chen, Dilek Hakkani-Tür, Gokhan Tur, and Heng Ji. Toolrl: Reward is all tool learning needs. arXiv preprint arXiv:2504.13958, 2025.                                                                                </li>
+                                            <li value="24">
+                            [Qian et al., 2025b] Cheng Qian, Emre Can Acikgoz, Hon- gru Wang, Xiusi Chen, Avirup Sil, Dilek Hakkani-Tur, Gokhan Tur, and Heng Ji. SMART: Self-aware agent for tool overuse mitigation. In Findings of the Association for Computational Linguistics (ACL), pages 4604-4621, 2025.                                                                                </li>
+                                            <li value="25">
+                            [Qin et al., 2024] Yujia Qin, Shihao Liang, Yining Ye, Kun- lun Zhu, Lan Yan, Yaxi Lu, Yankai Lin, Xin Cong, Xi- angru Tang, Bill Qian, et al. Toolllm: Facilitating large language models to master 16000+ real-world apis. In Proceedings of the International Conference on Learning Representations (ICLR), 2024.                                                                                </li>
+                                            <li value="26">
+                            [Schick et al., 2023] Timo Schick, Jane Dwivedi-Yu, Roberto Dessì, Roberta Raileanu, Maria Lomeli, Eric Hambro, Luke Zettlemoyer, Nicola Cancedda, and Thomas Scialom. Toolformer: Language models can teach themselves to use tools. Advances in Neural Infor- mation Processing Systems (NeurIPS), 36:68539-68551, 2023.                                                                                </li>
+                                            <li value="27">
+                            [Settles, 2009] Burr Settles. Active learning literature sur- vey. Technical report, University of Wisconsin-Madison Department of Computer Sciences, 2009.                                                                                </li>
+                                            <li value="28">
+                            [Shi et al., 2025] Zhengliang Shi, Shen Gao, Lingyong Yan, Yue Feng, Xiuyi Chen, Zhumin Chen, Dawei Yin, Suzan Verberne, and Zhaochun Ren. Tool learning in the wild: Empowering language models as automatic tool agents. In Proceedings of the ACM on Web Conference 2025, pages 2222-2237, 2025.                                                                                </li>
+                                            <li value="29">
+                            [Tang et al., 2023] Qiaoyu Tang, Ziliang Deng, Hongyu Lin, Xianpei Han, Qiao Liang, Boxi Cao, and Le Sun. Toolal- paca: Generalized tool learning for language models with 3000 simulated cases. arXiv preprint arXiv:2306.05301, 2023.                                                                                </li>
+                                            <li value="30">
+                            [Tian et al., 2023] Katherine Tian, Eric Mitchell, Allan Zhou, Archit Sharma, Rafael Rafailov, Huaxiu Yao, Chelsea Finn, and Christopher Manning. Just ask for calibration: Strategies for eliciting calibrated confidence scores from language models fine-tuned with human feed- back. In Proceedings of the 2023 Conference on Empir- ical Methods in Natural Language Processing (EMNLP), pages 5433-5442, 2023.                                                                                </li>
+                                            <li value="31">
+                            [Vu et al., 2024] Tu Vu, Mohit Iyyer, Xuezhi Wang, Noah Constant, Jerry Wei, Jason Wei, Chris Tar, Yun-Hsuan Sung, Denny Zhou, Quoc Le, et al. Freshllms: Refreshing large language models with search engine augmentation. In Findings of the Association for Computational Linguis- tics, pages 13697-13720, 2024.                                                                                </li>
+                                            <li value="32">
+                            [Wang et al., 2025] Xiaohan Wang, Dian Li, Yilin Zhao, and Gang Liu. Metatool: Facilitating large language models to master tools with meta-task augmentation. In Proceed- ings of the 2nd ACM Workshop in AI-powered Question &amp; Answering Systems, pages 3-11, 2025.                                                                                </li>
+                                            <li value="33">
+                            [Wei et al., 2022] Jason Wei, Xuezhi Wang, Dale Schuur- mans, Maarten Bosma, Fei Xia, Ed Chi, Quoc V Le, Denny Zhou, et al. Chain-of-thought prompting elicits reasoning in large language models. Advances in Neu- ral Information Processing Systems (NeurIPS), 35:24824- 24837, 2022.                                                                                </li>
+                                            <li value="34">
+                            [Yao et al., 2023] Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik Narasimhan, and Yuan Cao. ReAct: Synergizing reasoning and acting in language models. In Proceedings of the International Conference on Learning Representations (ICLR), 2023.                                                                                </li>
+                                            <li value="35">
+                            [Ye et al., 2025] Junjie Ye, Guanyu Li, Songyang Gao, Caishuang Huang, Yilong Wu, Sixian Li, Xiaoran Fan, Shihan Dou, Tao Ji, Qi Zhang, et al. Tooleyes: Fine- grained evaluation for tool learning capabilities of large language models in real-world scenarios. In Proceedings of the 31st International Conference on Computational Linguistics (COLING), pages 156-187, 2025.                                                                                </li>
+                                            <li value="36">
+                            [Yin et al., 2023] Zhangyue Yin, Qiushi Sun, Qipeng Guo, Jiawen Wu, Xipeng Qiu, and Xuanjing Huang. Do large language models know what they don&#039;t know? In Findings of the Association for Computational Linguistics (ACL), pages 8653-8665, 2023.                                                                                </li>
+                                            <li value="37">
+                            [Yu et al., 2023] Ruonan Yu, Songhua Liu, and Xinchao Wang. Dataset distillation: A comprehensive review. IEEE Transactions on Pattern Analysis and Machine In- telligence, 46(1):150-170, 2023.                                                                                </li>
+                                            <li value="38">
+                            [Zeng et al., 2025] Yirong Zeng, Xiao Ding, Yuxian Wang, Weiwen Liu, Yutai Hou, Wu Ning, Xu Huang, Duyu Tang, Dandan Tu, Bing Qin, et al. itool: Reinforced fine- tuning with dynamic deficiency calibration for advanced tool use. In Proceedings of the 2024 Conference on Empir- ical Methods in Natural Language Processing (EMNLP), pages 13901-13916, 2025.                                                                                </li>
+                                            <li value="39">
+                            [Zhang et al., 2023] Kexun Zhang, Hongqiao Chen, Lei Li, and William Wang. Syntax error-free and generalizable tool use for llms via finite-state decoding. arXiv preprint arXiv:2310.07075, 2023.                                                                                </li>
+                                    </ol>
+                <p class="tab-note">References were extracted automatically from the PDF and may contain errors.</p>
+            </section>
+        
+                    <section role="tabpanel" id="fulltext" aria-labelledby="tab-fulltext" hidden>
+                <p class="tab-note">Full text extracted automatically from the PDF; figures, tables and equations may differ. The PDF is the version of record.</p>
+                <div class="fulltext"><h2>1 Introduction</h2>
+<p>Tool-augmented paradigm [Hao et al., 2023; Shi et al., 2025; Lu et al., 2025] enhance the reasoning capabilities of large language models (LLMs) by extending their knowledge boundary across diverse tasks, such as mathematical problem reasoning [Didolkar et al., 2024; Luo et al., 2025], time sensitive question answering [Wang et al., 2025], and human intent recognition [Harnad, 2024]. However, current LLMs have a tendency toward tool overuse. For example, Llama-3.1-8B and Mistral-7B-v0.3 invoke tools in 66.2% and 30.2% on the GSM8K benchmark, respectively, even though most can be solved without external tools [Qian et al., 2025b].</p>
+<p>∗Corresponding author.</p>
+<figure><figcaption><div class="caption">Figure 1: Comparison of teacher and student behaviors under two misalignment scenarios. (a) Knowledge Boundary Mismatch: missing student knowledge induces errors without tools. (b) Tool Overuse Propagation: redundant tool calls are distilled to the student for internally solvable tasks.</div></figcaption><img src="/proceedings/2026/fulltext/670/image_000000_9d0d9014c8362be5760653fc3aea769d721e34a9b35566b1c4ada8ac66252cf6.png"></figure>
+<p>To mitigate these issues, recent studies have attempted strategies to regulate tool invocation behaviors in LLMs, which can be broadly categorized into training-free and training-based methods [Mialon et al., 2023]. Trainingfree methods typically rely on rule-based prompting and incontext learning (ICL) constraints to invoke external tools without parameter updates [Fang et al., 2025; Zhang et al., 2023]. However, these methods are constrained by context window limits and sensitivity to example formatting. Moreover, they exhibit poor generalization when facing dynamic environments or unseen tool-use scenarios. For instance, LLMs relying on few-shot examples struggle to handle a novel problem, as they tend to apply the referenced patterns to different functional scenarios.</p>
+<p>Training-based methods have been proposed to alleviate these challenges by fine-tuning models on tool-use related steps [Schick et al., 2023; Patil et al., 2024; Kong et al., 2024]. Current training-based methods typically follow a knowledge distillation framework, where a teacher generates reasoning trajectories that are used to supervise a smaller student model [Ye et al., 2025; Zeng et al., 2025]. However, these methods still have two limitations regarding the misalignment of knowledge boundaries. On the one hand, the process overlooks the difference in parametric knowledge between the teacher and the student model. As illustrated in Figure 1(a), the teacher correctly answers Die With A Smile for the most streamed song on Spotify in 2025, but the student imitates this response and hallucinates Starlight due to missing knowledge. On the other hand, the student model propagates the teacher's tool overuse trajectories, consequently acquiring a bias toward invoking tools even when internal parametric knowledge would suffice [Yu et al., 2023]. As shown in Figure 1(b), for calculating the sum of the first 50 positive odd numbers, the student propagates the teacher's tool overuse behavior, leading to unnecessary external tool calls even when the problem is solvable via internal knowledge.</p>
+<p>In this paper, we argue that effective tool-augmented inference requires a dynamic balance between a model's internal knowledge and external tools. To achieve this balance, we first identify the student's internal knowledge boundary and then invoke external tools only when necessary to compensate for specific limitations. In light of this consideration, we propose Reasoning-boundary Anchoring &amp; Dynamic Active Recalibration (RADAR), a three-stage framework that reconstructs the tool-use boundaries specific to the target LLMs. First, we perform semantic anchoring to build a structural foundation. Taking raw teacher-generated reasoning steps as input, we encode them into a dense embedding space and execute k-Means clustering to identify centroids, ensuring subsequent exploration starts from semantically diverse regions. Second, to address the knowledge boundary mismatch, simulated-annealing-guided active probing is performed. Using the initial anchors as the input, the student model is treated as a black-box uncertainty estimator to iteratively explore uncertain regions around the initial anchors, while newly discovered steps are labeled by a stronger model and added as new anchors to locate the decision boundary. Third, we execute global recalibration to mitigate tool overuse propagation. Taking the sparse anchors as input, we apply kNearest Neighbors (k-NN) propagation to extrapolate student aware tool-use strategies across the entire dataset. To ensure these tool decisions remain logically consistent within each specific query's context, we then employ the teacher model to rewrite conflicting steps. Then we utilize this data to fine-tune various models, supporting inference on downstream tasks.</p>
+<p>We conduct experiments on the SMARTER benchmark across three domains: Math (MATH) [Hendrycks et al., 2021], Time (FreshQA) [Vu et al., 2024], and Intention (IN3) [Qian et al., 2025a]. Extensive experiments on three datasets demonstrate that our method achieves a maximum task performance improvement of 7.4% and a maximum tool usage reduction of 75% across different models.</p>
+<h2>2 Methods</h2>
+<p>Given a dataset D = {(qi, τi)}Ni=1 , each query qi is associated with a teacher-generated intermediate reasoning sequence τi = ⟨si,1, . . . , si,Li ⟩ produced by the teacher model MT , where si,t denotes the t-th step (t ∈ {1, . . . , Li}). Each step si,t is annotated with a teacher tool-use label yT i,t = I[Tool(si,t)] ∈ {0, 1}. Given a student model MS, the task is to infer a student tool decision yS i,t ∈ {0, 1} for each step, where yS i,t = 1 only if the student model cannot reliably solve step si,t without external tools. Formally, the output is a label set Y S = {yS i,t | i ∈ [1,N], t ∈ [1,Li]}.</p>
+<p>Figure 2 illustrates the overall architecture of RADAR. In the first stage, we select representative anchors by embedding teacher-produced reasoning steps into a latent space. In the second stage, the selected anchors are used to probe the student model to estimate the decision boundary for tool-use and assess tool necessity near the boundary. In the final stage, we propagate sparse boundary annotations via global recalibration and rewrite conflicting steps using a stronger model, producing a set of tool-use labels that is suitable for deployment with the student model.</p>
+<h2>2.1 Tool Boundary Anchoring</h2>
+<p>To ensure that the subsequent boundary probing covers the semantic space of intermediate reasoning steps, we construct a set of initial anchors. Using intermediate steps extracted from teacher trajectories as input, this stage outputs a globally distributed anchor set to initialize the probing loop and prevent sampling bias toward dense regions.</p>
+<p>Semantic Clustering Each step si,t ∈ S is mapped into a continuous latent space by the encoder ϕ(·), yielding an embedding vector zi,t = ϕ(si,t) ∈ Rd , where d is the embedding dimension. As illustrated in Stage#1 of Figure 2, these steps represent specific reasoning actions such as Isolate the radical term. Based on these, the step set S is partitioned into K clusters C = {Ck}Kk=1 using K-Means clustering, where each cluster satisfies Ck ⊆ S and has a centroid ck ∈ Rd .</p>
+<p>Initialization Seeding From each cluster Ck, a representative step is selected as an anchor by choosing the step whose embedding is closest to the corresponding centroid:</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>The resulting anchor set is defined as A0 = {ˆ sk}Kk=1 . These anchors serve solely as the starting states for the boundary probing procedure in the next stage, ensuring that probing begins from semantically representative locations rather than from randomly sampled or densely concentrated regions.</p>
+<h2>2.2 Tool Boundary Probing</h2>
+<p>To identify the tool-use decision boundary of the student model within the semantic space, we conduct an active probing stage initialized from the anchor set. Starting from these seeds, we use a simulated annealing method to explore the space and iteratively select informative steps for toolnecessity queries, yielding a sparse set of boundary annotations. The procedure is summarized in Algorithm 1.</p>
+<figure><figcaption><div class="caption">Figure 2: Overview of our RADAR workflow. The arrow indicates the data flow from previous stage to next one.</div></figcaption><img src="/proceedings/2026/fulltext/670/image_000001_69fbfcb91dfde02abc32fc71df63c5423d3a503f0fdb680791238f2d7acb190c.png"></figure>
+<p>Uncertainty Quantification Unlike standard uncertainty sampling that relies on model probability outputs, we quantify ambiguity based on the local smoothness of tool-use labels in the semantic embedding space. For a candidate step s, we inspect its local neighborhood Nk(s) consisting of the k nearest labeled neighbors. We define the spatial entropy H(s) as:</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>where p(y | Nk(s)) represents the proportion of neighbors with label y (tool-use or internal-reasoning). As shown in Stage#2 of Figure 2, our search prioritizes candidates where local neighbors exhibit conflicting labels, while the simulated annealing mechanism preserves a stochastic characteristic to explore other regions. A high entropy value indicates that s lies in a contentious region where tool necessity is inconsistent, signaling a decision boundary. The resulting score H(s) is then used as the acquisition signal in the next step to guide the simulated annealing search toward boundaryrelevant candidates for tool-necessity queries.</p>
+<p>Active Probing Search To navigate toward high uncertainty regions without becoming trapped in local optima, we model boundary probing as a stochastic search process initialized from an anchor ˆ s ∈ A0. Let s(r) denote the current search state at iteration r, and let z(s) = ϕ(s) be the embedding of step s. The next candidate s(r+1) is selected by maximizing an acquisition function S(·) that balances boundary exploitation and spatial exploration:</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>where λ1 and λ2 are weighting coefficients, dist(·) denotes the cosine distance, and the last term rewards label flips that suggest boundary crossings. The search follows a simulated annealing strategy, in which candidates are primarily chosen to maximize S(·), while with probability ϵ the state is restarted by sampling a step from a broad proposal distribution to improve global coverage.</p>
+<p>Tool NecessityVerification Once a candidate step s(r+1) is selected, we query its student-aware tool label by a counterfactual verification procedure. Specifically, the student model MS is prompted to produce two trajectories for the same step s(r+1) : a tool-enabled trajectory τ tool (s(r+1) ) and a tooldisabled trajectory τ void (s(r+1) ). The teacher model MT then serves as a judge J(·) ∈ {0, 1} to determine whether external tools are necessary:</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>The label is set to 1 only when τ tool (s(r+1) ) provides verifiable corrections or required computations that are absent under τ void (s(r+1) ), ensuring that supervision is aligned with the student model's actual limitations. For the radical equation in Stage#2 of Figure 2, the teacher identifies that the student's internal result 3x+1 = 4+x-1 is wrong, whereas the tooluse version produces the correct result 2x = 2 + 4√x-1, thereby confirming tool necessity.</p>
+<h2>2.3 Tool Use Recalibration</h2>
+<p>In the final phase, we generalize the precise but sparse boundary signals acquired from the active probing phase to the entire dataset. Through anchors identified during probing, we employ a semi supervised framework that combines label propagation with consistency aware step rewriting to extrapolate the learned boundary information to the full dataset.</p>
+<p>Label Propagation We generalize the sparse verified labels obtained in the probing stage to the remaining unlabeled</p>
+<h2>Algorithm 1 RADAR Active Boundary Probing</h2>
+<pre><code>Input: Anchors A0 ⊆ S; step set S; budget B; k; λ1, λ2; restart prob. ϵ. Output: Verified set L with pairs (s, yS (s)). 1: L← ∅, U ←S, scurr ∼ A0 ▷ U: unlabeled pool 2: while |L| &lt; B do 3: C ←Cand(scurr, U) ▷ local candidates near scurr 4: for each s′ ∈ C do 5: H(s′ ) ← Eq. (3) using kNN(s′ , L, k) 6: S(s′ ) ←Eq. (4) ▷ flip via pseudo labels 7: end for 8: s∗ ← argmaxs′∈C S(s′ ) ▷ most informative step 9: τ tool ← MS(ForceTool(s∗ )) 10: τ void ← MS (ForceInternal(s∗ )) 11: yS (s∗ ) ← J(τ tool , τ void ) ▷ 1 iff tools are necessary 12: L←L∪ {(s∗ , yS (s∗ ))}; U ←U \ {s∗ } ▷ update 13: if Rand() &lt; ϵ then 14: scurr ∼ U ▷ restart for coverage 15: else 16: scurr ← s∗ ▷ local move 17: end if 18: end while 19: return L</code></pre>
+<p>steps. Let L denote the current labeled step set storing pairs (s, yS (s)), and let U = S \ {s | (s, yS (s)) ∈ L} be the unlabeled step set. For each s ∈ U, we estimate the posterior probability of requiring external tools via a similarityweighted k-Nearest Neighbors (k-NN) rule:</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>where z(s) = ϕ(s) is the step embedding and sim(·, ·) denotes cosine similarity. This weighting emphasizes semantically closer neighbors and prioritizes precision when predicting tool necessity. To mitigate tool overuse, we adopt internal reasoning for steps with insufficient neighbor support.</p>
+<p>Consistency Rewriting The recalibrated tool-use labels Y S may be inconsistent with the original intermediate reasoning text in τi. Since the reasoning content must be updated to align with these new tool-use decisions, we perform a filling process to regenerate the relevant steps. To ensure that the modified steps remain logically coherent with the original problem and the surrounding reasoning context, we adopt a consistency rewriting method where the teacher model serves as an editor. As illustrated in Stage #3 of Figure 2, the teacher transforms manual calculations into precise tool-invocation steps, maintaining logical coherence while matching the student model's specific capability boundary. This rewriting produces a label-consistent dataset D∗ derived from (D, Y S ) for downstream fine-tuning, while the task output remains the student reasoning steps set Y S .</p>
+<h2>3 Experiments</h2>
+<h2>3.1 Experimental Settings</h2>
+<p>Datasets and Metrics We evaluate our RADAR on three SMART-ER domains: Math (MATH) [Hendrycks et al., 2021], Time (FreshQA) [Vu et al., 2024], and Intention (IN3) [Qian et al., 2025a], which assess step-level reasoning between parametric reasoning and tool-use. For Math and Time, we report accuracy and average tool calls per query. For Intention, we use the original metrics: summarized intention coverage and tool calls per query. Together, these metrics assess both answer quality and tool-use appropriateness.</p>
+<p>Implementation and Tools We select Mistral-7B-v0.3, Meta-Llama-3.1-8B, and Mistral-Nemo-12B-2407 as student models, with GPT-4o serving as the teacher, and BAAI/bgelarge-en-v1.5 for embeddings. We provide three tools: Code (a Python interpreter), Search (the Serper API), and Ask User (simulated by GPT-4o for the Intention domain).</p>
+<p>Baselines We compare RADAR with state-of-the-art training-free and training-based baselines. (1) Training-free baselines: zero-shot [Kojima et al., 2022] and tool-use [Gao et al., 2023]. (2) Training-based baselines: CoT finetuning [Wei et al., 2022] and SMART [Qian et al., 2025b].</p>
+<h2>3.2 Main Results</h2>
+<p>The experimental results are presented in Table 1. Our observations lead to the following conclusions.</p>
+<p>First, Reasoning Prompt achieves competitive performance without any tool invocation among training-free methods, yielding Math accuracy of 17.25%, 53.00%, and 47.00% and Time accuracy of 29.00%, 26.00%, and 34.00% for the three models, respectively. These results suggest that parametric reasoning alone provides a usable baseline, yet remains insufficient for domains that inherently benefit from external information. Compared to the training-free methods, trainingbased SMARTAgent further improves task performance over reasoning-only prompting, but at the cost of substantially more tool usage, requiring 0.60, 0.88, and 0.82 tool calls on Math, 1.00, 1.05, and 1.00 on Time, and 3.60, 3.80, and 3.34 on Intention, respectively. This indicates that supervision can enhance tool-augmented reasoning, but still tends to induce tool dependence, especially for intention-oriented queries.</p>
+<p>Second, RADAR achieves consistently stronger results than SMARTAgent while using fewer tools across all domains. RADAR achieves Math accuracy of 30.15%, 56.15%, and 49.75% with only 0.44, 0.62, and 0.61 tool calls, reaches Time accuracy of 67.00%, 72.00%, and 70.00% with 0.89, 0.95, and 0.83 tool calls. Moreover, RADAR attains Intention coverage of 87.27%, 82.07%, and 85.11% while reducing tool usage to 1.50, 0.93, and 0.84, respectively. These results demonstrate that RADAR achieves superior performance while reducing the dependency on external tools.</p>
+<p>Overall, the simultaneous gains in accuracy/coverage and the reduction in tool calls demonstrate that RADAR more precisely identifies when tools are truly necessary, yielding a better performance-efficiency trade-off than SOTA supervision.</p>
+<table><caption><div class="caption">Table 1: Main results on the SMART-ER benchmark. Bold and underlined values denote the best and second-best performance among functional models, respectively. Green arrows (↑/↓) indicate improvements relative to the best-performing baseline.</div></caption><tbody><tr><th rowspan="2">Method</th><th rowspan="2">Model</th><th colspan="2">Math (MATH)</th><th colspan="2">Time (FreshQA)</th><th colspan="2">Intention (IN3)</th></tr><tr><th>tool-use (↓)</th><th>Acc (%)</th><th>tool-use (↓)</th><th>Acc (%)</th><th>tool-use (↓)</th><th>Coverage (%)</th></tr><tr><th colspan="8">Training-free Methods</th></tr><tr><th rowspan="3">Reasoning Prompt [Kojima et al., 2022]</th><th>Mistral-7B-Instruct-v0.3</th><td>0.00</td><td>17.25</td><td>0.00</td><td>29.00</td><td>0.00</td><td>-</td></tr><tr><th>Meta-Llama-3.1-8B-Instruct</th><td>0.00</td><td>53.00</td><td>0.00</td><td>26.00</td><td>0.00</td><td>-</td></tr><tr><th>Mistral-Nemo-Instruct-2407</th><td>0.00</td><td>47.00</td><td>0.00</td><td>34.00</td><td>0.00</td><td>-</td></tr><tr><th rowspan="3">Tool Prompt [Gao et al., 2023]</th><th>Mistral-7B-Instruct-v0.3</th><td>3.90</td><td>13.25</td><td>1.67</td><td>49.00</td><td>3.80</td><td>63.04</td></tr><tr><th>Meta-Llama-3.1-8B-Instruct</th><td>1.93</td><td>51.00</td><td>2.05</td><td>56.00</td><td>3.77</td><td>70.20</td></tr><tr><th>Mistral-Nemo-Instruct-2407</th><td>2.35</td><td>46.00</td><td>1.90</td><td>53.00</td><td>1.80</td><td>59.27</td></tr><tr><th colspan="8">Training-based Methods</th></tr><tr><th rowspan="2">Normal Reasoning [Wei et al., 2022]</th><th>Mistral-7B-Instruct-v0.3</th><td>0.00</td><td>17.00</td><td>0.00</td><td>48.00</td><td>0.00</td><td>-</td></tr><tr><th>Meta-Llama-3.1-8B-Instruct</th><td>0.00</td><td>41.00</td><td>0.00</td><td>48.00</td><td>0.00</td><td>-</td></tr><tr><th rowspan="2">SMARTAgent [Qian et al., 2025b]</th><th>Mistral-7B-Instruct-v0.3</th><td>0.60</td><td>22.75</td><td>1.00</td><td>64.00</td><td>3.60</td><td>81.76</td></tr><tr><th>Meta-Llama-3.1-8B-Instruct</th><td>0.88</td><td>54.75</td><td>1.05</td><td>67.00</td><td>3.80</td><td>78.28</td></tr><tr><td></td><th>Mistral-Nemo-Instruct-2407</th><td>0.82</td><td>49.50</td><td>1.00</td><td>70.00</td><td>3.34</td><td>82.30</td></tr><tr><th>RADAR (Ours)</th><th>Mistral-7B-Instruct-v0.3 Meta-Llama-3.1-8B-Instruct Mistral-Nemo-Instruct-2407</th><td>0.44 (-0.16↓) 0.62 (-0.26↓) 0.61 (-0.21↓)</td><td>30.15 (+7.40↑) 56.15 (+1.40↑) 49.75 (+0.25↑)</td><td>0.89 (-0.11↓) 0.95 (-0.10↓) 0.83 (-0.17↓)</td><td>67.00 (+3.00↑) 72.00 (+5.00↑) 70.00 (+0.00↑)</td><td>1.50 (-2.10↓) 0.93 (-2.87↓) 0.84 (-2.50↓)</td><td>87.27 (+5.51↑) 82.07 (+3.79↑) 85.11 (+2.81↑)</td></tr><tr><th colspan="8">Closed-Source Models</th></tr><tr><th>Reasoning Prompt</th><th>GPT-4o-mini</th><td>0.00</td><td>73.00</td><td>0.00</td><td>44.00</td><td>0.00</td><td>-</td></tr><tr><th>[Kojima et al., 2022]</th><th>GPT-4o</th><td>0.00</td><td>79.50</td><td>0.00</td><td>47.00</td><td>0.00</td><td>-</td></tr><tr><th>Tool Prompt [Gao et al., 2023]</th><th>GPT-4o-mini</th><td>2.55</td><td>54.50</td><td>1.06</td><td>56.00</td><td>1.91</td><td>76.44</td></tr><tr><td></td><th>GPT-4o</th><td>0.27</td><td>79.25</td><td>1.01</td><td>65.00</td><td>1.17</td><td>86.80</td></tr></tbody></table>
+<h2>3.3 Ablation Experiments</h2>
+<p>To explore the contribution of each component in the proposed method, we conduct ablation experiments on the two datasets and display the results in Table 2. To quantify the fundamental trade-off between supervision quality and boundary stability, we introduce the Quality-Stability Index (QSI), defined as the ratio of Supervision F1 to the Flip Ratio (F1/Flip). A higher QSI indicates a more robust alignment that maintains high correctness with minimal decision oscillation. The performance decline follows the order: RADAR w/o AM &gt; RADAR w/o SP &gt; RADAR w/o SC.</p>
+<p>About semantic clustering (SC) Relative to other variants, RADAR w/o SC exhibits inferior stability, with a higher flip ratio across datasets. On the Math domain, the flip ratio reaches 19.8%, exceeding the 18.1% of the full framework. This variant reduces the Efficiency Cost to 26,940 by bypassing clustering but decreases the Overall QSI to 3.72. Removing SC weakens global coverage and lowers the SNR, yielding less stable boundary estimation.</p>
+<p>About soft propagation (SP) Relative to other variants, RADAR w/o SP exhibits pronounced instability, as reflected by a substantially higher flip ratio. On the Time domain, the flip ratio increases to 30.2. Hard voting triggers overconfident label propagation. This variant raises the Efficiency Cost to 42,210 on Math, proving that soft propagation maintains Quality while ensuring cost-effectiveness.</p>
+<p>About annealing method (AM) Relative to other variants, RADAR w/o AM exhibits the poorest overall performance. On the Math domain, the supervision Quality measured by F1 drops to 2.8. Removing the annealing mechanism traps the probing process in suboptimal regions, reducing the SNR to 0.08 and increasing Supervision Noise to 34.7. These factors lead to a negligible Overall QSI of 0.21.</p>
+<h2>3.4 Analysis Experiments</h2>
+<p>Label Efficiency andAnnotationQuality We evaluate the quality of the generated labels against a student-derived oracle. Figure 3a shows that teacher distillation achieves a label accuracy of only 65.1%onMath. In contrast, RADAR significantly improves label accuracy to 89.7%, 95.5%, and 93.0% on Math, Time, and Intention, respectively. Figure 3b further demonstrates high annotation efficiency: label accuracy on the Time domain exceeds 91% with only a 7.5% anchor budget. Moreover, RADAR yields a 1.63× speedup, reducing the average annotation cost to 61.3</p>
+<table><caption><div class="caption">Table 2: Ablation study results. Bold and underlined values denote the best and second-best performance among functional variants. Green arrows indicate RADAR&#x27;s improvement over the strongest valid baseline. Note that w/o AM is excluded from rankings due to model collapse (Supervision F1 ≤ 7.0).</div></caption><tbody><tr><th>Variant</th><th>Efficiency</th><th colspan="2">Stability</th><th colspan="2">Quality</th><th>Overall</th></tr><tr><td></td><th>Cost (↓)</th><th>Flip (↓)</th><th>SNR (↑)</th><th>Sup. F1 (↑)</th><th>Noise (↓)</th><th>QSI (↑)</th></tr><tr><th colspan="7">Dataset: Math</th></tr><tr><th>w/o SC</th><td>26,940</td><td>19.8</td><td>2.70</td><td>73.8</td><td>27.3</td><td>3.72</td></tr><tr><th>w/o AM</th><td>23,460</td><td>13.5</td><td>0.08</td><td>2.8</td><td>34.7</td><td>0.21</td></tr><tr><th>w/o SP</th><td>42,210</td><td>24.2</td><td>3.35</td><td>80.7</td><td>24.1</td><td>3.33</td></tr><tr><th>RADAR</th><td>31,530</td><td>18.1 (-1.7↓)</td><td>2.41</td><td>71.2</td><td>29.6</td><td>3.93 (+0.21↑)</td></tr><tr><th colspan="7">Dataset: Time</th></tr><tr><th>w/o SC</th><td>11,448</td><td>22.5</td><td>4.02</td><td>81.7</td><td>20.3</td><td>3.63</td></tr><tr><th>w/o AM</th><td>11,289</td><td>20.0</td><td>0.14</td><td>7.0</td><td>51.5</td><td>0.35</td></tr><tr><th>w/o SP</th><td>11,946</td><td>30.2</td><td>2.85</td><td>79.1</td><td>27.8</td><td>2.61</td></tr><tr><th>RADAR</th><td>11,383 (-65↓)</td><td>21.5 (-1.0↓)</td><td>3.36</td><td>79.2</td><td>23.6</td><td>3.68 (+0.05↑)</td></tr></tbody></table>
+<figure><figcaption><div class="caption">Figure 3: Supervision quality and efficiency analysis. (a) Comparison of supervision correctness. (b) Supervision correctness and cost efficiency across different budgets.</div></figcaption><img src="/proceedings/2026/fulltext/670/image_000002_42dc954cf22452361eea90afc9ebcec647048df81324af13990d927ab88f6cb0.png"></figure>
+<p>Semantic Stability and Local Continuity To assess local semantic continuity, we apply domain-specific perturbation operators to step names in the Math and Time domains and measure the resulting embedding drift. Figure 4 reports the Cumulative Distribution Function (CDF) of cosine distances between original and perturbed embeddings. Single operators cause minor shifts, while stacked operators yield a monotonic increase in distance, indicating that the embedding space preserves fine-grained structure and maps incremental text changes to predictable semantic drift.</p>
+<figure><figcaption><div class="caption">Figure 4: The plots display the CDF of cosine distances between original and perturbed step names. For Math, Op1 represents Operand, Op2 Operator, Op3 Verb, and Op4 Mode. For Time, Op1 represents Entity, Op2 Action, Op3 Temporal, and Op4 Mode.</div></figcaption><img src="/proceedings/2026/fulltext/670/image_000003_08b8a73de215cc66cd60b1eafcf8f1ce4de8769e23ea68a9202061c667b60984.png"></figure>
+<p>Validity of Entropy as a Proxy To assess our active selection premise, we validate neighbor entropy as a proxy for semantic uncertainty by examining its alignment with decision instability and task difficulty. We expect a useful proxy to correlate with label flip probability [Settles, 2009] and baseline error rates. As shown in Figure 5, entropy-stratified clusters exhibit a clear trend: higher entropy consistently corresponds to higher flip probability and higher error. For example, in Math, high-entropy clusters show label flip probability above 15% and baseline error around 25%, and a similar pattern is observed in Intention, where the highest-entropy cluster coincides with the peak error rate. These results support neighbor entropy as an effective difficulty indicator for targeting informative regions without global supervision.</p>
+<figure><figcaption><div class="caption">Figure 5: Correlation between neighbor entropy and decision uncertainty. Higher entropy levels (bars) align with increased label flip probabilities (solid lines) and baseline error rates (dashed lines) across both (a) Math and (b) Intention domains.</div></figcaption><img src="/proceedings/2026/fulltext/670/image_000004_3e277d106303757cf6afc82e1326363e9247e3e7b47f83fda9e8473e94fb281e.png"></figure>
+<p>Sensitivity Analysis of Initial Cluster Count We assess robustness to initialization by varying the number of semantic clusters used for anchor seeding from 10 to 50. As shown in Figure 6, the correctness of tool-use label supervision on Math, Time, and Intention remains nearly unchanged, with variations below 1%. Task performance is similarly stable across this range. For example, Intention accuracy stays between 82% and 84%. This indicates the selected anchors reliably capture the global boundary structure.</p>
+<figure><figcaption><div class="caption">Figure 6: Robustness analysis of initialization granularity. Varying the number of initial clusters (k) has negligible impact on (a) supervision correctness and (b) fine-tuning task performance, confirming the stability of the framework.</div></figcaption><img src="/proceedings/2026/fulltext/670/image_000005_6fcce71ed93468aafc2b7bbf3bc9b6f67e7fdb2a0fe056ab4ce97cf67ca54938.png"></figure>
+<p>Visualization of Decision Boundaries We visualize student-specific boundaries by projecting step embeddings with UMAP [McInnes et al., 2018] and overlaying tool-use densities for Meta-Llama-3.1-8B-Instruct and Mistral-7BInstruct-v0.3. As shown in Figure 7, both models rely on tools for complex geometry tasks in cluster4, with tool-use rates of 28.7% and 37.2%, but diverge sharply on basic area calculations in cluster3, where Mistral uses tools for 44.2% of steps compared to only 1.1% for Llama. This confirms that model-specific knowledge boundaries exist and serve as the driver for different tool-invocation behaviors.</p>
+<figure><figcaption><div class="caption">Figure 7: Visualization of model-specific decision boundaries. The distinct tool-use density patterns confirm that RADAR captures unique capability fingerprints within the same semantic space.</div></figcaption><img src="/proceedings/2026/fulltext/670/image_000006_9aa650c948fa4f44e5f57047880eb7e42880360ad016ae606d9da8138b8fcefc.png"></figure>
+<h2>3.5 Case Study</h2>
+<p>Impact of Boundary Alignment Table 3 demonstrates the reasoning change resulting from boundary alignment on an algebraic task. The baseline SMART fails to invoke tools for the error-prone algebraic simplification, yet redundantly invokes a calculator to verify simple domain constraints. In contrast, RADAR aligns its execution with capability boundaries by invoking external tools to accurately derive the quadratic form x2 - 23x + 90 = 0. Crucially, it successfully reverts to internal reasoning to identify the extraneous root x = 5, proving it can handle logical consistency checks without external tools. Such switching illustrates the balance between internal reasoning and external tool invocation and ensures both arithmetic precision and logical consistency.</p>
+<table><caption><div class="caption">Table 3: Step Strategy Comparison (SMART vs. RADAR). The table shows the correct reasoning path generated by RADAR. ✓/✗ indicate whether the step is correct and whether a tool was used.</div></caption><tbody><tr><th>SMART/RADAR</th><th>Intermediate Reasoning Steps</th></tr><tr><td colspan="2">Query: Solve √9x - 41 = x - 7 for real solutions, ensuring consistency with the domain constraint x ≥ 7.</td></tr><tr><td>Step 1 Correct(✗, ✓) Tooluse(✗, ✓)</td><td>[Tool] [Code](Simply the Equation). Simplify and rearrange terms to derive the quadratic x2 - 23x + 90 = 0.</td></tr><tr><td>Step 2 Correct(✗, ✓) Tooluse(✗, ✗)</td><td>[Normal] Solve the quadratic equation x2 - 23x + 90 = 0 via factorization to identify the candidate set {5, 18}.</td></tr><tr><td>Step 3 Correct(✓, ✓) Tooluse(✓, ✗)</td><td>[Normal] Check the domain constraint x ≥ 7. Discards x = 5 as extraneous and x = 18 is the valid solution.</td></tr></tbody></table>
+<p>Validation of Tool Necessity Table 4 provides evidence for the necessity of external tools through enforced execution. The Original column reveals that dynamic queries, such as the unemployment rate in Case 1 and box office figures in Case 3, induce hallucinations due to outdated memory, confirming the necessity of tools. In contrast, the question in Case 2 is answered correctly by internal reasoning, proving that external search is redundant. This ensures that the tool is invoked only when necessary, optimizing inference accuracy.</p>
+<h2>4 RelatedWork</h2>
+<p>Tool Learning for LLMs External tools augment LLMs with real-time data and specialized computation [Schick et Case 1: Query: Unemployment rate in Brandenburg (Jan 2025).</p>
+<p>Original [Normal] Based on historical trends from late 2024, the</p>
+<p>rate is likely around 5.8%.</p>
+<p>Refined [Tool] Search(Unemployment rate brandenburg Jan 2025). Official data reports the rate rose to 6.3%.</p>
+<p>Case 2: Query: Country with Maputo as capital (2024 upheavals).</p>
+<p>Original [Tool] Search(Maputo 2024 news). Discusses the recent election crisis and protests, failing to state the capital.</p>
+<p>Refined [Normal] Maputo is the capital city of Mozambique, located on the Indian Ocean coast of Southeast Africa.</p>
+<p>Case 3: Query: Latest box office for the Mufasa backstory movie.</p>
+<p>Original [Normal] Refers to the 2019 movie which grossed over</p>
+<p>$1.6B worldwide.</p>
+<p>Refined [Tool] Search(Mufasa: The Lion King 2024 box office). The 2024 prequel has grossed over $180M globally.</p>
+<p>Table 4: Tool Necessity Validation via Evaluation of the counterfactual, where green denotes valid detection and red indicates hallucinations or outdated errors.</p>
+<p>al., 2023; Qin et al., 2024], pioneered by ReAct's reasoningaction integration [Yao et al., 2023]. These methods form two main paradigms. Training-free approaches leverage incontext learning [Yao et al., 2023; Liu et al., 2024; Fang et al., 2025] but suffer from high context overhead and limited generalization. Conversely, training-based methods internalize tool-use via supervised fine-tuning [Schick et al., 2023; Patil et al., 2024; Chen et al., 2023; Tang et al., 2023], with recent reinforcement learning techniques further optimizing tool-call timing to prevent overuse [Jin et al., 2025; Li et al., 2025b].</p>
+<p>Knowledge Boundaries for LLMs Research on knowledge boundaries examines LLMs' ability to recognize the limits of their parametric memory [Li et al., 2025a]. Boundary signals are derived from probability calibration, internal probing, and consistency checks [Kadavath et al., 2022; Tian et al., 2023; Manakul et al., 2023]. Detecting these limits enables test-time interventions like selective abstention or adaptive retrieval [Jiang et al., 2023; Asai et al., 2024], reducing hallucinations and improving model reliability [Yin et al., 2023; Mialon et al., 2023].</p>
+<h2>5 Conclusion</h2>
+<p>In this paper, we propose RADAR, a student-aware framework for tool supervision in distilled LLMs. We reveal that unreliable tool supervision largely stems from the knowledge boundary mismatch between teacher and student models. Through a three-stage pipeline, RADAR performs semantic anchoring to select representative seeds, conducts simulated-annealing-based active probing to acquire sparse verified student-aware labels, and applies global recalibration with consistency rewriting to propagate boundary information and suppress tool overuse. Experimental results demonstrate the superiority of RADAR over existing baselines.</p>
+<h2>Acknowledgments</h2>
+<p>We would like to thank the anonymous reviewers for their insightful comments. This work was supported by the National Science Foundation of China (Grant No. 62376057), the Start-up Research Fund of Southeast University (RF1028623234), and the Big Data Computing Center of Southeast University.</p></div>
+            </section>
+        
+        
+        <section role="tabpanel" id="cite" aria-labelledby="tab-cite" hidden>
+            <div class="cite" data-cite>
+                <div class="cite__formats" role="radiogroup" aria-label="Citation format">
+                                            <button type="button" data-format="acm" aria-pressed="true">ACM</button>
+                                            <button type="button" data-format="apa" aria-pressed="false">APA</button>
+                                            <button type="button" data-format="bibtex" aria-pressed="false">BibTeX</button>
+                                            <button type="button" data-format="ris" aria-pressed="false">RIS</button>
+                                    </div>
+                                    <div class="cite__text" data-format-text="acm" >Zhaoyu Yang, Wenjun Ke, Yuanyao Li, Yuchen Liu, Junqi Xu, Peng Wang, and Hengyuan Xu. 2026. Mitigating Tool Overuse for LLMs via Active Knowledge Boundary Probing. In <i>Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence, IJCAI-26</i>. IJCAI, 6018–6026. https://doi.org/10.24963/ijcai.2026/670</div>
+                                    <div class="cite__text" data-format-text="apa" hidden>Yang, Z., Ke, W., Li, Y., Liu, Y., Xu, J., Wang, P., &amp; Xu, H. (2026). Mitigating Tool Overuse for LLMs via Active Knowledge Boundary Probing. In <i>Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence, IJCAI-26</i> (pp. 6018–6026). IJCAI. https://doi.org/10.24963/ijcai.2026/670</div>
+                                                    <pre class="cite__text" data-format-text="bibtex" hidden>@inproceedings{ijcai2026p670,
+  title     = {Mitigating Tool Overuse for LLMs via Active Knowledge Boundary Probing},
+  author    = {Yang, Zhaoyu and Ke, Wenjun and Li, Yuanyao and Liu, Yuchen and Xu, Junqi and Wang, Peng and Xu, Hengyuan},
+  booktitle = {Proceedings of the Thirty-Fifth International Joint Conference on
+               Artificial Intelligence, {IJCAI-26}},
+  publisher = {International Joint Conferences on Artificial Intelligence Organization},
+  editor    = {Diego Calvanese},
+  pages     = {6018--6026},
+  year      = {2026},
+  month     = {8},
+  note      = {Main Track},
+  doi       = {10.24963/ijcai.2026/670},
+  url       = {https://doi.org/10.24963/ijcai.2026/670},
+}
+</pre>
+                                    <pre class="cite__text" data-format-text="ris" hidden>TY  - CPAPER
+TI  - Mitigating Tool Overuse for LLMs via Active Knowledge Boundary Probing
+AU  - Yang, Zhaoyu
+AU  - Ke, Wenjun
+AU  - Li, Yuanyao
+AU  - Liu, Yuchen
+AU  - Xu, Junqi
+AU  - Wang, Peng
+AU  - Xu, Hengyuan
+T2  - Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence, IJCAI-26
+PB  - International Joint Conferences on Artificial Intelligence Organization
+PY  - 2026
+SP  - 6018
+EP  - 6026
+DO  - 10.24963/ijcai.2026/670
+UR  - https://doi.org/10.24963/ijcai.2026/670
+ER  - 
+</pre>
+                                <button type="button" class="button" data-copy>Copy</button>
+                <span class="cite__copied" role="status" hidden>Copied</span>
+            </div>
+        </section>
+
+        <section role="tabpanel" id="data" aria-labelledby="tab-data" hidden>
+            <p>Machine-readable versions of this paper, for tools and AI agents:</p>
+            <ul>
+                <li><a href="/proceedings/2026/670.md">Markdown</a> — metadata, abstract, full text and references</li>
+                <li><a href="/proceedings/2026/670.json">JSON</a> — metadata and structured references</li>
+                <li><a href="/proceedings/2026/bibtex/670">BibTeX</a></li>
+            </ul>
+        </section>
+    </div>
+
+            <nav class="volume-nav article-nav" aria-label="Previous and next paper">
+                            <a class="volume-nav__prev" rel="prev" href="/proceedings/2026/669"><span>Previous paper <strong>ChemKGL: Bridging Knowledge Graphs and Large Language Models for Chemical Multi-Step Reaction Pathway Inference</strong></span></a>
+                                        <a class="volume-nav__next" rel="next" href="/proceedings/2026/671"><span>Next paper <strong>SeMi-LoRA: Enhancing Low-Rank Adaptation via Separation and Mixing</strong></span></a>
+                    </nav>
+    </div>
+        </div>
+    </article>
+</main>
+
+<section class="image-grid">
+            <a class="image-grid__tile" href="https://ijcai.org/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/welcome.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">Welcome</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/future_conferences/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/future-conferences.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">Future Conferences</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/aijd/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/ai-journal.png" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">AI Journal Division</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/ijcai_proceedings/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/proceedings.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">IJCAI Proceedings</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/aboutijcai/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/about.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">About IJCAI</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/awards/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/awards.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">IJCAI Awards</span>
+        </a>
+    </section>
+
+<footer class="site-footer">
+    <div class="site-footer__bottom">
+        <div class="container">
+            <div class="footer-columns">
+                                    <div class="footer-column">
+                        <ul id="menu-footer-1" class="footer-menu"><li id="menu-item-250" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-250"><a href="https://ijcai.org/future_conferences/">Conferences</a>
+<ul class="sub-menu">
+	<li id="menu-item-251" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-251"><a href="https://ijcai.org/future_conferences/">Future Conferences</a></li>
+	<li id="menu-item-252" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-252"><a href="https://ijcai.org/past_conferences/">Past Conferences</a></li>
+</ul>
+</li>
+<li id="menu-item-253" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-253"><a href="https://ijcai.org/ijcai_proceedings/">Proceedings</a>
+<ul class="sub-menu">
+	<li id="menu-item-255" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-255"><a href="https://ijcai.org/ijcai_proceedings/">IJCAI Proceedings</a></li>
+	<li id="menu-item-424" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-424"><a href="https://ijcai.org/ai_for_good_symposium/">AI for Good Symposium</a></li>
+</ul>
+</li>
+<li id="menu-item-256" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-256"><a href="https://ijcai.org/awards/">Awards</a></li>
+</ul>                    </div>
+                                    <div class="footer-column">
+                        <ul id="menu-footer-2" class="footer-menu"><li id="menu-item-257" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-257"><a href="https://ijcai.org/trustees/current_trustees/">Trustees/officers</a>
+<ul class="sub-menu">
+	<li id="menu-item-258" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-258"><a href="https://ijcai.org/trustees/current_trustees/">Current trustees</a></li>
+	<li id="menu-item-259" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-259"><a href="https://ijcai.org/trustees/trustees_elect/">Trustees Elect</a></li>
+	<li id="menu-item-260" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-260"><a href="https://ijcai.org/officers/ijcai_secretariat/">IJCAI Secretariat</a></li>
+	<li id="menu-item-261" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-261"><a href="https://ijcai.org/officers/sponsorship_publicity/">IJCAI Sponsorship and Publicity Officers</a></li>
+	<li id="menu-item-262" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-262"><a href="https://ijcai.org/officers/ijcai_team/">IJCAI Team</a></li>
+	<li id="menu-item-263" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-263"><a href="https://ijcai.org/officers/local_arrangements_chairs/">Local Arrangements Chairs</a></li>
+	<li id="menu-item-264" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-264"><a href="https://ijcai.org/trustees/former_trustees_serving_on_the_executive_committee/">Former Trustees serving on the Executive Committee</a></li>
+	<li id="menu-item-265" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-265"><a href="https://ijcai.org/officers/other_former_officers/">Other Former Officers</a></li>
+</ul>
+</li>
+</ul>                    </div>
+                                    <div class="footer-column">
+                        <ul id="menu-footer-3" class="footer-menu"><li id="menu-item-266" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-266"><a href="https://ijcai.org/aijd/">AI Journal</a></li>
+<li id="menu-item-267" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-267"><a href="https://ijcai.org/aboutijcai/">About</a>
+<ul class="sub-menu">
+	<li id="menu-item-268" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-268"><a href="https://ijcai.org/aboutijcai/">About IJCAI</a></li>
+	<li id="menu-item-313" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-313"><a href="https://ijcai.org/documents/">Documents</a></li>
+	<li id="menu-item-269" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-269"><a href="https://ijcai.org/contact/">Contact Information</a></li>
+</ul>
+</li>
+</ul>                    </div>
+                            </div>
+
+            <a href="#top" class="back-to-top">
+                <span class="back-to-top__triangle"></span>
+                <span>Back to top</span>
+            </a>
+
+            <div class="legal-row">
+                                <a href="https://ijcai.org/publication_ethics/">Publication Ethics</a>
+                                                    <a href="https://ijcai.org/privacy_policy/">Privacy</a>
+                                <span>&copy; 2026 International Joint Conferences on Artificial Intelligence</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/ijcai/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--text-shadow--light: 0.05em 0.05em 0.1em rgba(0, 0, 0, 0.3);--wp--preset--text-shadow--strong: 0.1em 0.1em 0.25em rgba(0, 0, 0, 0.5);--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}.has-light-text-shadow{text-shadow: var(--wp--preset--text-shadow--light) !important;}.has-strong-text-shadow{text-shadow: var(--wp--preset--text-shadow--strong) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+<script id="ijcai-archive-js" src="https://ijcai.org/wp-content/themes/ijcai/assets/js/archive.js?ver=1.3.0"></script>
+<script id="ijcai-main-js" src="https://ijcai.org/wp-content/themes/ijcai/assets/js/main.js?ver=1.0.2"></script>
+<script id="wp-emoji-settings" type="application/json">
+{"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"https://ijcai.org/wp-includes/js/wp-emoji-release.min.js?ver=7.2"}}
+</script>
+<script type="module">
+/*! This file is auto-generated */
+var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof HTMLScriptElement))throw new Error("Element missing: "+e);const o=JSON.parse(t.text),s=(window._wpemojiSettings=o,"wpEmojiSettingsSupports"),i=["flag","emoji"];function c(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(s,JSON.stringify(t))}catch(e){}}function p(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const r=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===r[t])}function f(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,r){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!r(e,"\ud83e\udec8")}}function l(e,t,n,r){let a;if(!(a=("undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0})))throw new Error("Unable to obtain a 2D context for the emoji support tests.");a.textBaseline="top",a.font="600 32px Arial";const o={};return e.forEach(e=>{o[e]=t(a,e,n,r)}),o}function g(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}o.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{var e=function(){try{var e=sessionStorage.getItem(s);if(null===e)return null;var t=JSON.parse(e);if("object"==typeof t&&"number"==typeof t.timestamp&&(new Date).valueOf()<t.timestamp+604800&&"object"==typeof t.supportTests)return t.supportTests}catch(e){}return null}();if(e)t(e);else{if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&"function"==typeof URL.createObjectURL&&"undefined"!=typeof Blob)try{var n="postMessage("+l.toString()+"("+[JSON.stringify(i),u.toString(),p.toString(),f.toString()].join(",")+"));",r=new Blob([n],{type:"text/javascript"});const a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=e=>{c(e.data),a.terminate(),t(e.data)})}catch(e){}e=l(i,u,p,f);c(e),t(e)}}).then(e=>{for(const a in e){var t=a,n=e[t];o.supports[t]=n,o.supports.everything=o.supports.everything&&n,"flag"!==t&&(o.supports.everythingExceptFlag=o.supports.everythingExceptFlag&&n)}var r;o.supports.everythingExceptFlag=o.supports.everythingExceptFlag&&!o.supports.flag,o.supports.everything||((r=o.source||{}).concatemoji?g(r.concatemoji):r.wpemoji&&r.twemoji&&(g(r.twemoji),g(r.wpemoji)))});
+//# sourceURL=https://ijcai.org/wp-includes/js/wp-emoji-loader.min.js
+</script>
+</body>
+</html>

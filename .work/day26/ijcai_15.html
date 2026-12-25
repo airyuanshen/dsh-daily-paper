@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mitigating Collaboration Degeneration in Multi-Agent Code Generation via a Controllable Competitive Collaboration Approach | IJCAI</title>
+<meta name='robots' content='max-image-preview:large' />
+<meta name="citation_title" content="Mitigating Collaboration Degeneration in Multi-Agent Code Generation via a Controllable Competitive Collaboration Approach">
+<meta name="citation_author" content="Gu, Shanzhi">
+<meta name="citation_author_institution" content="National University of Defense Technology">
+<meta name="citation_author" content="Geng, Mingyang">
+<meta name="citation_author_institution" content="National University of Defense Technology">
+<meta name="citation_author" content="Dong, Yihong">
+<meta name="citation_author_institution" content="Peking University">
+<meta name="citation_author" content="Mao, Yunxin">
+<meta name="citation_author_institution" content="National University of Defense Technology">
+<meta name="citation_author" content="Qu, Zhaoyang">
+<meta name="citation_author_institution" content="National University of Defense Technology">
+<meta name="citation_author" content="Zou, Hao">
+<meta name="citation_author_institution" content="Tsinghua University">
+<meta name="citation_author" content="Jin, Ruochun">
+<meta name="citation_author_institution" content="National University of Defense Technology">
+<meta name="citation_author" content="Liu, Zhipeng">
+<meta name="citation_author_institution" content="NorthEastern University">
+<meta name="citation_author" content="Xu, Chuanfu">
+<meta name="citation_author_institution" content="National University of Defense Technology">
+<meta name="citation_author" content="Wang, Haotian">
+<meta name="citation_author_institution" content="National University of Defense Technology">
+<meta name="citation_publication_date" content="2026">
+<meta name="citation_conference_title" content="Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence">
+<meta name="citation_publisher" content="International Joint Conferences on Artificial Intelligence Organization">
+<meta name="citation_firstpage" content="127">
+<meta name="citation_lastpage" content="135">
+<meta name="citation_doi" content="10.24963/ijcai.2026/15">
+<meta name="citation_pdf_url" content="https://ijcai.org/proceedings/2026/0015.pdf">
+<meta name="citation_abstract_html_url" content="https://ijcai.org/proceedings/2026/15">
+<link rel="canonical" href="https://ijcai.org/proceedings/2026/15">
+<link rel="alternate" type="text/markdown" href="https://ijcai.org/proceedings/2026/15.md">
+<link rel="alternate" type="application/json" href="https://ijcai.org/proceedings/2026/15.json">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"Mitigating Collaboration Degeneration in Multi-Agent Code Generation via a Controllable Competitive Collaboration Approach","name":"Mitigating Collaboration Degeneration in Multi-Agent Code Generation via a Controllable Competitive Collaboration Approach","abstract":"Empowered by large language models (LLMs), multi-agent systems (MAS) have shown significant potential in code generation by simulating collaborative workflows. However, we identify a collaboration degeneration phenomenon, where one agent dominates while others remain disengaged, occurring in 38.4% of non-routine HumanEval tasks. Surprisingly, introducing competition among LLM agents eliminates this degeneration and sparks innovation in generated code. Inspired by this catfish effect, we posit that competition helps prevent collaboration degeneration. We thus propose C3, a Controllable Competitive Collaboration framework featuring two novel mechanisms: Centralized Auction-Based Competition (CAB) for role allocation via bidding and\r\nDecentralized Communication-Aware Competition (DCC) for solution refinement through opponent-aware adaptation.\r\nEvaluated on 70 complex projects from extended SoftwareDev, C3 reduces collaboration degeneration from 32.4% to 12.8%, while enhancing code innovation and diversity. Human evaluations further confirm C3’s superiority in functionality, maintainability, and robustness over purely collaborative or competitive baselines.","author":[{"@type":"Person","name":"Shanzhi Gu","url":"https://ijcai.org/authors/shanzhi-gu/","affiliation":{"@type":"Organization","name":"National University of Defense Technology"}},{"@type":"Person","name":"Mingyang Geng","url":"https://ijcai.org/authors/mingyang-geng/","affiliation":{"@type":"Organization","name":"National University of Defense Technology"}},{"@type":"Person","name":"Yihong Dong","url":"https://ijcai.org/authors/yihong-dong/","affiliation":{"@type":"Organization","name":"Peking University"}},{"@type":"Person","name":"Yunxin Mao","url":"https://ijcai.org/authors/yunxin-mao/","affiliation":{"@type":"Organization","name":"National University of Defense Technology"}},{"@type":"Person","name":"Zhaoyang Qu","url":"https://ijcai.org/authors/zhaoyang-qu/","affiliation":{"@type":"Organization","name":"National University of Defense Technology"}},{"@type":"Person","name":"Hao Zou","url":"https://ijcai.org/authors/hao-zou/","affiliation":{"@type":"Organization","name":"Tsinghua University"}},{"@type":"Person","name":"Ruochun Jin","url":"https://ijcai.org/authors/ruochun-jin/","affiliation":{"@type":"Organization","name":"National University of Defense Technology"}},{"@type":"Person","name":"Zhipeng Liu","url":"https://ijcai.org/authors/zhipeng-liu/","affiliation":{"@type":"Organization","name":"NorthEastern University"}},{"@type":"Person","name":"Chuanfu Xu","url":"https://ijcai.org/authors/chuanfu-xu/","affiliation":{"@type":"Organization","name":"National University of Defense Technology"}},{"@type":"Person","name":"Haotian Wang","url":"https://ijcai.org/authors/haotian-wang/","affiliation":{"@type":"Organization","name":"National University of Defense Technology"}}],"datePublished":"2026","isPartOf":{"@type":"Book","name":"Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence","isbn":"978-1-956792-09-6","url":"https://ijcai.org/proceedings/2026/"},"publisher":{"@type":"Organization","name":"International Joint Conferences on Artificial Intelligence Organization"},"url":"https://ijcai.org/proceedings/2026/15","keywords":"Agent-based and Multi-agent Systems: Multi-agent learning; Agent-based and Multi-agent Systems: Coordination and cooperation","identifier":{"@type":"PropertyValue","propertyID":"DOI","value":"10.24963/ijcai.2026/15"},"sameAs":"https://doi.org/10.24963/ijcai.2026/15","pageStart":127,"pageEnd":135,"encoding":{"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":"https://ijcai.org/proceedings/2026/0015.pdf"}}</script>
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#3858e9;--wp-admin-theme-color--rgb:56,88,233;--wp-admin-theme-color-darker-10:#2145e6;--wp-admin-theme-color-darker-10--rgb:33.0384615385,68.7307692308,230.4615384615;--wp-admin-theme-color-darker-20:#183ad6;--wp-admin-theme-color-darker-20--rgb:23.6923076923,58.1538461538,214.3076923077;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}body.admin-color-fresh{--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){body.admin-color-fresh{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}:root .has-inline-color,:root .has-link-color a,:root .has-text-color{-webkit-text-fill-color:currentColor}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;overflow-wrap:normal!important;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}@supports (not (-webkit-backdrop-filter:blur(1px))) and (not (-moz-appearance:none)){mtd[columnalign=right]{text-align:-webkit-right}mtd[columnalign=left]{text-align:-webkit-left}menclose[notation~=top]{border-top:.065em solid;padding-top:.1em}menclose[notation~=bottom]{border-bottom:.065em solid;padding-bottom:.1em}}
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+<style id="wp-block-styles-placeholder-inline-css">
+:root { --wp-internal-comment: "Placeholder for wp_hoist_late_printed_styles() to replace with the block styles printed at wp_footer." }
+/*# sourceURL=wp-block-styles-placeholder-inline-css */
+</style>
+<style id="wp-global-styles-placeholder-inline-css">
+:root { --wp-internal-comment: "Placeholder for wp_hoist_late_printed_styles() to replace with the global-styles printed at wp_footer." }
+/*# sourceURL=wp-global-styles-placeholder-inline-css */
+</style>
+<link rel='stylesheet' id='ijcai-main-css' href='https://ijcai.org/wp-content/themes/ijcai/assets/css/main.css?ver=1.0.17' media='all' />
+<link rel='stylesheet' id='ijcai-archive-css' href='https://ijcai.org/wp-content/themes/ijcai/assets/css/archive.css?ver=1.4.0' media='all' />
+<link rel="https://api.w.org/" href="https://ijcai.org/wp-json/" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://ijcai.org/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 7.2" />
+<link rel="icon" href="https://ijcai.org/wp-content/themes/ijcai/assets/img/favicon.ico?v=2" sizes="any">
+<link rel="icon" href="https://ijcai.org/wp-content/themes/ijcai/assets/img/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://ijcai.org/wp-content/themes/ijcai/assets/img/apple-touch-icon.png?v=2">
+</head>
+<body class="wp-theme-ijcai ijcai-archive ijcai-archive--article">
+
+<header class="site-header">
+    <div class="site-header__bar">
+        <span class="site-header__spacer"></span>
+        <a href="https://ijcai.org/" class="site-logo">
+            <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/logo.svg"
+                 width="247" height="105" alt="IJCAI">
+        </a>
+        <button class="nav-toggle" aria-label="Toggle navigation"
+                aria-expanded="false" aria-controls="nav-panel">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+    <nav id="nav-panel" class="nav-panel" aria-label="Primary Navigation">
+        <ul id="menu-primary" class="nav-panel__menu"><li id="menu-item-230" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-230"><a href="https://ijcai.org/future_conferences/">Conferences</a>
+<ul class="sub-menu">
+	<li id="menu-item-231" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-231"><a href="https://ijcai.org/future_conferences/">Future Conferences</a></li>
+	<li id="menu-item-232" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-232"><a href="https://ijcai.org/past_conferences/">Past Conferences</a></li>
+</ul>
+</li>
+<li id="menu-item-233" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-233"><a href="https://ijcai.org/ijcai_proceedings/">Proceedings</a>
+<ul class="sub-menu">
+	<li id="menu-item-235" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-235"><a href="https://ijcai.org/ijcai_proceedings/">IJCAI Proceedings</a></li>
+	<li id="menu-item-425" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-425"><a href="https://ijcai.org/ai_for_good_symposium/">AI for Good Symposium</a></li>
+</ul>
+</li>
+<li id="menu-item-236" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-236"><a href="https://ijcai.org/awards/">Awards</a></li>
+<li id="menu-item-237" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-237"><a href="https://ijcai.org/trustees/current_trustees/">Trustees/officers</a>
+<ul class="sub-menu">
+	<li id="menu-item-238" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-238"><a href="https://ijcai.org/trustees/current_trustees/">Current trustees</a></li>
+	<li id="menu-item-239" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-239"><a href="https://ijcai.org/trustees/trustees_elect/">Trustees Elect</a></li>
+	<li id="menu-item-240" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-240"><a href="https://ijcai.org/officers/ijcai_secretariat/">IJCAI Secretariat</a></li>
+	<li id="menu-item-241" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-241"><a href="https://ijcai.org/officers/sponsorship_publicity/">IJCAI Sponsorship and Publicity Officers</a></li>
+	<li id="menu-item-242" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-242"><a href="https://ijcai.org/officers/ijcai_team/">IJCAI Team</a></li>
+	<li id="menu-item-243" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-243"><a href="https://ijcai.org/officers/local_arrangements_chairs/">Local Arrangements Chairs</a></li>
+	<li id="menu-item-244" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-244"><a href="https://ijcai.org/trustees/former_trustees_serving_on_the_executive_committee/">Former Trustees serving on the Executive Committee</a></li>
+	<li id="menu-item-245" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-245"><a href="https://ijcai.org/officers/other_former_officers/">Other Former Officers</a></li>
+</ul>
+</li>
+<li id="menu-item-246" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-246"><a href="https://ijcai.org/aijd/">AI Journal</a></li>
+<li id="menu-item-247" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-247"><a href="https://ijcai.org/aboutijcai/">About</a>
+<ul class="sub-menu">
+	<li id="menu-item-248" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-248"><a href="https://ijcai.org/aboutijcai/">About IJCAI</a></li>
+	<li id="menu-item-314" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-314"><a href="https://ijcai.org/documents/">Documents</a></li>
+	<li id="menu-item-249" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-249"><a href="https://ijcai.org/contact/">Contact Information</a></li>
+</ul>
+</li>
+</ul>    </nav>
+</header>
+
+<main id="main" class="site-main" style="--vol-tint:rgb(205,219,231);--vol-ink:rgb(38,85,125)">
+    <header class="volume-head">
+    <details class="section-nav section-nav--overlay">
+    <summary>Proceedings</summary>
+    <ul>
+                    <li>
+                <a href="https://ijcai.org/ijcai_proceedings/">
+                    IJCAI Proceedings                </a>
+            </li>
+                    <li>
+                <a href="https://ijcai.org/ai_for_good_symposium/">
+                    AI for Good Symposium                </a>
+            </li>
+            </ul>
+</details>
+<nav class="volume-jump" aria-label="Papers">
+    <a class="volume-jump__prev" rel="prev" href="/proceedings/2026/14" aria-label="Previous paper: Going Beyond the Edge: Distributed Inference of Transformer Models on Ultra-Low-Power Wireless Devices" title="Previous paper: Going Beyond the Edge: Distributed Inference of Transformer Models on Ultra-Low-Power Wireless Devices"><span>Previous</span></a>    <a class="volume-jump__all" href="https://ijcai.org/proceedings/2026/#paper15" aria-label="All papers of IJCAI 2026"><span>IJCAI </span>2026</a>
+    <a class="volume-jump__next" rel="next" href="/proceedings/2026/16" aria-label="Next paper: What Affects the Stability of Tool Learning? An Empirical Study on the Robustness of Tool Learning Frameworks" title="Next paper: What Affects the Stability of Tool Learning? An Empirical Study on the Robustness of Tool Learning Frameworks"><span>Next</span></a></nav>
+    <div class="article-head entry-content">
+        <h1 class="article__title">Mitigating Collaboration Degeneration in Multi-Agent Code Generation via a Controllable Competitive Collaboration Approach</h1>
+        <p class="article__authors">
+            <span title="National University of Defense Technology"><a href="https://ijcai.org/authors/shanzhi-gu/">Shanzhi Gu</a></span>, <span title="National University of Defense Technology"><a href="https://ijcai.org/authors/mingyang-geng/">Mingyang Geng</a></span>, <span title="Peking University"><a href="https://ijcai.org/authors/yihong-dong/">Yihong Dong</a></span>, <span title="National University of Defense Technology"><a href="https://ijcai.org/authors/yunxin-mao/">Yunxin Mao</a></span>, <span title="National University of Defense Technology"><a href="https://ijcai.org/authors/zhaoyang-qu/">Zhaoyang Qu</a></span>, <span title="Tsinghua University"><a href="https://ijcai.org/authors/hao-zou/">Hao Zou</a></span>, <span title="National University of Defense Technology"><a href="https://ijcai.org/authors/ruochun-jin/">Ruochun Jin</a></span>, <span title="NorthEastern University"><a href="https://ijcai.org/authors/zhipeng-liu/">Zhipeng Liu</a></span>, <span title="National University of Defense Technology"><a href="https://ijcai.org/authors/chuanfu-xu/">Chuanfu Xu</a></span>, <span title="National University of Defense Technology"><a href="https://ijcai.org/authors/haotian-wang/">Haotian Wang</a></span>        </p>
+        <div class="article__actions">
+                            <a class="action" href="/proceedings/2026/0015.pdf"><span class="action__icon" aria-hidden="true">PDF</span>Download</a>
+                                    <a class="action" href="/proceedings/2026/bibtex/15"><span class="action__icon" aria-hidden="true">Bib</span>BibTeX</a>
+            <a class="action" href="#cite" data-tab-open="cite"><span class="action__icon" aria-hidden="true">“”</span>Cite</a>
+        </div>
+    </div>
+</header>
+    <article class="panel archive-record">
+        
+        <div class="entry-content">
+            <div class="article">
+    <div class="article__grid">
+        <section class="article__abstract">
+            <h2>Abstract</h2>
+                                                <p>Empowered by large language models (LLMs), multi-agent systems (MAS) have shown significant potential in code generation by simulating collaborative workflows. However, we identify a collaboration degeneration phenomenon, where one agent dominates while others remain disengaged, occurring in 38.4% of non-routine HumanEval tasks. Surprisingly, introducing competition among LLM agents eliminates this degeneration and sparks innovation in generated code. Inspired by this catfish effect, we posit that competition helps prevent collaboration degeneration. We thus propose C3, a Controllable Competitive Collaboration framework featuring two novel mechanisms: Centralized Auction-Based Competition (CAB) for role allocation via bidding and</p>                                    <p>Decentralized Communication-Aware Competition (DCC) for solution refinement through opponent-aware adaptation.</p>                                    <p>Evaluated on 70 complex projects from extended SoftwareDev, C3 reduces collaboration degeneration from 32.4% to 12.8%, while enhancing code innovation and diversity. Human evaluations further confirm C3’s superiority in functionality, maintainability, and robustness over purely collaborative or competitive baselines.</p>                                    </section>
+
+        <aside class="article__facts" aria-label="Publication details">
+            <p class="article__venue">
+                <a href="/proceedings/2026/">Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence</a>.
+                Main Track. Pages 127–135.             </p>
+                            <p class="article__doi"><a href="https://doi.org/10.24963/ijcai.2026/15">https://doi.org/10.24963/ijcai.2026/15</a></p>
+                                        <h2>Keywords</h2>
+                <ul>
+                                            <li>Agent-based and Multi-agent Systems: Multi-agent learning</li>
+                                            <li>Agent-based and Multi-agent Systems: Coordination and cooperation</li>
+                                    </ul>
+                                    <p class="article__copyright">&copy; 2026 International Joint Conferences on Artificial Intelligence</p>
+        </aside>
+    </div>
+
+    <div class="article-tabs" data-tabs>
+        <div class="article-tabs__list" role="tablist">
+                            <button role="tab" id="tab-references" aria-controls="references" aria-selected="true">References (45)</button>
+                                        <button role="tab" id="tab-fulltext" aria-controls="fulltext" aria-selected="false">Full text</button>
+                                    <button role="tab" id="tab-cite" aria-controls="cite" aria-selected="false">Cite</button>
+            <button role="tab" id="tab-data" aria-controls="data" aria-selected="false">Data</button>
+        </div>
+
+                    <section role="tabpanel" id="references" aria-labelledby="tab-references">
+                <ol class="references">
+                                            <li value="1">
+                            [Bi et al., 2024] Zhangqian Bi, Yao Wan, Zheng Wang, Hongyu Zhang, Batu Guan, Fangxin Lu, Zili Zhang, Yulei Sui, Hai Jin, and Xuanhua Shi. Iterative refinement of project-level code context for precise code generation with compiler feedback. arXiv preprint arXiv:2403.16792, 2024.                                                                                </li>
+                                            <li value="2">
+                            [Chen et al., 2021] Mark Chen, Jerry Tworek, Heewoo Jun, Qiming Yuan, Henrique Ponde De Oliveira Pinto, Jared Kaplan, Harri Edwards, Yuri Burda, Nicholas Joseph, Greg Brockman, et al. Evaluating large language models trained on code. arXiv preprint arXiv:2107.03374, 2021.                                                                                </li>
+                                            <li value="3">
+                            [Clarke, 1971] Edward H. Clarke. Multipart pricing of pub- lic goods. Public Choice, 11(1):17-33, 1971.                                                                                </li>
+                                            <li value="4">
+                            [Dong et al., 2024] Yihong Dong, Xue Jiang, Zhi Jin, and Ge Li. Self-collaboration code generation via chatgpt. ACM Transactions on Software Engineering and Method- ology, 33(7):1-38, 2024.                                                                                </li>
+                                            <li value="5">
+                            [Dütting et al., 2019] Paul Dütting, Zhe Feng, Harikrishna Narasimhan, David C. Parkes, and Sai S. Ravindranath. Optimal auctions through deep learning. In Proceedings of the 36th International Conference on Machine Learn- ing (ICML), 2019.                                                                                </li>
+                                            <li value="6">
+                            [Gemp et al., 2022] Ian Gemp, Thomas Anthony, Janos Kramár, Tom Eccles, Andrea Tacchetti, and Yoram Bachrach. Designing all-pay auctions using deep learning and multi-agent simulation. Scientific Reports, 12:16937, 2022.                                                                                </li>
+                                            <li value="7">
+                            [Geng et al., 2024] Mingyang Geng, Shangwen Wang, Dezun Dong, Haotian Wang, Ge Li, Zhi Jin, Xiaoguang Mao, and Xiangke Liao. Large language models are few- shot summarizers: Multi-intent comment generation via in-context learning. In Proceedings of the 46th IEEE/ACM International Conference on Software Engineering, pages 1-13, 2024.                                                                                </li>
+                                            <li value="8">
+                            [Geng et al., 2026] Mingyang Geng, Shanzhi Gu, Zhipeng Liu, Chuanfu Xu, Zhaoyang Qu, and Haotian Wang. Failure localization in multi-agent code generation via knowledge-guided and transferable reasoning. In Proceed- ings of the AAAI Conference on Artificial Intelligence, vol- ume 40, pages 318-326, 2026.                                                                                </li>
+                                            <li value="9">
+                            [Gu, 2023] Qiuhan Gu. Llm-based code generation method for golang compiler testing. In Proceedings of the 31st ACM Joint European Software Engineering Conference and Symposium on the Foundations of Software Engineer- ing, pages 2201-2203, 2023.                                                                                </li>
+                                            <li value="10">
+                            [Hong et al., 2023] Sirui Hong, Xiawu Zheng, Jonathan Chen, Yuheng Cheng, Jinlin Wang, Ceyao Zhang, Zili Wang, Steven Ka Shing Yau, Zijuan Lin, Liyang Zhou, et al. Metagpt: Meta programming for multi-agent col- laborative framework. arXiv preprint arXiv:2308.00352, 3(4):6, 2023.                                                                                </li>
+                                            <li value="11">
+                            [Huang et al., 2023] Dong Huang, Jie M. Zhang, Michael Luck, Qingwen Bu, Yuhao Qing, and Heming Cui. Agent- coder: Multi-agent code generation with effective testing and self-optimization. arXiv preprint arXiv:2312.13010, 2023.                                                                                </li>
+                                            <li value="12">
+                            [Ishibashi and Nishimura, 2024] Yoichi Ishibashi and Yoshi- masa Nishimura. Self-organized agents: A llm multi-agent framework toward ultra large-scale code generation and optimization. arXiv preprint arXiv:2404.02183, 2024.                                                                                </li>
+                                            <li value="13">
+                            [Islam et al., 2024] Md Ashraful Islam, Mohammed Eunus Ali, and Md Rizwan Parvez. Mapcoder: Multi-agent code generation for competitive problem solving. arXiv preprint arXiv:2405.11403, 2024.                                                                                </li>
+                                            <li value="14">
+                            [Islam et al., 2025] Md. Ashraful Islam, Mohammed Eunus Ali, and Md. Rizwan Parvez. Codesim: Multi-agent code generation and problem solving through simulation-driven planning and debugging. In Findings of the North Amer- ican Chapter of the Association for Computational Lin- guistics (NAACL), 2025.                                                                                </li>
+                                            <li value="15">
+                            [Janis, 1972] Irving L Janis. Victims of groupthink: A psy- chological study of foreign-policy decisions and fiascoes. Houghton Mifflin, 1972.                                                                                </li>
+                                            <li value="16">
+                            [Jiang et al., 2024] Xue Jiang, Yihong Dong, Lecheng Wang, Zheng Fang, Qiwei Shang, Ge Li, Zhi Jin, and Wenpin Jiao. Self-planning code generation with large language models. ACM Transactions on Software Engi- neering and Methodology, 33(7):1-30, 2024.                                                                                </li>
+                                            <li value="17">
+                            [Li et al., 2024] Jia Li, Yunfei Zhao, Yongmin Li, Ge Li, and Zhi Jin. Acecoder: An effective prompting technique spe- cialized in code generation. ACM Transactions on Soft- ware Engineering and Methodology, 33(8):1-26, 2024.                                                                                </li>
+                                            <li value="18">
+                            [Lowe et al., 2017] Ryan Lowe, Yi Wu, Aviv Tamar, Jean Harb, Pieter Abbeel, and Igor Mordatch. Multi-agent actor-critic for mixed cooperative-competitive environ- ments. In Advances in Neural Information Processing Sys- tems 30 (NIPS 2017), 2017.                                                                                </li>
+                                            <li value="19">
+                            [Mahmud et al., 2025] Tarek Mahmud, Bin Duan, Corina Pasareanu, and Guowei Yang. Enhancing llm code gen- eration with ensembles: A similarity-based selection ap- proach. arXiv preprint arXiv:2503.15838, 2025.                                                                                </li>
+                                            <li value="20">
+                            [Milgrom and Weber, 1982] Paul R. Milgrom and Robert J. Weber. A theory of auctions and competitive bidding. Econometrica, 50(5):1089-1122, 1982.                                                                                </li>
+                                            <li value="21">
+                            [Mosca et al., 2022] Edoardo Mosca, Ferenc Szigeti, Stella Tragianni, Daniel Gallagher, and Georg Groh. Shap-based explanation methods: a review for nlp interpretability. In Proceedings of the 29th international conference on com- putational linguistics, pages 4593-4603, 2022.                                                                                </li>
+                                            <li value="22">
+                            [Myerson, 1981] Roger B. Myerson. Optimal auction de- sign. Mathematics of Operations Research, 6(1):58-73, 1981.                                                                                </li>
+                                            <li value="23">
+                            [Nash, 1950] John F. Nash. Equilibrium points in n-person games. Proceedings of the National Academy of Sciences, 36(1):48-49, 1950.                                                                                </li>
+                                            <li value="24">
+                            [Nash, 1951] John F. Nash. Non-cooperative games. Annals of Mathematics, 54(2):286-295, 1951.                                                                                </li>
+                                            <li value="25">
+                            [Nunez et al., 2024] Ana Nunez, Nafis Tanveer Islam, Sumit Kumar Jha, and Peyman Najafirad. Autosafecoder: A multi-agent framework for securing llm code generation through static analysis and fuzz testing. arXiv preprint arXiv:2409.10737, 2024.                                                                                </li>
+                                            <li value="26">
+                            [Perez et al., 2020] Ivan Perez, Frank Dedden, and Alwyn Goodloe. Copilot 3. Technical report, National Aeronau- tics and Space Administration, 2020.                                                                                </li>
+                                            <li value="27">
+                            [Qian et al., 2023] Chen Qian, Wei Liu, Hongzhang Liu, Nuo Chen, Yufan Dang, Jiahao Li, Cheng Yang, Weize Chen, Yusheng Su, Xin Cong, et al. Chatdev: Commu- nicative agents for software development. arXiv preprint arXiv:2307.07924, 2023.                                                                                </li>
+                                            <li value="28">
+                            [Riccobono et al., 2016] Francesca Riccobono, Manfredi Bruccoleri, and Andreas Größler. Groupthink and project performance: The influence of personal traits and inter- personal ties. Production and Operations Management, 25(4):609-629, 2016.                                                                                </li>
+                                            <li value="29">
+                            [Seo et al., 2025] Minju Seo, Jinheon Baek, Seongyun Lee, and Sung Ju Hwang. Paper2code: Automating code gen- eration from scientific papers in machine learning. arXiv preprint arXiv:2504.17192, 2025.                                                                                </li>
+                                            <li value="30">
+                            [Shoham and Leyton-Brown, 2008] Yoav Shoham and Kevin Leyton-Brown. Multiagent systems: Algorithmic, game-theoretic, and logical foundations. Cambridge University Press, 2008.                                                                                </li>
+                                            <li value="31">
+                            [Taylor, 1919] Frederick Winslow Taylor. The principles of scientific management. Harper &amp; brothers, 1919.                                                                                </li>
+                                            <li value="32">
+                            [Vergopoulos et al., 2025] Konstantinos Vergopoulos, Mark Niklas Müller, and Martin Vechev. Automated benchmark generation for repository-level coding tasks. arXiv preprint arXiv:2503.07701, 2025.                                                                                </li>
+                                            <li value="33">
+                            [Vickrey, 1961] William Vickrey. Counterspeculation, auc- tions, and competitive sealed tenders. Journal of Finance, 16(1):8-37, 1961.                                                                                </li>
+                                            <li value="34">
+                            [von Neumann and Morgenstern, 1944] John von Neumann and Oskar Morgenstern. Theory of Games and Economic Behavior. Princeton University Press, 1st edition, 1944.                                                                                </li>
+                                            <li value="35">
+                            [Wang et al., 2022] Haotian Wang, Wenjing Yang, Longqi Yang, Anpeng Wu, Liyang Xu, Jing Ren, Fei Wu, and Kun Kuang. Estimating individualized causal effect with confounded instruments. In Proceedings of the 28th ACM SIGKDD Conference on Knowledge Discovery and Data Mining, pages 1857-1867, 2022.                                                                                </li>
+                                            <li value="36">
+                            [Wang et al., 2023a] Haotian Wang, Kun Kuang, Long Lan, Zige Wang, Wanrong Huang, Fei Wu, and Wenjing Yang. Out-of-distribution generalization with causal feature sep- aration. IEEE Transactions on Knowledge and Data Engi- neering, 36(4):1758-1772, 2023.                                                                                </li>
+                                            <li value="37">
+                            [Wang et al., 2023b] Shangwen Wang, Mingyang Geng, Bo Lin, Zhensu Sun, Ming Wen, Yepang Liu, Li Li, Tegawendé F Bissyandé, and Xiaoguang Mao. Natural language to code: How far are we? In Proceedings of the 31st ACM joint European software engineering con- ference and symposium on the foundations of software en- gineering, pages 375-387, 2023.                                                                                </li>
+                                            <li value="38">
+                            [Wang et al., 2025] Haotian Wang, Haoxuan Li, Hao Zou, Haoang Chi, Long Lan, Wanrong Huang, and Wenjing Yang. Effective and efficient time-varying counterfac- tual prediction with state-space models. In The Thir- teenth International Conference on Learning Representa- tions, 2025.                                                                                </li>
+                                            <li value="39">
+                            [Wei et al., 2023] Yuxiang Wei, Zhe Wang, Jiawei Liu, Yifeng Ding, and Lingming Zhang. Magicoder: Empow- ering code generation with oss-instruct. arXiv preprint arXiv:2312.02120, 2023.                                                                                </li>
+                                            <li value="40">
+                            [Wei et al., 2024] Yuxiang Wei, Federico Cassano, Jiawei Liu, Yifeng Ding, Naman Jain, Zachary Mueller, Harm de Vries, Leandro Von Werra, Arjun Guha, and Lingming Zhang. Selfcodealign: Self-alignment for code generation. arXiv preprint arXiv:2410.24198, 2024.                                                                                </li>
+                                            <li value="41">
+                            [Wu et al., 2023] Qingyun Wu, Gagan Bansal, Jieyu Zhang, Yiran Wu, Beibin Li, Erkang Zhu, Li Jiang, Xiaoyun Zhang, Shaokun Zhang, Jiale Liu, et al. Autogen: En- abling next-gen llm applications via multi-agent conversa- tion. arXiv preprint arXiv:2308.08155, 2023.                                                                                </li>
+                                            <li value="42">
+                            [Wu et al., 2024] Qinyun Wu, Chao Peng, Pengfei Gao, Ruida Hu, Haoyu Gan, Bo Jiang, Jinhe Tang, Zhiwen Deng, Zhanming Guan, Cuiyun Gao, et al. Repomas- tereval: Evaluating code completion via real-world repos- itories. arXiv preprint arXiv:2408.03519, 2024.                                                                                </li>
+                                            <li value="43">
+                            [Zamfirescu-Pereira et al., 2025] JD Zamfirescu-Pereira, Eunice Jun, Michael Terry, Qian Yang, and Björn Hartmann. Beyond code generation: Llm-supported exploration of the program design space. In Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems, pages 1-17, 2025.                                                                                </li>
+                                            <li value="44">
+                            [Zhang et al., 2024a] Huan Zhang, Wei Cheng, Yuhan Wu, and Wei Hu. A pair programming framework for code generation via multi-plan exploration and feedback-driven refinement. In Proceedings of the 39th IEEE/ACM Inter- national Conference on Automated Software Engineering, pages 1319-1331, 2024.                                                                                </li>
+                                            <li value="45">
+                            [Zhang et al., 2024b] Jiayi Zhang, Jinyu Xiang, Zhaoyang Yu, Fengwei Teng, Xionghui Chen, Jiaqi Chen, Mingchen Zhuge, Xin Cheng, Sirui Hong, Jinlin Wang, et al. Aflow: Automating agentic workflow generation. arXiv preprint arXiv:2410.10762, 2024.                                                                                </li>
+                                    </ol>
+                <p class="tab-note">References were extracted automatically from the PDF and may contain errors.</p>
+            </section>
+        
+                    <section role="tabpanel" id="fulltext" aria-labelledby="tab-fulltext" hidden>
+                <p class="tab-note">Full text extracted automatically from the PDF; figures, tables and equations may differ. The PDF is the version of record.</p>
+                <div class="fulltext"><h2>1 Introduction</h2>
+<p>Empowered by recent advances in Large Language Models (LLMs), LLM-based agents have become increasingly promising for software development and project management [Dong et al., 2024; Hong et al., 2023; Ishibashi and Nishimura, 2024; Geng et al., 2024; Wang et al., 2023b; Geng et al., 2026], such as Copilot [Perez et al., 2020], Paper2Code [Seo et al., 2025], and Magicoder [Wei et al., 2023]. Notably, generating code for tasks with complex objectives [Bi et al., 2024; Zhang et al., 2024b] or large-scale codebases [Wu et al., 2024; Vergopoulos et al., 2025] increasingly resembles collaborative human workflows. This observation has motivated a growing line of research on structureaware multi-agent systems (MAS) for code generation [Hong et al., 2023; Islam et al., 2024; Wu et al., 2023].</p>
+<p>∗Chuanfu Xu and Haotian Wang are the corresponding authors.</p>
+<p>Existing MAS-based code generation frameworks demonstrate strong potential in emulating human collaboration [Hong et al., 2023; Wu et al., 2023; Islam et al., 2024; Dong et al., 2024; Huang et al., 2023]. For example, MetaGPT [Hong et al., 2023] enforces standardized operating procedures to decompose tasks and assign roles; AutoGen [Wu et al., 2023] coordinates specialized agents through structured dialogues; and MapCoder [Islam et al., 2024] decomposes code synthesis into collaborative stages. We refer to these structurally organized MAS workflows as Collaborative Code Generation (Figure 1, left).</p>
+<p>However, we observe an overlooked failure mode: existing collaborative frameworks often degenerate into a regime where a single agent dominates iterative interactions while other agents remain largely inactive. In such cases, enforced collaboration effectively collapses into a single-agent multiround process, which we term collaboration degeneration. In a preliminary study on HumanEval [Chen et al., 2021], this phenomenon occurs in 38.4% of non-routine tasks, leading to inefficient or incorrect solutions and undermining the original goal of autonomous MAS collaboration. To understand this issue, we draw inspiration from classical organization theory [Taylor, 1919], which highlights that sustainable cooperation requires a balance between collaboration and competition. Prior studies show that while collaboration provides stability, competition promotes role reallocation, solution diversity, and adaptive reflection, thereby mitigating stagnation [Janis, 1972]. Similar effects have been widely observed in human teams, where controlled competition prevents groupthink and fosters innovation [Riccobono et al., 2016]. These insights motivate a new perspective for MAS-based code generation.</p>
+<p>We therefore posit a pioneer viewpoint: introducing strategic competition, rather than relying on collaboration alone, is beneficial for MAS-driven code generation. By allowing agents to contest roles or propose alternative strategies when collaboration stalls, competition can break degenerative loops and stimulate diverse solutions. Despite supporting empirical evidence [Mahmud et al., 2025], it remains unclear how to systematically design competition-aware MAS frameworks for code generation. To fill this gap, we propose a Controllable Competitive Collaboration (C3) framework, inspired by organization theory and algorithmic game theory, to prevent collaboration degeneration in MAS-based code generation. C3 supports two typical competitive scenarios: (i) centralized competition without inter-agent communication, implemented via a Centralized Auction-Based Competition (CAB) mechanism; and (ii) decentralized competition with communication, realized through a Decentralized Communication-Aware Competition (DCC) mechanism. Our main contributions are summarized as follows:</p>
+<figure><figcaption><div class="caption">Figure 1: The SOP framework in MetaGPT often leads to collaboration degeneration, where one agent (e.g., Engineer) dominates while others contribute minimally. Our Controllable Competition approach actively mitigates this issue by introducing structured competitive interactions to re-engage all specialized agents.</div></figcaption><img src="/proceedings/2026/fulltext/15/image_000000_8b05231606a81c013b86d2529b58badc429e7066408b30a0d3d4b1e83baa8f3b.png"></figure>
+<ul>
+<li style="list-style-type: '· ';">We introduce a new perspective that strategic competition complements collaboration in MAS-based code generation, and propose the C3 framework with CAB and DCC mechanisms for centralized and decentralized settings, respectively;</li>
+<li style="list-style-type: '· ';">Extensive experiments on 70 complex tasks show that C3 reduces collaboration degeneration from 32.4% to 12.8%, improves executability by 19.9%, and substantially enhances novelty and diversity, with human evaluations confirming superior functionality, maintainability, and robustness.</li>
+</ul>
+<h2>2 RelatedWork</h2>
+<h2>2.1 Single-Agent Empowered Code Generation</h2>
+<p>Recent advancements in single-agent frameworks have enhanced code generation via architectural and context-aware optimizations [Gu, 2023; Jiang et al., 2024; Li et al., 2024; Zamfirescu-Pereira et al., 2025; Zhang et al., 2024a]. For instance, Self Code Align automates self-alignment through test-driven filtering, boosting performance on HumanEval+ [Wei et al., 2024]. [Gu, 2023] proposes an LLMbased pipeline for compiler fuzzing, improving testcase quality and coverage over traditional methods. PairCoder [Zhang et al., 2024a] introduces a pair-programming-inspired framework with Navigator and Driver agents, achieving strong benchmark results. Beyond these architectural innovations, recent work has also explored leveraging causal inference and state-space models for more robust and individualized predictions, spanning domains from counterfactual estimation to out-of-distribution generalization [Wang et al., 2022; Wang et al., 2023a; Wang et al., 2025].</p>
+<h2>2.2 Collaborative Multi-Agent Empowered Code Generation</h2>
+<p>Recent research has explored multi-agent collaboration to enhance code generation through improved reasoning, modularity, and fault isolation [Hong et al., 2023; Dong et al., 2024; Huang et al., 2023; Ishibashi and Nishimura, 2024; Islam et al., 2025; Nunez et al., 2024]. MetaGPT [Hong et al., 2023] employs Standardized Operating Procedures to emulate software engineering workflows. Self-collaboration frameworks organize agents into specialized roles like analysts or testers [Dong et al., 2024]. AgentCoder [Huang et al., 2023] integrates distinct agents for programming and testing, using structured feedback to achieve strong benchmark performance with reduced token cost.</p>
+<h2>2.3 Competitions in Game Theory: Insight of LLM-Agents</h2>
+<p>We briefly review two closely related domains from algorithmic game theory: auction theory and non-cooperative competitions. Classical auction mechanisms provide a foundation for incentive design in multi-agent systems [Vickrey, 1961; Myerson, 1981; Milgrom and Weber, 1982; Clarke, 1971], with recent advances integrating deep learning to synthesize revenue-maximizing mechanisms [D¨utting et al., 2019; Gemp et al., 2022]. Similarly, non-cooperative game theory offers principles for strategic interactions and equilibrium analysis [Nash, 1950; Nash, 1951; von Neumann and Morgenstern, 1944], with modern multi-agent reinforcement learning frameworks enabling efficient equilibrium approximations [Lowe et al., 2017]. These theoretical foundations suggest that structured competition and cooperation can be mutually reinforcing. Applied to multi-agent LLM code generation, they motivate the design of competitive mechanisms to complement collaboration, fostering innovation and robustness through strategic role interplay.</p>
+<h2>3 Definition of Collaboration Degeneration</h2>
+<p>We define collaboration degeneration as a phenomenon where two or more agent's Marginal Utility Contribution (MUC) consistently fall below a predefined threshold τ during multi-agent code generation: if the marginal utility of two or more agents, defined as the change in the solution quality due to the agent's input, remains below the threshold over several rounds, we classify this as Collaboration Degeneration. We calculate the MUC via the Shapley Value approach (SHAP) [Mosca et al., 2022], since SHAP can isolate the intrinsic contribution of each agent from others' contributions. The Shapley Value for agent i in round k is calculated as:</p>
+<figure><figcaption><div class="caption">Figure 2: Visualization of the marginal utility contribution.</div></figcaption><img src="/proceedings/2026/fulltext/15/image_000001_007f088ca13889dbb7a080cdb3a79129466b23620186c5868794425b7f801430.png"></figure>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>where S represents any subset of agents excluding i; Quality (S) is is any subset of agents excluding i; Quality (S ∪ {i}) is the solution quality produced when agent i joins the set S; |S| and |R| are the sizes of the subsets S and the total set of agents R, respectively. For example, in tasks like algorithmic design, a Product Manager agent may simply repeat the task description without refining functional requirements. A QA Engineer might use only the provided test cases, ignoring edge cases or coverage. The threshold τ is set based on domain-specific quality factors (e.g., correctness), typically set as 0.1. If at least two agents' MUC consistently falls below τ across rounds, collaboration degeneration is treated as occurred.</p>
+<p>Collaboration Degeneration in SOP-Driven Frameworks. The MinPath task requires constructing a lexicographically minimal path in a uniquely valued grid. MetaGPT's generic DFS+min, heap solution fundamentally misinterprets the problem: it fails to leverage the injective value domain and incorrectly prioritizes paths, violating lexicographic ordering. This failure stems from collaboration degeneration, a phenomenon observed in 38.4% of non-trivial HumanEval tasks [Chen et al., 2021], where only the Architect agent proposes a naive design while others passively follow, ignoring critical constraints.</p>
+<p>Competition as a Catalyst for Improvement. Introducing a basic competitive baseline, where agents of the same role independently propose solutions, demonstrates the potential of competition: the Product Manager surfaces domain constraints, the Architect designs an efficient O(N 2 ) constructive algorithm, and QA validates with targeted edge-cases. Figure 2 illustrates a shift from skewed to balanced agent contributions, confirming competition mitigates degeneration. However, this unstructured approach only improves 12.1% of all tasks, underscoring the need for more systematic and adaptive competition mechanisms to fully realize its benefits.</p>
+<h2>4 Methodology</h2>
+<p>In this section, we design two more refined mechanisms, inspired by centralized and decentralized algorithmic game theory [Shoham and Leyton-Brown, 2008], to instantiate compe- Algorithm 1 Hybrid Competition Mechanisms (CAB &amp; DCC)</p>
+<pre><code>Require: Agent set R, task T, metrics M, mode mode ∈ {CAB, DCC} Ensure: S∗ (CAB) or S ∗ (DCC) 1: if mode = CAB then ▷ Centralized Auction 2: for each phase P ∈ {PM, Arch, Eng, QA} do 3: for t = 1 to r do 4: S∗ ← arg maxi Score(S(t-1) i , M) ▷ Coordinator selects best 5: S(t) i ←Update(S(t-1) i , Feedback(S∗ , S(t-1) i )) ▷ Lossers refine 6: end for 7: Pass S∗ to next phase 8: end for 9: return S∗ 10: else if mode = DCC then ▷ Decentralized Competition 11: for each role P in parallel do 12: for t = 1 to r do 13: for each agent i ∈ RP do 14: I ← SelectInspiration({S(t-1) j }j̸=i) 15: S(t) i ←Evolve(S(t-1) i , I) ▷ Self-adapt using peers 16: end for 17: end for 18: S ∗P ← {S(t) i } 19: end for 20: return S ∗ = ⋃P S ∗P ▷ Solution pool 21: end if</code></pre>
+<p>titions inside the code generation frameworks. We emphasize that all agents in our framework are LLM-based (e.g., GPT4), autonomously handling code generation through natural language reasoning.</p>
+<h2>4.1 Framework Overview of C3</h2>
+<p>To address the limitations of purely collaborative workflows, we propose the Controllable Competitive Collaboration (C3) framework, which strategically integrates competition into multi-agent code generation. As illustrated in Figure 3, C3 introduces two competition mechanisms: (1) Centralized Auction-Based Competition (CAB), where a Coordinator Agent orchestrates structured bidding to select optimal proposals (e.g., choosing API designs via weighted scoring); and (2) Decentralized Communication-Aware Competition (DCC), where agents transparently observe and adapt based on peer solutions (e.g., hybridizing architectural designs after reviewing competitors' metrics). A key controllable property lets users steer competition toward specific objectives, such as executability, diversity, or innovation, via pre-defined evaluation metrics [Vergopoulos et al., 2025], enabling targeted and adaptive code generation.</p>
+<h2>4.2 Centralized Auction-Based Competition (CAB)</h2>
+<p>The CAB framework balances collaboration and competition through a sequential multi-stage process involving Product Managers, Architects, Engineers, and QA Engineers. A Coordinator Agent evaluates proposals at each stage using defined metrics, selects the best solution, and provides structured feedback to non-winning agents.</p>
+<figure><figcaption><div class="caption">Figure 3: Top. The prompts used for evaluating the strategies at different stages. Left. The architecture of Centralized Auction-Based Competition, and Right. The architecture of Decentralized Communication-Aware Competition.</div></figcaption><img src="/proceedings/2026/fulltext/15/image_000002_ded9499b7247410b3edc2511d9eb1ba7982b6013cb03f5b0532e8efc97238ed1.png"></figure>
+<p>Bidding &amp; Auction. Agents compete within each phase. The Coordinator evaluates proposals based on criteria such as Novelty, Feasibility, and SOP Compliance (PM/Architect phases), Implementability and Performance (Engineer phase), and Test Coverage and Robustness (QA phase). The highest-scoring proposal advances.</p>
+<p>Feedback Integration. The process is iterative. After evaluation, the Coordinator provides feedback to losing agents, who refine and resubmit their proposals. This cycle typically runs for 3-5 rounds until agent contributions stabilize, yielding a final solution that is innovative, compliant, and scores highly across key metrics. The overall workflow is illustrated in Figure 3.</p>
+<p>Algorithm 1 outlines two hybrid competition modes in the C3 framework. In CAB, a Coordinator agent sequentially selects the best proposal per phase and provides refinement feedback to losers, yielding a single optimized solution S∗ . In DCC, agents within each role operate in parallel, observe peer proposals, and self-adapt by incorporating competitors' inspirations, producing a diverse solution pool S ∗ .</p>
+<h2>4.3 Decentralized Communication-Aware Competition (DCC)</h2>
+<p>To systematically understand the design rationale of DCC, we contrast it with the CAB baseline across key architectural dimensions:</p>
+<p>Control Structure. CAB employs a centralized Coordinator Agent to govern each phase, while DCC adopts a decentralized, shared-message-pool architecture where agents transparently observe peer outputs and adapt autonomously.</p>
+<p>Evaluation Mechanism. Evaluation in CAB is conducted by a single arbiter using predefined metrics. In DCC, evaluation is distributed: each agent scores peer proposals using a standardized rubric, ensuring consistent yet peer-driven assessment.</p>
+<p>Feedback &amp; Adaptation. CAB relies on top-down feedback from the coordinator. DCC enables evolutionary adaptation: agents analyze peer proposals, selectively incorporate advantageous elements, and discard weaker strategies through a self-supervised, imitation-based refinement process. This mirrors evolutionary learning, where beneficial traits propagate via competitive peer observation.</p>
+<p>Exploration vs. Convergence. DCC balances exploration and convergence through three mechanisms: (1) role-specific standardized evaluation prompts that guide agents toward utility-aligned solutions; (2) empirically grounded limited adaptation rounds (typically 3-5); and (3) mutual visibility of proposals, which promotes convergence on high-scoring strategies via imitation, creating a self-organizing selection pressure.</p>
+<h2>5 Experiments</h2>
+<h2>5.1 Dataset Contribution: Extended SoftwareDev</h2>
+<p>Inspired by MetaGPT [Hong et al., 2023], we constructed a benchmark of 70 software development tasks, curated to replicate the categories and proportions described in the original work. Each task, defined by a natural language prompt, covers diverse categories including mini-games, visualization tools, utility applications, algorithmic challenges, and content generators. This dataset provides a comprehensive testbed for evaluating LLM-based agents in end-to-end development workflows, prioritizing diverse agent configurations and task types over isolated algorithmic challenges like HumanEval [Chen et al., 2021]. The task composition is detailed in Table 1.</p>
+<h2>5.2 Experimental Setting</h2>
+<p>All methods were evaluated under identical conditions to isolate methodological effects. We used GPT-4o as the base LLM on a homogeneous hardware configuration (8× RTX-4090 GPUs). The benchmark comprised 70 tasks from the SoftwareDev suite, each run with 3 random seeds. For CAB, each phase allowed 2-3 refinement rounds; for DCC, each role performed 3-5 internal adaptation rounds. The evaluation metric set M = {Novelty, Feasibility, SOP-Compliance, Performance} was held constant. A convergence threshold ϵ = 0.01 (relative score change per agent) enabled early termination. Each proposal was constrained to a maximum token length of 4096.</p>
+<table><caption><div class="caption">Table 1: Overview of Task Categories in the 70-Task SoftwareDev Benchmark</div></caption><tbody><tr><th>Category</th><th>Proportion</th><th>Example Task</th><th>Prompt Summary</th></tr><tr><td>Interactive Mini-Games</td><td>20/70 (28.6%)</td><td>Flappy Bird Game</td><td>Implement Flappy Bird in p5.js. The bird flies between pipes and flaps on mouse click. Ends on collision or fall. Score increases with each pipe passed.</td></tr><tr><td>Data Viz &amp; Dashboards</td><td>15/70 (21.4%)</td><td>Weather Dashboard</td><td>Python dashboard using OpenWeather API to show cur- rent weather and 5-day forecast. Include visualizations for temperature and humidity.</td></tr><tr><td>Utility Apps</td><td>18/70 (25.7%)</td><td>Excel Processor</td><td>Streamlit + Pandas app to upload and view Excel files, ap- ply filters, and get summary stats. Should be lightweight with editable output.</td></tr><tr><td>Algorithmic Challenges</td><td>10/70 (14.3%)</td><td>Music Transcriber</td><td>Transcribe music audio into sheet music using pitch track- ing, neural networks, and chromagram alignment.</td></tr><tr><td>Content Generators</td><td>7/70 (10.0%)</td><td>Press Release Bot</td><td>Python tool to fetch updates via APIs/social media and auto-generate press releases with tone/length options. Sup- ports PDF export.</td></tr></tbody></table>
+<h2>5.3 Research Question</h2>
+<p>We investigate three research questions to validate the effectiveness of our C3 framework.</p>
+<ul>
+<li style="list-style-type: '· ';">RQ1: Can C3 mitigate collaboration degeneration in multi-agent code generation?</li>
+<li style="list-style-type: '· ';">RQ2: Beyond degeneration prevention, does competition enhance other advantages of generated code artifacts, i.e., novelty and diversity?</li>
+<li style="list-style-type: '· ';">RQ3: What are the comparative benefits of centralized versus decentralized competition in multi-agent systems?</li>
+<li style="list-style-type: '· ';">RQ4: How can we balance competition and collaboration to maximize overall performance?</li>
+<li style="list-style-type: '· ';">RQ5: How do human evaluators perceive the quality of generated software artifacts in real-world case studies?</li>
+</ul>
+<h2>5.4 EvaluationMetrics and Baselines</h2>
+<p>To systematically assess model performance, we first adopt original metrics stated in [Hong et al., 2023]:</p>
+<ul>
+<li style="list-style-type: '· ';">Executability: Measures whether generated code runs without syntax or runtime errors, evaluating improvements in degeneration mitigation (RQ1).</li>
+<li>Executability = #of successful executions #of total code samples [Hong et al., 2023], where each code sample is executed in a sand-</li>
+</ul>
+<p>box with test input; success yields score 1, failure yields 0.</p>
+<ul>
+<li style="list-style-type: '· ';">Human Revision Cost: Quantifies the effort required to correct generated code to production quality (RQ1, RQ4). Revision Cost = 1N ∑Ni=1 edit scorei, where human annotators rate post-editing effort on a 1-10 scale, averaged across samples.</li>
+</ul>
+<p>Furthermore, we also employ more extensive dimensions of evaluations to compare and analyze competition and collaboration in below:</p>
+<ul>
+<li style="list-style-type: '· ';">Degeneration Rate: The proportion of tasks in which collaboration degeneration occurs, defined as cases where the Marginal Utility Contribution of at least two agents consistently falls below the predefined threshold τ (e.g., 0.1), indicating minimal effective contribution frommultiple roles.</li>
+<li style="list-style-type: '· ';">Novelty: Measures deviation from the reference solution (RQ2):</li>
+<li>Novelty = 1 - AST Similarity(G, R), where G is the generated code, R is the reference and similarity is com-</li>
+<li>puted by the tree edit distance.</li>
+<li style="list-style-type: '· ';">Diversity: Computes the average pairwise AST tree edit distance among 5 executable and minimally correct solutions per task by each method (RQ2, RQ4): Diversity = 1 M(M-1) ∑i̸=j AST Dist(Gi,Gj), where pairwise distance between M generated solutions using normalized AST tree edit distance.</li>
+<li style="list-style-type: '· ';">Task Ownership Entropy (TOE): Evaluates fairness in contribution distribution (RQ3). TOE = - ∑ni=1 pi log pi, where pi is the proportion of tasks won by agent i; higher values indicate more balanced participation.</li>
+<li style="list-style-type: '· ';">Adaptation Responsiveness Rate (ARR): Captures improvement frequency after peer feedback (RQ3). ARR = # of improved proposals post-feedback #of total proposals , where compares proposal quality before and after refinement rounds.</li>
+</ul>
+<table><caption><div class="caption">Table 2: Degeneration Rate vs. Code Quality Comparison, where the relative improvements of DCC are relative to MetaGPT.</div></caption><tbody><tr><th>Method</th><th>Exec. (%) ↑</th><th>Rev. Cost ↓</th><th>Deg. Rate (%) ↓</th></tr><tr><td>AgentCoder</td><td>70.4</td><td>7.3</td><td>39.7</td></tr><tr><td>ChatDev</td><td>70.9</td><td>6.9</td><td>35.1</td></tr><tr><td>MetaGPT</td><td>72.3</td><td>6.4</td><td>32.4</td></tr><tr><td>NC</td><td>78.6</td><td>5.2</td><td>26.3</td></tr><tr><td>CAB</td><td>82.1</td><td>4.3</td><td>18.9</td></tr><tr><td>DCC</td><td>86.7 (↑19.9%)</td><td>3.6 (↓47.8%)</td><td>12.8 (↓60.5%)</td></tr></tbody></table>
+<ul>
+<li style="list-style-type: '· ';">Feedback Utilization Score (FUS): Measures how often peer suggestions are reflected in final outputs (RQ3, RQ4). FUS = #of peer insights used # of insights provided , where counts explicit mentions or implementation of peer strategies in revised proposals.</li>
+</ul>
+<p>We choose five representative baseline methods as follows:</p>
+<ul>
+<li style="list-style-type: '· ';">MetaGPT [Hong et al., 2023] is a multi-agent framework using SOPs for collaboration, prone to collaboration degeneration.</li>
+<li style="list-style-type: '· ';">ChatDev [Qian et al., 2023] is a multi-agent system where LLM agents collaborate via chat across design, coding, and testing.</li>
+<li style="list-style-type: '· ';">AgentCoder [Huang et al., 2023] is a multi-agent framework with specialized programmer, test designer, and executor agents that refine code via feedback loops.</li>
+<li style="list-style-type: '· ';">Naive Competition (NC) serves as a baseline where agents independently generate and submit solutions; the best is selected based on evaluation metrics. It lacks any collaboration, prioritization, or communication.</li>
+<li style="list-style-type: '· ';">Isolated Competition (IC) represents a pure-competition baseline: agents work in complete isolation without communication or shared context. Unlike NC, it excludes all forms of collaboration.</li>
+</ul>
+<h2>5.5 Experimental Results</h2>
+<h2>RQ1: Effectiveness of C3 in Preventing collaboration degeneration</h2>
+<p>Table 2 shows that both CAB and DCC significantly reduce collaboration degeneration, with DCC achieving the lowest rate (12.8%) alongside the highest executability (86.7%) and lowest human revision cost (3.6). These results highlight the efficacy of structured competition in improving multi-agent coordination and solution quality. The superior performance of decentralized DCC over centralized CAB-and both over the NC baseline, indicates that fine-grained, peer-aware refinement yields more substantial gains than role-level auctions or unstructured diversity.</p>
+<h2>RQ2: Gains in Novelty and Diversity</h2>
+<p>This research question assesses how CAB and DCC enhance solution diversity and novelty. We evaluate across task categories using metrics for novelty, diversity, and semantic distance. As shown in Table 3, competitive mechanisms, especially the decentralized DCC, consistently outperform purely collaborative baselines, yielding more semantically varied and less templated solutions. The advantage is most pronounced in open-ended domains like Creative Content Generators and Algorithmic Challenges, where competition incentivizes exploring non-trivial designs. These results confirm that structured competition not only mitigates collaboration degeneration but actively fosters creativity and innovation.</p>
+<table><caption><div class="caption">Table 3: Diversity and Novelty Comparison by Task Category, where ↑ indicates the relative improvements of DCC over MetaGPT.</div></caption><tbody><tr><th>Category</th><th>Method</th><th>Novelty (%) ↑</th><th>Diversity ↑</th></tr><tr><td rowspan="2">Mini-Games</td><td>AgentCoder ChatDev MetaGPT NC CAB DCC</td><td>51.2 52.4 54.3 57.8 61.4 66.7 (↑22.8%) 50.7</td><td>0.36 0.38 0.42 0.49 0.56 0.69 (↑64.3%)</td></tr><tr><td>AgentCoder ChatDev MetaGPT</td><td>52.0 52.9 56.3</td><td></td></tr><tr><td rowspan="6">Dashboards</td><td></td><td></td><td>0.34</td></tr><tr><td></td><td></td><td>0.36</td></tr><tr><td></td><td></td><td>0.39</td></tr><tr><td>NC</td><td></td><td>0.46</td></tr><tr><td>CAB</td><td>60.2</td><td>0.52</td></tr><tr><td>DCC</td><td>65.5 (↑23.8%)</td><td>0.65 (↑66.7%)</td></tr><tr><td rowspan="7">Utilities</td><td>AgentCoder</td><td>50.9</td><td>0.35</td></tr><tr><td>ChatDev</td><td>51.8</td><td>0.37</td></tr><tr><td>MetaGPT</td><td>53.5</td><td>0.41</td></tr><tr><td>NC</td><td>56.7</td><td>0.47</td></tr><tr><td>CAB</td><td>61.0</td><td>0.55</td></tr><tr><td>DCC</td><td></td><td>0.67 (↑63.4%)</td></tr><tr><td></td><td>66.1 (↑23.6%)</td><td></td></tr><tr><td rowspan="6">Algorithms</td><td>AgentCoder</td><td>49.8</td><td>0.33</td></tr><tr><td>ChatDev</td><td>50.6</td><td>0.35</td></tr><tr><td>MetaGPT</td><td>51.8</td><td>0.36</td></tr><tr><td>NC</td><td>58.2</td><td>0.47</td></tr><tr><td>CAB</td><td>63.4</td><td>0.54</td></tr><tr><td>DCC</td><td>69.5 (↑34.2%)</td><td>0.70 (↑94.4%)</td></tr><tr><td rowspan="6">Creativity</td><td>AgentCoder</td><td>51.0</td><td>0.34</td></tr><tr><td>ChatDev</td><td>52.2</td><td>0.37</td></tr><tr><td>MetaGPT</td><td>55.0</td><td>0.40</td></tr><tr><td>NC</td><td>60.1</td><td>0.50</td></tr><tr><td>CAB</td><td>65.7</td><td>0.58</td></tr><tr><td>DCC</td><td>71.2 (↑29.5%)</td><td>0.72 (↑80.0%)</td></tr></tbody></table>
+<table><caption><div class="caption">Table 4: CAB vs. DCC Mechanisms, where ↑ means the relative improvements of DCC over CAB.</div></caption><tbody><tr><th>Competition Strategy</th><th>TOE ↑</th><th>ARR ↑</th><th>FUS ↑</th></tr><tr><td>NC</td><td>1.11</td><td>0.38</td><td>1.7</td></tr><tr><td>CAB</td><td>1.42</td><td>0.61</td><td>3.8</td></tr><tr><td>DCC</td><td>1.78 (↑25.4%)</td><td>0.75 (↑23.0%)</td><td>5.1 (↑34.2%)</td></tr></tbody></table>
+<h2>RQ3: Centralized vs. Decentralized Competition</h2>
+<p>Table 4 compares NC, CAB, and DCC. DCC outperforms CAB across all metrics, achieving higher Task Ownership Entropy (1.78), Adaptation Responsiveness (0.75), and Feedback Utilization (5.1), indicating richer peer-driven learning. In contrast, CAB offers controlled convergence but limits cross-agent adaptability, while NC performs poorly due to a lack of structured coordination. The results suggest a trade-off: CAB provides structural clarity, whereas DCC fosters emergent collaboration and innovation.</p>
+<figure><figcaption><div class="caption">Figure 4: Comparison of MetaGPT and DCC on a comic generation task. The top side shows task requirements and role-level outputs; the bottom side compares final comic outputs from MetaGPT (top) and DCC (bottom), highlighting differences in agent collaboration.</div></figcaption><img src="/proceedings/2026/fulltext/15/image_000003_fdb0cb295550391a9231650ef18128b24d3051fb70836cb045c41f00010af84e.png"></figure>
+<table><caption><div class="caption">Table 5: Comparison of Collaboration and Competition Strategies.</div></caption><tbody><tr><th>Method</th><th>Exec. (%) ↑</th><th>Innovation ↑</th><th>Diversity ↑</th><th>Cost ↓</th></tr><tr><th>MetaGPT (Collab-Only)</th><td>72.3</td><td>53.5</td><td>0.41</td><td>6.4</td></tr><tr><th>IC (Comp-Only)</th><td>68.4</td><td>69.5</td><td>0.73</td><td>7.8</td></tr><tr><th>NC (Hybrid)</th><td>78.6</td><td>57.5</td><td>0.48</td><td>5.2</td></tr><tr><th>CAB (Hybrid)</th><td>82.1</td><td>61.7</td><td>0.55</td><td>4.3</td></tr><tr><th>DCC (Hybrid)</th><td>86.7</td><td>67.1</td><td>0.68</td><td>3.6</td></tr></tbody></table>
+<h2>RQ4: Balancing Competition and Collaboration</h2>
+<p>Table 5 examines the collaboration-competition tradeoff. Purely collaborative methods yield lower innovation, while purely competitive ones increase revision costs and reduce executability. Hybrid approaches, especially DCC, best balance executability, innovation, and revision cost, demonstrating the synergy of structured competition built on collaborative foundations.</p>
+<h2>RQ5: Human Evaluation and Case Study</h2>
+<p>To complement automatic metrics, we conducted a human evaluation with 10 experienced Python developers on all the 70 cases and evaluated 5 methods, i.e., DCC, CAB, Naive Competition, IC, and MetaGPT, resulting in 350 cases. Each annotator reviewed 35 cases covering all methods, followed by cross-validation to ensure consistency. Ratings were assigned on a 1-5 scale across three dimensions: functional completeness, code readability/maintainability, and robustness. The detailed definitions are: (1) Functional Completeness: Assesses if the solution meets all required features; (2) Code Readability/Maintainability: Evaluates the clarity, organization, and ease of maintaining the code. (3) Robustness: Measures how well the solution handles edge cases, errors.</p>
+<p>Human evaluators achieved &gt;94% inter-annotator agreement. As shown in Table 6, DCC excels in functionality (4.0), robustness (3.8), and ties for best maintainability (3.8), demonstrating the strength of structured competition. CAB also performs strongly, particularly in functionality (3.8). In contrast, pure collaboration (MetaGPT) and pure competition (IC) exhibit notably lower robustness (2.9 and 2.8). While IC slightly improves functionality over MetaGPT, its maintainability suffers (3.4) due to lacking architectural coherence. Overall, hybrid competition-collaboration strategies, especially DCC, best balance creativity and stability. A case study from Creative Content Generation (Figure 4) further illustrates this: MetaGPT exhibits collaboration degeneration, producing a basic, unstructured text-only comic from minimal agent coordination.</p>
+<table><caption><div class="caption">Table 6: Results of Human Evaluation between different collaboration and competition strategies.</div></caption><tbody><tr><th>Method</th><th>Functionality ↑</th><th>Maintainability ↑</th><th>Robustness ↑</th></tr><tr><th>MetaGPT</th><td>3.2</td><td>3.6</td><td>2.9</td></tr><tr><th>IC</th><td>3.4</td><td>3.4</td><td>2.8</td></tr><tr><th>NC</th><td>3.5</td><td>3.8</td><td>3.2</td></tr><tr><th>CAB</th><td>3.8</td><td>3.8</td><td>3.6</td></tr><tr><th>DCC</th><td>4.0</td><td>3.8</td><td>3.8</td></tr></tbody></table>
+<h2>6 Conclusion</h2>
+<p>This paper addresses collaboration degeneration in multiagent code generation, where collaborative systems degrade into single-agent dominance, by introducing the Controllable Competitive Collaboration (C3) framework. C3 integrates Centralized Auction-Based and Decentralized Communication-Aware competition mechanisms to actively foster engagement and innovation. Evaluated on 70 full-stack tasks, C3 significantly improves executability, diversity, and code quality, demonstrating that structured competition catalyzes collaborative intelligence. Future work includes dynamic role switching, cross-domain generalization (e.g., law or science), and human-in-the-loop reinforcement. Our study is the first to formally define and systematically mitigate collaboration degeneration through controlled competitive dynamics.</p>
+<h2>Ethical Statement</h2>
+<p>There are no ethical issues.</p>
+<h2>Acknowledgments</h2>
+<p>This work is supported in part by the NUDT Youth Independent Innovation Science Fund under Grant No.ZK25-20.</p></div>
+            </section>
+        
+        
+        <section role="tabpanel" id="cite" aria-labelledby="tab-cite" hidden>
+            <div class="cite" data-cite>
+                <div class="cite__formats" role="radiogroup" aria-label="Citation format">
+                                            <button type="button" data-format="acm" aria-pressed="true">ACM</button>
+                                            <button type="button" data-format="apa" aria-pressed="false">APA</button>
+                                            <button type="button" data-format="bibtex" aria-pressed="false">BibTeX</button>
+                                            <button type="button" data-format="ris" aria-pressed="false">RIS</button>
+                                    </div>
+                                    <div class="cite__text" data-format-text="acm" >Shanzhi Gu, Mingyang Geng, Yihong Dong, Yunxin Mao, Zhaoyang Qu, Hao Zou, Ruochun Jin, Zhipeng Liu, Chuanfu Xu, and Haotian Wang. 2026. Mitigating Collaboration Degeneration in Multi-Agent Code Generation via a Controllable Competitive Collaboration Approach. In <i>Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence, IJCAI-26</i>. IJCAI, 127–135. https://doi.org/10.24963/ijcai.2026/15</div>
+                                    <div class="cite__text" data-format-text="apa" hidden>Gu, S., Geng, M., Dong, Y., Mao, Y., Qu, Z., Zou, H., Jin, R., Liu, Z., Xu, C., &amp; Wang, H. (2026). Mitigating Collaboration Degeneration in Multi-Agent Code Generation via a Controllable Competitive Collaboration Approach. In <i>Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence, IJCAI-26</i> (pp. 127–135). IJCAI. https://doi.org/10.24963/ijcai.2026/15</div>
+                                                    <pre class="cite__text" data-format-text="bibtex" hidden>@inproceedings{ijcai2026p15,
+  title     = {Mitigating Collaboration Degeneration in Multi-Agent Code Generation via a Controllable Competitive Collaboration Approach},
+  author    = {Gu, Shanzhi and Geng, Mingyang and Dong, Yihong and Mao, Yunxin and Qu, Zhaoyang and Zou, Hao and Jin, Ruochun and Liu, Zhipeng and Xu, Chuanfu and Wang, Haotian},
+  booktitle = {Proceedings of the Thirty-Fifth International Joint Conference on
+               Artificial Intelligence, {IJCAI-26}},
+  publisher = {International Joint Conferences on Artificial Intelligence Organization},
+  editor    = {Diego Calvanese},
+  pages     = {127--135},
+  year      = {2026},
+  month     = {8},
+  note      = {Main Track},
+  doi       = {10.24963/ijcai.2026/15},
+  url       = {https://doi.org/10.24963/ijcai.2026/15},
+}
+</pre>
+                                    <pre class="cite__text" data-format-text="ris" hidden>TY  - CPAPER
+TI  - Mitigating Collaboration Degeneration in Multi-Agent Code Generation via a Controllable Competitive Collaboration Approach
+AU  - Gu, Shanzhi
+AU  - Geng, Mingyang
+AU  - Dong, Yihong
+AU  - Mao, Yunxin
+AU  - Qu, Zhaoyang
+AU  - Zou, Hao
+AU  - Jin, Ruochun
+AU  - Liu, Zhipeng
+AU  - Xu, Chuanfu
+AU  - Wang, Haotian
+T2  - Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence, IJCAI-26
+PB  - International Joint Conferences on Artificial Intelligence Organization
+PY  - 2026
+SP  - 127
+EP  - 135
+DO  - 10.24963/ijcai.2026/15
+UR  - https://doi.org/10.24963/ijcai.2026/15
+ER  - 
+</pre>
+                                <button type="button" class="button" data-copy>Copy</button>
+                <span class="cite__copied" role="status" hidden>Copied</span>
+            </div>
+        </section>
+
+        <section role="tabpanel" id="data" aria-labelledby="tab-data" hidden>
+            <p>Machine-readable versions of this paper, for tools and AI agents:</p>
+            <ul>
+                <li><a href="/proceedings/2026/15.md">Markdown</a> — metadata, abstract, full text and references</li>
+                <li><a href="/proceedings/2026/15.json">JSON</a> — metadata and structured references</li>
+                <li><a href="/proceedings/2026/bibtex/15">BibTeX</a></li>
+            </ul>
+        </section>
+    </div>
+
+            <nav class="volume-nav article-nav" aria-label="Previous and next paper">
+                            <a class="volume-nav__prev" rel="prev" href="/proceedings/2026/14"><span>Previous paper <strong>Going Beyond the Edge: Distributed Inference of Transformer Models on Ultra-Low-Power Wireless Devices</strong></span></a>
+                                        <a class="volume-nav__next" rel="next" href="/proceedings/2026/16"><span>Next paper <strong>What Affects the Stability of Tool Learning? An Empirical Study on the Robustness of Tool Learning Frameworks</strong></span></a>
+                    </nav>
+    </div>
+        </div>
+    </article>
+</main>
+
+<section class="image-grid">
+            <a class="image-grid__tile" href="https://ijcai.org/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/welcome.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">Welcome</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/future_conferences/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/future-conferences.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">Future Conferences</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/aijd/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/ai-journal.png" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">AI Journal Division</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/ijcai_proceedings/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/proceedings.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">IJCAI Proceedings</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/aboutijcai/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/about.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">About IJCAI</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/awards/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/awards.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">IJCAI Awards</span>
+        </a>
+    </section>
+
+<footer class="site-footer">
+    <div class="site-footer__bottom">
+        <div class="container">
+            <div class="footer-columns">
+                                    <div class="footer-column">
+                        <ul id="menu-footer-1" class="footer-menu"><li id="menu-item-250" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-250"><a href="https://ijcai.org/future_conferences/">Conferences</a>
+<ul class="sub-menu">
+	<li id="menu-item-251" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-251"><a href="https://ijcai.org/future_conferences/">Future Conferences</a></li>
+	<li id="menu-item-252" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-252"><a href="https://ijcai.org/past_conferences/">Past Conferences</a></li>
+</ul>
+</li>
+<li id="menu-item-253" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-253"><a href="https://ijcai.org/ijcai_proceedings/">Proceedings</a>
+<ul class="sub-menu">
+	<li id="menu-item-255" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-255"><a href="https://ijcai.org/ijcai_proceedings/">IJCAI Proceedings</a></li>
+	<li id="menu-item-424" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-424"><a href="https://ijcai.org/ai_for_good_symposium/">AI for Good Symposium</a></li>
+</ul>
+</li>
+<li id="menu-item-256" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-256"><a href="https://ijcai.org/awards/">Awards</a></li>
+</ul>                    </div>
+                                    <div class="footer-column">
+                        <ul id="menu-footer-2" class="footer-menu"><li id="menu-item-257" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-257"><a href="https://ijcai.org/trustees/current_trustees/">Trustees/officers</a>
+<ul class="sub-menu">
+	<li id="menu-item-258" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-258"><a href="https://ijcai.org/trustees/current_trustees/">Current trustees</a></li>
+	<li id="menu-item-259" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-259"><a href="https://ijcai.org/trustees/trustees_elect/">Trustees Elect</a></li>
+	<li id="menu-item-260" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-260"><a href="https://ijcai.org/officers/ijcai_secretariat/">IJCAI Secretariat</a></li>
+	<li id="menu-item-261" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-261"><a href="https://ijcai.org/officers/sponsorship_publicity/">IJCAI Sponsorship and Publicity Officers</a></li>
+	<li id="menu-item-262" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-262"><a href="https://ijcai.org/officers/ijcai_team/">IJCAI Team</a></li>
+	<li id="menu-item-263" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-263"><a href="https://ijcai.org/officers/local_arrangements_chairs/">Local Arrangements Chairs</a></li>
+	<li id="menu-item-264" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-264"><a href="https://ijcai.org/trustees/former_trustees_serving_on_the_executive_committee/">Former Trustees serving on the Executive Committee</a></li>
+	<li id="menu-item-265" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-265"><a href="https://ijcai.org/officers/other_former_officers/">Other Former Officers</a></li>
+</ul>
+</li>
+</ul>                    </div>
+                                    <div class="footer-column">
+                        <ul id="menu-footer-3" class="footer-menu"><li id="menu-item-266" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-266"><a href="https://ijcai.org/aijd/">AI Journal</a></li>
+<li id="menu-item-267" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-267"><a href="https://ijcai.org/aboutijcai/">About</a>
+<ul class="sub-menu">
+	<li id="menu-item-268" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-268"><a href="https://ijcai.org/aboutijcai/">About IJCAI</a></li>
+	<li id="menu-item-313" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-313"><a href="https://ijcai.org/documents/">Documents</a></li>
+	<li id="menu-item-269" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-269"><a href="https://ijcai.org/contact/">Contact Information</a></li>
+</ul>
+</li>
+</ul>                    </div>
+                            </div>
+
+            <a href="#top" class="back-to-top">
+                <span class="back-to-top__triangle"></span>
+                <span>Back to top</span>
+            </a>
+
+            <div class="legal-row">
+                                <a href="https://ijcai.org/publication_ethics/">Publication Ethics</a>
+                                                    <a href="https://ijcai.org/privacy_policy/">Privacy</a>
+                                <span>&copy; 2026 International Joint Conferences on Artificial Intelligence</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/ijcai/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--text-shadow--light: 0.05em 0.05em 0.1em rgba(0, 0, 0, 0.3);--wp--preset--text-shadow--strong: 0.1em 0.1em 0.25em rgba(0, 0, 0, 0.5);--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}.has-light-text-shadow{text-shadow: var(--wp--preset--text-shadow--light) !important;}.has-strong-text-shadow{text-shadow: var(--wp--preset--text-shadow--strong) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+<script id="ijcai-archive-js" src="https://ijcai.org/wp-content/themes/ijcai/assets/js/archive.js?ver=1.3.0"></script>
+<script id="ijcai-main-js" src="https://ijcai.org/wp-content/themes/ijcai/assets/js/main.js?ver=1.0.2"></script>
+<script id="wp-emoji-settings" type="application/json">
+{"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"https://ijcai.org/wp-includes/js/wp-emoji-release.min.js?ver=7.2"}}
+</script>
+<script type="module">
+/*! This file is auto-generated */
+var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof HTMLScriptElement))throw new Error("Element missing: "+e);const o=JSON.parse(t.text),s=(window._wpemojiSettings=o,"wpEmojiSettingsSupports"),i=["flag","emoji"];function c(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(s,JSON.stringify(t))}catch(e){}}function p(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const r=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===r[t])}function f(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,r){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!r(e,"\ud83e\udec8")}}function l(e,t,n,r){let a;if(!(a=("undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0})))throw new Error("Unable to obtain a 2D context for the emoji support tests.");a.textBaseline="top",a.font="600 32px Arial";const o={};return e.forEach(e=>{o[e]=t(a,e,n,r)}),o}function g(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}o.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{var e=function(){try{var e=sessionStorage.getItem(s);if(null===e)return null;var t=JSON.parse(e);if("object"==typeof t&&"number"==typeof t.timestamp&&(new Date).valueOf()<t.timestamp+604800&&"object"==typeof t.supportTests)return t.supportTests}catch(e){}return null}();if(e)t(e);else{if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&"function"==typeof URL.createObjectURL&&"undefined"!=typeof Blob)try{var n="postMessage("+l.toString()+"("+[JSON.stringify(i),u.toString(),p.toString(),f.toString()].join(",")+"));",r=new Blob([n],{type:"text/javascript"});const a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=e=>{c(e.data),a.terminate(),t(e.data)})}catch(e){}e=l(i,u,p,f);c(e),t(e)}}).then(e=>{for(const a in e){var t=a,n=e[t];o.supports[t]=n,o.supports.everything=o.supports.everything&&n,"flag"!==t&&(o.supports.everythingExceptFlag=o.supports.everythingExceptFlag&&n)}var r;o.supports.everythingExceptFlag=o.supports.everythingExceptFlag&&!o.supports.flag,o.supports.everything||((r=o.source||{}).concatemoji?g(r.concatemoji):r.wpemoji&&r.twemoji&&(g(r.twemoji),g(r.wpemoji)))});
+//# sourceURL=https://ijcai.org/wp-includes/js/wp-emoji-loader.min.js
+</script>
+</body>
+</html>

@@ -1,0 +1,1814 @@
+Optimal Self-Consistency for Efficient Reasoning with Large Language Models
+Austin Feng 1 Marius Alonso 2 Ambroise Odonnat 2 3 Vasilii Feofanov 2 4 Ievgen Redko 2
+Abstract
+Self-consistency (SC) is a widely used test-time
+inference technique for improving performance in
+chain-of-thought reasoning. It consists of generat-
+ing multiple responses, or “samples,” from a large
+language model (LLM) and selecting the most
+frequent answer. This procedure can naturally be
+viewed as a majority vote or empirical mode esti-
+mation. Despite its effectiveness, self-consistency
+is prohibitively expensive at scale when naively
+applied to datasets, and it lacks a unified theo-
+retical understanding of sample efficiency and
+scaling behavior. In this paper, we provide the
+first comprehensive analysis of SC’s scaling be-
+havior and its variants, drawing on mode estima-
+tion and voting theory. We derive and empirically
+validate power law scaling for self-consistency
+across datasets, and analyze the sample efficiency
+for fixed-allocation and dynamic-allocation sam-
+pling schemes. From these insights, we introduce
+Blend-ASC, a novel variant of self-consistency
+that dynamically allocates samples to questions
+during inference, achieving state-of-the-art sam-
+ple efficiency. Our approach uses 4.8× fewer
+samples than vanilla SC on average, outperform-
+ing both fixed- and dynamic-allocation SC base-
+lines, thereby demonstrating the superiority of
+our approach in terms of efficiency. In contrast
+to existing variants, we note that Blend-ASC is
+hyperparameter-free, supports batching, and can
+fit any budget of samples, ensuring it can be easily
+applied to any self-consistency application.
+1. Introduction
+Test-time inference has emerged as a promising direction
+for improving the performance of large language models
+1Yale University, New Haven, CT, USA; Work done during
+an internship at Noah’s Ark Lab 2Noah’s Ark Lab, Paris, France
+3Inria, Rennes, France 442.com, Amsterdam, Netherlands. Corre-
+spondence to: Austin Feng <austin.feng@yale.edu>.
+Proceedings of the 43 rd International Conference on Machine
+Learning, Seoul, South Korea. PMLR 306, 2026. Copyright 2026
+by the author(s).
+(LLMs) on reasoning-intensive tasks (Wei et al., 2022; Snell
+et al., 2025). These techniques encourage models to “think
+more” by either exploring diverse reasoning paths (Yao
+et al., 2023) or producing longer outputs (Muennighoff
+et al., 2025). Among such approaches, Self-Consistency
+(SC) (Wang et al., 2023), also known as Vote @ n, has be-
+come widely adopted due to its simplicity and efficiency.
+For each question, it suffices to sample n chain-of-thought
+generations and select the most frequent answer. In other
+words, SC is equivalent to a plurality vote across the sam-
+pled outputs, and can be viewed as selecting the empirical
+mode of the LLM’s answer distribution. Beyond improving
+the accuracy of LLMs, SC was also successfully used for
+preference optimization (Prasad et al., 2025) and enhancing
+the reliability of LLMs (Novikova et al., 2025), making it
+an active research topic as confirmed by numerous recent
+publications (Huang et al., 2024; Zhang et al., 2024; Cheng
+et al., 2025; Abdulaal et al., 2025).
+Despite the clear ties of SC to mode estimation and voting
+theory, most attempts to improve or analyze it have relied on
+ad-hoc statistical methods or semantic approaches (Du et al.,
+2025; Chen et al., 2023), often overlooking insights from the
+rich existing literature. The absence of these fundamental
+approaches leaves SC and its variants without a principled
+analysis of their sample efficiency, as well as provable guar-
+antees. Yet such an analysis is essential, since SC can be
+highly inefficient at scale. Under a fixed sampling budget,
+vanilla SC distributes samples uniformly across questions,
+regardless of their difficulty. The efficiency could be im-
+proved by allocating samples adaptively, focusing more on
+harder questions (Aggarwal et al., 2023; Li et al., 2024).
+While such adaptive variants of SC are able to dramatically
+enhance efficiency, they remain rather underexplored. To
+address this gap, this work provides a comprehensive anal-
+ysis of the sample efficiency of SC and its related variants
+using mode-estimation and voting theory results.
+We show that SC follows power-law scaling and identify
+variants with accelerated and even exponential error de-
+cay. Following our analysis, we introduce Blend-ASC, a
+novel adaptive SC algorithm that achieves the best empirical
+sample efficiency. Motivated by existing mode estimation
+results, our algorithm matches the initial performance of ex-
+isting SC variants in the low-sample regime and outperforms
+all variants at scale. To ensure ease of use for practition-
+1
+
+Optimal Self-Consistency for Efficient Reasoning with LLMs
+LLM
+Figure 1. (Left) Illustration of the vanilla self-consistency (SC) approach. (Middle) We derive and experimentally validate scaling laws of
+SC in our work. (Right) Blend-ASC converges to the limiting answer the fastest.
+ers, we also adapt our method and existing methods to be
+hyperparameter-free. Ultimately, our algorithm leads to
+a significant improvement in sample efficiency, requiring
+4.8× fewer samples on average than vanilla SC.
+Our contributions are as follows:
+1. Theoretical analysis: We provide a first complete
+study establishing test-time scaling laws for SC, fixed-
+allocation SC, and dynamic-allocation SC. Our theoreti-
+cal results are tighter than previous work on per-question
+scaling (Huang et al., 2026) and are the first to cover
+fixed and dynamic allocation SC.
+2. Empirical validation: We validate our theoretical re-
+sults using three recent LLMs of varying sizes on three
+popular reasoning benchmarks, demonstrating their real-
+world applicability.
+3. Theory-informed SC: Following our theoretical anal-
+ysis, we introduce Blend-ASC, a SC variant that
+achieves optimal sample-efficiency for a given budget
+(Figure 1 (right)), without relying on expensive hyperpa-
+rameter tuning.
+2. Self-Consistency as Mode Estimation and
+Majority Vote
+Setup. Let q be an input question, fed to an LLM that
+outputs a chain-of-thought (CoT) yielding a final answer
+r. Let µ(·| q) be the distribution of such answers. We
+say that the LLM is aligned to a question q if the true
+response r∗ is the mode of the LLM distribution, i.e.,
+r∗ = argmaxr µ(r | q), and misaligned otherwise. Self-
+Consistency (SC), illustrated in Figure 1 (left), samples
+x CoT generations r1, . . . rx ∼ µ(r | q) and the output
+is the most frequent answer. In other words, an empiri-
+cal distribution ˆµx is generated based on x sampled an-
+swers, and the output of SC is the empirical mode rSC =
+argmaxr ˆµx(r | q) = argmaxr
+∑x
+i=1 1[ri = r]. One can
+notice that if the model is aligned to q, SC converges to the
+correct response as x → ∞ as ˆµx(·| q) converges to µ(·| q).
+Otherwise, SC converges to an incorrect response, which
+implies the model is inherently not capable of answering
+question q. Thus, SC sample efficiency is measured by the
+rate of convergence to the true mode. From a voting theory
+perspective, we can view the support of µ as a list of candi-
+dates, and each response ri is a vote from i.i.d voters who
+select candidates with probability µ(·| q).
+Per-question scaling. To understand the non-asymptotic
+behavior of self-consistency, we analyze its convergence
+rate on a single question. Considering an aligned question
+q, we upper bound the expected error of SC defined by
+err(x, q) = P[rSC ̸= r∗]
+= P
+[
+argmax
+r
+ˆµx(r | q) ̸= argmax
+r
+µ(r | q)
+]
+.
+We call err(x, q) over aligned questions q the reducible
+error. For misaligned questions, the goal is to derive the
+upper-bound on the accuracy as measured by 1 − err(x, q).
+This quantity is expected to decrease as it is calculated over
+questions to which the LLM provides the wrong answer.
+Existing voting theory results grow unbounded as the num-
+ber of candidates, or unique responses, increases (Aeeneh
+et al., 2025; Hu et al., 2024). However, LLMs can vacu-
+ously produce infinite unique responses.1 We extend the
+error bound in Aeeneh et al. (2025) to handle numerous
+candidates. We address this by grouping the tail of low-
+probability responses in µ(·| q), deriving a stronger bound
+by bounding P [rSC ̸= r∗] over top k ≪ K answers.
+Theorem 1. Without loss of generality, we consider
+the unique responses sorted according to µ(·| q) in
+descending order, denoting their corresponding prob-
+1For a free-response math question, the set of unique responses
+could be the set of integers.
+2We use x ≥ 4 for GPQA-Diamond for sufficient sample size.
+2
+
+Optimal Self-Consistency for Efficient Reasoning with LLMs
+Figure 2. Margin decay. Margin correlates with decay rate across several model and dataset combinations, where decay is fit for x ≥ 16
+for ϵ to have negligible impact on the bound.2
+abilities by p1 ≥ p2 ≥ p3 ≥ . . . . Let ¯pk = ∑ i≥k pi
+with k that satisfies ¯pk < p2. Then, for the empirical
+distribution ˆµx from x samples, the reducible error
+satisfies
+err(x, q) ≤ exp(−x((√p1 − √p2)2 + ϵ))
+with ϵ → 0 as x → ∞ with rate O
+(
+log x
+x
+)
+. For
+misaligned q, the bound holds for 1 − err(x, q).
+The proof is deferred to Section C.1. By restricting k to the
+smallest integer such that ¯pk < p2, we substantially reduce
+the effective number of candidates. In general, Theorem 1
+demonstrates exponential error convergence with rate m =
+(√p1 −√p2)2, which we refer to as the margin. The margin
+reflects model confidence by quantifying the gap between
+its most likely answer and the second most likely one. Note
+that Li et al. (2025) and Huang et al. (2026) also consider the
+notion of margin, while in a broader range of unsupervised
+learning tasks, it is common to rely on empirical margin
+distributions, even when the estimates may be potentially
+noisy (Feofanov et al., 2024; Xie et al., 2024).
+To validate Theorem 1, we consider three recent models,
+Llama-3.2-3B, Qwen-2.5-Math, and Qwen-2.5-32B, eval-
+uated on MMLU, MATH, and GPQA-Diamond. For each
+question, we estimate the margin using 100 samples. We
+calculate the empirical decay rate by fitting an exponential
+curve to the mode estimation error. Figure 2 shows that all
+models’ performance exhibits a clear correlation between
+the margin and the error decay rate with an increasing num-
+ber of voting samples. This behavior is consistent across
+models and benchmarks as illustrated in Appendix D.
+Comparison with prior work. Huang et al. (2026) intro-
+duces a per-question sample-efficiency bound, stating that
+x ≥ 2 log( 1 δ )/(p1 − p2)2 many samples achieve an error
+of δ. Our result achieves error less than or equal to δ when
+x ≥ log( 1 δ )/((√p1 − √p2)2 + ϵ). We have a tighter result
+when 2(√p1 − √p2)2 + ϵ) ≥ (p1 − p2)2. To show this, we
+note that ϵ → 0 as x increases, so we consider the simplified
+bound with ϵ = 0, where it always holds. We then have that
+1
+(√p1−√p2)2 = (√p1+√p2)2 (p1−p2)2 ≤ 2√p1 2+2√p2 2 (p1−p2)2 ≤ 2 (p1−p2)2 ,
+which implies our result. This suggests that margin is a more
+natural measure of confidence in SC compared to the abso-
+lute difference p1 − p2. Besides the per-question bound, we
+provide a general analysis on the dataset setting to improve
+SC efficiency, which they do not explore.
+Majority vote assumption. Our current framework as-
+sumes that candidate answers can be aggregated through a
+majority-vote-style rule. As a result, Blend-ASC and its
+theoretical guarantees do not directly apply to tasks where
+aggregation is unnatural or ill-defined, such as open-ended
+generation.
+3. Scaling Laws on Dataset Performance
+We now broaden our analysis by providing the first test-time
+scaling law for sample efficiency of SC over benchmarks
+and datasets, considering a theoretical error model based
+on the margin m = (√p1 − √p2)2. Such a study is more
+informative than individual questions considered by prior
+work, as it provides insights into the empirical behavior of
+SC in a more common setting where sample efficiency can
+be meaningfully improved.
+Assumptions. To study the reducible error over a dataset
+theoretically, we now consider a dataset D of infinitely many
+questions, (qi)i∈N with margins mi. Using the theoretical
+error model err(x, qi) = exp(−mix) from Theorem 1, the
+expected dataset error with x samples for each question is
+err(x,D) = Eqi∼Unif(D) [exp(−mix)]
+=
+∫ 1
+0
+e−mixpD(m)dm
+which is precisely the Laplace Transform L{pD(m)} where
+pD(m) is the probability density function of margin across
+D. Note that L{pD(m)} scales as x−1/2 if p(m) ∝ m−1/2
+and scales as a power law if p(m) does as well and the
+exponent is greater than −1. We prove that we only
+need pD(m) ∝ m−1/2 near 0 to have x−1/2 scaling (see
+Lemma 5 in Appendix).
+3
+
+Optimal Self-Consistency for Efficient Reasoning with LLMs
+10−3 10−2 10−1 100
+Margin
+10−6
+10−4
+10−2
+100
+102
+104
+Density
+Uniform
+p p1 2+
+p p1 2−
+Margin
+10−3 10−2 10−1 100
+Margin
+10−4
+10−3
+10−2
+10−1
+100
+101
+102
+103
+Density
+Qwen MATH
+Llama GSM8K
+Qwen32B GPQAdiamond
+Llama GPQAdiamond
+100 101 102 103
+Samples
+10−2
+10−1
+100
+Theoretical Error
+Figure 3. Large dataset sizes induce power-law scaling. (Left) Margin distribution for D1,D2 and D3 with n = 1. (Middle) Margin
+distribution by sampling 100 points from each real-world dataset and applying kernel density estimation. (Right) Error scaling for
+D1,D2 and D3, with D3 having the fastest convergence.
+Further, we consider the following families of datasets D:
+– D1. Distribution of top two probabilities (p1, p2) is
+uniform across A = {(x, y) | 0 ≤ y ≤ x ≤ 1, x + y ≤ 1},
+i.e., g(p1, p2) : A → R≥0, g = Unif(A).
+– D2. Distribution of (p1, p2) is weighted by (p1 + p2)n
+for n > 0, i.e., g(p1, p2) ∝ (p1 + p2)n. This arbitrar-
+ily downweights questions where both p1 and p2 are low,
+which are questions where the model has low confidence
+and considers several responses.
+– D3. Distribution g(p1, p2) = (√p1 − √p2)2n for n >
+0. We refer to this case as adversarial, since it arbitrarily
+down-weights low-margin questions, encouraging faster
+convergence.
+To verify that these families are realistic, we sample up
+to 100 questions from several common models and bench-
+marks and apply a kernel density estimation to “simulate” a
+continuous margin distribution. The obtained results, illus-
+trated in Figure 3 (middle), are very close to those observed
+for datasets D1 and D2, as portrayed in Figure 3 (left). This
+suggests that our theoretical setup is realistic enough to pro-
+vide insights about the performance of SC in real-world
+benchmarks.
+Main Result. Given our margin-dependent theoretical er-
+ror model, in Proposition 2 we show that for D1 and D2, the
+margin naturally leads to power law scaling, encouraging
+pD(m) ∝ m−1/2 near 0. In contrast, for D3, the conver-
+gence is faster and defined by pD(m)∝m−n−1/2.
+Proposition 2. For a broad class of datasets {D1,D2},
+the margin distribution satisfies limm→0+ p(m) ∝
+1√m . For an adversarial dataset D3, we have
+limm→0+ p(m) ∝ m−n−1/2.
+In Figure 3 (right), we show the established theoretical error
+decay for the three dataset families considered above. We
+observe power law scaling in both margin and error decay,
+consistent with what our theory predicts. As expected, the
+adversarial dataset D3 exhibits a faster convergence due to
+its favorable reweighting of low-confidence questions.
+Empirical results. Finally, we provide a more nuanced il-
+lustration of the observed scaling law on real-world datasets
+in Figure 4 (additional graphs are in Section E). We plot
+the true error rate across multiple-choice and free-response
+benchmarks with Llama-3.2-3B on GSM8K and Qwen-32B
+on GPQA-Diamond across temperatures ranging from 0.4 to
+1. In each plot and for each temperature, we report the slope
+of the scaling law as α. We further examine the performance
+on the subsets of aligned questions (left) and misaligned
+questions (right), where the model, on average, provides a
+correct and incorrect answer, respectively.
+Our first observation is that for correct answers (left), we
+have extremely strong power-law scaling, with weaker
+power-law scaling for incorrect answers (middle). For full
+datasets (right), we combine both contributions from both
+correct and incorrect answers. The full dataset plots show
+a consistent power-law scaling for free-response questions
+(top row), and a less monotonic scaling for multiple-choice
+questions (bottom row).
+Our contributions for dataset-level performance are well-
+aligned with the empirical observations made by Schaeffer
+et al. (2025), who showed that the test-time inference perfor-
+mance scaling in the case of multiple-choice tasks is difficult
+to predict. We note that this is also the case when study-
+ing this problem theoretically. Obtaining a tight bound for
+the datasets with dominating incorrect answers requires an
+infeasible combinatorial analysis that depends on the num-
+ber of possible rankings between the most likely answer
+from the LLM’s perspective and the true answer, as well as
+the probabilities of each answer in between. We leave this
+analysis as an exciting open problem for future work.
+4
+
+Optimal Self-Consistency for Efficient Reasoning with LLMs
+LLaMA-3.2-3B on GSM8K
+Accuracy (Misaligned)
+101 102
+Number of Samples
+10−2
+10−1
+Reducible Error
+(correct answers)
+T=0.4, α=0.60
+T=0.6, α=0.64
+T=0.8, α=0.67
+T=1.0, α=0.65
+Reducible Error
+(correct answers)
+101 102
+Number of Samples
+10−2
+10−1
+Overall errorOverall error
+T=0.4, α=0.78
+T=0.6, α=0.81
+T=0.8, α=0.85
+T=1.0, α=0.81
+1- Reducible Error
+(incorrect answers)
+101 102
+Number of Samples
+10−1
+2 × 10−2
+3 × 10−2
+4 × 10−2
+6 × 10−2
+T=0.4, α=0.31
+T=0.6, α=0.29
+T=0.8, α=0.27
+T=1.0, α=0.21
+1- Reducible Error
+(incorrect answers)
+Qwen2.5-32B on GPQAdiamond
+101 102
+Number of Samples
+10−2
+10−1
+T=0.4, α=0.41
+T=0.6, α=0.43
+T=0.8, α=0.49
+T=1.0, α=0.44
+101 102
+Number of Samples
+10−2
+10−1
+T=0.4, α=0.56
+T=0.6, α=0.62
+T=0.8, α=0.73
+T=1.0, α=0.49
+101 102
+Number of Samples
+0.00
+0.01
+0.02
+0.03
+T=0.4
+T=0.6
+T=0.8
+T=1.0
+Figure 4. Scaling behavior of Self-Consistency: correct answers (left), wrong answers (middle), and full (right) datasets for free-response
+(top) and multiple-choice (bottom) benchmarks.
+4. Scaling Laws for Adaptive Self-Consistency
+A major drawback of SC when used on datasets is sample
+efficiency. Some questions only need a few samples, while
+others require hundreds, yet we use the same number of
+samples per question for the whole dataset. This motivates
+adaptive SC, which allocates samples per question given
+some budget of total samples. We consider two settings:
+fixed allocation, where samples are allocated a priori, and
+dynamic allocation, where samples are allocated during
+inference. Fixed methods can be used when there is some
+information about questions. Dynamic methods rely on
+consistency in the sample empirical distribution to inform
+mode stability.
+4.1. Fixed Allocation
+In scenarios where we possess a priori information that in-
+fluences model performance, such as question difficulty or
+subject, we can adjust the number of samples per question
+accordingly. As an example, Wang et al. (2025b) allocates
+just one sample for “easy” questions. To quantify the sam-
+ple efficiency of fixed allocation, we consider the optimal
+setting where we have full information on the question, or
+oracle access to µ.
+We assume that err(x, qi) = exp(−mix) and let xqi
+be the number of samples allocated to question qi and
+¯x be the average samples per question. Then we have
+err(¯x,D) = Eqi∼Unif(D)[exp(−mixqi)]. Since error only
+depends on margin, oracle access to µ means that we can
+access the margin mi for any qi. So based on mi, we should
+optimally choose xqi. We see that all questions with the
+same margin should have the same number of samples,
+so we can let xqi = xmi be a function of margin. Sup-
+pose now that we have two questions qi and qj with the
+same margin mi = mj. The total error is exp(−mixqi) +
+exp(−mixqj) ≥ 2
+√
+exp(−mixqi) exp(−mixqj) =
+2 exp(−mi(xqi + xqj)/2). So it is optimal to distribute
+samples equally among such tied questions. Then, we de-
+fine xm ∈ M ⊂ {f | f : (0, 1] → N} where M is the set
+of functions from (0, 1] to N such that ¯x =
+∫ 1
+0 xmp(m)dm
+for some average number of samples ¯x. We can express the
+error as
+err(xm,D) = min xm∈M Eqi∼Unif(D)[exp(−mixmi)]
+= min
+xm∈M
+∫ 1
+0
+exp(−mxm)p(m)dm,
+which becomes a constrained convex optimization problem.
+For a tractable, closed-form solution, we weaken our as-
+sumption to have xi ≥ 0 (so xi need not be an integer)
+and solve this problem by means of the following proposi-
+tion.
+Proposition 3. Under the above assumptions and with
+p(m) ∝ m−r for r ∈ (0, 1), the optimal sample allo-
+cation is
+xm =
+{
+m−1(log m − log λ) if m ≥ λ
+0 if m < λ
+5
+
+Optimal Self-Consistency for Efficient Reasoning with LLMs
+where as ¯x → ∞, λ ∼ ¯x− 1 r . This gives us an er-
+ror convergence rate of approximately ¯x− 1−r r which
+becomes ¯x−1 in the special case of r = 1 2 .
+Theorem 3 suggests that for a sufficiently small margin
+(m < λ), it is no longer efficient to allocate any samples.
+This is because the marginal improvement of a single sample
+is less than adding a sample to a question with a higher
+margin. We illustrate our obtained results and the above-
+mentioned intuition of optimal fixed allocation in Figure 5.
+We use the error model e−mixmi with margins extracted
+from running Llama-3.2-3B on MATH.
+Figure 5. Optimal allocation. (Left) Fixed-Allocation SC scaling.
+(Right) The number of allocated samples closely follows the theo-
+retical distribution depending on the margin.
+The obtained scaling law across different temperatures con-
+firms the accuracy of our theoretical result in the large sam-
+ple regime. Finally, Figure 5 (right) shows the impact of the
+margin on fixed allocation: low-margin questions where the
+LLM is uncertain get more samples (margin is close to 0 on
+the x-axis), while the number of samples for high-margin
+(rightmost part of the x-axis) is fewer.
+4.2. Dynamic Allocation
+Instead of assigning a fixed number of samples a priori
+for each question, dynamic allocation adaptively samples
+during inference until a stopping criterion Sδ indicates that
+the self-consistency output rSC achieves high confidence.
+Following Shah et al. (2020), these criteria require at least
+x(Sδ, qi) = Ω(ln 1/δ) samples for question qi, where δ ∈
+(0, 1) denotes the target expected error.
+The theoretical bridge between Self-Consistency and mode
+estimation allows us to build upon a rich literature on martin-
+gale confidence sequences to find an optimal stopping crite-
+rion Sδ. In particular, we can use the PPR-1v1 stopping crite-
+rion (Anand Jain et al., 2022) that has a theoretically optimal
+exponential decay in error for predicting the mode. At each
+iteration, we allocate a sample to the question with the low-
+est confidence, evaluated by (K−1)Beta(x, n1 +1, n2 +1)
+where K refers to the number of possible unique answers,
+and n1 and n2 are counts for the two most frequent an-
+swers. For target error δ, the stopping criterion is defined as
+Beta( 1 2, n1 + 1, n2 + 1) ≤ δ K−1 .
+In Corollary 4, we provide a scaling law for adap-
+tive SC with a theoretically optimal allocation across
+datasets.
+Corollary 4. Given a dataset D, a target error δ ∈
+(0, 1) and stopping condition PPR-1v1 denoted as Sδ,
+we have that
+lim
+δ→0+
+Eqj∼Unif(D)
+[x(SP δ , qj)
+Ω(ln 1/δ)
+]
+= 1.
+Corollary 4 establishes the theoretically optimal decay rate
+for dynamic allocation and shows that the PPR-1v1 algo-
+rithm achieves this rate following the lower bound from
+(Shah et al., 2020). The groundedness of PPR-1v1 in theory
+makes it principally different from the other heuristic-based
+adaptive methods (Li et al., 2024; Aggarwal et al., 2023) for
+which no theoretical guarantees are available.
+4.3. Putting Theory to Work: Blend-ASC
+Despite the theoretical guarantees for the PPR-1v1 method,
+we have observed empirically (see Figure 7) that in the
+low-sample regime, it tends to be pessimistic, and simpler
+policies like ASC (Aggarwal et al., 2023) remain very ef-
+ficient. This motivates us to introduce Blend-ASC that
+combines the best of the two worlds. For each question Q,
+we recover the confidence score from ASC and PPR-1v1
+with associated rankings ASC(Q) and PPR(Q), respectively.
+Then, at step t out of T samples, we generate a response
+for the question that minimizes the linearly-scaled ranking
+(1 − t T )ASC(Q) + t T PPR(Q). This is summarized in Fig-
+ure 6. We observe that PPR-1v1 overly concentrates samples
+on a few questions, so we exclude questions with over 16
+times the number of samples than the average question.
+Hyperparameter-free and fixed budget. Prior methods re-
+quire tuning hyperparameters, often related to the threshold
+used for the stopping criterion, which may reduce the com-
+putational gains obtained when using them. For instance,
+the original ASC considers a Beta prior on the distribution of
+p1
+p1+p2 , and retrieves its posterior distribution given observed counts n1 and n2. Then the stopping condition enforces that
+the probability of p1 < p2 is lower than some threshold τ
+which needs to be fixed by the user. In contrast, we propose
+to jointly allocate samples across all questions and then as-
+sign samples to questions with low confidence as explained
+in Figure 6. As a direct consequence of our method being
+hyperparameter-free, it allows the user to strictly enforce
+the provided budget T . For both ASC and its close variation
+ESC (Li et al., 2024), the average number of samples is
+determined by hyperparameters, and even with the same set
+of parameters, the number of samples on each instance is
+stochastic.
+6
+
+Optimal Self-Consistency for Efficient Reasoning with LLMs
+1. Compute Blend-ASC(Q) =
+(
+1 − t T ) ASC(Q) + t T PPR(Q)
+2. Choose new hardest question Q = argminQBlend-ASC(Q)
+3. Call LLM to generate a new CoT for Qceci est un test ceci est un test ceci est un test ceci c
+Dominates for small t
+Low-sample optimal
+Dominates for large t
+Asymptotically optimal
+Repeat until the budget (t < T ) is reached
+Figure 6. Overview of Blend-ASC.
+Table 1. Sample efficiency of adaptive methods. We compare how many samples are required to achieve a reducible error lower than SC
+using 64 and 128 samples. ASC doesn’t reach the target SC accuracy for Llama on GSM8K, so we let the samples be 128.
+SC@n Algorithm GSM8K MATH GPQA-Diamond Average ImprovementLlama-3B Qwen-Math Llama-3B Qwen-Math Llama-3B Qwen-32B
+64
+Fixed-Allocation 15 9 18 10 27 15 4.09×
+Adaptive SC 13 6 16 7 33 13 4.36×
+Blend-ASC (Ours) 11 6 14 7 26 8 5.33×
+128
+Fixed-Allocation 34 14 45 19 77 37 3.40×
+Adaptive SC 128 11 77 13 102 29 2.13×
+Blend-ASC (Ours) 22 9 31 12 80 25 4.29×
+Computational overhead. We note that using the stopping
+condition proposed by our approach represents a negligible
+computational overhead. Indeed, it takes 1.8 seconds to
+run Blend-ASC on GPQA-Diamond with a budget of 128
+samples. From OpenRouter, the throughput of GPT-5 is
+37.12 tokens per second. A single chain-of-thought can
+easily be over 37.12 · 1.8 < 70 tokens long, exceeding the
+total time of Blend-ASC, and the GPQA-Diamond task
+requires 25000 such chain-of-thought responses.
+Related work. We note that despite extensive adapta-
+tions to SC (Wang et al., 2025a; Taubenfeld et al., 2025),
+there are few papers analyzing SC behavior and sample
+efficiency both empirically and theoretically. Chen et al.
+(2024) showed that there is often no monotonic increase in
+SC performance with samples on multiple-choice bench-
+marks. Ruan et al. (2024) uses “observational” scaling laws
+which fit curves across several LLMs to predict SC behav-
+ior, but observe a weak scaling trend with FLOPs. From
+a theoretical point of view, Hu et al. (2024) introduced a
+per-question bound on error, but the bound scales with the
+number of unique reasoning steps, which can be vacuously
+large. Huang et al. (2026) provides a per-question bound
+similar to Theorem 1 with detailed comparisons in the dedi-
+cated section, but they are limited to the per-question setting
+and do not explore improving efficiency. Finally, we note
+that several other extensions to SC were recently proposed
+in the research community that use the LLM to reflect on the
+initial responses in order to rectify them if needed. Some
+representative examples of these include mirror-consistency
+(Huang et al., 2024), self-check (Miao et al., 2024), and
+self-contrast (Zhang et al., 2024). Such approaches, often
+based on enhancing the reasoning capability of the model,
+are sequential in nature, and they present a complementary
+axis of test-time scaling to parallel scaling explored in this
+work. Indeed, as mentioned by (Snell et al., 2025), on hard
+benchmarks, the best performance is achieved with some
+ideal ratio of sequential to parallel computing.
+Figure 7. Performance comparison. Blend-ASC consistently
+outperforms all methods in mode-estimation across models and
+datasets, achieving the lowest sample efficiency for target error.
+5. Experiments
+Benchmarks and models. We evaluate our findings us-
+ing a variety of models, including Llama-3.2- (Grattafiori
+et al., 2024), Qwen2.5-MATH-7B (Yang et al., 2024), and
+7
+
+Optimal Self-Consistency for Efficient Reasoning with LLMs
+1 2 4 8 16 32
+Batch Size
+1
+4
+7Average Improvement
+SC@64 
+1 2 4 8 16 32
+Batch Size
+SC@128 
+T=0.4 T=0.6 T=0.8 T=1.0
+1 2 4 8 16
+Number of Groups
+1
+4
+7Average Improvement
+SC@64 
+1 2 4 8 16
+Number of Groups
+SC@128 
+T=0.4 T=0.6 T=0.8 T=1.0
+Figure 8. Extended analysis. Left: batched prompts are used where a batch of questions of size b is selected in step 2 before running the
+inference in step 3 of Figure 6. Right: batched queries are used where Blend-ASC is applied on batches of queries, each seen as an
+independent dataset. For each pair of model and dataset from Table 1, we count the number of samples that Blend-ASC uses to achieve
+the same reducible error as SC at 64 or 128 samples. The performance reported is the average improvement in terms of sample efficiency
+over the 6 pairs of model-dataset. For both extensions, we observe stable performance for each temperature T ∈ {0.4, 0.6, 0.8, 1.0}.
+Qwen2.5-32B, and temperature settings from 0.4 to 1.0. We
+evaluate on both free response and multiple choice datasets,
+including GSM8K (Cobbe et al., 2021), MATH (Hendrycks
+et al., 2021), MMLU (Hendrycks et al., 2020), and GPQA-
+Diamond (Rein et al., 2023). Due to the high computational
+cost of scaling test-time inference, directly running infer-
+ence can be prohibitively expensive in time and compute.
+So, we sample 100 generations per question from an LLM
+to form the “true” LLM distribution. SC is performed by
+sampling from the corresponding multinomial distribution.
+Following Huang et al. (2026), we focus on aligned ques-
+tions where the LLM is capable of attributing a high prob-
+ability to the right answer. Our goal then is to improve
+the sample complexity of SC over such questions to avoid
+unnecessary LLM calls.
+Baselines. We use hyperparameter-free ASC and PPR-
+1v1 as dynamic allocation baselines, each run 100 times
+per model and benchmark pair. Fixed allocation SC is in-
+tractable as our problem is a non-convex integer program-
+ming problem, so we use a modified method. We leave
+implementation details in Section B. To assess the sample
+efficiency of SC variants, we calculate the error of SC at
+64 and 128 samples, and then identify the least number of
+average samples required to match the error for each variant.
+If a method does not reach the desired error, we set the
+samples used to 64 or 128.
+Results. In Table 1, we observe that Blend-ASC consis-
+tently achieves optimal performance (see Appendix F for
+more plots across models, benchmarks and temperatures).
+SC has reliable performance improvements, but performs
+worse on the low-sample regime. Fixed-Allocation SC per-
+forms strongly, reducing samples by 3.75 times compared
+to SC. But it is only competitive with the unreasonable as-
+sumption of complete oracle access to µ, which is never
+available, and underperforms ASC and Blend-ASC. This
+suggests that allocating samples before inference using prior
+information is never optimal. With our parameter-free and
+fixed budget modifications, dynamic allocation is also easier
+to use than allocating samples beforehand.
+For dynamic allocation, PPR-1v1 is the worst method in the
+low-sample regime but can beat ASC in the large-sample
+regime, as its theoretical exponential performance suggests.
+ASC performs strongly in the low-sample regime but of-
+ten gets stuck at large samples, highlighting its weakness
+in having no theoretical convergence guarantees. Finally,
+Blend-ASC matches ASC in the low-sample regime but
+dominates as we scale up samples, reducing the number of
+prompts by 4.8 times compared to SC. These performance
+gains highlight the usefulness of the provided theoretical
+analysis in practice. Finally, we note that the exponential
+error decay suggests that we can push the number of drawn
+samples even further. This is highlighted by the fact that
+Blend-ASC performance is not plateauing even for as
+many as 103 samples (see Appendix F for visualizations).
+This can be particularly suited for public model releases
+where even the slightest performance gain at the expense of
+a drastically larger compute budget is acceptable.
+Extended analysis. Finally, we explore extensions of
+Blend-ASC for realistic deployment scenarios. In par-
+ticular, we study batched aggregation of queries to improve
+latency and how to adapt to the online nature of queries in
+many real-world applications.
+1. Batched prompts. Batching is critical to real-world
+throughput as it generates LLM responses in parallel. To
+support this, we simply choose the batch size b questions
+that minimize Blend-ASC(Q) at each iteration at Step
+2 and run batch inference at Step 3 of our algorithm.
+From Figure 8 (left), we observe steady results across
+batch sizes, which suggests that Blend-ASC remains
+competitive even with batched generations.
+2. Batched queries. Many situations involve periodically
+servicing a stream of latency-sensitive queries instead of
+a fixed dataset. We test a simple modification where we
+aggregate streamed queries until we reach a certain batch
+size, and process them as a group using Blend-ASC,
+each with the same budget. To satisfy latency constraints,
+this baseline must perform well with frequent servicing,
+8
+
+Optimal Self-Consistency for Efficient Reasoning with LLMs
+which is the case as can be seen in Figure 8 (right). We
+progressively increase the number of groups, thereby de-
+creasing the batch size, and observe steady performance.
+6. Conclusion and Future Work
+In this work, we introduce a comprehensive framework
+based on mode estimation and voting theory, leading to the-
+oretical convergence guarantees and scaling laws. We first
+analyze SC performance on individual questions and iden-
+tify power-law scaling behavior across full datasets. With
+this foundation, we derived improved theoretical sample
+efficiency results for variants on synthetic datasets, which
+are validated by empirical results. Finally, we introduced
+Blend-ASC, a novel parameter-free SC variant that com-
+bines an asymptotically optimally SC variant with Adaptive
+SC. Experiments show that Blend-ASC consistently out-
+performs all previous methods.
+A natural direction for future work is to extend
+Blend-ASC beyond majority-vote-style aggregation. We
+believe the main challenge is to define suitable confidence
+measures for alternative aggregation strategies. For instance,
+one could aggregate open-ended outputs using embedding
+space clustering and define confidence through density or
+cohesion-based measures over clusters (Jain et al., 2024).
+We can also leverage the mean and median estimation litera-
+ture to analyze variants that predict continuous values, such
+as with time-series prediction (Liu et al., 2025).
+Some practical components of our approach, such as global,
+budget-aware allocation, may transfer more broadly across
+Self-Consistency variants. Establishing analogous theoreti-
+cal scaling laws in these settings would require assumptions
+on per-question correctness scaling behavior. For example,
+theoretical results on weighted majority voting can inspire
+analysis for variants that use a verifier or LLM to generate
+scores and then perform majority vote, such as Best-of-N-
+Weighted or Self-Calibration (Snell et al., 2025; Huang
+et al., 2025).
+Finally, self-consistency can provide a useful signal for
+preference optimization as shown in Prasad et al. (2025).
+Our work provides a solid theoretical foundation for making
+this application of SC as efficient as possible.
+Acknowledgements
+The authors would like to thank Simeng Han and Tom Mc-
+Coy for insightful discussions on Self-Consistency. This
+work was made possible thanks to open-source software,
+including Language Model Eval Harness (Gao et al., 2024),
+PyTorch (Paszke et al., 2019), and vLLM (Kwon et al.,
+2023).
+Impact Statement
+This paper presents work whose goal is to advance the field
+of Machine Learning. There are many potential societal
+consequences of our work, none of which we feel must be
+specifically highlighted here.
+References
+Abdulaal, A., Jin, C., Monta˜na Brown, N., Gema,
+A. P., Castro, D., Alexander, D., Teare, P., Diethe,
+T., Oglic, D., and Saseendran, A. Balancing act:
+Diversity and consistency in large language model
+ensembles. In Yue, Y., Garg, A., Peng, N., Sha, F., and
+Yu, R. (eds.), International Conference on Learning
+Representations, volume 2025, pp. 66155–66187,
+2025. URL https://proceedings.iclr.cc/
+paper files/paper/2025/file/
+a5554e55d7a21e62d0d7a028ec0ea1c7-
+Paper-Conference.pdf.
+Aeeneh, S., Zlatanov, N., and Yu, J. New bounds on
+the accuracy of majority voting for multiclass classi-
+fication. IEEE Transactions on Neural Networks and
+Learning Systems, 36(4):6014–6028, 2025. doi: 10.1109/
+TNNLS.2024.3387544.
+Aggarwal, P., Madaan, A., Yang, Y., and Mausam. Let’s
+sample step by step: Adaptive-consistency for efficient
+reasoning and coding with LLMs. In Bouamor, H.,
+Pino, J., and Bali, K. (eds.), Proceedings of the 2023
+Conference on Empirical Methods in Natural Language
+Processing, pp. 12375–12396, Singapore, December
+2023. Association for Computational Linguistics. doi:
+10.18653/v1/2023.emnlp-main.761. URL https://
+aclanthology.org/2023.emnlp-main.761/.
+Anand Jain, S., Shah, R., Gupta, S., Mehta, D., Nair,
+I. J., Vora, J., Khyalia, S., Das, S., Ribeiro, V. J., and
+Kalyanakrishnan, S. Pac mode estimation using ppr mar-
+tingale confidence sequences. In Camps-Valls, G., Ruiz,
+F. J. R., and Valera, I. (eds.), Proceedings of The 25th
+International Conference on Artificial Intelligence and
+Statistics, volume 151 of Proceedings of Machine Learn-
+ing Research, pp. 5815–5852. PMLR, 28–30 Mar 2022.
+URL https://proceedings.mlr.press/v151/
+anand-jain22a.html.
+Chen, L., Davis, J., Hanin, B., Bailis, P., Stoica, I.,
+Zaharia, M., and Zou, J. Are more LLM calls all you
+need? towards the scaling properties of compound
+AI systems. In Globerson, A., Mackey, L., Belgrave,
+D., Fan, A., Paquet, U., Tomczak, J., and Zhang, C.
+(eds.), Advances in Neural Information Processing
+Systems, volume 37, pp. 45767–45790. Curran As-
+sociates, Inc., 2024. doi: 10.52202/079017-1455.
+9
+
+Optimal Self-Consistency for Efficient Reasoning with LLMs
+URL https://proceedings.neurips.cc/
+paper files/paper/2024/file/
+51173cf34c5faac9796a47dc2fdd3a71-
+Paper-Conference.pdf.
+Chen, X., Aksitov, R., Alon, U., Ren, J., Xiao, K., Yin,
+P., Prakash, S., Sutton, C., Wang, X., and Zhou, D.
+Universal self-consistency for large language model
+generation, 2023. URL https://arxiv.org/abs/
+2311.17311.
+Cheng, Y., Liang, X., Gong, Y., Xiao, W., Wang, S.,
+Zhang, Y., Hou, W., Xu, K., Liu, W., Li, W., Jiao,
+J., Chen, Q., CHENG, P., and Xiong, W. Integrative
+decoding: Improving factuality via implicit self-
+consistency. In Yue, Y., Garg, A., Peng, N., Sha, F., and
+Yu, R. (eds.), International Conference on Learning
+Representations, volume 2025, pp. 69573–69618,
+2025. URL https://proceedings.iclr.cc/
+paper files/paper/2025/file/
+adaf1463442f5986fe81dc6c719a13a1-
+Paper-Conference.pdf.
+Cobbe, K., Kosaraju, V., Bavarian, M., Chen, M., Jun, H.,
+Kaiser, L., Plappert, M., Tworek, J., Hilton, J., Nakano,
+R., et al. Training verifiers to solve math word problems.
+arXiv preprint arXiv:2110.14168, 2021.
+Du, W., Yang, Y., and Welleck, S. Optimizing tempera-
+ture for language models with multi-sample inference.
+In Forty-second International Conference on Machine
+Learning, 2025. URL https://openreview.net/
+forum?id=rmWpE3FrHW.
+Feofanov, V., Devijver, E., and Amini, M.-R. Multi-
+class probabilistic bounds for majority vote classifiers
+with partially labeled data. Journal of Machine Learn-
+ing Research, 25(104):1–47, 2024. URL http://
+jmlr.org/papers/v25/23-0121.html.
+Gao, L., Tow, J., Abbasi, B., Biderman, S., Black, S., DiPofi,
+A., Foster, C., Golding, L., Hsu, J., Le Noac’h, A., Li,
+H., McDonell, K., Muennighoff, N., Ociepa, C., Phang,
+J., Reynolds, L., Schoelkopf, H., Skowron, A., Sutawika,
+L., Tang, E., Thite, A., Wang, B., Wang, K., and Zou, A.
+The language model evaluation harness, 07 2024. URL
+https://zenodo.org/records/12608602.
+Grattafiori, A., Dubey, A., Jauhri, A., Pandey, A., Kadian,
+A., Al-Dahle, A., Letman, A., Mathur, A., Schelten, A.,
+Vaughan, A., et al. The llama 3 herd of models. arXiv
+preprint arXiv:2407.21783, 2024.
+Hendrycks, D., Burns, C., Basart, S., Zou, A., Mazeika,
+M., Song, D., and Steinhardt, J. Measuring mas-
+sive multitask language understanding. arXiv preprint
+arXiv:2009.03300, 2020.
+Hendrycks, D., Burns, C., Kadavath, S., Arora, A., Basart,
+S., Tang, E., Song, D., and Steinhardt, J. Measuring math-
+ematical problem solving with the math dataset. arXiv
+preprint arXiv:2103.03874, 2021.
+Hu, X., Zhang, F., Chen, S., and Yang, Z. Unveiling
+the statistical foundations of chain-of-thought prompting
+methods, 2024. URL https://arxiv.org/abs/
+2408.14511.
+Huang, B., Li, S., Wu, T., Yang, Y., Talwalkar, A., Ram-
+chandran, K., Jordan, M. I., and Jiao, J. Sample com-
+plexity and representation ability of test-time scaling
+paradigms. In The Fourteenth International Confer-
+ence on Learning Representations, 2026. URL https:
+//openreview.net/forum?id=RJDIX75TEE.
+Huang, C., Huang, L., Leng, J., Liu, J., and Huang, J. Ef-
+ficient test-time scaling via self-calibration, 2025. URL
+https://arxiv.org/abs/2503.00031.
+Huang, S., Ma, Z., Du, J., Meng, C., Wang, W., and Lin,
+Z. Mirror-consistency: Harnessing inconsistency in ma-
+jority voting. In Al-Onaizan, Y., Bansal, M., and Chen,
+Y.-N. (eds.), Findings of the Association for Computa-
+tional Linguistics: EMNLP 2024, pp. 2408–2420, Miami,
+Florida, USA, November 2024. Association for Compu-
+tational Linguistics. doi: 10.18653/v1/2024.findings-
+emnlp.135. URL https://aclanthology.org/
+2024.findings-emnlp.135/.
+Jain, S., Ma, X., Deoras, A., and Xiang, B. Lightweight
+reranking for language model generations. In Ku, L.-W.,
+Martins, A., and Srikumar, V. (eds.), Proceedings of the
+62nd Annual Meeting of the Association for Computa-
+tional Linguistics (Volume 1: Long Papers), pp. 6960–
+6984, Bangkok, Thailand, August 2024. Association for
+Computational Linguistics. doi: 10.18653/v1/2024.acl-
+long.376. URL https://aclanthology.org/
+2024.acl-long.376/.
+Kwon, W., Li, Z., Zhuang, S., Sheng, Y., Zheng, L., Yu,
+C. H., Gonzalez, J. E., Zhang, H., and Stoica, I. Efficient
+memory management for large language model serving
+with pagedattention. In Proceedings of the ACM SIGOPS
+29th Symposium on Operating Systems Principles, 2023.
+Li, Y., Yuan, P., Feng, S., Pan, B., Wang, X., Sun, B., Wang,
+H., and Li, K. Escape sky-high cost: Early-stopping
+self-consistency for multi-step reasoning. In Kim, B.,
+Yue, Y., Chaudhuri, S., Fragkiadaki, K., Khan, M., and
+Sun, Y. (eds.), International Conference on Learning
+Representations, volume 2024, pp. 14751–14768,
+2024. URL https://proceedings.iclr.cc/
+paper files/paper/2024/file/
+3fe2a777282299ecb4f9e7ebb531f0ab-
+Paper-Conference.pdf.
+10
+
+Optimal Self-Consistency for Efficient Reasoning with LLMs
+Li, Y., Zhang, J., Feng, S., Yuan, P., Wang, X., Shi, J.,
+Zhang, Y., Tan, C., Pan, B., Hu, Y., and Li, K. Revisit-
+ing self-consistency from dynamic distributional align-
+ment perspective on answer aggregation. In Che, W.,
+Nabende, J., Shutova, E., and Pilehvar, M. T. (eds.),
+Findings of the Association for Computational Linguis-
+tics: ACL 2025, pp. 25208–25223, Vienna, Austria, July
+2025. Association for Computational Linguistics. ISBN
+979-8-89176-256-5. doi: 10.18653/v1/2025.findings-
+acl.1293. URL https://aclanthology.org/
+2025.findings-acl.1293/.
+Liu, H., Zhao, Z., Li, S., and Prakash, B. A. Evaluating
+system 1 vs. 2 reasoning approaches for zero-shot time
+series forecasting: A benchmark and insights, 2025. URL
+https://arxiv.org/abs/2503.01895.
+Miao, N., Teh, Y. W., and Rainforth, T. Selfcheck:
+Using LLMs to zero-shot check their own step-
+by-step reasoning. In Kim, B., Yue, Y., Chaud-
+huri, S., Fragkiadaki, K., Khan, M., and Sun,
+Y. (eds.), International Conference on Learning
+Representations, volume 2024, pp. 56556–56571,
+2024. URL https://proceedings.iclr.cc/
+paper files/paper/2024/file/
+fa1edbc195336e29893cdae0939e495f-
+Paper-Conference.pdf.
+Muennighoff, N., Yang, Z., Shi, W., Li, X. L., Fei-Fei,
+L., Hajishirzi, H., Zettlemoyer, L., Liang, P., Cand`es,
+E., and Hashimoto, T. s1: Simple test-time scaling.
+In Christodoulopoulos, C., Chakraborty, T., Rose, C.,
+and Peng, V. (eds.), Proceedings of the 2025 Confer-
+ence on Empirical Methods in Natural Language Pro-
+cessing, pp. 20275–20321, Suzhou, China, November
+2025. Association for Computational Linguistics. ISBN
+979-8-89176-332-6. doi: 10.18653/v1/2025.emnlp-
+main.1025. URL https://aclanthology.org/
+2025.emnlp-main.1025/.
+Novikova, J., Anderson, C., Blili-Hamelin, B., Rosati, D.,
+and Majumdar, S. Consistency in language models: Cur-
+rent landscape, challenges, and future directions, 2025.
+URL https://arxiv.org/abs/2505.00268.
+Paszke, A., Gross, S., Massa, F., Lerer, A., Bradbury, J.,
+Chanan, G., Killeen, T., Lin, Z., Gimelshein, N., Antiga,
+L., et al. Pytorch: An imperative style, high-performance
+deep learning library. Advances in Neural Information
+Processing Systems, 32, 2019.
+Prasad, A., Yuan, W., Pang, R. Y., Xu, J., Fazel-
+Zarandi, M., Bansal, M., Sukhbaatar, S., Weston, J. E.,
+and Yu, J. Self-consistency preference optimization.
+In Forty-second International Conference on Machine
+Learning, 2025. URL https://openreview.net/
+forum?id=94G4eL3RWi.
+Rein, D., Hou, B. L., Stickland, A. C., Petty, J., Pang,
+R. Y., Dirani, J., Michael, J., and Bowman, S. R. Gpqa:
+A graduate-level google-proof q&a benchmark. arXiv
+preprint arXiv:2311.12022, 2023.
+Ruan, Y., Maddison, C. J., and Hashimoto, T. Ob-
+servational scaling laws and the predictability of lan-
+gauge model performance. In The Thirty-eighth An-
+nual Conference on Neural Information Processing
+Systems, 2024. URL https://openreview.net/
+forum?id=On5WIN7xyD.
+Schaeffer, R., Schoelkopf, H., Miranda, B., Mukobi, G.,
+Madan, V., Ibrahim, A., Bradley, H., Biderman, S., and
+Koyejo, S. Why has predicting downstream capabili-
+ties of frontier AI models with scale remained elusive?
+In Forty-second International Conference on Machine
+Learning, 2025. URL https://openreview.net/
+forum?id=I1NtlLvJal.
+Shah, D., Choudhury, T., Karamchandani, N., and Gopalan,
+A. Sequential mode estimation with oracle queries. Pro-
+ceedings of the AAAI Conference on Artificial Intelli-
+gence, 34(04):5644–5651, Apr. 2020. doi: 10.1609/
+aaai.v34i04.6018. URL https://ojs.aaai.org/
+index.php/AAAI/article/view/6018.
+Snell, C., Lee, J., Xu, K., and Kumar, A. Scaling
+llm test-time compute optimally can be more ef-
+fective than scaling parameters for reasoning. In
+Yue, Y., Garg, A., Peng, N., Sha, F., and Yu,
+R. (eds.), International Conference on Learning
+Representations, volume 2025, pp. 10131–10165,
+2025. URL https://proceedings.iclr.cc/
+paper files/paper/2025/file/
+1b623663fd9b874366f3ce019fdfdd44-
+Paper-Conference.pdf.
+Taubenfeld, A., Sheffer, T., Ofek, E., Feder, A., Gold-
+stein, A., Gekhman, Z., and Yona, G. Confidence
+improves self-consistency in LLMs. In Che, W.,
+Nabende, J., Shutova, E., and Pilehvar, M. T. (eds.),
+Findings of the Association for Computational Linguis-
+tics: ACL 2025, pp. 20090–20111, Vienna, Austria, July
+2025. Association for Computational Linguistics. ISBN
+979-8-89176-256-5. doi: 10.18653/v1/2025.findings-
+acl.1030. URL https://aclanthology.org/
+2025.findings-acl.1030/.
+Wang, W., Wang, Y., and Huang, H. Ranked voting based
+self-consistency of large language models. In Che, W.,
+Nabende, J., Shutova, E., and Pilehvar, M. T. (eds.),
+Findings of the Association for Computational Linguis-
+tics: ACL 2025, pp. 14410–14426, Vienna, Austria, July
+2025a. Association for Computational Linguistics. ISBN
+979-8-89176-256-5. doi: 10.18653/v1/2025.findings-
+11
+
+Optimal Self-Consistency for Efficient Reasoning with LLMs
+acl.744. URL https://aclanthology.org/
+2025.findings-acl.744/.
+Wang, X., Wei, J., Schuurmans, D., Le, Q. V., Chi,
+E. H., Narang, S., Chowdhery, A., and Zhou, D. Self-
+consistency improves chain of thought reasoning in lan-
+guage models. In The Eleventh International Confer-
+ence on Learning Representations, 2023. URL https:
+//openreview.net/forum?id=1PL1NIMMrw.
+Wang, X., Feng, S., Li, Y., Yuan, P., Zhang, Y., Tan, C., Pan,
+B., Hu, Y., and Li, K. Make every penny count: Difficulty-
+adaptive self-consistency for cost-efficient reasoning. In
+Chiruzzo, L., Ritter, A., and Wang, L. (eds.), Findings of
+the Association for Computational Linguistics: NAACL
+2025, pp. 6919–6932, Albuquerque, New Mexico, April
+2025b. Association for Computational Linguistics. ISBN
+979-8-89176-195-7. doi: 10.18653/v1/2025.findings-
+naacl.383. URL https://aclanthology.org/
+2025.findings-naacl.383/.
+Wei, J., Wang, X., Schuurmans, D., Bosma, M., Ichter, B.,
+Xia, F., Chi, E. H., Le, Q. V., and Zhou, D. Chain-of-
+thought prompting elicits reasoning in large language
+models. In Proceedings of the 36th International Confer-
+ence on Neural Information Processing Systems, NIPS
+’22, Red Hook, NY, USA, 2022. Curran Associates Inc.
+ISBN 9781713871088.
+Xie, R., Odonnat, A., Feofanov, V., Deng, W., Zhang, J.,
+and An, B. Mano: Exploiting matrix norm for unsu-
+pervised accuracy estimation under distribution shifts.
+In The Thirty-eighth Annual Conference on Neural In-
+formation Processing Systems, 2024. URL https:
+//openreview.net/forum?id=mH1xtt2bJE.
+Yang, A., Zhang, B., Hui, B., Gao, B., Yu, B., Li, C., Liu,
+D., Tu, J., Zhou, J., Lin, J., et al. Qwen2. 5-math techni-
+cal report: Toward mathematical expert model via self-
+improvement. arXiv preprint arXiv:2409.12122, 2024.
+Yao, S., Yu, D., Zhao, J., Shafran, I., Griffiths, T. L., Cao, Y.,
+and Narasimhan, K. Tree of thoughts: deliberate problem
+solving with large language models. In Proceedings of
+the 37th International Conference on Neural Information
+Processing Systems, NIPS ’23, Red Hook, NY, USA,
+2023. Curran Associates Inc.
+Zhang, W., Shen, Y., Wu, L., Peng, Q., Wang, J., Zhuang,
+Y., and Lu, W. Self-contrast: Better reflection through
+inconsistent solving perspectives. In Ku, L.-W., Mar-
+tins, A., and Srikumar, V. (eds.), Proceedings of the
+62nd Annual Meeting of the Association for Computa-
+tional Linguistics (Volume 1: Long Papers), pp. 3602–
+3622, Bangkok, Thailand, August 2024. Association for
+Computational Linguistics. doi: 10.18653/v1/2024.acl-
+long.197. URL https://aclanthology.org/
+2024.acl-long.197/.
+12
+
+Optimal Self-Consistency for Efficient Reasoning with LLMs
+Appendix
+Table of Contents
+A Adaptive SC and Early-Stopping SC 14
+B Implementation details 14
+C Proofs 15
+C.1 Proof of Theorem 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+C.2 Proof of Proposition 2 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+C.3 Proof of Proposition 3 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+C.4 Proof of Corollary 4 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+D Additional results on margin correlation 22
+E Additional results on dataset scaling laws 23
+F Additional results on Blend-ASC 24
+13
+
+Optimal Self-Consistency for Efficient Reasoning with LLMs
+A. Adaptive SC and Early-Stopping SC
+Adaptive Self-Consistency (ASC) specifically looks at the counts of the two most frequent classes, n1 and n2, sampled with
+probabilities p1 and p2. It considers a Beta prior on the distribution of p1 p1+p2 , and retrieves its posterior distribution given observed counts n1 and n2. Then the stopping condition activates when the probability of p1 < p2 is lower than some fixed
+threshold τ:
+P [p1 < p2] =
+∫ 1/2
+0
+Beta (x, n1 + 1, n2 + 1) dx < τ
+or we reach some maximum number of samples. We then output the answer corresponding to n1.
+Early-Stopping Self-Consistency (ESC) repeatedly samples windows of size w and continues until we reach a
+maximum number of samples or a window where all samples have the same answer, in which ESC returns that answer.
+From a mode-estimation perspective, ESC is not theoretically optimal, as it should strictly return the empirical mode
+regardless of the last window’s unique answer (though they often coincide).
+Finally, they do not admit a straightforward extension to a setting with a fixed budget of samples, making them unreliable
+and difficult to use. The average number of samples is determined by hyperparameters, and even with the same set of
+parameters, the number of samples on each instance is stochastic.
+B. Implementation details
+Fixed allocation. In practice, the optimal fixed allocation for a true dataset is infeasible as the average error for a
+question q given x samples is often non-convex in x. Since x must be integers, we are thus solving a non-convex integer
+programming over potentially thousands of variables (sample allocation for each question). However, we observe in
+Section 2 that the average error for a question highly correlates with a convex and strictly decreasing exponential upper bound.
+We can closely approximate Fixed Allocation SC as a convex integer programming problem by allocating sam-
+ples according to a convex and monotonic approximation, where we apply local smoothing approaches and then fit an
+exponential approximation for high sample questions. Under these assumptions, for any question q, each additional sample
+yields strictly positive but diminishing improvements in error. Thus, we can greedily allocate samples at each iteration to the
+question with the largest marginal improvement.
+Dynamic allocation. To develop hyperparameter-free methods, we create an array for confidences, which is measured for
+each question based on the consistency of the current samples for that question. Each confidence is initialized to −∞ (or
+a small initial value). We have another array that stores the sampled responses for each question. Then, at each iteration,
+we choose the question with the lowest confidence to sample via a heap. After updating our counts array, we update
+our confidence as follows: for ASC our confidence is
+∫ 1/2
+0 Beta(x, n1 + 1, n2 + 1)dx and for PPR-1v1 our confidence is
+(K − 1)Beta(x, n1 + 1, n2 + 1).3 For PPR-1v1 specifically, as we don’t have access to K a priori, we modify K to be
+min(2, ˆK) where ˆK is the number of unique answers seen thus far while sampling.
+3We modify the confidence in PPR-1v1 for when K = 1 and when we only have n1 + n2 = 1 to avoid degenerate confidences.
+14
+
+Optimal Self-Consistency for Efficient Reasoning with LLMs
+C. Proofs
+C.1. Proof of Theorem 1
+We assume the distribution of answers to the question q, µ(·| q), has a finite support of n items. We also denote rmax =
+argmaxr µ(·| q) (assuming that argmax outputs a single value). Then, following Theorem 3 of Aeeneh et al. (2025), for
+any q, we have
+P [rSC ̸= rmax] ≤ exp{−x((√p1 − √p2)2 + ϵ))} = (K − 1) · exp{−x((√p1 − √p2)2 + ˆϵ))}
+where ˆϵ has no dependence on K, and ties are broken randomly (as assumed in SC). The number of unique answers K
+can be arbitrarily large (such as the space of integers), which weakens the inequality. Nevertheless, in practice, nearly all
+probability mass concentrates on a few answers, so we prove that we can bound P [rSC ̸= rmax] by truncating to only the top
+k ≪ K answers.
+Without loss of generality, let the support of µ(·| q) be A = {a1, . . . , aK} with pi = µ(ai | q) such that p1 ≥ ··· ≥ pK
+and a1 = rmax. Suppose x answers are sampled r1, r2, . . . , rx ∼ µ(·| q) and let the count vector be (n1, . . . , nK) where
+ni = ∑x j=1 1[rj = ai]. Define the tail bucket distribution ˜µ of the original µ by aggregating all answers ai for i ≥ k into
+˜ak:
+{
+˜µ(ai | q) = µ(ai | q) if i < k,
+˜µ(ai | q) = ∑K j=k µ(aj | q) if i = k.
+Finally, by ˜rSC we denote the Self-Consistency answer sampled from ˜µ(·| q).
+We prove that P [rSC ̸= rmax] ≤ P [˜rSC ̸= rmax] by considering all possible count vectors. We can create an injection from
+the set of count vectors for µ into the set of count vectors for ˜µ defined as (n1, . . . , nK) → (n1, . . . , nk−1, ∑K j=k nj). This
+creates a new voting instance where we only have k items and the probability of a count vector in the image is the sum of its
+pre-image count vector probabilities. It suffices to show that for every count vector from the µ voting instance is mapped to
+a count vector in ˜µ with the same or a higher probability of error.
+First, all count vectors where rSC = rmax is always true (n1 is strictly the largest count) trivially map to count vectors
+with the same or higher probability of error. 4 Consider all count vectors from µ where we could have rSC ̸= rmax (under
+tiebreaks). Then there exists some i ∈ {2, . . . , K} such that ni = maxj nj ≥ n1, where i is the first possible index. If
+i < k, then in the injected vector for ˜µ, ni ≥ n1. The probability of error can only increase between the pre-image and
+image. If pooling leads to n1 > nk, the probability of error stays the same (either probability 1 if ni > n1 or the same
+tiebreak probability).5 If nk = n1 ≤ ni, the probability stays the same at 1 if n1 < ni and decreases or stays the same if
+n1 = ni because the size of our tiebreaker increases by 1 or stays the same.6 If n1 < nk ≤ ni, the probability of error
+remains at 1.
+But if i ≥ k, then for ˜µ, we have the final element is ∑K j=k nj ≥ ni ≥ n1. If we have a strict inequality, then
+ni > n1 and both rSC ̸= rmax and ˜rSC ̸= rmax. The probability of error remains the same at 1. Consider when we have
+ni = n1 and i ≥ k. We show that in each case, the probability of failure is the same or increases when we inject from
+(n1, . . . , nK) → (n1, . . . nk−1, ∑K j=k nj). Either ∑K j=k nj = ni or ∑K j=k nj > ni. In the first case, | arg maxj nj| stays
+the same (as it must be that everything else in the pool was 0), and in the latter case, we have complete failure for ˜µ. So we
+see that for all count vectors where we could have rSC ̸= rmax, the probability of failure stays the same or increases for ˜µ,
+so P [rSC ̸= rmax] ≤ P [˜rSC ̸= rmax].
+Then we can bound P [˜rSC ̸= rmax] using the bound from Aeeneh et al. (2025), proving our result.
+When our distribution is aligned, rmax is the correct answer, so err(x, q) = P [rSC ̸= rmax] and we upper bound this error.
+When our distribution is misaligned, then to bound 1 − err(x, q), we notice that whenever SC predicts correctly, rSC ̸= rmax
+4For count vectors where n1 is strictly the largest, this case is trivially true as the probability of error is 0, and thus can never decrease.
+5For tiebreaks, the probability is split equally among items involved. The tiebreak probability is the same as the elements involved all
+have counts of n1 and thus are in the first k − 1 entries of the count vector.
+6If nk = 0 before aggregation (so everything from k + 1 to K is 0), the tiebreaker size is the same. Otherwise, we added one more
+item, the pooled nk, to it.
+15
+
+Optimal Self-Consistency for Efficient Reasoning with LLMs
+as rmax is an incorrect answer. Then 1 − err(x, q) ≤ P [rSC ̸= rmax].
+C.2. Proof of Proposition 2
+Figure 9. From Figure 3, we observe that synthetic dataset D1,D2,D3 have power-law scaling under our theoretical error model. Here,
+we show that our kernel-smoothed distribution has approximately x−1/2 error scaling.
+We demonstrate that many synthetic datasets exhibit x−1/2 scaling under self-consistency by first demonstrating that we
+only need pD(m) ∝ m−1/2 near 0 to have x−1/2 scaling. Then, since our error model is only dependent on margin,
+m = (√p1 − √p2)2, we show that margin naturally encourages pD(m) ∝ m−1/2 near 0 by considering various synthetic
+datasets where the proportion of questions with top two probabilities (p1, p2) is uniform across A = {(x, y) | 0 ≤ y ≤ x ≤
+1, x + y ≤ 1} or weighted by (p1 + p2)n. We demonstrate that even adversarially designed datasets that minimize margin
+also exhibit power law scaling.
+The first lemma demonstrates that we only require p(m) to have m−1/2 behavior when m ∈ (0, b] for small b to get a power
+law lower bound on err(x,D).
+Lemma 5. Consider the function class
+F =
+{
+f(x) ∈ P((0, 1]) | f(x) =
+{
+ax−1/2 if x ≤ b
+h(x) otherwise , a > 0,∀x h(x) ≥ 0
+}
+For any f ∈ F , L{f} = a√xγ( 1 2, bx) + O(e−bx) where γ( 1 2, bx) = √π(2Φ( √ 2bx) − 1) is the lower incomplete
+gamma function and Φ is the Gaussian cumulative density function and Φ(x) converges rapidly to 1 with rate e−x2/2.
+Proof. The Laplace Transform is
+L{f} =
+∫ b
+0
+e−tx · at−1/2dt +
+∫ 1
+b
+e−txh(t)dt
+∫ 1
+b e−txh(t)dt is O(e−bx) as the integral of h must be bounded for f to be a distribution. Then we have
+L{f} = a
+∫ b
+0
+e−txt−1/2dt + O(e−bx)
+= a
+∫ bx
+0
+e−u
+(u
+x
+)−1/2 du
+x + O(e−bx)
+= a√x ∫ bx 0 e−uu−1/2du + O(e−bx) = a√xγ(1 2, bx) + O(e−bx) ≥ a√xγ(1 2, bx)
+16
+
+Optimal Self-Consistency for Efficient Reasoning with LLMs
+We can expand f to be any function lower bounded by ax−1/2 when x ≤ b, and we maintain the same a√xγ( 1 2, bx) lower
+bound, and then we next demonstrate that several synthetic datasets D have p(m) ∈ f.
+Lemma 6. Let the distribution of (p1, p2) across D be g(p1, p2) : A → R≥0 where A = {(x, y) | 0 ≤ y ≤
+x ≤ 1, x + y ≤ 1}. If g = Unif(A), then p(m) = 1 3√m √2 − m 3 − √m√2 − m + 2m 3 , which implies that
+limm→0+ p(m) ∝ 1√m .
+Proof. We consider the cumulative distribution function of m, F (m). Let Am = {(x, y) ∈ A | (√x − √y)2 ≤ m}.
+F (m) =
+∫∫
+(x,y)∈Am
+g(x, y)dxdy = 4
+∫∫
+(x,y)∈Am
+dxdy
+We now find the area of Am. The area where (√x − √y)2 ≤ m is the same as the area where √x − √y ≤ √m, as x ≥ y.
+Notice that √x − √y ≤ √m implies x ≤ (√m + √y)2 and we have x − y = m + 2√my. Let ˆy = x + y and ˆx = x − y.
+Then we have y = 1 2(ˆy − ˆx) which gives us ˆx − m ≤ √ 2m(ˆy − ˆx). So either ˆx ≤ m or (ˆx − m)2 ≤ 2m(ˆy − ˆx). For the
+latter case, we have ˆy ≥ 1 2m ˆx2 + 1 2m. We can express the constraints of A as ˆy ≤ 1 and 0 ≤ ˆy − ˆx ≤ ˆy + ˆx ≤ 2, the latter
+can be decomposed as ˆy ≥ ˆx ≥ 0. When ˆx ≤ m, all points (ˆx, ˆy) where 0 ≤ ˆx ≤ ˆy ≤ 1 are sufficient, and for ˆx ≥ m, we
+see that 1 2m ˆx2 + 1 2m ≥ ˆx so all points 1 2m ˆx2 + 1 2m ≤ ˆy ≤ 1 are sufficient.
+Expressing this as an integral, we have
+1
+2F (m) =
+∫∫
+(ˆx,ˆy)∈Φ(Am)
+dˆxdˆy =
+∫ m
+0
+(1 − ˆx)dˆx +
+∫ 1
+m
+max
+(
+0, 1 − 1 2m ˆx2 − 1 2m ) dˆx
+= m
+(
+1 − m 2 ) + ∫ √ 2m−m2 m ( 1 − 1 2m ˆx2 − 1 2m ) dˆx
+=
+√
+2m − m2
+(
+1 − m 2 ) − 1 2m ∫ √ 2m−m2 m ˆx2dˆx
+= 1 2m √ 2m − m23 − 1 6m (√ 2m − m23 − m3 )
+= 1 3m √ 2m − m23 + m2 6 = 1 3 √m √ 2 − m 3 + m2 6
+where Φ is the transformation (x, y) → ( 1 2(x − y), 1 2(x + y)) and we remove a factor of 2 from the Jacobian in our
+transformation. The second equality uses 1 − 1 2m ˆx2 − 1 2m ≤ 0 when ˆx ≥ √ 2m − m2. Taking the derivative, we have
+p(m) = d dmF (m) = 1 3√m √ 2 − m 3 + 2√m √ 2 − m 2 · ( − 1 2√2 − m ) + 2m 3
+= 1 3√m √ 2 − m 3 − √m √ 2 − m + 2m 3
+The uniform distribution assumption is clearly not realistic, but we claim that power scaling is natural. Consider another
+class of datasets with distribution of (p1, p2) weighted by (p1 + p2)n for n > 0. This arbitrarily downweights questions
+where both p1 and p2 are low, which are questions where the model has low confidence and considers several responses. We
+again observe that p(m) ∝ m−1/2 when m → 0.
+17
+
+Optimal Self-Consistency for Efficient Reasoning with LLMs
+Lemma 7. Let g(p1, p2) ∝ (p1 + p2)n for n > 0, then
+p(m) ∝ −(n + 2)mn+1 + 1 − m√2 − m√m + 2−(n+1)
+n+1∑
+i=0
+(n + 1
+i
+) n + 2
+2i + 1mn+1
+−2−(n+1)
+n+1∑
+i=0
+(n + 1
+i
+) 1
+2i + 1
+d
+dm
+√
+2 − m
+2i+1
+mn−i+3/2
+which implies that limm→0+ p(m) ∝ 1√m .
+Proof. Suppose we have (x + y)n
+F (m) =
+∫∫
+(x,y)∈Am
+g(x, y)dxdy =
+∫∫
+(x,y)∈Am
+1
+Z (x + y)ndxdy
+for normalizing constant Z, and from Theorem 6, we have
+F (m) ∝
+∫ m
+0
+∫ 1
+m
+ˆyndˆydˆx +
+∫ √ 2m−m2
+m
+∫ 1
+1
+2m ˆx2+ 1 2 m
+ˆyndˆydˆx
+Equivalently, we have
+F (m) ∝
+∫ √ 2m−m2
+m
+(
+1 −
+( 1
+2m ˆx2 + 1 2m )n+1) dˆx + ∫ m 0 1 − mn+1dˆx
+=
+√
+2m − m2 − (2m)−(n+1)
+n+1∑
+i=0
+(n + 1
+i
+)
+m2(n+1−i)
+∫ √ 2m−m2
+m
+ˆx2idˆx − mn+2
+=
+√
+2m − m2 − 2−(n+1)m−(n+1)
+n+1∑
+i=0
+(n + 1
+i
+)m2(n+1−i)
+2i + 1
+(√
+2m − m22i+1 − m2i+1
+)
+− mn+2
+=
+√
+2m − m2 − 2−(n+1)
+n+1∑
+i=0
+(n + 1
+i
+) 1
+2i + 1
+(√
+2 − m
+2i+1
+mn−i+3/2 − mn+2
+)
+− mn+2
+Taking the derivative, we have
+p(m) = d dmF (m) ∝ −(n + 2)mn+1 + 1 − m√2 − m√m + 2−(n+1)
+n+1∑
+i=0
+(n + 1
+i
+) n + 2
+2i + 1mn+1
+− 2−(n+1)
+n+1∑
+i=0
+(n + 1
+i
+) 1
+2i + 1
+d
+dm
+√
+2 − m
+2i+1
+mn−i+3/2
+We have 1√m scaling (up to constant) when m → 0. The first and third term decay to 0 as m → 0 from the mn+1 term. For
+the last term
+d
+dm
+√
+2 − m
+2i+1
+mn−i+3/2 = (n − i + 3 2) √ 2 − m 2i+1 mn−i+1/2 − 2i + 1 2√2 − m √ 2 − m 2i mn−i+3/2
+As 2 − m approaches 2 as m → 0 and i is at most n + 1, the first term is at best on the order of m−1/2 (again giving us 1√m
+scaling), while the second term is at best on the order of m1/2 which decays to 0.7
+Suppose we could observe an even faster convergence. Since questions with low margin converge the slowest, such a
+dataset should heavily downweight low-margin questions, so we consider g(p1, p2) = (√p1 − √p2)2n for n > 0. We can
+attempt to arbitrarily down-weight p1 − p2 by increasing n. However, we still have power law scaling, giving us the desired
+predictable gains.
+7We get the full m−1/2 term is ( 1−m√2−m − 2−(n+2) 2n+3 √2 − m 2n+3) m−1/2
+18
+
+Optimal Self-Consistency for Efficient Reasoning with LLMs
+Lemma 8. Let g(p1, p2) ∝ (√p1 − √p2)2n for n > 0, then
+p(m) ∝ −mn+1
+∫ π/2
+0
+(1 + cos θ)n cos θdθ + mn−1
+3
+(
+m2 + (1 − 2m) √ 2m − m2 )
+which implies that limm→0+ p(m) ∝ mn−1/2.
+Proof. Suppose we have g(x, y) = (√x − √y)2n
+F (m) =
+∫∫
+(x,y)∈Am
+g(x, y)dxdy =
+∫∫
+(x,y)∈Am
+1
+Z (x + y − 2√xy)ndxdy
+for some normalizing factor Z and from Theorem 6, we have
+F (m) ∝
+∫ m
+0
+∫ 1
+m
+(
+ˆy −
+√
+ˆy2 − ˆx2
+)n
+dˆydˆx
+| {z }
+I1(m)
++
+∫ √ 2m−m2
+m
+∫ 1
+1
+2m ˆx2+ 1 2 m
+(
+ˆy −
+√
+ˆy2 − ˆx2
+)n
+dˆydˆx
+| {z }
+I2(m)
+We have p(m) = d dmF (m) ∝ d dmI1(m) + d dmI2(m). Using the Leibniz Integral rule, we have
+d
+dmI1(m) =
+∫ 1
+m
+(
+ˆy −
+√
+ˆy2 − m2
+)n
+dˆy +
+∫ m
+0
+∂
+∂m
+∫ 1
+m
+(
+ˆy −
+√
+ˆy2 − x2
+)n
+dˆydˆx
+=
+∫ 1
+m
+(
+ˆy −
+√
+ˆy2 − m2
+)n
+dˆy −
+∫ m
+0
+(
+m −
+√
+m2 − x2
+)n
+dˆx
+and
+d
+dmI2(m) = 1 − m√ 2m − m2
+∫ 1
+1
+(
+ˆy −
+√
+ˆy2 − 2m + m2
+)n
+dˆy −
+∫ 1
+m
+(
+ˆy −
+√
+ˆy2 − m2
+)n
+dˆy
++
+∫ √ 2m−m2
+m
+∂
+∂m
+∫ 1
+1
+2m ˆx2+ 1 2 m
+(
+ˆy −
+√
+ˆy2 − ˆx2
+)n
+dˆydˆx
+= −
+∫ 1
+m
+(
+ˆy −
+√
+ˆy2 − m2
+)n
+dˆy +
+∫ √ 2m−m2
+m
+1
+2
+( ˆx2
+m2 − 1
+)( ˆx2
+2m + m 2 −
+√
+( ˆx2
+2m + m 2 )2 − ˆx2
+)n
+dˆx
+= −
+∫ 1
+m
+(
+ˆy −
+√
+ˆy2 − m2
+)n
+dˆy + mn
+2
+∫ √ 2m−m2
+m
+( ˆx2
+m2 − 1
+)
+dˆx
+We then have
+p(m) ∝ −
+∫ m
+0
+(
+m −
+√
+m2 − x2
+)n
+dˆx + mn
+2
+∫ √ 2m−m2
+m
+( ˆx2
+m2 − 1
+)
+dˆx
+= −m
+∫ π/2
+0
+(
+m −
+√
+m2 − m2 sin2 θ )n cos θdθ + mn
+2
+(
+2
+3m −
+√
+2m − m2 +
+√
+2m − m23
+3m2
+)
+= −mn+1
+∫ π/2
+0
+(1 + cos θ)n cos θdθ + mn−1
+3
+(
+m2 + (1 − 2m) √ 2m − m2 )
+For the first term, we define θ via ˆx = m sin θ As m → 0, we see that the very last term dominates and scales as mn−1/2.
+Functions proportional to mn−1/2 have Laplace Transforms that are also power laws with rate m−n−1/2.
+19
+
+Optimal Self-Consistency for Efficient Reasoning with LLMs
+C.3. Proof of Proposition 3
+The fixed allocation objective is
+min
+∫ 1
+0
+exp(−mxm)p(m)dm
+under the constraint that
+∫ 1
+0 xmdm = ¯x and xm ∈ N. We make the simplifying assumption that x(m) ∈ [0,∞) to avoid
+integer programming. As our error models, exp(−mxm), are smooth and monotone, this continuous relaxation only changes
+results by a negligible rounding error.
+Figure 10. We use the error model e−mixmi using margins extracted from running Llama-3.2-3B on GSM8K. (Left) We observe weak
+power-law scaling initially that tapers off in the high-sample regime. (Right) Samples closely follow the theoretical distribution from
+Lagrangian optimality.
+Under Lagrangian optimality, the solution is of the following form:
+xm =
+{
+m−1(log m − log λ) if m ≥ λ
+0 if m < λ
+for some λ > 0. The budget constraint then becomes
+¯x =
+∫ 1
+λ
+(log m − log λ)p(m) m dm
+and the error becomes
+err(¯x,D) =
+∫ λ
+0
+p(m)dm + λ
+∫ 1
+λ
+p(m)
+m dm
+Suppose the distribution of margin is of the form p(m) = (1 − α) · m−α for some α ∈ (0, 1). Then the budget constraint is
+¯x = (1 − α)
+∫ 1
+λ
+m−1−α log m dm − (1 − α) log λ
+∫ 1
+λ
+m−1−αdm
+= 1 − α α [ m−α log m ]λ 1 + 1 − α α ∫ 1 λ m−1−αdm − (1 − α) log λ ∫ 1 λ m−1−αdm
+= 1 − α α2 λ−α − 1 − α α2 + 1 − α α log λ
+20
+
+Optimal Self-Consistency for Efficient Reasoning with LLMs
+As ¯x → ∞, we see that λ scales proportional to ¯x− 1 α . We can also express the error for
+err(¯x,D) = (1 − α)
+∫ λ
+0
+m−αdm + (1 − α)λ
+∫ 1
+λ
+m−1−αdm
+= 1 αλ1−α − 1 − α α λ
+Again, as ¯x → ∞, we have that our error scales as λ1−α and therefore ¯x− 1−α α . In the special case where α = 1 2 , we have
+that error scales as ¯x−1 as ¯x → 0.
+From Proposition 3, questions with very small margins, less than λ, are ignored since allocating to them is inefficient.
+Figure 10 confirms the predicted allocation and convergence across synthetic datasets, and we observe strong accelerated
+power-law scaling behavior on benchmarks.
+C.4. Proof of Corollary 4
+Anand Jain et al. (2022) showed that PPR-1v1 is asymptotically optimal per question. We briefly show that this extends to
+the dataset setting. First, from Shah et al. (2020), we have
+Theorem 9. For δ ∈ (0, 1) and stopping condition Sδ, the expected number of samples is at least
+x(Sδ, qi) ≥ sup
+ρ:arg max(ρ)̸=arg max µ(·|q)
+1
+KL(µ(·| q), ρ) ln
+( 1
+2.4δ
+)
+:= LB(δ, qi)
+where ρ is a categorical distribution with the same support as µ(·| q).
+and from Anand Jain et al. (2022), we have
+Theorem 10. Let the stopping criteria of PPR-1v1 be SP δ for any δ. Then lim δ→0+ x(SP δ ,qi) LB(δ,qi) = 1.
+First, at best, we can have exponential error scaling as any specific question has exponential error scaling. Let
+qi = argminq∈D sup
+ρ:arg max(ρ)̸=arg max µ(·|q)
+1
+KL(µ( · | q),ρ) and ρi be the corresponding distribution. PPR-1v1 achieves the
+asymptotically optimal exponential scaling as
+lim
+δ→0+
+KL(µ(·| qi), ρi)
+ln( 1 2.4δ ) Eqj∼Unif(D)
+[
+x(SP δ , qj) ] ≤ lim δ→0+ Eqj∼Unif(D)
+[x(SP δ , qj)
+LB(δ, qj)
+]
+= 1.
+21
+
+Optimal Self-Consistency for Efficient Reasoning with LLMs
+D. Additional results on margin correlation
+Figure 11. We compare the empirical decay rate with margin, and observe high Pearson correlation. This substantiates our theoretical
+error model in Section 3
+22
+
+Optimal Self-Consistency for Efficient Reasoning with LLMs
+E. Additional results on dataset scaling laws
+Figure 12. We observe strong power law scaling on aligned questions and weaker power law scaling on misaligned questions. For
+free-response benchmarks (blue), power-law scaling is prominent up to 100 samples. For multiple-choice benchmarks (red), we cannot
+reliably predict performance.
+23
+
+Optimal Self-Consistency for Efficient Reasoning with LLMs
+F. Additional results on Blend-ASC
+Figure 13. We compare all Self-Consistency variants on mode estimation across several temperatures.
+24
+
+Optimal Self-Consistency for Efficient Reasoning with LLMs
+SC@n Algorithm GSM8K MATH GPQA-Diamond Average ImprovementLlama-3B Qwen-Math Llama-3B Qwen-Math Llama-3B Qwen-32B
+64
+Fixed-Allocation 23 13 28 11 56 30 2.39 ×
+Adaptive SC 24 7 31 10 45 21 2.78×
+Blend-ASC (Ours) 13 6 19 9 38 18 3.73×
+128
+Fixed-Allocation 32 75 43 14 81 42 2.68×
+Adaptive SC 128 10 77 14 67 33 2.33×
+Blend-ASC (Ours) 19 9 30 11 57 25 5.09×
+(a) Sample efficiency at temperature 0.6.
+SC@n Algorithm GSM8K MATH GPQA-Diamond Average ImprovementLlama-3B Qwen-Math Llama-3B Qwen-Math Llama-3B Qwen-32B
+64
+Fixed-Allocation 15 9 18 10 27 15 4.09×
+Adaptive SC 13 6 16 7 33 13 4.36×
+Blend-ASC (Ours) 11 6 14 7 26 8 5.33×
+128
+Fixed-Allocation 34 14 45 19 77 37 3.40×
+Adaptive SC 128 11 77 13 102 29 2.13×
+Blend-ASC (Ours) 22 9 31 12 80 25 4.29×
+(b) Sample efficiency at temperature 0.8.
+SC@n Algorithm GSM8K MATH GPQA-Diamond Average ImprovementLlama-3B Qwen-Math Llama-3B Qwen-Math Llama-3B Qwen-32B
+64
+Fixed-Allocation 23 17 25 11 53 23 2.53×
+Adaptive SC 21 10 31 9 49 30 2.56×
+Blend-ASC (Ours) 16 9 20 8 49 21 3.12×
+128
+Fixed-Allocation 36 21 41 15 82 37 3.31×
+Adaptive SC 128 13 68 13 87 43 2.18×
+Blend-ASC (Ours) 25 12 29 10 90 26 4.00×
+(c) Sample efficiency at temperature 1.0.
+Table 2. Comparison of sample efficiency across adaptive methods under different temperatures.
+25

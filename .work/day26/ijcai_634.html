@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>EvoThink: Evolving Thinking in Large Reasoning Models via Self-Pruning and Aha-Moment Preference Optimization | IJCAI</title>
+<meta name='robots' content='max-image-preview:large' />
+<meta name="citation_title" content="EvoThink: Evolving Thinking in Large Reasoning Models via Self-Pruning and Aha-Moment Preference Optimization">
+<meta name="citation_author" content="Dai, Xinbang">
+<meta name="citation_author_institution" content="Southeast University">
+<meta name="citation_author" content="Xin, Zheyu">
+<meta name="citation_author_institution" content="Southeast University">
+<meta name="citation_author" content="Hu, Huikang">
+<meta name="citation_author_institution" content="Southeast University">
+<meta name="citation_author" content="Ren, Lin">
+<meta name="citation_author_institution" content="Southeast University">
+<meta name="citation_author" content="Jin, Rihui">
+<meta name="citation_author_institution" content="Southeast University">
+<meta name="citation_author" content="Xiao, Guohui">
+<meta name="citation_author_institution" content="Southeast University">
+<meta name="citation_author" content="Dong, Kuicai">
+<meta name="citation_author_institution" content="Noah&#039;s Ark Lab">
+<meta name="citation_author" content="Du, Zhaocheng">
+<meta name="citation_author_institution" content="Noah&#039;s Ark Lab">
+<meta name="citation_author" content="Zhang, Yuyang">
+<meta name="citation_author_institution" content="Noah&#039;s Ark Lab">
+<meta name="citation_publication_date" content="2026">
+<meta name="citation_conference_title" content="Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence">
+<meta name="citation_publisher" content="International Joint Conferences on Artificial Intelligence Organization">
+<meta name="citation_firstpage" content="5693">
+<meta name="citation_lastpage" content="5701">
+<meta name="citation_doi" content="10.24963/ijcai.2026/634">
+<meta name="citation_pdf_url" content="https://ijcai.org/proceedings/2026/0634.pdf">
+<meta name="citation_abstract_html_url" content="https://ijcai.org/proceedings/2026/634">
+<link rel="canonical" href="https://ijcai.org/proceedings/2026/634">
+<link rel="alternate" type="text/markdown" href="https://ijcai.org/proceedings/2026/634.md">
+<link rel="alternate" type="application/json" href="https://ijcai.org/proceedings/2026/634.json">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"EvoThink: Evolving Thinking in Large Reasoning Models via Self-Pruning and Aha-Moment Preference Optimization","name":"EvoThink: Evolving Thinking in Large Reasoning Models via Self-Pruning and Aha-Moment Preference Optimization","abstract":"Large Reasoning Models (LRMs) often suffer from overthinking due to redundant verification steps. Existing approaches for mitigating overthinking, such as fast-slow thinking switching and reasoning trajectory compression, fail to make a fine-grained distinction between beneficial and redundant steps within the LRM's reasoning process, and may thus impair reasoning capability in their pursuit of efficiency. To simultaneously improve reasoning efficiency and capability, we propose EvoThink, a framework that reduces redundant verification and encourages the exploration of new reasoning paths. EvoThink comprises two key components: Self-Pruning Training (SPT), an unsupervised method that iteratively prunes redundant reasoning steps and self-trains on the concise trajectories; and Aha-Moment Preference Optimization (AMPO), which, inspired by genetic algorithms, identifies valuable failed reasoning attempts, synthesizes from-wrong-to-right aha-moment data, and optimizes the model to internalize this reasoning pattern. Extensive evaluations across mathematical reasoning and code generation benchmarks demonstrate that EvoThink not only substantially reduces inference-time token usage but also improves the reasoning capability of LRMs.","author":[{"@type":"Person","name":"Xinbang Dai","url":"https://ijcai.org/authors/xinbang-dai/","affiliation":{"@type":"Organization","name":"Southeast University"}},{"@type":"Person","name":"Zheyu Xin","url":"https://ijcai.org/authors/zheyu-xin/","affiliation":{"@type":"Organization","name":"Southeast University"}},{"@type":"Person","name":"Huikang Hu","url":"https://ijcai.org/authors/huikang-hu/","affiliation":{"@type":"Organization","name":"Southeast University"}},{"@type":"Person","name":"Lin Ren","url":"https://ijcai.org/authors/lin-ren/","affiliation":{"@type":"Organization","name":"Southeast University"}},{"@type":"Person","name":"Rihui Jin","url":"https://ijcai.org/authors/rihui-jin/","affiliation":{"@type":"Organization","name":"Southeast University"}},{"@type":"Person","name":"Guohui Xiao","url":"https://ijcai.org/authors/guohui-xiao/","affiliation":{"@type":"Organization","name":"Southeast University"}},{"@type":"Person","name":"Kuicai Dong","url":"https://ijcai.org/authors/kuicai-dong/","affiliation":{"@type":"Organization","name":"Noah's Ark Lab"}},{"@type":"Person","name":"Zhaocheng Du","url":"https://ijcai.org/authors/zhaocheng-du/","affiliation":{"@type":"Organization","name":"Noah's Ark Lab"}},{"@type":"Person","name":"Yuyang Zhang","url":"https://ijcai.org/authors/yuyang-zhang/","affiliation":{"@type":"Organization","name":"Noah's Ark Lab"}}],"datePublished":"2026","isPartOf":{"@type":"Book","name":"Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence","isbn":"978-1-956792-09-6","url":"https://ijcai.org/proceedings/2026/"},"publisher":{"@type":"Organization","name":"International Joint Conferences on Artificial Intelligence Organization"},"url":"https://ijcai.org/proceedings/2026/634","keywords":"Natural Language Processing: Language models; Natural Language Processing: Applications","identifier":{"@type":"PropertyValue","propertyID":"DOI","value":"10.24963/ijcai.2026/634"},"sameAs":"https://doi.org/10.24963/ijcai.2026/634","pageStart":5693,"pageEnd":5701,"encoding":{"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":"https://ijcai.org/proceedings/2026/0634.pdf"}}</script>
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#3858e9;--wp-admin-theme-color--rgb:56,88,233;--wp-admin-theme-color-darker-10:#2145e6;--wp-admin-theme-color-darker-10--rgb:33.0384615385,68.7307692308,230.4615384615;--wp-admin-theme-color-darker-20:#183ad6;--wp-admin-theme-color-darker-20--rgb:23.6923076923,58.1538461538,214.3076923077;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}body.admin-color-fresh{--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){body.admin-color-fresh{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}:root .has-inline-color,:root .has-link-color a,:root .has-text-color{-webkit-text-fill-color:currentColor}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;overflow-wrap:normal!important;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}@supports (not (-webkit-backdrop-filter:blur(1px))) and (not (-moz-appearance:none)){mtd[columnalign=right]{text-align:-webkit-right}mtd[columnalign=left]{text-align:-webkit-left}menclose[notation~=top]{border-top:.065em solid;padding-top:.1em}menclose[notation~=bottom]{border-bottom:.065em solid;padding-bottom:.1em}}
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+<style id="wp-block-styles-placeholder-inline-css">
+:root { --wp-internal-comment: "Placeholder for wp_hoist_late_printed_styles() to replace with the block styles printed at wp_footer." }
+/*# sourceURL=wp-block-styles-placeholder-inline-css */
+</style>
+<style id="wp-global-styles-placeholder-inline-css">
+:root { --wp-internal-comment: "Placeholder for wp_hoist_late_printed_styles() to replace with the global-styles printed at wp_footer." }
+/*# sourceURL=wp-global-styles-placeholder-inline-css */
+</style>
+<link rel='stylesheet' id='ijcai-main-css' href='https://ijcai.org/wp-content/themes/ijcai/assets/css/main.css?ver=1.0.17' media='all' />
+<link rel='stylesheet' id='ijcai-archive-css' href='https://ijcai.org/wp-content/themes/ijcai/assets/css/archive.css?ver=1.4.0' media='all' />
+<link rel="https://api.w.org/" href="https://ijcai.org/wp-json/" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://ijcai.org/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 7.2" />
+<link rel="icon" href="https://ijcai.org/wp-content/themes/ijcai/assets/img/favicon.ico?v=2" sizes="any">
+<link rel="icon" href="https://ijcai.org/wp-content/themes/ijcai/assets/img/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://ijcai.org/wp-content/themes/ijcai/assets/img/apple-touch-icon.png?v=2">
+</head>
+<body class="wp-theme-ijcai ijcai-archive ijcai-archive--article">
+
+<header class="site-header">
+    <div class="site-header__bar">
+        <span class="site-header__spacer"></span>
+        <a href="https://ijcai.org/" class="site-logo">
+            <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/logo.svg"
+                 width="247" height="105" alt="IJCAI">
+        </a>
+        <button class="nav-toggle" aria-label="Toggle navigation"
+                aria-expanded="false" aria-controls="nav-panel">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+    <nav id="nav-panel" class="nav-panel" aria-label="Primary Navigation">
+        <ul id="menu-primary" class="nav-panel__menu"><li id="menu-item-230" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-230"><a href="https://ijcai.org/future_conferences/">Conferences</a>
+<ul class="sub-menu">
+	<li id="menu-item-231" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-231"><a href="https://ijcai.org/future_conferences/">Future Conferences</a></li>
+	<li id="menu-item-232" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-232"><a href="https://ijcai.org/past_conferences/">Past Conferences</a></li>
+</ul>
+</li>
+<li id="menu-item-233" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-233"><a href="https://ijcai.org/ijcai_proceedings/">Proceedings</a>
+<ul class="sub-menu">
+	<li id="menu-item-235" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-235"><a href="https://ijcai.org/ijcai_proceedings/">IJCAI Proceedings</a></li>
+	<li id="menu-item-425" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-425"><a href="https://ijcai.org/ai_for_good_symposium/">AI for Good Symposium</a></li>
+</ul>
+</li>
+<li id="menu-item-236" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-236"><a href="https://ijcai.org/awards/">Awards</a></li>
+<li id="menu-item-237" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-237"><a href="https://ijcai.org/trustees/current_trustees/">Trustees/officers</a>
+<ul class="sub-menu">
+	<li id="menu-item-238" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-238"><a href="https://ijcai.org/trustees/current_trustees/">Current trustees</a></li>
+	<li id="menu-item-239" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-239"><a href="https://ijcai.org/trustees/trustees_elect/">Trustees Elect</a></li>
+	<li id="menu-item-240" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-240"><a href="https://ijcai.org/officers/ijcai_secretariat/">IJCAI Secretariat</a></li>
+	<li id="menu-item-241" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-241"><a href="https://ijcai.org/officers/sponsorship_publicity/">IJCAI Sponsorship and Publicity Officers</a></li>
+	<li id="menu-item-242" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-242"><a href="https://ijcai.org/officers/ijcai_team/">IJCAI Team</a></li>
+	<li id="menu-item-243" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-243"><a href="https://ijcai.org/officers/local_arrangements_chairs/">Local Arrangements Chairs</a></li>
+	<li id="menu-item-244" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-244"><a href="https://ijcai.org/trustees/former_trustees_serving_on_the_executive_committee/">Former Trustees serving on the Executive Committee</a></li>
+	<li id="menu-item-245" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-245"><a href="https://ijcai.org/officers/other_former_officers/">Other Former Officers</a></li>
+</ul>
+</li>
+<li id="menu-item-246" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-246"><a href="https://ijcai.org/aijd/">AI Journal</a></li>
+<li id="menu-item-247" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-247"><a href="https://ijcai.org/aboutijcai/">About</a>
+<ul class="sub-menu">
+	<li id="menu-item-248" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-248"><a href="https://ijcai.org/aboutijcai/">About IJCAI</a></li>
+	<li id="menu-item-314" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-314"><a href="https://ijcai.org/documents/">Documents</a></li>
+	<li id="menu-item-249" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-249"><a href="https://ijcai.org/contact/">Contact Information</a></li>
+</ul>
+</li>
+</ul>    </nav>
+</header>
+
+<main id="main" class="site-main" style="--vol-tint:rgb(205,219,231);--vol-ink:rgb(38,85,125)">
+    <header class="volume-head">
+    <details class="section-nav section-nav--overlay">
+    <summary>Proceedings</summary>
+    <ul>
+                    <li>
+                <a href="https://ijcai.org/ijcai_proceedings/">
+                    IJCAI Proceedings                </a>
+            </li>
+                    <li>
+                <a href="https://ijcai.org/ai_for_good_symposium/">
+                    AI for Good Symposium                </a>
+            </li>
+            </ul>
+</details>
+<nav class="volume-jump" aria-label="Papers">
+    <a class="volume-jump__prev" rel="prev" href="/proceedings/2026/633" aria-label="Previous paper: Subword Tokenization for Low- and Medium-Resource Languages: A Systematic Evaluation" title="Previous paper: Subword Tokenization for Low- and Medium-Resource Languages: A Systematic Evaluation"><span>Previous</span></a>    <a class="volume-jump__all" href="https://ijcai.org/proceedings/2026/#paper634" aria-label="All papers of IJCAI 2026"><span>IJCAI </span>2026</a>
+    <a class="volume-jump__next" rel="next" href="/proceedings/2026/635" aria-label="Next paper: Streamlining Long-Chain Reasoning via Differentiable Hierarchical Fusion" title="Next paper: Streamlining Long-Chain Reasoning via Differentiable Hierarchical Fusion"><span>Next</span></a></nav>
+    <div class="article-head entry-content">
+        <h1 class="article__title">EvoThink: Evolving Thinking in Large Reasoning Models via Self-Pruning and Aha-Moment Preference Optimization</h1>
+        <p class="article__authors">
+            <span title="Southeast University"><a href="https://ijcai.org/authors/xinbang-dai/">Xinbang Dai</a></span>, <span title="Southeast University"><a href="https://ijcai.org/authors/zheyu-xin/">Zheyu Xin</a></span>, <span title="Southeast University"><a href="https://ijcai.org/authors/huikang-hu/">Huikang Hu</a></span>, <span title="Southeast University"><a href="https://ijcai.org/authors/lin-ren/">Lin Ren</a></span>, <span title="Southeast University"><a href="https://ijcai.org/authors/rihui-jin/">Rihui Jin</a></span>, <span title="Southeast University"><a href="https://ijcai.org/authors/guohui-xiao/">Guohui Xiao</a></span>, <span title="Noah&#039;s Ark Lab"><a href="https://ijcai.org/authors/kuicai-dong/">Kuicai Dong</a></span>, <span title="Noah&#039;s Ark Lab"><a href="https://ijcai.org/authors/zhaocheng-du/">Zhaocheng Du</a></span>, <span title="Noah&#039;s Ark Lab"><a href="https://ijcai.org/authors/yuyang-zhang/">Yuyang Zhang</a></span>        </p>
+        <div class="article__actions">
+                            <a class="action" href="/proceedings/2026/0634.pdf"><span class="action__icon" aria-hidden="true">PDF</span>Download</a>
+                                    <a class="action" href="/proceedings/2026/bibtex/634"><span class="action__icon" aria-hidden="true">Bib</span>BibTeX</a>
+            <a class="action" href="#cite" data-tab-open="cite"><span class="action__icon" aria-hidden="true">“”</span>Cite</a>
+        </div>
+    </div>
+</header>
+    <article class="panel archive-record">
+        
+        <div class="entry-content">
+            <div class="article">
+    <div class="article__grid">
+        <section class="article__abstract">
+            <h2>Abstract</h2>
+                                                <p>Large Reasoning Models (LRMs) often suffer from overthinking due to redundant verification steps. Existing approaches for mitigating overthinking, such as fast-slow thinking switching and reasoning trajectory compression, fail to make a fine-grained distinction between beneficial and redundant steps within the LRM&#039;s reasoning process, and may thus impair reasoning capability in their pursuit of efficiency. To simultaneously improve reasoning efficiency and capability, we propose EvoThink, a framework that reduces redundant verification and encourages the exploration of new reasoning paths. EvoThink comprises two key components: Self-Pruning Training (SPT), an unsupervised method that iteratively prunes redundant reasoning steps and self-trains on the concise trajectories; and Aha-Moment Preference Optimization (AMPO), which, inspired by genetic algorithms, identifies valuable failed reasoning attempts, synthesizes from-wrong-to-right aha-moment data, and optimizes the model to internalize this reasoning pattern. Extensive evaluations across mathematical reasoning and code generation benchmarks demonstrate that EvoThink not only substantially reduces inference-time token usage but also improves the reasoning capability of LRMs.</p>                                    </section>
+
+        <aside class="article__facts" aria-label="Publication details">
+            <p class="article__venue">
+                <a href="/proceedings/2026/">Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence</a>.
+                Main Track. Pages 5693–5701.             </p>
+                            <p class="article__doi"><a href="https://doi.org/10.24963/ijcai.2026/634">https://doi.org/10.24963/ijcai.2026/634</a></p>
+                                        <h2>Keywords</h2>
+                <ul>
+                                            <li>Natural Language Processing: Language models</li>
+                                            <li>Natural Language Processing: Applications</li>
+                                    </ul>
+                                    <p class="article__copyright">&copy; 2026 International Joint Conferences on Artificial Intelligence</p>
+        </aside>
+    </div>
+
+    <div class="article-tabs" data-tabs>
+        <div class="article-tabs__list" role="tablist">
+                            <button role="tab" id="tab-references" aria-controls="references" aria-selected="true">References (24)</button>
+                                        <button role="tab" id="tab-fulltext" aria-controls="fulltext" aria-selected="false">Full text</button>
+                                    <button role="tab" id="tab-cite" aria-controls="cite" aria-selected="false">Cite</button>
+            <button role="tab" id="tab-data" aria-controls="data" aria-selected="false">Data</button>
+        </div>
+
+                    <section role="tabpanel" id="references" aria-labelledby="tab-references">
+                <ol class="references">
+                                            <li value="1">
+                            [Aytes et al., 2025] Simon A Aytes, Jinheon Baek, and Sung Ju Hwang. Sketch-of-thought: Efficient LLM rea- soning with adaptive cognitive-inspired sketching. In Pro- ceedings of the 2025 Conference on Empirical Methods in Natural Language Processing, pages 24296-24320, 2025.                                                                                </li>
+                                            <li value="2">
+                            [Chen et al., 2024] Xingyu Chen, Jiahao Xu, Tian Liang, Zhiwei He, Jianhui Pang, Dian Yu, Linfeng Song, Qiuzhi Liu, Mengfei Zhou, Zhuosheng Zhang, et al. Do not think that much for 2+ 3=? on the overthinking of o1-like llms. arXiv preprint arXiv:2412.21187, 2024.                                                                                </li>
+                                            <li value="3">
+                            [Chen et al., 2025] Weize Chen, Jiarui Yuan, Tailin Jin, Ning Ding, Huimin Chen, Zhiyuan Liu, and Maosong Sun. The overthinker&#039;s DIET: Cutting token calories with DIfficulty-aware training. In The Thirty-ninth Annual Con- ference on Neural Information Processing Systems, 2025.                                                                                </li>
+                                            <li value="4">
+                            [Cheng et al., 2025a] Xiaoxue Cheng, Junyi Li, Zhenduo Zhang, Xinyu Tang, Xin Zhao, XinYu KONG, and Zhiqiang Zhang. Incentivizing dual process thinking for efficient large language model reasoning. In The Thirty- ninth Annual Conference on Neural Information Process- ing Systems, 2025.                                                                                </li>
+                                            <li value="5">
+                            [Cheng et al., 2025b] Zhengxiang Cheng, Dongping Chen, Mingyang Fu, and Tianyi Zhou. Optimizing length compression in large reasoning models. arXiv preprint arXiv:2506.14755, 2025.                                                                                </li>
+                                            <li value="6">
+                            [Cuadron et al., 2025] Alejandro Cuadron, Dacheng Li, Wenjie Ma, Xingyao Wang, Yichuan Wang, Siyuan Zhuang, Shu Liu, Luis Gaspar Schroeder, Tian Xia, Huanzhi Mao, et al. The danger of overthinking: Examin- ing the reasoning-action dilemma in agentic tasks. arXiv preprint arXiv:2502.08235, 2025.                                                                                </li>
+                                            <li value="7">
+                            [Guo et al., 2025] Daya Guo, Dejian Yang, Haowei Zhang, Junxiao Song, Ruoyu Zhang, Runxin Xu, Qihao Zhu, Shi- rong Ma, Peiyi Wang, Xiao Bi, et al. Deepseek-r1: In- centivizing reasoning capability in llms via reinforcement learning. arXiv preprint arXiv:2501.12948, 2025.                                                                                </li>
+                                            <li value="8">
+                            [Han et al., 2025] Tingxu Han, Zhenting Wang, Chunrong Fang, Shiyu Zhao, Shiqing Ma, and Zhenyu Chen. Token- budget-aware llm reasoning. In Findings of the Associ- ation for Computational Linguistics: ACL 2025, pages 24842-24855, 2025.                                                                                </li>
+                                            <li value="9">
+                            [Hendrycks et al., 2021] Dan Hendrycks, Collin Burns, Saurav Kadavath, Akul Arora, Steven Basart, Eric Tang, Dawn Song, and Jacob Steinhardt. Measuring mathemat- ical problem solving with the math dataset. In Proceed- ings of the Neural Information Processing Systems Track on Datasets and Benchmarks, volume 1, 2021.                                                                                </li>
+                                            <li value="10">
+                            [Hou et al., 2025] Bairu Hou, Yang Zhang, Jiabao Ji, Yu- jian Liu, Kaizhi Qian, Jacob Andreas, and Shiyu Chang. Thinkprune: Pruning long chain-of-thought of llms via re- inforcement learning. arXiv preprint arXiv:2504.01296, 2025.                                                                                </li>
+                                            <li value="11">
+                            [Li et al., 2023] Rongao Li, Jie Fu, Bo-Wen Zhang, Tao Huang, Zhihong Sun, Chen Lyu, Guang Liu, Zhi Jin, and Ge Li. Taco: Topics in algorithmic code generation dataset. arXiv preprint arXiv:2312.14852, 2023.                                                                                </li>
+                                            <li value="12">
+                            [Liang et al., 2025] Guosheng Liang, Longguang Zhong, Ziyi Yang, and Xiaojun Quan. ThinkSwitcher: When to think hard, when to think fast. In Findings of the Associ- ation for Computational Linguistics: EMNLP 2025, pages 5185-5201, 2025.                                                                                </li>
+                                            <li value="13">
+                            [Luo et al., 2025a] Haotian Luo, Li Shen, Haiying He, Yibo Wang, Shiwei Liu, Wei Li, Naiqiang Tan, Xiaochun Cao, and Dacheng Tao. O1-pruner: Length-harmonizing fine- tuning for o1-like reasoning pruning. arXiv preprint arXiv:2501.12570, 2025.                                                                                </li>
+                                            <li value="14">
+                            [Luo et al., 2025b] Michael Luo, Sijun Tan, Justin Wong, Xiaoxiang Shi, William Y. Tang, Manan Roongta, Colin Cai, Jeffrey Luo, Li Erran Li, Raluca Ada Popa, and Ion Stoica. Deepscaler: Sur- passing o1-preview with a 1.5b model by scaling rl. https://pretty-radio-b75.notion.site/DeepScaleR- Surpassing-O1-Preview-with-a-1-5B-Model-by-Scaling- RL-19681902c1468005bed8ca303013a4e2, 2025. Notion Blog. Ma et al., 2025]                                                                                        <a class="ref-link" href="https://pretty-radio-b75.notion.site/DeepScaleR-Surpassing-O1-Preview-with-a-1-5B-Model-by-Scaling-" rel="nofollow">Link</a>
+                                                    </li>
+                                            <li value="15">
+                            Wenjie Ma, Jingxuan He, Charlie Snell, Tyler Griggs, Sewon Min, and Matei Zaharia. Reasoning models can be effective without thinking. arXiv preprint arXiv:2504.09858, 2025.                                                                                </li>
+                                            <li value="16">
+                            [Muennighoff et al., 2025] Niklas Muennighoff, Zitong Yang, Weijia Shi, Xiang Lisa Li, Li Fei-Fei, Hannaneh Hajishirzi, Luke Zettlemoyer, Percy Liang, Emmanuel Candès, and Tatsunori B Hashimoto. s1: Simple test-time scaling. In Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing, pages 20286-20332, 2025.                                                                                </li>
+                                            <li value="17">
+                            [Pan et al., 2024] Jiabao Pan, Yan Zhang, Chen Zhang, Zuozhu Liu, Hongwei Wang, and Haizhou Li. DynaThink: Fast or slow? a dynamic decision-making framework for large language models. In Proceedings of the 2024 Con- ference on Empirical Methods in Natural Language Pro- cessing, pages 14686-14695, 2024.                                                                                </li>
+                                            <li value="18">
+                            [Rafailov et al., 2023] Rafael Rafailov, Archit Sharma, Eric Mitchell, Christopher D Manning, Stefano Ermon, and Chelsea Finn. Direct preference optimization: Your lan- guage model is secretly a reward model. Advances in neural information processing systems, 36:53728-53741, 2023.                                                                                </li>
+                                            <li value="19">
+                            [Shen et al., 2025] Yi Shen, Jian Zhang, Jieyun Huang, Shuming Shi, Wenjing Zhang, Jiangze Yan, Ning Wang, Kai Wang, Zhaoxiang Liu, and Shiguo Lian. DAST: Difficulty-adaptive slow-thinking for large reasoning mod- els. In Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing: Industry Track, pages 2322-2331, 2025.                                                                                </li>
+                                            <li value="20">
+                            [Sheng et al., 2025] Guangming Sheng, Chi Zhang, Zil- ingfeng Ye, Xibin Wu, Wang Zhang, Ru Zhang, Yanghua Peng, Haibin Lin, and Chuan Wu. Hybridflow: A flexible and efficient rlhf framework. In Proceedings of the Twen- tieth European Conference on Computer Systems, pages 1279-1297, 2025.                                                                                </li>
+                                            <li value="21">
+                            [Su et al., 2025] DiJia Su, Sainbayar Sukhbaatar, Michael Rabbat, Yuandong Tian, and Qinqing Zheng. Dualformer: Controllable fast and slow thinking by learning with ran- domized reasoning traces. In The Thirteenth International Conference on Learning Representations, 2025.                                                                                </li>
+                                            <li value="22">
+                            [Sui et al., 2025] Yang Sui, Yu-Neng Chuang, Guanchu Wang, Jiamu Zhang, Tianyi Zhang, Jiayi Yuan, Hongyi Liu, Andrew Wen, Shaochen Zhong, Na Zou, et al. Stop overthinking: A survey on efficient reasoning for large lan- guage models. arXiv preprint arXiv:2503.16419, 2025.                                                                                </li>
+                                            <li value="23">
+                            [Team et al., 2025] Kimi Team, Angang Du, Bofei Gao, Bowei Xing, Changjiu Jiang, Cheng Chen, Cheng Li, Chenjun Xiao, Chenzhuang Du, Chonghua Liao, et al. Kimi k1. 5: Scaling reinforcement learning with llms. arXiv preprint arXiv:2501.12599, 2025.                                                                                </li>
+                                            <li value="24">
+                            [Yang et al., 2024] An Yang, Baosong Yang, Beichen Zhang, Binyuan Hui, Bo Zheng, Bowen Yu, Chengyuan Li, Dayiheng Liu, Fei Huang, Haoran Wei, Huan Lin, Jian Yang, Jianhong Tu, Jianwei Zhang, Jianxin Yang, Ji- axi Yang, Jingren Zhou, Junyang Lin, Kai Dang, Keming Lu, Keqin Bao, Kexin Yang, Le Yu, Mei Li, Mingfeng Xue, Pei Zhang, Qin Zhu, Rui Men, Runji Lin, Tian- hao Li, Tianyi Tang, Tingyu Xia, Xingzhang Ren, Xu- ancheng Ren, Yang Fan, Yang Su, Yichang Zhang, Yu Wan, Yuqiong Liu, Zeyu Cui, Zhenru Zhang, and Zihan Qiu. Qwen2.5 technical report. arXiv preprint arXiv:2412.15115, 2024.                                                                                </li>
+                                    </ol>
+                <p class="tab-note">References were extracted automatically from the PDF and may contain errors.</p>
+            </section>
+        
+                    <section role="tabpanel" id="fulltext" aria-labelledby="tab-fulltext" hidden>
+                <p class="tab-note">Full text extracted automatically from the PDF; figures, tables and equations may differ. The PDF is the version of record.</p>
+                <div class="fulltext"><h2>1 Introduction</h2>
+<p>Large reasoning models (LRMs) have demonstrated significant performance improvements in solving complex tasks such as mathematical reasoning and code generation [Guo et al., 2025; Team et al., 2025]. However, they often exhibit overthinking, wherein they repeatedly solve and verify the same problem during inference, leading to a substantial increase in output length [Chen et al., 2024; Sui et al., 2025]. This verbose content incurs considerable computational costs and token consumption but offers minimal improvement in final task accuracy, sometimes even degrading performance through noise accumulation [Cuadron et al., 2025]. As illustrated in Figure 1, while some verification is beneficial for in-depth analysis, over 65% of the tokens are spent on redundant computations that retrace previously established reasoning paths, substantially reducing inference efficiency.</p>
+<figure><figcaption><div class="caption">Figure 1: An example of overthinking in DeepSeek-R1. The model&#x27;s reasoning trajectory can be decomposed into a sequence of independent Atomic Reasoning Units: self-contained text segments, each capturing a single reasoning step and leading to a local conclusion. While beneficial units (green) effectively deepen the reasoning, inefficient units (purple) consist of redundant self-verification that consumes tokens without adding new insights.</div></figcaption><img src="/proceedings/2026/fulltext/634/image_000000_3a24012ee1b0a8072ec393adbb4cc7f5f99058caa3bef3bea6972ea09d6336bc.png"></figure>
+<p>Existing efforts to mitigate overthinking in LRMs fall into two broad categories. The first line of work focuses on switching between fast and slow thinking: for difficult problems, it aims to exploit the reasoning capability of LRMs via step-by-step inference, whereas for simple problems, it encourages the model to bypass reasoning and respond directly. In essence, this approach makes a binary decision before reasoning begins [Pan et al., 2024; Su et al., 2025]. However, it is inherently vulnerable to misclassification, which can propagate errors and lead to reasoning failures. The second line of work targets reasoning trajectory compression, aiming to reduce the number of tokens produced during inference [Luo et al., 2025a; Hou et al., 2025; Chen et al., 2025]. In particular, methods that leverage a model's own capabilities to compress reasoning trajectories have attracted attention. They do not require supervision from human experts or stronger models; instead, they compress output length via lightweight heuristic rules during training. However, existing compression methods typically do not distinguish between beneficial verification steps that support deeper reasoning and redundant checks at a fine granularity. As a result, they tend to shorten reasoning trajectories indiscriminately, which may disrupt beneficial reasoning steps and thereby undermine the reasoning capability of LRMs. Overall, existing methods that switch reasoning modes based on problem difficulty or compress overall output length do not specifically address the issue of redundant reasoning steps, thereby limiting further improvements in reasoning efficiency.</p>
+<p>Moreover, prior efforts to mitigate overthinking largely overlook enhancing reasoning capability [Cheng et al., 2025b; Hou et al., 2025]. They typically regard the slight performance drop of the optimized model relative to a vanilla LRM-attributable to shorter reasoning traces-as an acceptable trade-off. This perspective suggests that current overthinking-mitigation strategies do not focus on recovering the model's potentially undermined reasoning ability.</p>
+<p>To address these challenges, we propose EVOTHINK, a two-stage framework that optimizes both reasoning efficiency and capability. First, to improve reasoning efficiency, we introduce Self-Pruning Training (SPT), an unsupervised procedure that iteratively identifies and removes redundant reasoning steps and then performs self-training on the pruned trajectories. Second, we propose Aha-Moment Preference Optimization (AMPO) to enhance reasoning capability. Inspired by genetic algorithms, AMPO treats failed reasoning trajectories as a population and uses a fitness function to quantify the diversity of reasoning attempts, thereby selecting high-potential failures. Based on these curated failures, we construct aha-moment data that captures the from-wrong-toright transitions. We then apply direct preference optimization (DPO) [Rafailov et al., 2023] to drive the model to internalize this reasoning pattern. We conduct extensive evaluations on mathematical reasoning and code generation benchmarks, revealing that EVOTHINK consistently improves both reasoning efficiency and capability. Furthermore, we find that, compared to optimizing the model using only correct solutions, our aha-moment data construction pattern better emulates the exploratory process of discovering new reasoning paths, thereby facilitating improvements in reasoning performance. In summary, our contributions are:</p>
+<ul>
+<li style="list-style-type: '· ';">We identify overthinking as a reasoning quality issue and introduce SPT, an unsupervised method to prune redundant verification steps from reasoning trajectories.</li>
+<li style="list-style-type: '· ';">We propose AMPO, a method to encourage exploration of new reasoning paths by learning from curated fromwrong-to-right transitions on high-potential failures.</li>
+<li style="list-style-type: '· ';">Through extensive experiments on math and code</li>
+</ul>
+<p>benchmarks, we demonstrate that EVOTHINK significantly enhances both reasoning efficiency and overall task performance.</p>
+<h2>2 RelatedWorks</h2>
+<p>Slow-fast thinking mode switching. This line of research typically assesses reasoning complexity to determine whether to invoke a fast or slow reasoning mode. Dynathink [Pan et al., 2024] introduces a dynamic framework allowing an LLM to autonomously choose between strategies: a fast mode for tasks with quickly identifiable answers, and a slow mode for more complex problems. Dualformer [Su et al., 2025] proposes controllable fast-slow reasoning by learning stochastic reasoning trajectories, enabling the model to adaptively select reasoning modes during inference. Similarly, ACPO [Cheng et al., 2025a] introduces control tokens such as &lt;fast think&gt; and &lt;slow think&gt; to enable dynamic transitions between different reasoning depths. Thinkswitcher [Liang et al., 2025] determines when to engage in deep versus rapid reasoning by analyzing the impact of switching on computation time, thereby reducing decoding FLOPs. Despite their effectiveness, these approaches fundamentally rely on a classification mechanism to select an appropriate reasoning mode; this dependence may introduce binary decision errors and lead to selecting an incorrect reasoning mode due to error propagation.</p>
+<p>Reasoning trajectory compression. Although complex reasoning is more likely to yield correct answers, the associated lengthy reasoning processes substantially increase both inference latency and computational costs. To promote efficient reasoning, recent studies incorporate efficiency considerations into training frameworks. For example, Kimi [Team et al., 2025], O1-Pruner [Luo et al., 2025a], and ThinkPrune [Hou et al., 2025] introduce length-based penalties into reinforcement learning reward functions, encouraging models to produce more concise reasoning while maintaining accuracy. In addition, DAST [Shen et al., 2025] and DIET [Chen et al., 2025] construct preference datasets to train models to generate reasoning sequences that match the complexity of the query. Beyond training-based approaches, several training-free methods improve test-time reasoning efficiency via advanced prompting techniques, such as Sketchof-Thought [Aytes et al., 2025], Token-Budget [Han et al., 2025], and No Think [Ma et al., 2025]. However, these methods generally lack a fine-grained distinction between beneficial steps that deepen reasoning and redundant, unproductive steps. Consequently, compression-based strategies may indiscriminately remove essential information, potentially impairing the model's reasoning capability.</p>
+<h2>3 Method</h2>
+<p>As illustrated in Figure 2, EVOTHINK comprises two sequential stages designed to improve the reasoning efficiency of LRMs by reducing redundant verification and optimizing reasoning patterns. The first stage, Self-Pruning Training (SPT), follows an iterative loop in which the model generates an initial solution, prunes redundant reasoning trajectories, and then performs self-training on the resulting pruned data.</p>
+<figure><figcaption><div class="caption">Figure 2: Self-Pruning Training learns concise reasoning by pruning redundant units, whereas Aha-Moment Preference Optimization uses a fitness function to select the most valuable failed reasoning trajectories, then synthesizes mutation examples and trains the model using DPO.</div></figcaption><img src="/proceedings/2026/fulltext/634/image_000001_ee76c80a26d722960bdcea14623fca8681363f70e42fda95b82ec288d9600db1.png"></figure>
+<p>In the second stage, Aha-Moment Preference Optimization (AMPO), we initialize a population of incorrect responses and apply a fitness function F(.) to identify valuable failure cases. We then create mutated data by strategically connecting the incorrect reasoning paths in failure cases to the correct answers, yielding explicitly aha-moment instances. Finally, the model learns this reasoning pattern via DPO, thereby improving its reasoning capability.</p>
+<h2>3.1 Self-Pruning Training</h2>
+<h2>Original Solution Generation</h2>
+<p>In this step, the LRM generates preliminary reasoning for a given query. Formally, we defineMi as the LRM at the i-th iteration of the self-training process. Specifically, M0 denotes the initial model prior to any optimization. This initial model serves as the annotator (denoted by A) and processes all data using our task-specific prompts within the EVOTHINK framework. Given a query q, the model generates an output sequence formulated as oi = ri ⊕ ˆai. Specifically, ri represents the reasoning trajectory (enclosed within &lt;think&gt; and &lt;/think&gt; tokens) capturing the model's step-by-step thought process, ˆai represents the final predicted answer generated after the reasoning trajectory, and ⊕ signifies sequence concatenation.</p>
+<h2>Redundant Reasoning Trajectory Pruning</h2>
+<p>This step removes repetitive self-verification loops within the generated reasoning trajectory ri while preserving useful reasoning progress. We first introduce the concept of the atomic reasoning unit to formalize the pruning process.</p>
+<p>Atomic reasoning unit. Given ri, we prompt A to decompose it into a sequence of complete reasoning sub-steps, denoted as ri = {u(t) i } for t ∈ {1, . . . , T}. Each u(t) i constitutes an atomic reasoning unit: a contiguous text span that starts when the model initiates a new self-contained reasoning attempt (understandable without relying on later units) and ends when that attempt reaches a local conclusion (e.g., a candidate direction, intermediate claim, or tentative answer). Empirically, with the exception of the first unit, such units often begin with discourse markers indicating a restart or recheck (e.g., wait, alternatively, but, however, double-check).</p>
+<p>Pruning redundant atomic units. The LRMfirst segments the reasoning trajectory into atomic reasoning units and subsequently examines the redundancy of consecutive units. Concretely, the model compares the local conclusion implied by u(t) i with that of u(t-1) i ; if they are the same (i.e., the new unit does not expand the explored solution space and only re-derives or re-verifies an already reached conclusion), the model marks u(t) i as redundant and removes it. This yields a pruned reasoning trajectory ˜ ri, and the corresponding pruned output sequence ˜ oi = ˜ ri ⊕ ˆai, where the predicted answer ˆai remains unchanged during this step.</p>
+<p>Pruning-induced efficient reasoning patterns. Our pruning strategy establishes an efficient reasoning pattern in the model. Specifically, (1) when a reasoning unit is consistently correct yet repeatedly revisited, pruning encourages the model to halt upon reaching the conclusion, thereby reducing unnecessary over-verification. (2) When a reasoning unit is incorrect yet repeatedly invoked, pruning removes consecutively repeated conclusions so that each attempt explores a new subspace, alleviating the model's over-concentration on high-likelihood but incorrect solutions. (3) When the model initially oscillates among incorrect conclusions but ultimately reaches the correct answer (i.e., an aha moment), pruning reduces the number of prior repeated attempts spent on incorrect trajectories, enabling the reasoning process to reach the correct answer faster.</p>
+<h2>Iterative Self-Training</h2>
+<p>Following the i-th pruning step, the model Mi-1 undergoes unsupervised fine-tuning on a set of concise solutions that it self-generates, yielding the subsequent model Mi. The size of the concise solution set is fixed at 100 for each iteration. This design encourages the model to internalize the generalizable skill of concise reasoning (the process) rather than simply memorize efficient paths to known correct answers (the results). Let ¯Li denote the average token length of the pruned outputs generated by Mi across all queries at the i-th iteration. We define the relative length reduction as S(i) = (¯Li-1 - ¯Li)/¯Li-1 for i ≥ 1. The procedure terminates when the compression gain becomes negligible, i.e., when S(i) ≤ ϵL, where the threshold hyperparameter ϵL is set to 0.1. We justify this choice in § 4.3.</p>
+<p>The self-training process utilizes a standard next-token prediction loss, formulated as:</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>where q is the input query, ˜ oi denotes the pruned output sequence consisting of tokens ˜ oi,w, and PMi represents the probability distribution of the model at iteration i. By minimizing this loss, the model learns to internalize a more efficient reasoning pattern.</p>
+<h2>3.2 Aha-Moment Preference Optimization</h2>
+<h2>Wrong Answer Group Initialization</h2>
+<p>In this stage, we employ a genetic algorithm to extract valuable learning signals from failures. These signals are then used to construct mutation data, which trains the LRM to acquire new reasoning patterns. The process starts with the model MI obtained at the final iteration (the I-th round) of the SPT stage. We specifically select this warm-started model because it has internalized efficient reasoning patterns. This trait proves particularly advantageous when generating erroneous reasoning trajectories: compared to a vanilla model lacking such internalized patterns, MI requires significantly fewer tokens to produce the same number of atomic reasoning units, as discussed in § 4.3.</p>
+<p>For each query q, we use this model to produce K responses, where K is a hyperparameter. If all K attempts yield incorrect answers, we mark the query as a hard query, representing the current reasoning boundary of the model. This process forms a subset Dhard. For every q ∈ Dhard, the K incorrect reasoning outputs { ˙o1, . . . , ˙ok} constitute the initial population for evolution, termed the Wrong Answer Group. The choice of K is detailed in § 4.5.</p>
+<h2>Fitness Calculation Based on Diversity</h2>
+<p>To select the most informative failure cases for evolution, we define a diversity-based fitness function F. For a reasoning trajectory ˙r, we first decompose it into m atomic reasoning units, ˙r = (u1, u2, . . . , um). Let A be a parser that extracts from each unit ui a local conclusion ci = A(ui). We then define the set of distinct local conclusions in ˙r as C( ˙r) = {ci}mi=1 , and compute the fitness as the number of unique conclusions: F( ˙r) = |C( ˙r)| = |{A(ui) : i = 1, . . . ,m}|. A larger F( ˙r) indicates that the trajectory explores a broader range of intermediate conclusions, and is therefore more informative. In practice, we prompt A to extract {ci} and count the number of distinct conclusions.</p>
+<h2>Mutation Data Synthesis</h2>
+<p>To construct valid mutation data, we select the erroneous trajectory with the highest fitness score and prompt the annotator A to synthesize an aha-moment transition. Specifically, for a given query q, the model retains the entire incorrect reasoning prefix, while we prompt it to initiate a shift toward the correct answer a with the starting sentence, "But is this correct? I think I missed something." This creates a synthetic trajectory that begins with plausible but flawed reasoning (aligning with the model's internal distribution) and gradually bridges to the correct solution (aligning with the gold answer distribution). Unlike direct supervision with correct answers, this from-wrong-to-right pattern offers a softer learning curve, effectively mitigating the model's overconfidence in high-likelihood incorrect paths while demonstrating how to recover from errors. We analyze this setting in § 4.4 and present a case study in § 4.6.</p>
+<h2>Aha-Moment Learning</h2>
+<p>To help the model learn the synthesized aha-moment reasoning patterns, we train it using DPO. For each hard query q ∈ Dhard, we construct a preference pair (och , ore ), where the chosen response och is the synthesized mutation trajectory and the rejected response ore is the original incorrect trajectory with the highest fitness score. This pairing forces the model to distinguish between a dead-end reasoning path and a successful aha-moment correction. For q /∈ Dhard, och is the shortest correct response among K sampled outputs, while ore is the longest response, which is not necessarily correct. The objective of AMPO is formulated as:</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>where M is the policy model under optimization (initialized fromMI), and Pref is the reference model (typically a copy of MI before DPO begins). The hyperparameter β controls the strength of the preference optimization; we set β=0.5 to enforce closer fitting to the preference data. The function σ(·) is the standard sigmoid function. By minimizing LAMPO, the model is trained to assign higher probability to och relative to ore .</p>
+<h2>4 Experiments</h2>
+<h2>4.1 Experimental Setups</h2>
+<p>Baselines. In our experiments, we evaluate three opensource backbone LRMs: Distill-Qwen-1.5B [Guo et al., 2025], DeepScaleR-1.5B [Luo et al., 2025b], and QwQ32B [Yang et al., 2024]. We compare EVOTHINK with three groups of baselines. (1) The vanilla model without compression. (2) Supervised Fine-tuning (SFT) and DPO baselines: Kimi 1.5 SFT[Team et al., 2025], fine-tuned on the shortest correct responses, and Kimi 1.5 DPO[Team et al., 2025], which treats the shortest correct response as a positive example and incorrect or longer ones as negative examples. (3) RL-based methods, including O1-Pruner [Luo et al., 2025a], ThinkPrune [Hou et al., 2025], and DIET [Chen et al., 2025]. We follow the settings established in these baselines. For ThinkPrune, we adopt the ThinkPrune-2k variant from the series, which achieves the greatest reduction in output length.</p>
+<p>Datasets. We comprehensively evaluate all baselines on four benchmarks covering distinct domains: MATH500 [Hendrycks et al., 2021], AIME24 [Muennighoff et al., 2025] and AIME25 1 (mathematics), as well as TACO [Li et al., 2023] (code generation). For MATH-500, we train exclusively on the standard MATH training set. For AIME24 and AIME25, we construct a training set from AIME</p>
+<p><a href="https://huggingface.co/datasets/math-ai/aime25">1 https://huggingface.co/datasets/math-ai/aime25</a></p>
+<table><caption><div class="caption">Table 1: Average performance (Pass@1, %) and token length (#Tok) across different models and baselines on four benchmarks. For each benchmark, bold denotes the best result and underline denotes the second-best.</div></caption><tbody><tr><th rowspan="2">Backbone</th><th rowspan="2">Method</th><th colspan="2">MATH500</th><th colspan="2">AIME24</th><th colspan="2">AIME25</th><th colspan="2">TACO</th></tr><tr><th>P@1 ↑</th><th>#Tok ↓</th><th>P@1 ↑</th><th>#Tok ↓</th><th>P@1 ↑</th><th>#Tok ↓</th><th>P@1 ↑</th><th>#Tok ↓</th></tr><tr><td></td><th>Vanilla</th><td>80.3</td><td>3171</td><td>29.2</td><td>6436</td><td>30.8</td><td>8282</td><td>4.2</td><td>7678</td></tr><tr><td></td><th>Kimi 1.5 SFT</th><td>79.3</td><td>2911</td><td>27.5</td><td>6399</td><td>29.2</td><td>8185</td><td>3.5</td><td>7420</td></tr><tr><td></td><th>Kimi 1.5 DPO</th><td>81.5</td><td>2883</td><td>35.0</td><td>6739</td><td>26.7</td><td>6751</td><td>3.7</td><td>7350</td></tr><tr><td></td><th>O1-Pruner</th><td>79.6</td><td>2430</td><td>28.3</td><td>5205</td><td>33.3</td><td>6441</td><td>5.5</td><td>7622</td></tr><tr><td></td><th>DeepScaleR-1.5B ThinkPrune-2k</th><td>80.1</td><td>1838</td><td>26.7</td><td>3862</td><td>27.5</td><td>4392</td><td>3.5</td><td>6117</td></tr><tr><td></td><th>DIET</th><td>81.5</td><td>2255</td><td>29.2</td><td>5147</td><td>32.5</td><td>5881</td><td>5.8</td><td>7241</td></tr><tr><td></td><th>EVOTHINKSPT</th><td>80.2</td><td>1861</td><td>26.7</td><td>4321</td><td>26.7</td><td>5470</td><td>6.4</td><td>6234</td></tr><tr><td></td><th>EVOTHINKAMPO</th><td>84.7</td><td>3441</td><td>37.5</td><td>7044</td><td>37.5</td><td>8783</td><td>7.7</td><td>8013</td></tr><tr><td></td><th>EVOTHINKSPT+AMPO</th><td>82.1</td><td>2146</td><td>36.7</td><td>5287</td><td>35.8</td><td>6254</td><td>7.4</td><td>6919</td></tr><tr><td></td><th>Vanilla</th><td>75.4</td><td>3752</td><td>16.7</td><td>7337</td><td>24.2</td><td>8319</td><td>4.2</td><td>7680</td></tr><tr><td></td><th>Kimi 1.5 SFT</th><td>68.7</td><td>3643</td><td>17.5</td><td>6688</td><td>19.2</td><td>7120</td><td>3.4</td><td>7450</td></tr><tr><td></td><th>Kimi 1.5 DPO</th><td>70.6</td><td>3688</td><td>20.0</td><td>7423</td><td>20.8</td><td>6976</td><td>3.6</td><td>7380</td></tr><tr><td></td><th>O1-Pruner</th><td>69.7</td><td>3451</td><td>14.2</td><td>6436</td><td>29.2</td><td>7371</td><td>4.1</td><td>7481</td></tr><tr><td></td><th>Distill-Qwen-1.5B ThinkPrune-2k</th><td>72.1</td><td>2659</td><td>13.3</td><td>5402</td><td>20.8</td><td>5731</td><td>3.7</td><td>7029</td></tr><tr><td></td><th>DIET</th><td>72.9</td><td>3142</td><td>16.7</td><td>6870</td><td>26.7</td><td>6702</td><td>3.5</td><td>7406</td></tr><tr><td></td><th>EVOTHINKSPT</th><td>73.5</td><td>2481</td><td>20.0</td><td>5988</td><td>22.5</td><td>5946</td><td>5.2</td><td>6645</td></tr><tr><td></td><th>EVOTHINKAMPO</th><td>78.0</td><td>3827</td><td>35.8</td><td>8071</td><td>30.0</td><td>9151</td><td>6.6</td><td>8448</td></tr><tr><td></td><th>EVOTHINKSPT+AMPO</th><td>76.3</td><td>2778</td><td>30.8</td><td>6633</td><td>28.3</td><td>6572</td><td>6.2</td><td>7024</td></tr><tr><td></td><th>Vanilla</th><td>87.6</td><td>4289</td><td>46.7</td><td>7290</td><td>33.3</td><td>8749</td><td>10.7</td><td>9003</td></tr><tr><td></td><th>Kimi 1.5 SFT</th><td>87.4</td><td>4115</td><td>44.2</td><td>7025</td><td>31.7</td><td>7409</td><td>10.5</td><td>8735</td></tr><tr><td></td><th>Kimi 1.5 DPO</th><td>85.8</td><td>4075</td><td>42.5</td><td>6950</td><td>30.8</td><td>7330</td><td>10.0</td><td>8640</td></tr><tr><td></td><th>O1-Pruner</th><td>83.1</td><td>3002</td><td>37.5</td><td>6939</td><td>27.5</td><td>6598</td><td>8.4</td><td>8472</td></tr><tr><td></td><th>QwQ-32B ThinkPrune-2k</th><td>88.7</td><td>2336</td><td>45.8</td><td>5824</td><td>32.5</td><td>6465</td><td>8.7</td><td>7198</td></tr><tr><td></td><th>DIET</th><td>83.6</td><td>3740</td><td>49.2</td><td>6314</td><td>34.2</td><td>7125</td><td>9.8</td><td>7219</td></tr><tr><td></td><th>EVOTHINKSPT</th><td>86.0</td><td>2406</td><td>50.8</td><td>6225</td><td>35.8</td><td>6224</td><td>9.4</td><td>6947</td></tr><tr><td></td><th>EVOTHINKAMPO</th><td>90.1</td><td>4718</td><td>55.8</td><td>8019</td><td>38.3</td><td>9224</td><td>12.6</td><td>9903</td></tr><tr><td></td><th>EVOTHINKSPT+AMPO</th><td>89.5</td><td>3016</td><td>52.5</td><td>6299</td><td>36.7</td><td>6395</td><td>11.9</td><td>7281</td></tr></tbody></table>
+<p>(1983-2023). We obtain the gold solutions for all AIME problems from the Art of Problem Solving community 2 . For TACO, we use its official training sets. To ensure a fair comparison, all baselines are trained and evaluated on identical data splits. We use veRL [Sheng et al., 2025] as the training framework and train models on 8 H100 GPUs. For additional training details, please refer to the supplementary material.</p>
+<p>Evaluation. Following the established metrics from DIET [Chen et al., 2025], we primarily evaluate performance using two metrics: Pass@1 (P@1) and the average response length in tokens (#Tok). To estimate P@1, we sample 8 independent responses per question for AIME and 4 for all other datasets. For MATH-500 and AIME, we require the model to enclose its final answer in \\boxed{} to enable exact matching with the ground-truth answer; for TACO, we use the official evaluation script provided by the dataset. During the evaluation, we employed a temperature of 0.6, a top-p value of 0.95. For both the baseline and EVOTHINK, we set the maximum token limit per instance to 32,768 tokens. If generation reaches this limit before completing the reasoning process, we mark the instance as incorrect and set its response length to 32,768. This policy ensures that models failing to produce a complete solution within the token limit are penalized during accuracy computation.</p>
+<p><a href="https://artofproblemsolving.com/wiki/index.php?title=AIME_Problems_and_Solutions">2 https://artofproblemsolving.com/wiki/index.php?title= AIME Problems and Solutions</a></p>
+<h2>4.2 Main Results</h2>
+<p>Table 1 presents a comprehensive quantitative evaluation of our EVOTHINK framework across diverse LRMs and benchmarks. The integrated method, EVOTHINKSPT+AMPO, consistently achieves a superior balance between reasoning accuracy (Pass@1) and computational efficiency (token length). When comparing fine-grained performance, we observe that while baselines like ThinkPrune-2k achieve substantial token reduction (e.g., reducing DeepScaleR-1.5B to 1838 tokens on MATH500), they often suffer significant performance degradation. For instance, on the MATH-500, when the vanilla model is DeepScaleR-1.5B, ThinkPrune-2k's Pass@1 drops to 72.1% compared to the vanilla model's 75.4%, whereas our EVOTHINKSPT+AMPO maintains a higher Pass@1 of 76.3% with comparable efficiency gains. Overall, our approach outperforms other compression-focused baselines in Pass@1 while maintaining similar output lengths, demonstrating consistency across varying model scales.</p>
+<p>The ablation variants, EVOTHINKSPT and EVOTHINKAMPO, represent models trained exclusively with either SPT or AMPO, respectively. Through the EVOTHINKSPT stage alone, the LRM achieves reasoning performance comparable to or even better than most existing baselines while effectively reducing token consumption. For instance, on the TACO dataset, our DeepScaleR-1.5B model attains a score of 6.4% during the EVOTHINKSPT stage, outperforming all baselines. More importantly, EVOTHINKSPT training is unsupervised, requires only a few iterations, and uses much less data, whereas all competing baselines rely on gold answers and are trained on the full dataset. This suggests that, in addressing overthinking, improving reasoning quality by suppressing redundant atomic reasoning units is a more effective strategy than merely compressing the length of reasoning trajectories. Furthermore, EVOTHINKAMPO yields substantial performance gains; for example, on AIME24, QwQ-32B achieves 55.8% Pass@1, compared to 46.7% for the vanilla model. Consequently, the combined EVOTHINKSPT+AMPO framework achieves optimal overall performance, confirming the complementary advantages of its components. SPT minimizes token consumption, while AMPO significantly boosts the performance of the warm-started efficient models, thereby achieving a robust balance between performance and efficiency.</p>
+<figure><img src="/proceedings/2026/fulltext/634/image_000002_49a2329008a7d999b35983f0f10eca1060321e481ba65fc270004fb875b52b8e.png"></figure>
+<p>Iterations Local Conclusions</p>
+<p>Figure 3: Evolution of reasoning length under EVOTHINKSPT on MATH (left). Correlation between reasoning length and the number of local conclusions on MATH (right).</p>
+<h2>4.3 Improvement of Reasoning Efficiency</h2>
+<p>Figure 3 (left) presents the evolution of the generated reasoning length of DeepScaleR-1.5B on the MATH-500 training set under the SPT algorithm. We observe that the length typically stabilizes within five iterations, at which point S(i) &lt; 0.1. Accordingly, we set the length-tolerance threshold ϵL = 0.1. On other datasets, the number of iterations required to stabilize and satisfy S(i) &lt; 0.1 remains within ten. Figure 3 (right) reports the average reasoning length associated with local conclusions produced by DeepScaleR-1.5B on the MATH training set under different methods. For the vanilla model, no strict correlation exists between the number of local conclusions and the inference length. Notably, the token cost for a single local conclusion can even exceed that for two local conclusions in the vanilla model, which indicates redundant atomic reasoning units. After applying SPT, our framework captures the relationship between local conclusions and reasoning token cost: the reasoning length increases monotonically as the number of local conclusions grows.</p>
+<p>Figure 4 analyzes the output length of DeepScaleR-1.5B on MATH-500, grouped by problem difficulty (Levels 1-5, from easy to difficult). We find that: (1) EVOTHINKSPT yields substantially lower medians and interquartile ranges than the vanilla model at every difficulty level, indicating an effective reduction in reasoning length. (2) as difficulty increases, the vanilla model exhibits an increasingly heavy upper tail, suggesting that harder instances more frequently trigger extreme computational overhead. In contrast, EVOTHINKSPT shows a much milder increase with smaller variance; although its distribution shifts upward with difficulty, the magnitude is far smaller than that of the vanilla model. Overall, EVOTHINKSPT remains more stable and is less prone to excessive output length inflation.</p>
+<figure><figcaption><div class="caption">Figure 4: Distribution of reasoning lengths across difficulty levels on MATH-500.</div></figcaption><img src="/proceedings/2026/fulltext/634/image_000003_0bc38ccd5f2f41efd758b42bb54bdcc90e0e4434cb398c5fe85586ba0ae6924e.png"></figure>
+<h2>4.4 Enhancement of Reasoning Capability</h2>
+<p>Figure 5 compares different training methods on curated difficult datasets composed of problems that the vanilla DeepScaleR-1.5B model consistently fails to solve. This setup allows for a focused analysis of how reasoning capabilities are improved by learning from gold solutions. We compare four approaches: (1) Supervised Fine-Tuning (SFT) directly on gold solutions; (2) DPO, using gold solutions as chosen and model generations as rejected responses; and (3, 4) our EVOTHINKAMPO and EVOTHINKSPT+AMPO methods, which leverage our constructed mutation data. The results show that, although training directly on human-written, highly condensed gold solutions substantially reduces reasoning length, SFT and DPO yield only limited improvements in reasoning capability, indicating that the model struggles to internalize this reasoning pattern through direct supervision. In contrast, the AMPO framework proves highly effective: our curated aha-moment data-enriched with diverse reasoning trajectories and aligned with gold solutions-substantially outperforms direct training on gold solutions alone.</p>
+<figure><figcaption><div class="caption">Figure 5: Performance improvements of DeepScaleR-1.5B under various training methods on the set of problems initially unanswered by the vanilla model.</div></figcaption><img src="/proceedings/2026/fulltext/634/image_000004_38234dd502a784498bdc2a5d207202bcf68f844c8295a426695c0adb49efc9e8.png"></figure>
+<p>To disentangle whether the observed improvement in reasoning stems from either memorizing answers or optimizing the reasoning pattern, we train DeepScaleR-1.5B exclusively on the MATH dataset and evaluate it on AIME24</p>
+<p>and AIME25. As reported in Table 2, after adopting the transfer learning setting, all baselines exhibit performance degradation to varying degrees. In contrast, EVOTHINKAMPO achieves a performance gain, further indicating that our method produces a more generalizable model. We attribute this improvement to high-quality synthetic data generated by our genetic algorithm, which teaches the model a robust reasoning strategy rather than rote memorization of solutions. Moreover, when combined with the SPT stage, EVOTHINKSPT+AMPO reduces output length while preserving its generalization capability. We further find that training on human-written gold solutions effectively reduces token cost; however, the reasoning style in these solutions differs substantially from the model's native reasoning patterns, and this mismatch markedly undermines LRM's generalization. As shown in Table 2, when models are trained on MATH with gold solutions, DPO reduces the Pass@1 score on the AIME to less than one-fifth of that of the untrained vanilla model.</p>
+<table><caption><div class="caption">Table 2: Transfer learning results on AIME24 and AIME25.</div></caption><tbody><tr><td></td><th colspan="2">AIME24</th><th colspan="2">AIME25</th></tr><tr><td></td><th>P@1 ↑</th><th>#Tok ↓</th><th>P@1 ↑</th><th>#Tok ↓</th></tr><tr><th>Vanilla</th><td>29.2</td><td>6436</td><td>30.8</td><td>8282</td></tr><tr><th>SFT</th><td>4.2</td><td>4965</td><td>3.3</td><td>6414</td></tr><tr><th>DPO</th><td>5.4</td><td>5342</td><td>4.6</td><td>6778</td></tr><tr><th>O1-Pruner</th><td>17.5</td><td>5937</td><td>16.3</td><td>7451</td></tr><tr><th>ThinkPrune-2k</th><td>23.8</td><td>5542</td><td>24.2</td><td>6988</td></tr><tr><th>DIET</th><td>26.3</td><td>5814</td><td>25.0</td><td>7861</td></tr><tr><th>EVOTHINKSPT</th><td>28.3</td><td>4811</td><td>30.4</td><td>7022</td></tr><tr><th>EVOTHINKAMPO</th><td>30.0</td><td>6492</td><td>31.3</td><td>8330</td></tr><tr><th>EVOTHINKSPT+AMPO</th><td>28.8</td><td>5005</td><td>30.8</td><td>7496</td></tr></tbody></table>
+<h2>4.5 Analysis of Mutation Data</h2>
+<p>Figure 6 illustrates the impact of the initial population size (K) on the final performance of EVOTHINKSPT+AMPO with the QwQ-32B model, as evaluated on the MATH-500 and TACO datasets. We observe that as K increases, the variation in ∆Pass@1 tends to stabilize for K &gt; 6. This observation is consistent across other models and datasets in our experiments; therefore, we set K = 6.</p>
+<figure><figcaption><div class="caption">Figure 6: Performance gain vs. initial population size and reasoning trajectory diversity.</div></figcaption><img src="/proceedings/2026/fulltext/634/image_000005_9080c1441f9eb4431c4f4f33499445eea0fb32e913f464ab189f1bb7c866ea46.png"></figure>
+<p>Furthermore, Figure 6 compares the performance of selecting the reasoning trajectory with maximum diversity (Max, i.e., max(F(rk)) for k ∈ 1, . . . ,K) with that of selecting the one with minimum diversity (Min, i.e., min(F(rk))). The results clearly show that high-diversity trajectories yield substantially larger performance gains than their low-diversity counterparts. This finding confirms that high-diversity trajectories are more suitable for use as mutation data, underscoring the importance of actively exploring new solution spaces to enhance the reasoning capabilities of LRMs.</p>
+<h2>4.6 Case Study</h2>
+<p>Figure 7 presents a case study of the QwQ-32B model solving an AIME25 problem. The vanilla model fails to execute the necessary reasoning steps, resulting in an incorrect answer and a lengthy output of 13,715 tokens. In contrast, EVOTHINK demonstrates the ability to explore new reasoning paths. As revealed in its thought process, it initially falls into a similar trap but then questions its own conclusion: "But is this correct? I think I missed something." This moment enables it to discard the erroneous path and perform the correct calculations, requiring only 9,048 tokens-a 34% reduction compared to the vanilla model.</p>
+<figure><figcaption><div class="caption">Figure 7: A case study on a math problem from AIME25.</div></figcaption><img src="/proceedings/2026/fulltext/634/image_000006_89b7f69571b0d26bc1e61bf3bdcad6e6cbb1b5f68030e2418273f7c5a1f25e32.png"></figure>
+<h2>5 Conclusion and FutureWork</h2>
+<p>We introduce EVOTHINK, a framework that significantly enhances the reasoning efficiency and capability of LRM through SPT and AMPO. Our approach leverages a fromwrong-to-right data construction process, allowing models to learn from failures and discover new reasoning paths. Extensive evaluations across math and code generation benchmarks demonstrate that EVOTHINK preserves performance, substantially reduces the average token count, and improves reasoning capability. For future work, we plan to investigate why the from-wrong-to-right learning pattern adopted by AMPO is particularly effective for model training. This exploration is outside the scope of this paper but represents a vital direction for LRM reasoning.</p>
+<h2>Acknowledgements</h2>
+<p>This work is partially supported by National Nature Science Foundation of China under No. 62476058. We thank the Big Data Computing Center of Southeast University for providing the facility support on the numerical calculations in this paper.</p>
+<h2>Contribution Statement</h2>
+<p>Xinbang Dai conceived the study, designed the experiments, and wrote the manuscript. Zheyu Xin and Huikang Hu collected the data and performed the experiments. Lin Ren, Rihui Jin, Guohui Xiao, Kuicai Dong, Zhaocheng Du, and Yuyang Zhang reviewed the final manuscript. Xinbang Dai, Zheyu Xin, and Huikang Hu contributed equally to this work.</p></div>
+            </section>
+        
+        
+        <section role="tabpanel" id="cite" aria-labelledby="tab-cite" hidden>
+            <div class="cite" data-cite>
+                <div class="cite__formats" role="radiogroup" aria-label="Citation format">
+                                            <button type="button" data-format="acm" aria-pressed="true">ACM</button>
+                                            <button type="button" data-format="apa" aria-pressed="false">APA</button>
+                                            <button type="button" data-format="bibtex" aria-pressed="false">BibTeX</button>
+                                            <button type="button" data-format="ris" aria-pressed="false">RIS</button>
+                                    </div>
+                                    <div class="cite__text" data-format-text="acm" >Xinbang Dai, Zheyu Xin, Huikang Hu, Lin Ren, Rihui Jin, Guohui Xiao, Kuicai Dong, Zhaocheng Du, and Yuyang Zhang. 2026. EvoThink: Evolving Thinking in Large Reasoning Models via Self-Pruning and Aha-Moment Preference Optimization. In <i>Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence, IJCAI-26</i>. IJCAI, 5693–5701. https://doi.org/10.24963/ijcai.2026/634</div>
+                                    <div class="cite__text" data-format-text="apa" hidden>Dai, X., Xin, Z., Hu, H., Ren, L., Jin, R., Xiao, G., Dong, K., Du, Z., &amp; Zhang, Y. (2026). EvoThink: Evolving Thinking in Large Reasoning Models via Self-Pruning and Aha-Moment Preference Optimization. In <i>Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence, IJCAI-26</i> (pp. 5693–5701). IJCAI. https://doi.org/10.24963/ijcai.2026/634</div>
+                                                    <pre class="cite__text" data-format-text="bibtex" hidden>@inproceedings{ijcai2026p634,
+  title     = {EvoThink: Evolving Thinking in Large Reasoning Models via Self-Pruning and Aha-Moment Preference Optimization},
+  author    = {Dai, Xinbang and Xin, Zheyu and Hu, Huikang and Ren, Lin and Jin, Rihui and Xiao, Guohui and Dong, Kuicai and Du, Zhaocheng and Zhang, Yuyang},
+  booktitle = {Proceedings of the Thirty-Fifth International Joint Conference on
+               Artificial Intelligence, {IJCAI-26}},
+  publisher = {International Joint Conferences on Artificial Intelligence Organization},
+  editor    = {Diego Calvanese},
+  pages     = {5693--5701},
+  year      = {2026},
+  month     = {8},
+  note      = {Main Track},
+  doi       = {10.24963/ijcai.2026/634},
+  url       = {https://doi.org/10.24963/ijcai.2026/634},
+}
+</pre>
+                                    <pre class="cite__text" data-format-text="ris" hidden>TY  - CPAPER
+TI  - EvoThink: Evolving Thinking in Large Reasoning Models via Self-Pruning and Aha-Moment Preference Optimization
+AU  - Dai, Xinbang
+AU  - Xin, Zheyu
+AU  - Hu, Huikang
+AU  - Ren, Lin
+AU  - Jin, Rihui
+AU  - Xiao, Guohui
+AU  - Dong, Kuicai
+AU  - Du, Zhaocheng
+AU  - Zhang, Yuyang
+T2  - Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence, IJCAI-26
+PB  - International Joint Conferences on Artificial Intelligence Organization
+PY  - 2026
+SP  - 5693
+EP  - 5701
+DO  - 10.24963/ijcai.2026/634
+UR  - https://doi.org/10.24963/ijcai.2026/634
+ER  - 
+</pre>
+                                <button type="button" class="button" data-copy>Copy</button>
+                <span class="cite__copied" role="status" hidden>Copied</span>
+            </div>
+        </section>
+
+        <section role="tabpanel" id="data" aria-labelledby="tab-data" hidden>
+            <p>Machine-readable versions of this paper, for tools and AI agents:</p>
+            <ul>
+                <li><a href="/proceedings/2026/634.md">Markdown</a> — metadata, abstract, full text and references</li>
+                <li><a href="/proceedings/2026/634.json">JSON</a> — metadata and structured references</li>
+                <li><a href="/proceedings/2026/bibtex/634">BibTeX</a></li>
+            </ul>
+        </section>
+    </div>
+
+            <nav class="volume-nav article-nav" aria-label="Previous and next paper">
+                            <a class="volume-nav__prev" rel="prev" href="/proceedings/2026/633"><span>Previous paper <strong>Subword Tokenization for Low- and Medium-Resource Languages: A Systematic Evaluation</strong></span></a>
+                                        <a class="volume-nav__next" rel="next" href="/proceedings/2026/635"><span>Next paper <strong>Streamlining Long-Chain Reasoning via Differentiable Hierarchical Fusion</strong></span></a>
+                    </nav>
+    </div>
+        </div>
+    </article>
+</main>
+
+<section class="image-grid">
+            <a class="image-grid__tile" href="https://ijcai.org/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/welcome.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">Welcome</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/future_conferences/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/future-conferences.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">Future Conferences</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/aijd/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/ai-journal.png" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">AI Journal Division</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/ijcai_proceedings/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/proceedings.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">IJCAI Proceedings</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/aboutijcai/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/about.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">About IJCAI</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/awards/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/awards.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">IJCAI Awards</span>
+        </a>
+    </section>
+
+<footer class="site-footer">
+    <div class="site-footer__bottom">
+        <div class="container">
+            <div class="footer-columns">
+                                    <div class="footer-column">
+                        <ul id="menu-footer-1" class="footer-menu"><li id="menu-item-250" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-250"><a href="https://ijcai.org/future_conferences/">Conferences</a>
+<ul class="sub-menu">
+	<li id="menu-item-251" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-251"><a href="https://ijcai.org/future_conferences/">Future Conferences</a></li>
+	<li id="menu-item-252" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-252"><a href="https://ijcai.org/past_conferences/">Past Conferences</a></li>
+</ul>
+</li>
+<li id="menu-item-253" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-253"><a href="https://ijcai.org/ijcai_proceedings/">Proceedings</a>
+<ul class="sub-menu">
+	<li id="menu-item-255" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-255"><a href="https://ijcai.org/ijcai_proceedings/">IJCAI Proceedings</a></li>
+	<li id="menu-item-424" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-424"><a href="https://ijcai.org/ai_for_good_symposium/">AI for Good Symposium</a></li>
+</ul>
+</li>
+<li id="menu-item-256" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-256"><a href="https://ijcai.org/awards/">Awards</a></li>
+</ul>                    </div>
+                                    <div class="footer-column">
+                        <ul id="menu-footer-2" class="footer-menu"><li id="menu-item-257" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-257"><a href="https://ijcai.org/trustees/current_trustees/">Trustees/officers</a>
+<ul class="sub-menu">
+	<li id="menu-item-258" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-258"><a href="https://ijcai.org/trustees/current_trustees/">Current trustees</a></li>
+	<li id="menu-item-259" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-259"><a href="https://ijcai.org/trustees/trustees_elect/">Trustees Elect</a></li>
+	<li id="menu-item-260" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-260"><a href="https://ijcai.org/officers/ijcai_secretariat/">IJCAI Secretariat</a></li>
+	<li id="menu-item-261" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-261"><a href="https://ijcai.org/officers/sponsorship_publicity/">IJCAI Sponsorship and Publicity Officers</a></li>
+	<li id="menu-item-262" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-262"><a href="https://ijcai.org/officers/ijcai_team/">IJCAI Team</a></li>
+	<li id="menu-item-263" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-263"><a href="https://ijcai.org/officers/local_arrangements_chairs/">Local Arrangements Chairs</a></li>
+	<li id="menu-item-264" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-264"><a href="https://ijcai.org/trustees/former_trustees_serving_on_the_executive_committee/">Former Trustees serving on the Executive Committee</a></li>
+	<li id="menu-item-265" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-265"><a href="https://ijcai.org/officers/other_former_officers/">Other Former Officers</a></li>
+</ul>
+</li>
+</ul>                    </div>
+                                    <div class="footer-column">
+                        <ul id="menu-footer-3" class="footer-menu"><li id="menu-item-266" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-266"><a href="https://ijcai.org/aijd/">AI Journal</a></li>
+<li id="menu-item-267" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-267"><a href="https://ijcai.org/aboutijcai/">About</a>
+<ul class="sub-menu">
+	<li id="menu-item-268" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-268"><a href="https://ijcai.org/aboutijcai/">About IJCAI</a></li>
+	<li id="menu-item-313" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-313"><a href="https://ijcai.org/documents/">Documents</a></li>
+	<li id="menu-item-269" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-269"><a href="https://ijcai.org/contact/">Contact Information</a></li>
+</ul>
+</li>
+</ul>                    </div>
+                            </div>
+
+            <a href="#top" class="back-to-top">
+                <span class="back-to-top__triangle"></span>
+                <span>Back to top</span>
+            </a>
+
+            <div class="legal-row">
+                                <a href="https://ijcai.org/publication_ethics/">Publication Ethics</a>
+                                                    <a href="https://ijcai.org/privacy_policy/">Privacy</a>
+                                <span>&copy; 2026 International Joint Conferences on Artificial Intelligence</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/ijcai/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--text-shadow--light: 0.05em 0.05em 0.1em rgba(0, 0, 0, 0.3);--wp--preset--text-shadow--strong: 0.1em 0.1em 0.25em rgba(0, 0, 0, 0.5);--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}.has-light-text-shadow{text-shadow: var(--wp--preset--text-shadow--light) !important;}.has-strong-text-shadow{text-shadow: var(--wp--preset--text-shadow--strong) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+<script id="ijcai-archive-js" src="https://ijcai.org/wp-content/themes/ijcai/assets/js/archive.js?ver=1.3.0"></script>
+<script id="ijcai-main-js" src="https://ijcai.org/wp-content/themes/ijcai/assets/js/main.js?ver=1.0.2"></script>
+<script id="wp-emoji-settings" type="application/json">
+{"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"https://ijcai.org/wp-includes/js/wp-emoji-release.min.js?ver=7.2"}}
+</script>
+<script type="module">
+/*! This file is auto-generated */
+var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof HTMLScriptElement))throw new Error("Element missing: "+e);const o=JSON.parse(t.text),s=(window._wpemojiSettings=o,"wpEmojiSettingsSupports"),i=["flag","emoji"];function c(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(s,JSON.stringify(t))}catch(e){}}function p(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const r=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===r[t])}function f(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,r){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!r(e,"\ud83e\udec8")}}function l(e,t,n,r){let a;if(!(a=("undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0})))throw new Error("Unable to obtain a 2D context for the emoji support tests.");a.textBaseline="top",a.font="600 32px Arial";const o={};return e.forEach(e=>{o[e]=t(a,e,n,r)}),o}function g(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}o.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{var e=function(){try{var e=sessionStorage.getItem(s);if(null===e)return null;var t=JSON.parse(e);if("object"==typeof t&&"number"==typeof t.timestamp&&(new Date).valueOf()<t.timestamp+604800&&"object"==typeof t.supportTests)return t.supportTests}catch(e){}return null}();if(e)t(e);else{if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&"function"==typeof URL.createObjectURL&&"undefined"!=typeof Blob)try{var n="postMessage("+l.toString()+"("+[JSON.stringify(i),u.toString(),p.toString(),f.toString()].join(",")+"));",r=new Blob([n],{type:"text/javascript"});const a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=e=>{c(e.data),a.terminate(),t(e.data)})}catch(e){}e=l(i,u,p,f);c(e),t(e)}}).then(e=>{for(const a in e){var t=a,n=e[t];o.supports[t]=n,o.supports.everything=o.supports.everything&&n,"flag"!==t&&(o.supports.everythingExceptFlag=o.supports.everythingExceptFlag&&n)}var r;o.supports.everythingExceptFlag=o.supports.everythingExceptFlag&&!o.supports.flag,o.supports.everything||((r=o.source||{}).concatemoji?g(r.concatemoji):r.wpemoji&&r.twemoji&&(g(r.twemoji),g(r.wpemoji)))});
+//# sourceURL=https://ijcai.org/wp-includes/js/wp-emoji-loader.min.js
+</script>
+</body>
+</html>

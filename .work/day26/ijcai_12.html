@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CodeDelegator: Mitigating Context Pollution via Role Separation in Code-as-Action Agents | IJCAI</title>
+<meta name='robots' content='max-image-preview:large' />
+<meta name="citation_title" content="CodeDelegator: Mitigating Context Pollution via Role Separation in Code-as-Action Agents">
+<meta name="citation_author" content="Fei, Tianxiang">
+<meta name="citation_author_institution" content="Large Language Model Department , Tencent">
+<meta name="citation_author" content="Chen, Cheng">
+<meta name="citation_author_institution" content="Large Language Model Department , Tencent">
+<meta name="citation_author" content="Pan, Yue">
+<meta name="citation_author_institution" content="Large Language Model Department , Tencent">
+<meta name="citation_author" content="Zheng, Mao">
+<meta name="citation_author_institution" content="Large Language Model Department , Tencent">
+<meta name="citation_author" content="Song, Mingyang">
+<meta name="citation_author_institution" content="Large Language Model Department , Tencent">
+<meta name="citation_publication_date" content="2026">
+<meta name="citation_conference_title" content="Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence">
+<meta name="citation_publisher" content="International Joint Conferences on Artificial Intelligence Organization">
+<meta name="citation_firstpage" content="99">
+<meta name="citation_lastpage" content="108">
+<meta name="citation_doi" content="10.24963/ijcai.2026/12">
+<meta name="citation_pdf_url" content="https://ijcai.org/proceedings/2026/0012.pdf">
+<meta name="citation_abstract_html_url" content="https://ijcai.org/proceedings/2026/12">
+<link rel="canonical" href="https://ijcai.org/proceedings/2026/12">
+<link rel="alternate" type="text/markdown" href="https://ijcai.org/proceedings/2026/12.md">
+<link rel="alternate" type="application/json" href="https://ijcai.org/proceedings/2026/12.json">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"CodeDelegator: Mitigating Context Pollution via Role Separation in Code-as-Action Agents","name":"CodeDelegator: Mitigating Context Pollution via Role Separation in Code-as-Action Agents","abstract":"Recent advances in large language models (LLMs) allow agents to represent actions as executable code, offering greater expressivity than traditional tool-calling. However, real-world tasks often demand both strategic planning and detailed implementation. Using a single agent for both leads to context pollution from debugging traces and intermediate failures, impairing long-horizon performance. We propose CodeDelegator, a multi-agent framework that separates planning from implementation via role specialization. A persistent Delegator maintains strategic oversight by decomposing tasks, writing specifications, and monitoring progress without executing code. For each sub-task, a new Coder agent is instantiated with a clean context containing only its specification, shielding it from prior failures. To coordinate between agents, we introduce Ephemeral-Persistent State Separation (EPSS), which isolates each Coder's execution state while preserving global coherence, preventing debugging traces from polluting the Delegator's context. Experiments on various benchmarks demonstrate the effectiveness of CodeDelegator across diverse scenarios. Code is available at https://github.com/txfei/code-delegator.","author":[{"@type":"Person","name":"Tianxiang Fei","url":"https://ijcai.org/authors/tianxiang-fei/","affiliation":{"@type":"Organization","name":"Large Language Model Department , Tencent"}},{"@type":"Person","name":"Cheng Chen","url":"https://ijcai.org/authors/cheng-chen/","affiliation":{"@type":"Organization","name":"Large Language Model Department , Tencent"}},{"@type":"Person","name":"Yue Pan","url":"https://ijcai.org/authors/yue-pan/","affiliation":{"@type":"Organization","name":"Large Language Model Department , Tencent"}},{"@type":"Person","name":"Mao Zheng","url":"https://ijcai.org/authors/mao-zheng/","affiliation":{"@type":"Organization","name":"Large Language Model Department , Tencent"}},{"@type":"Person","name":"Mingyang Song","url":"https://ijcai.org/authors/mingyang-song/","affiliation":{"@type":"Organization","name":"Large Language Model Department , Tencent"}}],"datePublished":"2026","isPartOf":{"@type":"Book","name":"Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence","isbn":"978-1-956792-09-6","url":"https://ijcai.org/proceedings/2026/"},"publisher":{"@type":"Organization","name":"International Joint Conferences on Artificial Intelligence Organization"},"url":"https://ijcai.org/proceedings/2026/12","keywords":"Agent-based and Multi-agent Systems: Multi-agent planning; Agent-based and Multi-agent Systems: Applications","identifier":{"@type":"PropertyValue","propertyID":"DOI","value":"10.24963/ijcai.2026/12"},"sameAs":"https://doi.org/10.24963/ijcai.2026/12","pageStart":99,"pageEnd":108,"encoding":{"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":"https://ijcai.org/proceedings/2026/0012.pdf"}}</script>
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#3858e9;--wp-admin-theme-color--rgb:56,88,233;--wp-admin-theme-color-darker-10:#2145e6;--wp-admin-theme-color-darker-10--rgb:33.0384615385,68.7307692308,230.4615384615;--wp-admin-theme-color-darker-20:#183ad6;--wp-admin-theme-color-darker-20--rgb:23.6923076923,58.1538461538,214.3076923077;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}body.admin-color-fresh{--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){body.admin-color-fresh{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}:root .has-inline-color,:root .has-link-color a,:root .has-text-color{-webkit-text-fill-color:currentColor}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;overflow-wrap:normal!important;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}@supports (not (-webkit-backdrop-filter:blur(1px))) and (not (-moz-appearance:none)){mtd[columnalign=right]{text-align:-webkit-right}mtd[columnalign=left]{text-align:-webkit-left}menclose[notation~=top]{border-top:.065em solid;padding-top:.1em}menclose[notation~=bottom]{border-bottom:.065em solid;padding-bottom:.1em}}
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+<style id="wp-block-styles-placeholder-inline-css">
+:root { --wp-internal-comment: "Placeholder for wp_hoist_late_printed_styles() to replace with the block styles printed at wp_footer." }
+/*# sourceURL=wp-block-styles-placeholder-inline-css */
+</style>
+<style id="wp-global-styles-placeholder-inline-css">
+:root { --wp-internal-comment: "Placeholder for wp_hoist_late_printed_styles() to replace with the global-styles printed at wp_footer." }
+/*# sourceURL=wp-global-styles-placeholder-inline-css */
+</style>
+<link rel='stylesheet' id='ijcai-main-css' href='https://ijcai.org/wp-content/themes/ijcai/assets/css/main.css?ver=1.0.17' media='all' />
+<link rel='stylesheet' id='ijcai-archive-css' href='https://ijcai.org/wp-content/themes/ijcai/assets/css/archive.css?ver=1.4.0' media='all' />
+<link rel="https://api.w.org/" href="https://ijcai.org/wp-json/" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://ijcai.org/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 7.2" />
+<link rel="icon" href="https://ijcai.org/wp-content/themes/ijcai/assets/img/favicon.ico?v=2" sizes="any">
+<link rel="icon" href="https://ijcai.org/wp-content/themes/ijcai/assets/img/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://ijcai.org/wp-content/themes/ijcai/assets/img/apple-touch-icon.png?v=2">
+</head>
+<body class="wp-theme-ijcai ijcai-archive ijcai-archive--article">
+
+<header class="site-header">
+    <div class="site-header__bar">
+        <span class="site-header__spacer"></span>
+        <a href="https://ijcai.org/" class="site-logo">
+            <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/logo.svg"
+                 width="247" height="105" alt="IJCAI">
+        </a>
+        <button class="nav-toggle" aria-label="Toggle navigation"
+                aria-expanded="false" aria-controls="nav-panel">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+    <nav id="nav-panel" class="nav-panel" aria-label="Primary Navigation">
+        <ul id="menu-primary" class="nav-panel__menu"><li id="menu-item-230" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-230"><a href="https://ijcai.org/future_conferences/">Conferences</a>
+<ul class="sub-menu">
+	<li id="menu-item-231" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-231"><a href="https://ijcai.org/future_conferences/">Future Conferences</a></li>
+	<li id="menu-item-232" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-232"><a href="https://ijcai.org/past_conferences/">Past Conferences</a></li>
+</ul>
+</li>
+<li id="menu-item-233" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-233"><a href="https://ijcai.org/ijcai_proceedings/">Proceedings</a>
+<ul class="sub-menu">
+	<li id="menu-item-235" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-235"><a href="https://ijcai.org/ijcai_proceedings/">IJCAI Proceedings</a></li>
+	<li id="menu-item-425" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-425"><a href="https://ijcai.org/ai_for_good_symposium/">AI for Good Symposium</a></li>
+</ul>
+</li>
+<li id="menu-item-236" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-236"><a href="https://ijcai.org/awards/">Awards</a></li>
+<li id="menu-item-237" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-237"><a href="https://ijcai.org/trustees/current_trustees/">Trustees/officers</a>
+<ul class="sub-menu">
+	<li id="menu-item-238" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-238"><a href="https://ijcai.org/trustees/current_trustees/">Current trustees</a></li>
+	<li id="menu-item-239" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-239"><a href="https://ijcai.org/trustees/trustees_elect/">Trustees Elect</a></li>
+	<li id="menu-item-240" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-240"><a href="https://ijcai.org/officers/ijcai_secretariat/">IJCAI Secretariat</a></li>
+	<li id="menu-item-241" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-241"><a href="https://ijcai.org/officers/sponsorship_publicity/">IJCAI Sponsorship and Publicity Officers</a></li>
+	<li id="menu-item-242" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-242"><a href="https://ijcai.org/officers/ijcai_team/">IJCAI Team</a></li>
+	<li id="menu-item-243" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-243"><a href="https://ijcai.org/officers/local_arrangements_chairs/">Local Arrangements Chairs</a></li>
+	<li id="menu-item-244" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-244"><a href="https://ijcai.org/trustees/former_trustees_serving_on_the_executive_committee/">Former Trustees serving on the Executive Committee</a></li>
+	<li id="menu-item-245" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-245"><a href="https://ijcai.org/officers/other_former_officers/">Other Former Officers</a></li>
+</ul>
+</li>
+<li id="menu-item-246" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-246"><a href="https://ijcai.org/aijd/">AI Journal</a></li>
+<li id="menu-item-247" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-247"><a href="https://ijcai.org/aboutijcai/">About</a>
+<ul class="sub-menu">
+	<li id="menu-item-248" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-248"><a href="https://ijcai.org/aboutijcai/">About IJCAI</a></li>
+	<li id="menu-item-314" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-314"><a href="https://ijcai.org/documents/">Documents</a></li>
+	<li id="menu-item-249" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-249"><a href="https://ijcai.org/contact/">Contact Information</a></li>
+</ul>
+</li>
+</ul>    </nav>
+</header>
+
+<main id="main" class="site-main" style="--vol-tint:rgb(205,219,231);--vol-ink:rgb(38,85,125)">
+    <header class="volume-head">
+    <details class="section-nav section-nav--overlay">
+    <summary>Proceedings</summary>
+    <ul>
+                    <li>
+                <a href="https://ijcai.org/ijcai_proceedings/">
+                    IJCAI Proceedings                </a>
+            </li>
+                    <li>
+                <a href="https://ijcai.org/ai_for_good_symposium/">
+                    AI for Good Symposium                </a>
+            </li>
+            </ul>
+</details>
+<nav class="volume-jump" aria-label="Papers">
+    <a class="volume-jump__prev" rel="prev" href="/proceedings/2026/11" aria-label="Previous paper: I-EDI: Robust Self-Evolution Agents via Verifiable Counterfactual Simulation" title="Previous paper: I-EDI: Robust Self-Evolution Agents via Verifiable Counterfactual Simulation"><span>Previous</span></a>    <a class="volume-jump__all" href="https://ijcai.org/proceedings/2026/#paper12" aria-label="All papers of IJCAI 2026"><span>IJCAI </span>2026</a>
+    <a class="volume-jump__next" rel="next" href="/proceedings/2026/13" aria-label="Next paper: Monitoring Data-aware Temporal Properties" title="Next paper: Monitoring Data-aware Temporal Properties"><span>Next</span></a></nav>
+    <div class="article-head entry-content">
+        <h1 class="article__title">CodeDelegator: Mitigating Context Pollution via Role Separation in Code-as-Action Agents</h1>
+        <p class="article__authors">
+            <span title="Large Language Model Department , Tencent"><a href="https://ijcai.org/authors/tianxiang-fei/">Tianxiang Fei</a></span>, <span title="Large Language Model Department , Tencent"><a href="https://ijcai.org/authors/cheng-chen/">Cheng Chen</a></span>, <span title="Large Language Model Department , Tencent"><a href="https://ijcai.org/authors/yue-pan/">Yue Pan</a></span>, <span title="Large Language Model Department , Tencent"><a href="https://ijcai.org/authors/mao-zheng/">Mao Zheng</a></span>, <span title="Large Language Model Department , Tencent"><a href="https://ijcai.org/authors/mingyang-song/">Mingyang Song</a></span>        </p>
+        <div class="article__actions">
+                            <a class="action" href="/proceedings/2026/0012.pdf"><span class="action__icon" aria-hidden="true">PDF</span>Download</a>
+                                    <a class="action" href="/proceedings/2026/bibtex/12"><span class="action__icon" aria-hidden="true">Bib</span>BibTeX</a>
+            <a class="action" href="#cite" data-tab-open="cite"><span class="action__icon" aria-hidden="true">“”</span>Cite</a>
+        </div>
+    </div>
+</header>
+    <article class="panel archive-record">
+        
+        <div class="entry-content">
+            <div class="article">
+    <div class="article__grid">
+        <section class="article__abstract">
+            <h2>Abstract</h2>
+                                                <p>Recent advances in large language models (LLMs) allow agents to represent actions as executable code, offering greater expressivity than traditional tool-calling. However, real-world tasks often demand both strategic planning and detailed implementation. Using a single agent for both leads to context pollution from debugging traces and intermediate failures, impairing long-horizon performance. We propose CodeDelegator, a multi-agent framework that separates planning from implementation via role specialization. A persistent Delegator maintains strategic oversight by decomposing tasks, writing specifications, and monitoring progress without executing code. For each sub-task, a new Coder agent is instantiated with a clean context containing only its specification, shielding it from prior failures. To coordinate between agents, we introduce Ephemeral-Persistent State Separation (EPSS), which isolates each Coder&#039;s execution state while preserving global coherence, preventing debugging traces from polluting the Delegator&#039;s context. Experiments on various benchmarks demonstrate the effectiveness of CodeDelegator across diverse scenarios. Code is available at https://github.com/txfei/code-delegator.</p>                                    </section>
+
+        <aside class="article__facts" aria-label="Publication details">
+            <p class="article__venue">
+                <a href="/proceedings/2026/">Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence</a>.
+                Main Track. Pages 99–108.             </p>
+                            <p class="article__doi"><a href="https://doi.org/10.24963/ijcai.2026/12">https://doi.org/10.24963/ijcai.2026/12</a></p>
+                                        <h2>Keywords</h2>
+                <ul>
+                                            <li>Agent-based and Multi-agent Systems: Multi-agent planning</li>
+                                            <li>Agent-based and Multi-agent Systems: Applications</li>
+                                    </ul>
+                                    <p class="article__copyright">&copy; 2026 International Joint Conferences on Artificial Intelligence</p>
+        </aside>
+    </div>
+
+    <div class="article-tabs" data-tabs>
+        <div class="article-tabs__list" role="tablist">
+                            <button role="tab" id="tab-references" aria-controls="references" aria-selected="true">References (27)</button>
+                                        <button role="tab" id="tab-fulltext" aria-controls="fulltext" aria-selected="false">Full text</button>
+                                    <button role="tab" id="tab-cite" aria-controls="cite" aria-selected="false">Cite</button>
+            <button role="tab" id="tab-data" aria-controls="data" aria-selected="false">Data</button>
+        </div>
+
+                    <section role="tabpanel" id="references" aria-labelledby="tab-references">
+                <ol class="references">
+                                            <li value="1">
+                            [Anthropic, 2025] Anthropic. Claude 3.7 sonnet. https: //www.anthropic.com/news/claude-3-7-sonnet, 2025.                                                                                        <a class="ref-link" href="https://www.anthropic.com/news/claude-3-7-sonnet,2025" rel="nofollow">Link</a>
+                                                    </li>
+                                            <li value="2">
+                            [Barres et al., 2025] Victor Barres, Honghua Dong, Soham Ray, Xujie Si, and Karthik Narasimhan. τ 2 -bench: Evalu- ating conversational agents in a dual-control environment, 2025.                                                                                </li>
+                                            <li value="3">
+                            [Cemri et al., 2025] Mert Cemri, Melissa Z Pan, Shuyi Yang, Lakshya A Agrawal, Bhavya Chopra, Rishabh Tiwari, Kurt Keutzer, Aditya Parameswaran, Dan Klein, Kannan Ramchandran, et al. Why do multi-agent llm systems fail? arXiv preprint arXiv:2503.13657, 2025.                                                                                </li>
+                                            <li value="4">
+                            [DeepSeek-AI et al., 2025] DeepSeek-AI, Aixin Liu, Aoxue Mei, Bangcai Lin, Bing Xue, Bingxuan Wang, Bingzheng Xu, Bochao Wu, Bowei Zhang, Chaofan Lin, Chen Dong, Chengda Lu, Chenggang Zhao, Chengqi Deng, Chenhao Xu, Chong Ruan, Damai Dai, Daya Guo, Dejian Yang, Deli Chen, Erhang Li, Fangqi Zhou, Fangyun Lin, Fu- cong Dai, Guangbo Hao, Guanting Chen, Guowei Li, H. Zhang, Hanwei Xu, Hao Li, Haofen Liang, Haoran Wei, Haowei Zhang, Haowen Luo, Haozhe Ji, Honghui Ding, Hongxuan Tang, Huanqi Cao, Huazuo Gao, Hui Qu, Hui Zeng, Jialiang Huang, Jiashi Li, Jiaxin Xu, Jiewen Hu, Jingchang Chen, Jingting Xiang, Jingyang Yuan, Jingyuan Cheng, Jinhua Zhu, Jun Ran, Junguang Jiang, Junjie Qiu, Junlong Li, Junxiao Song, Kai Dong, Kaige Gao, Kang Guan, Kexin Huang, Kexing Zhou, Kezhao Huang, Kuai Yu, Lean Wang, Lecong Zhang, Lei Wang, Liang Zhao, Liangsheng Yin, Lihua Guo, Lingxiao Luo, Lin- wang Ma, Litong Wang, Liyue Zhang, M. S. Di, M. Y Xu, Mingchuan Zhang, Minghua Zhang, Minghui Tang, Mingxu Zhou, Panpan Huang, Peixin Cong, Peiyi Wang, Qiancheng Wang, Qihao Zhu, Qingyang Li, Qinyu Chen, Qiushi Du, Ruiling Xu, Ruiqi Ge, Ruisong Zhang, Ruizhe Pan, Runji Wang, Runqiu Yin, Runxin Xu, Ruomeng Shen, Ruoyu Zhang, S. H. Liu, Shanghao Lu, Shangyan Zhou, Shanhuang Chen, Shaofei Cai, Shaoyuan Chen, Shengding Hu, Shengyu Liu, Shiqiang Hu, Shirong Ma, Shiyu Wang, Shuiping Yu, Shunfeng Zhou, Shuting Pan, Songyang Zhou, Tao Ni, Tao Yun, Tian Pei, Tian Ye, Tianyuan Yue, Wangding Zeng, Wen Liu, Wenfeng Liang, Wenjie Pang, Wenjing Luo, Wenjun Gao, Wentao Zhang, Xi Gao, Xiangwen Wang, Xiao Bi, Xiaodong Liu, Xiao- han Wang, Xiaokang Chen, Xiaokang Zhang, Xiaotao Nie, Xin Cheng, Xin Liu, Xin Xie, Xingchao Liu, Xingkai Yu, Xingyou Li, Xinyu Yang, Xinyuan Li, Xu Chen, Xuecheng Su, Xuehai Pan, Xuheng Lin, Xuwei Fu, Y. Q. Wang, Yang Zhang, Yanhong Xu, Yanru Ma, Yao Li, Yao Li, Yao Zhao, Yaofeng Sun, Yaohui Wang, Yi Qian, Yi Yu, Yichao Zhang, Yifan Ding, Yifan Shi, Yiliang Xiong, Ying He, Ying Zhou, Yinmin Zhong, Yishi Piao, Yisong Wang, Yixiao Chen, Yixuan Tan, Yixuan Wei, Yiyang Ma, Yiyuan Liu, Yonglun Yang, Yongqiang Guo, Yongtong Wu, Yu Wu, Yuan Cheng, Yuan Ou, Yuanfan Xu, Yud- uan Wang, Yue Gong, Yuhan Wu, Yuheng Zou, Yukun Li, Yunfan Xiong, Yuxiang Luo, Yuxiang You, Yuxuan Liu, Yuyang Zhou, Z. F. Wu, Z. Z. Ren, Zehua Zhao, Ze- hui Ren, Zhangli Sha, Zhe Fu, Zhean Xu, Zhenda Xie, Zhengyan Zhang, Zhewen Hao, Zhibin Gou, Zhicheng Ma, Zhigang Yan, Zhihong Shao, Zhixian Huang, Zhiyu Wu, Zhuoshu Li, Zhuping Zhang, Zian Xu, Zihao Wang, Zihui Gu, Zijia Zhu, Zilin Li, Zipeng Zhang, Ziwei Xie, Ziyi Gao, Zizheng Pan, Zongqing Yao, Bei Feng, Hui Li, J. L. Cai, Jiaqi Ni, Lei Xu, Meng Li, Ning Tian, R. J. Chen, R. L. Jin, S. S. Li, Shuang Zhou, Tianyu Sun, X. Q. Li, Xiangyue Jin, Xiaojin Shen, Xiaosha Chen, Xinnan Song, Xinyi Zhou, Y. X. Zhu, Yanping Huang, Yaohui Li, Yi Zheng, Yuchen Zhu, Yunxian Ma, Zhen Huang, Zhipeng Xu, Zhongyu Zhang, Dongjie Ji, Jian Liang, Jianzhong Guo, Jin Chen, Leyi Xia, Miaojun Wang, Ming- ming Li, Peng Zhang, Ruyi Chen, Shangmian Sun, Shao- qing Wu, Shengfeng Ye, T. Wang, W. L. Xiao, Wei An, Xianzu Wang, Xiaowen Sun, Xiaoxiang Wang, Ying Tang, Yukun Zha, Zekai Zhang, Zhe Ju, Zhen Zhang, and Zihua Qu. Deepseek-v3.2: Pushing the frontier of open large language models, 2025.                                                                                </li>
+                                            <li value="5">
+                            [Hong et al., 2023] Sirui Hong, Mingchen Zhuge, Jonathan Chen, Xiawu Zheng, Yuheng Cheng, Jinlin Wang, Ceyao Zhang, Zili Wang, Steven Ka Shing Yau, Zijuan Lin, et al. Metagpt: Meta programming for a multi-agent collabora- tive framework. In The Twelfth International Conference on Learning Representations, 2023.                                                                                </li>
+                                            <li value="6">
+                            [Hu et al., 2025] Mengkang Hu, Yuhang Zhou, Wendong Fan, Yuzhou Nie, Bowei Xia, Tao Sun, Ziyu Ye, Zhaox- uan Jin, Yingru Li, Qiguang Chen, et al. Owl: Op- timized workforce learning for general multi-agent as- sistance in real-world task automation. arXiv preprint arXiv:2505.23885, 2025.                                                                                </li>
+                                            <li value="7">
+                            [Huang et al., 2022] Wenlong Huang, Fei Xia, Ted Xiao, Harris Chan, Jacky Liang, Pete Florence, Andy Zeng, Jonathan Tompson, Igor Mordatch, Yevgen Chebo- tar, et al. Inner monologue: Embodied reasoning through planning with language models. arXiv preprint arXiv:2207.05608, 2022.                                                                                </li>
+                                            <li value="8">
+                            [Li et al., 2023] Guohao Li, Hasan Hammoud, Hani Itani, Dmitrii Khizbullin, and Bernard Ghanem. Camel: Com- municative agents for&quot; mind&quot; exploration of large lan- guage model society. Advances in Neural Information Pro- cessing Systems, 36:51991-52008, 2023.                                                                                </li>
+                                            <li value="9">
+                            [Liu et al., 2024] Nelson F. Liu, Kevin Lin, John Hewitt, Ashwin Paranjape, Michele Bevilacqua, Fabio Petroni, and Percy Liang. Lost in the middle: How language mod- els use long contexts. Transactions of the Association for Computational Linguistics, 12:157-173, 2024.                                                                                </li>
+                                            <li value="10">
+                            [Liu et al., 2025a] Anthony Zhe Liu, Xinhe Wang, Jacob Sansom, Yao Fu, Jongwook Choi, Sungryull Sohn, Jaekyeom Kim, and Honglak Lee. Interactive and expres- sive code-augmented planning with large language mod- els. In Proceedings of the 63rd Annual Meeting of the As- sociation for Computational Linguistics (Volume 1: Long Papers), pages 20330-20354, 2025.                                                                                </li>
+                                            <li value="11">
+                            [Liu et al., 2025b] Bang Liu, Xinfeng Li, Jiayi Zhang, Jinlin Wang, Tanjin He, Sirui Hong, Hongzhang Liu, Shaokun Zhang, Kaitao Song, Kunlun Zhu, et al. Advances and challenges in foundation agents: From brain-inspired in- telligence to evolutionary, collaborative, and safe systems. arXiv preprint arXiv:2504.01990, 2025.                                                                                </li>
+                                            <li value="12">
+                            [OpenAI, 2025a] OpenAI. Introducing gpt-4.1 in the api. https://openai.com/index/gpt-4-1/, 2025.                                                                                        <a class="ref-link" href="https://openai.com/index/gpt-4-1/,2025" rel="nofollow">Link</a>
+                                                    </li>
+                                            <li value="13">
+                            [OpenAI, 2025b] OpenAI. Introducing gpt-5. https://openai. com/index/introducing-gpt-5/, 2025.                                                                                        <a class="ref-link" href="https://openai.com/index/introducing-gpt-5/,2025" rel="nofollow">Link</a>
+                                                    </li>
+                                            <li value="14">
+                            [OpenAI, 2025c] OpenAI. Introducing openai o3 and o4-mini. https://openai.com/index/ introducing-o3-and-o4-mini/, 2025.                                                                                        <a class="ref-link" href="https://openai.com/index/introducing-o3-and-o4-mini/,2025" rel="nofollow">Link</a>
+                                                    </li>
+                                            <li value="15">
+                            [Qu et al., 2025] Changle Qu, Sunhao Dai, Xiaochi Wei, Hengyi Cai, Shuaiqiang Wang, Dawei Yin, Jun Xu, and Ji-Rong Wen. Tool learning with large language models: A survey. Frontiers of Computer Science, 19(8):198343, 2025.                                                                                </li>
+                                            <li value="16">
+                            [Wang et al., 2024a] Guanzhi Wang, Yuqi Xie, Yunfan Jiang, Ajay Mandlekar, Chaowei Xiao, Yuke Zhu, Linxi Fan, and Anima Anandkumar. Voyager: An open-ended embodied agent with large language models. Transactions on Machine Learning Research, 2024.                                                                                </li>
+                                            <li value="17">
+                            [Wang et al., 2024b] Xingyao Wang, Yangyi Chen, Lifan Yuan, Yizhe Zhang, Yunzhu Li, Hao Peng, and Heng Ji. Executable code actions elicit better llm agents. In Forty- first International Conference on Machine Learning, 2024.                                                                                </li>
+                                            <li value="18">
+                            [Wang et al., 2025] Xingyao Wang, Simon Rosenberg, Juan Michelini, Calvin Smith, Hoang Tran, Engel Nyst, Ro- hit Malhotra, Xuhui Zhou, Valerie Chen, Robert Brennan, and Graham Neubig. The openhands software agent sdk: A composable and extensible foundation for production agents, 2025.                                                                                </li>
+                                            <li value="19">
+                            [Wei et al., 2022] Jason Wei, Xuezhi Wang, Dale Schuur- mans, Maarten Bosma, Fei Xia, Ed Chi, Quoc V Le, Denny Zhou, et al. Chain-of-thought prompting elicits reasoning in large language models. Advances in neural information processing systems, 35:24824-24837, 2022.                                                                                </li>
+                                            <li value="20">
+                            [Wu et al., 2024] Qingyun Wu, Gagan Bansal, Jieyu Zhang, Yiran Wu, Beibin Li, Erkang Zhu, Li Jiang, Xiaoyun Zhang, Shaokun Zhang, Jiale Liu, et al. Autogen: En- abling next-gen llm applications via multi-agent conversa- tions. In First Conference on Language Modeling, 2024.                                                                                </li>
+                                            <li value="21">
+                            [Wu et al., 2025] Zijian Wu, Xiangyan Liu, Xinyuan Zhang, Lingjun Chen, Fanqing Meng, Lingxiao Du, Yiran Zhao, Fanshi Zhang, Yaoqi Ye, Jiawei Wang, et al. Mcpmark: A benchmark for stress-testing realistic and comprehensive mcp use. arXiv preprint arXiv:2509.24002, 2025.                                                                                </li>
+                                            <li value="22">
+                            [Yang et al., 2023] Hui Yang, Sifu Yue, and Yunzhong He. Auto-gpt for online decision making: Benchmarks and ad- ditional opinions. arXiv preprint arXiv:2306.02224, 2023.                                                                                </li>
+                                            <li value="23">
+                            [Yang et al., 2024] John Yang, Carlos E. Jimenez, Alexander Wettig, Kilian Lieret, Shunyu Yao, Karthik Narasimhan, and Ofir Press. Swe-agent: Agent-computer interfaces en- able automated software engineering, 2024.                                                                                </li>
+                                            <li value="24">
+                            [Yao et al., 2023] Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik Narasimhan, and Yuan Cao. React: Synergizing reasoning and acting in language mod- els. In 11th International Conference on Learning Repre- sentations, ICLR 2023, 2023.                                                                                </li>
+                                            <li value="25">
+                            [Yao et al., 2024] Shunyu Yao, Noah Shinn, Pedram Razavi, and Karthik Narasimhan. τ -bench: A benchmark for tool- agent-user interaction in real-world domains, 2024.                                                                                </li>
+                                            <li value="26">
+                            [Yu et al., 2025] Zhaoyang Yu, Jiayi Zhang, Huixue Su, Yu- fan Zhao, Yifan Wu, Mingyi Deng, Jinyu Xiang, Yizhang Lin, Lingxiao Tang, Yingchao Li, et al. Recode: Unify plan and action for universal granularity control. arXiv preprint arXiv:2510.23564, 2025.                                                                                </li>
+                                            <li value="27">
+                            [Zhang et al., 2024] Jiayi Zhang, Jinyu Xiang, Zhaoyang Yu, Fengwei Teng, Xionghui Chen, Jiaqi Chen, Mingchen Zhuge, Xin Cheng, Sirui Hong, Jinlin Wang, et al. Aflow: Automating agentic workflow generation. arXiv preprint arXiv:2410.10762, 2024.                                                                                </li>
+                                    </ol>
+                <p class="tab-note">References were extracted automatically from the PDF and may contain errors.</p>
+            </section>
+        
+                    <section role="tabpanel" id="fulltext" aria-labelledby="tab-fulltext" hidden>
+                <p class="tab-note">Full text extracted automatically from the PDF; figures, tables and equations may differ. The PDF is the version of record.</p>
+                <div class="fulltext"><h2>1 Introduction</h2>
+<p>The integration of external tools into Large Language Models (LLMs) marks a fundamental advance, enabling complex problem-solving through real-world interaction [Qu et al., 2025; Liu et al., 2025b]. ReAct [Yao et al., 2023] exemplifies this capability through an iterative Thought-ActionObservation loop. However, ReAct-based frameworks typically represent actions as JSON or structured text, which constrains their expressiveness to predefined schemas and leads to linearly increasing context length, thereby reducing execution efficiency (Fig. 1(a)). The "code-as-action" paradigm (e.g., CodeAct [Wang et al., 2024b]) addresses this by adopting executable Python as a unified action representation, naturally supporting control flow, variable management, and multi-tool composition within a single step.</p>
+<figure><figcaption><div class="caption">Figure 1: Comparison of action representations: ReAct uses structured text/JSON, while CodeAct uses executable Python code, enabling more complex logic within a single action.</div></figcaption><img src="/proceedings/2026/fulltext/12/image_000000_59fc4b1f6ee5b8f3a5590cb9f8a9a67ccd71a20169a31e008d74dde3ec23367a.png"></figure>
+<p>However, when handling real-world, long-horizon tasks that interact with complex environments and humans, codeas-action agents encounter a fundamental tension. Consider a task "analyze competitor iPhone 15 pricing data and generate a market report": the agent must strategically decompose this into sub-tasks (data collection, data cleaning, analysis report generation) and reason about dependencies. For each subtask, it must generate syntactically correct code with proper API calls and error handling. These objectives compete for attention within a fixed context window, where later tokens progressively overshadow earlier content [Liu et al., 2024]. Moreover, planning requires abstract reasoning, while implementation demands fine-grained attention to detail. When interleaved, planning steps and debugging traces accumulate in shared context. We refer to this as context pollution: the progressive dilution of task-relevant information that degrades both planning and implementation capabilities (Fig. 1(b)).</p>
+<p>To address this tension, we propose CODEDELEGATOR, which decouples strategic planning from code implementation through role separation (Fig. 2). A Delegator maintains strategic focus: decomposing complex tasks, analyzing dependencies, monitoring progress, and dynamically dispatching work, without ever writing implementation code. Ephemeral Coders execute assigned sub-tasks through an interactive loop: generating code, observing execution results, diagnosing errors, and iteratively refining until completion. Each Coder is spawned by the Delegator with a fresh context containing only task-relevant information, preventing accumulation of irrelevant history from other sub-tasks. A key challenge is enabling effective coordination without reintroducing context pollution. We address this through Ephemeral-Persistent State Separation (EPSS), a duallayer workspace providing code-aware isolation beyond mere conversation separation. The Delegator governs a persistent Orchestration Layer containing global state, task plans, and committed results. Each Coder operates in an ephemeral execution sandbox where debugging traces and local variables remain confined and are discarded upon completion. Structured schemas govern all inter-agent communication, replacing lossy natural language summaries with typed specifications. Our contributions are as follows:</p>
+<figure><figcaption><div class="caption">Figure 2: CodeDelegator in action: The persistent Delegator orchestrates a pricing analysis task by delegating sub-tasks to ephemeral Coders. Coder #1 (Data Collection) has completed and been discarded; Coder #2 (Data Cleaning) is actively debugging in an isolated context. Each Coder&#x27;s execution traces remain confined and never propagate to the Delegator&#x27;s planning context, preventing context pollution.</div></figcaption><img src="/proceedings/2026/fulltext/12/image_000001_7aa0494b359874bd6b7ca8bfe2b51dd60f0b4f05a48d9a0b131b890753c6d845.png"></figure>
+<ul>
+<li style="list-style-type: '· ';">We identify and empirically characterize the context pollution problem in code-as-action agents (§ 3).</li>
+<li style="list-style-type: '· ';">We propose CODEDELEGATOR (§ 4), a targeted isola-</li>
+</ul>
+<p>tion mechanism for code-as-action agents comprising: (a) ephemeral workers that prevent cross-subtask pollution, (b) asymmetric schema-constrained communication that filters execution noise, and (c) EPSS for codeaware dual-layer state separation; distinct from generic planner-executor orchestration in general multi-agent frameworks.</p>
+<ul>
+<li style="list-style-type: '· ';">Experiments (§ 5) on τ 2 -bench and MCPMark demonstrate that CODEDELEGATOR achieves substantial improvement over baselines.</li>
+</ul>
+<h2>2 RelatedWork</h2>
+<p>The remarkable reasoning capabilities of Large Language Models have spurred research into autonomous agents that use tools to solve complex tasks [Wei et al., 2022; Huang et al., 2022; Yao et al., 2023; Qu et al., 2025]. The planexecute-observe loop introduced by ReAct [Yao et al., 2023] has become foundational for many agent systems [Yang et al., 2023; Wu et al., 2024; Zhang et al., 2024; Hu et al., 2025].</p>
+<h2>2.1 Code-as-Action LLMAgents</h2>
+<p>CodeAct [Wang et al., 2024b] demonstrates that executable Python code naturally supports control flow, variable management, and multi-tool composition, outperforming ReAct on complex tasks. This paradigm has been adopted by OpenHands [Wang et al., 2025], SWE-agent [Yang et al., 2024], and Voyager [Wang et al., 2024a]. Recent work explores hierarchical code generation to enhance planning ability in codeas-action agents. Liu et al. generates abstract code skeletons for progressive refinement. Yu et al. introduces recursive decomposition of placeholder functions. These approaches address what to implement versus how. However, planning and implementation still share a single context, so debugging traces from implementing step i accumulate when planning step i+1. CODEDELEGATOR addresses an orthogonal isolation concern: the Delegator and Coders operate in separate contexts, ensuring that no implementation detail, regardless of abstraction level, ever reaches the planning process.</p>
+<h2>2.2 Multi-Agent Collaboration</h2>
+<p>Multi-agent collaboration leverages specialized roles for complex tasks, as exemplified by AutoGen [Wu et al., 2024], MetaGPT [Hong et al., 2023], and CAMEL [Li et al., 2023]. However, Cemri et al. identified recurring coordination failures including specification drift, inter-agent misalignment, and verification gaps. CODEDELEGATOR differs from these frameworks by targeting context pollution specifically: agents are ephemeral rather than persistent, communication is structurally asymmetric via typed schemas, and isolation operates at the runtime level (namespace, interpreter, artifacts), not merely at the conversation-history level.</p>
+<h2>3 Understanding Context Pollution in Code-as-Action Agents</h2>
+<p>We define context pollution in code-as-action agents as the progressive dilution of task-relevant information in shared context: debugging traces from sub-task si persist during sj, competing for attention when they are irrelevant. To validate that pollution, not task difficulty alone, limits code-as-action agents, we conduct a pilot study on CodeAct.</p>
+<p>Setup. We evaluate CodeAct on 50 tasks from the airline domain of τ 2 -Bench [Barres et al., 2025], with both the agent and the simulated user powered by DeepSeekV3.2 [DeepSeek-AI et al., 2025]. We record task success, final context length, and cumulative code execution errors, and stratify tasks by intrinsic complexity to disentangle pollution from task difficulty.</p>
+<p>Task Complexity. We compute the average success rate of four official τ 2 -bench (airline) baselines-Claude-3.7Sonnet [Anthropic, 2025], GPT-4.1 [OpenAI, 2025a], GPT4.1-mini [OpenAI, 2025a], and o4-mini [OpenAI, 2025c]. Each model is evaluated over 4 independent runs, yielding 16 trials per task. We categorize tasks into Low (SR ≥ 75%, 17 tasks), Medium (25%&lt;SR&lt;75%, 20 tasks), and High (SR ≤ 25%, 13 tasks).</p>
+<figure><figcaption><div class="caption">Figure 3: Illustrative examples of agent trajectories and failure modes observed in the pilot study.</div></figcaption><img src="/proceedings/2026/fulltext/12/image_000002_ac70ad02ce9342e7af644479be2d394c67e86ca973001162ab8da707d514b975.png"></figure>
+<table><caption><div class="caption">Table 1: Performance comparison of ReAct vs. CodeAct by difficulty level on τ 2 -bench airline domain. SR: success rate (%); CL: average context length (tokens); Diff.: CodeAct SR - ReAct SR.</div></caption><tbody><tr><th>Difficulty</th><th colspan="2">ReAct</th><th colspan="2">CodeAct</th><th>Diff.</th></tr><tr><td></td><th>SR</th><th>CL</th><th>SR</th><th>CL</th><td></td></tr><tr><th>Low (n=17)</th><td>88.2</td><td>7.8K</td><td>82.4</td><td>12.4K</td><td>-5.8</td></tr><tr><th>Medium (n=20)</th><td>62.5</td><td>10.5K</td><td>60.0</td><td>16.3K</td><td>-2.5</td></tr><tr><th>High (n=13)</th><td>19.2</td><td>10.7K</td><td>26.9</td><td>21.1K</td><td>+7.7</td></tr><tr><th>Overall</th><td>60.0</td><td>9.4K</td><td>59.0</td><td>15.7K</td><td>-1.0</td></tr></tbody></table>
+<p>Results. Table 1 shows that CodeAct incurs more context length across all difficulty levels compared to ReAct. However, this overhead yields inconsistent returns: CodeAct underperforms ReAct on Low (-5.8%) and Medium (-2.5%) difficulty tasks, while outperforming on High difficulty tasks (+7.7%). Fig. 3 provides further insight: within the CodeAct runs, context length negatively correlates with success on both Low and High difficulty tasks.</p>
+<p>Analysis. This pattern reveals where code-as-action provides value and where it incurs cost: the additional context is pure overhead on simpler tasks, but pays off on complex ones requiring multi-step logic. Yet even on High tasks, the absolute success rate remains low (26.9%) and context length is substantial (21.1K tokens). The negative correlation between context length and success within High-difficulty tasks suggests that cross-sub-task trace accumulation still degrades performance, even when code flexibility helps. This motivates CODEDELEGATOR: retain the expressiveness benefits of code-as-action for complex sub-tasks while isolating each sub-task's execution to prevent traces from polluting subsequent planning.</p>
+<h2>4 Methodology</h2>
+<p>CODEDELEGATOR separates strategic planning from code implementation via role specialization: a persistent Delegator orchestrates task decomposition, while ephemeral Coders execute atomic sub-tasks in isolated contexts, coordinated through Ephemeral-Persistent State Separation (EPSS). Fig. 4 gives an overview. Our design follows four principles derived from the pilot study (§3). (P1) Orchestrate without accumulation: the Delegator tracks what is accomplished via workspace state, never how, keeping its context bounded to O(n) task-structure summaries. (P2) Fresh context per sub-task: each Coder starts empty, receives only its specification plus designated inputs, and is discarded with all traces upon returning a structured result. (P3) Context-runtime decoupling: the reasoning context, sandboxed runtime, and persistent artifact store are separated, with inter-module communication using typed object references rather than printed strings to preserve type fidelity and avoid namespace collisions. (P4) Schema-driven communication: specifications (σi) and results (ρi) use typed schemas-downward: directive, inputs, return schema; upward: status, artifacts, summary, diagnostics-enforcing asymmetry between complete spec and filtered result. The rest of this section instantiates these principles through the agent architecture (§4.1), the EPSS workspace (§4.2), and the execution protocol (§4.3).</p>
+<figure><figcaption><div class="caption">Figure 4: Overview of the CodeDelegator framework with two core mechanisms. Role Separation (top): A persistent Delegator decomposes tasks and performs adaptive control, while ephemeral Coders execute sub-tasks through interactive refinement with fresh contexts. EPSS (bottom): The dual-layer workspace architecture isolates execution traces in per-Coder sandboxes (Execution Layer) while maintaining global coherence in a persistent Orchestration Layer, enabling four key properties: orchestration without accumulation, fresh context per Coder, dual-layer isolation, and schema-driven communication.</div></figcaption><img src="/proceedings/2026/fulltext/12/image_000003_250c04c2378a6d1cd3f38efee3389b6d884febd308fb90f55ffc5162d6b1f885.png"></figure>
+<h2>4.1 Agent Architecture</h2>
+<p>CODEDELEGATOR employs two agent types with asymmetric responsibilities, lifespans, and context access patterns.</p>
+<p>Delegator Agent. The Delegator is a long-lived agent that maintains strategic oversight throughout the task lifecycle. It performs three core functions:</p>
+<ul>
+<li style="list-style-type: '· ';">Task Decomposition. Given a complex task T , the Delegator decomposes it into a sequence of sub-tasks S = {s1, . . . , sn}. It is instructed to identify logical sub-units that can be implemented independently, spec-</li>
+</ul>
+<p>ify their execution order, and ensure each sub-task has a clear completion criterion. The decomposition satisfies atomicity and verifiability: each sub-task is small enough to complete within a single Coder session and has a clear expected outcome that the Delegator can assess upon completion. If a sub-task later proves too complex, the REPLAN mechanism allows dynamic redecomposition.</p>
+<ul>
+<li style="list-style-type: '· ';">Sub-task Delegation. For each sub-task si, the Delegator constructs a structured specification σi = (Di, Ii,Ri), where Di is a directive describing the goal and constraints in natural language; Ii denotes input bindings as references to Orchestration Layer objects, annotated with type, shape, and sample values; and Ri is a return schema specifying expected output names, types, and validation conditions. The Delegator then dispatches σi to a freshly initialized Coder.</li>
+<li style="list-style-type: '· ';">Adaptive Progress Control. After each Coder terminates, the Delegator assesses the structured result ρi (§4.1) to determine whether the sub-task has been satisfactorily completed, based on the reported status, output summary Mi, and error diagnostics Ei. It then selects one of three actions: (i) PROCEED-commit the successful Coder's outputs to the Orchestration Layer and advance to the next sub-task; (ii) RETRY-spawn a new Coder with a refined specification when the failure is judged recoverable (typically specification ambiguity or missing context rather than fundamental decomposition flaws); (iii) REPLAN-revise the overall task decomposition when failure is attributed to structural issues or the retry limit is reached.</li>
+</ul>
+<p>Coder Agent. Each Coder is a short-lived specialist implementing exactly one atomic sub-task. Its defining characteristic is context isolation: it inherits no history from the Delegator's planning process or sibling Coders' implementations.</p>
+<ul>
+<li style="list-style-type: '· ';">Interactive Execution. A freshCoder receives the specification σi, runtime access to designated input variables, and an isolated execution environment. It operates in an interactive loop analogous to computational notebooks: generate code, execute, observe outputs or errors, and refine based on feedback-using runtime errors as actionable signals for iterative refinement. The loop terminates when the Coder produces all outputs specified in Ri, encounters an unrecoverable error, or exhausts its iteration budget K.</li>
+<li style="list-style-type: '· ';">Structured Result. Upon completion, each Coder returns a structured result ρi = (Si,Ai,Mi, Ei): Si ∈ {SUCCESS, FAIL} is the completion status; Ai contains output artifacts as references to Python objects satisfying Ri (populated only on SUCCESS); Mi is a concise summary of the outcome; and Ei provides brief error diagnostics with root-cause explanation (only on FAIL). Critically, full execution histories, intermediate code cells, debugging traces and failed attempts are not returned-they are discarded with the Coder instance, enforcing asymmetric information flow that prevents context pollution. The structured diagnostics Ei summarize root causes and failed operations, preserving what the Delegator needs to decide between RETRY and REPLAN while filtering implementation noise.</li>
+</ul>
+<h2>4.2 Ephemeral-Persistent State Separation</h2>
+<p>A naive approach-simple context separation-gives each agent an independent conversation history. However, codeas-action agents require deeper isolation: they exchange actual Python objects that lose fidelity when described as text, operate in interpreter namespaces where variable collisions cause subtle bugs, and generate verbose traces that must be filtered rather than merely truncated. We propose Ephemeral-Persistent State Separation (EPSS), a codeaware dual-layer architecture isolating conversation context, execution namespace, and runtime artifacts.</p>
+<p>Orchestration Layer (Persistent). As illustrated in Fig. 4, the Delegator maintains a session-wide workspace providing task tracking, typed artifact storage, and event logging. It contains: (i) the task specification T and decomposition S with per-sub-task status tracking; (ii) committed artifacts, i.e., Python objects from successful Coders, indexed by name with type annotations; and (iii) a progress journal recording outcome summaries. Artifacts are stored as actual objects, not textual descriptions. When sub-task 2 produces df clean, subsequent Coders receive the DataFrame itself, preserving type, shape, and content without lossy natural language encoding.</p>
+<p>Execution Layer (Ephemeral). Each Coder operates in an isolated Python runtime that provides: (i) namespace isolation-variables do not collide across Coders or persist across retries; (ii) trace confinement-stack traces, print outputs, and intermediate results remain local; and (iii) clean state-a</p>
+<p>Sub-task 2: Clean and normalize pricing data</p>
+<p>Directive: Remove duplicate rows by product id. Forwardfill missing price values; drop rows where product id is null. Convert all prices to USD using provided exchange rates.</p>
+<p>Inputs: df raw (pd.DataFrame, shape 847 × 12); exchange rates (Dict[str, float])</p>
+<p>Return: df clean (pd.DataFrame, no nulls in price or product id, prices in USD)</p>
+<h2>⇓ Coder executes and returns</h2>
+<p>Result ρ2: Clean and normalize pricing data</p>
+<p>Status: SUCCESS</p>
+<p>Artifacts: df clean (pd.DataFrame, shape 821 × 12, no nulls in price or product id)</p>
+<p>Summary: Deduplicated, forward-filled missing prices, converted to USD.</p>
+<p>Error: None</p>
+<p>Figure 5: Asymmetric communication example. Top: specification σi sent to Coder. Bottom: structured result ρi returned to Delegator. Debugging traces remain confined to the Execution Layer.</p>
+<p>deterministic environment without pollution from prior executions. Upon termination, the runtime is discarded entirely; only the structured result ρi, containing artifact references, returns to the Delegator.</p>
+<p>Typed, Asymmetric Communication. Unlike systems relying on natural language handoffs, EPSS uses schema-driven messaging, as shown in Fig. 5. Communication is structurally asymmetric: downward, the Delegator sends a specification σi with typed input bindings (object references plus annotations); upward, the Coder returns a result ρi with artifact references, summary, and diagnostics, but no raw execution traces. This enables Coders to manipulate large objects without printing them into context, while the Delegator maintains a compact O(n) planning state. Table 2 summarizes how the Orchestration and Execution Layers differ in lifecycle, state management, information flow, and access control.</p>
+<table><caption><div class="caption">Table 2: Workspace architecture under EPSS.</div></caption><tbody><tr><th>Category</th><th>Orch. Layer</th><th>Exec. Layer</th></tr><tr><th>Lifecycle</th><td></td><td></td></tr><tr><td>Lifespan Cardinality Owner</td><td>Session-wide Singleton (shared) Delegator</td><td>Sub-task scoped Per-Coder (isolated) Ephemeral Coder</td></tr><tr><th>State Management</th><td></td><td></td></tr><tr><td>Contents On exit</td><td>Sub-tasks, artifacts, journal Absorbs ρi selectively</td><td>Code cells, local vars, traces Entirely discarded</td></tr><tr><th colspan="2">Information Flow</th><td></td></tr><tr><td>Sends (↓) Receives (↑) Propagates (↑) Discarded</td><td>Specs σi, input refs ρi filtered results - -</td><td>- - Status, artifacts, summary Debug traces, failed attempts</td></tr><tr><th colspan="2">Access Control</th><td></td></tr><tr><td>Delegator Coder</td><td>Full R/W Input refs (R-only)</td><td>None Full R/W</td></tr></tbody></table>
+<h2>Algorithm 1 CODEDELEGATOR Execution Protocol</h2>
+<pre><code>Require: Task T , retry budget R, iteration budget K Ensure: Orchestration Layer W or FAILURE 1: S ← DECOMPOSE(T ) 2: W ← ∅ 3: while S has pending sub-tasks do 4: si ← next pending sub-task in S 5: resolved ← FALSE 6: for r ← 1 to R do 7: σi ← GENSPEC(si, W) 8: ρi ← EXECCODER(σi, K) 9: if ρi.S = SUCCESS then 10: W ← W ∪ ρi .A 11: resolved ← TRUE 12: break 13: else if ISRECOVERABLE(ρi.E) then 14: continue ▷ Retry with refined spec 15: else 16: S ← REPLAN(S, si, ρi.E) 17: resolved ← TRUE ▷ Handled via replan 18: break 19: end if 20: end for 21: if ¬resolved then 22: return FAILURE(si, ρi.E) 23: end if 24: end while 25: returnW</code></pre>
+<h2>4.3 Execution Protocol</h2>
+<p>Algorithm 1 summarizes the end-to-end execution protocol. The Delegator first decomposes task T into sub-tasks S = {s1, . . . , sn}. For each sub-task whose dependencies are satisfied, it generates a specification σi and spawns a fresh Coder, which tackles the sub-task through iterative coding with tool invocations until either success or the iteration budget K is exhausted. Based on the returned status and error diagnostics Ei, the Delegator evaluates completion and decides the next action: on success with evaluation criteria met, it commits the artifacts to the Orchestration Layer and proceeds to the next sub-task; on failure or unmet criteria, it analyzes the diagnostics-if the issue is resolvable through specification refinement, it retries with a fresh Coder instance; otherwise, it invokes REPLAN to split the problematic sub-task, add missing dependencies, or reformulate requirements. Execution terminates successfully when all sub-tasks complete, or fails when retry or replan budgets are exhausted.</p>
+<h2>5 Experiments</h2>
+<h2>5.1 Experiment Setup</h2>
+<p>Environments. We evaluate CODEDELEGATOR under two interaction paradigms. (1) Human-Agent-Environment interaction (HAE) (§5.2): the agent converses with users while invoking tools to interact with the environment. We adopt τ 2 - bench [Barres et al., 2025], which simulates customer service scenarios involving multi-turn dialogues and backend operations (e.g., order lookup, ticket modification), covering retail (115 tasks) and airline (50 tasks) domains. (2) AgentEnvironment-only interaction (AE) (§5.3): the user specifies a task upfront, after which the agent interacts with the environment autonomously without further dialogue. We use MCPMark [Wu et al., 2025], which provides 127 expertcurated tasks requiring extensive CRUD operations with 5 MCP services: Filesystem, GitHub, Notion, Playwright and PostgreSQL. Together, these benchmarks assess agent capabilities across diverse interaction patterns and complexity levels.</p>
+<p>Baselines. We compare against two representative actionrepresentation paradigms spanning the expressiveness spectrum. (1) ReAct [Yao et al., 2023]: interleaves reasoning and action with structured text, enabling explicit deliberation but limited to one tool invocation per step. (2) CodeAct [Wang et al., 2024b]: employs executable Python as the action space, supporting control flow and multi-tool composition within single actions. To ensure compatibility with contemporary tool-use frameworks and model completion APIs, we adapt CodeAct's original free-form code format to a JSONbased function call interface where code is passed as a string argument-preserving its expressiveness while enabling standardized evaluation. Both baselines operate as single-agent systems with shared context across the entire task, isolating the effect of our proposed hierarchical delegation and EPSS mechanisms.</p>
+<p>Evaluation. For τ 2 -bench, we report passˆk (k ∈ {1, 2, 3, 4}) (%) [Yao et al., 2024] across its two domains: retail and airline. A task is considered passed only if all user requirements are satisfied and all backend state changes are correct. For MCPMark, we report pass@1 as the primary metric, where success requires correct tool invocations, proper output parsing, and ground-truth-matching results verified by programmatic scripts.</p>
+<p>Implementation Details. For τ 2 -bench, we employ DeepSeekV3.2 [DeepSeek-AI et al., 2025] in fast-thinking mode and GPT-5 [OpenAI, 2025b] at low reasoning level as backbone models to ensure fair comparison, and following the τ 2 -bench framework requirements which require an LLM-based user simulator for multi-turn dialogue, we use DeepSeekV3.2 as the simulated user. For MCPMark, we adopt DeepSeekV3.2 as the sole backbone model due to cost considerations. The temperature is set to 0 across all experiments to ensure reproducibility. For ReAct and CodeAct baselines, we set the maximum number of interaction steps to 200 and the maximum tolerated errors to 10. For CODEDELEGATOR, the Delegator component is limited to 100 dispatch rounds while each Coder instance is constrained to 20 iterations, where the Delegator and Coders share the same base model but operate within separate contexts.</p>
+<h2>5.2 Results on HAE Scenario</h2>
+<p>Table 3 presents results on τ 2 -bench. With DeepSeekV3.2, CODEDELEGATOR achieves the highest passˆ1 accuracy across both domains, reaching 82.0% on Retail and 63.5% on Airline. CodeAct consistently underperforms ReAct despite its greater expressiveness, confirming that context pollution negates the benefits of code-based actions in long-horizon tasks. The advantage of CODEDELEGATOR becomes more pronounced under stricter consistency requirements: on Airline, the passˆ1 → passˆ4 degradation is 17.5% for CODEDELEGATOR versus 27.0% for CodeAct, with CODEDELEGATOR outperforming CodeAct by 14.0% absolute at passˆ4. The Airline domain, involving longer action sequences and more complex API operations, better reveals the benefits of role separation by isolating execution traces from subsequent planning steps. Results with GPT-5 show similar trends, validating that context pollution is a model-agnostic limitation.</p>
+<table><caption><div class="caption">Table 3: Results on τ 2 -bench. We report passˆk accuracy (%) for k ∈ {1, 2, 3, 4}.</div></caption><tbody><tr><th>Model</th><th>Domain</th><th>Method</th><th>passˆ1</th><th>passˆ2</th><th>passˆ3</th><th>passˆ4</th></tr><tr><th rowspan="3">DeepseekV3.2</th><th>Retail</th><td>ReAct</td><td>79.6</td><td>69.9</td><td>63.4</td><td>58.8</td></tr><tr><td></td><td>CodeAct</td><td>70.2</td><td>59.0</td><td>50.0</td><td>47.0</td></tr><tr><td></td><td>CODEDELEGATOR</td><td>82.0</td><td>71.2</td><td>63.4</td><td>57.0</td></tr><tr><td></td><th>Airline</th><td>ReAct</td><td>58.5</td><td>47.0</td><td>40.5</td><td>36.0</td></tr><tr><td></td><td></td><td>CodeAct</td><td>59.0</td><td>45.3</td><td>37.0</td><td>32.0</td></tr><tr><td></td><td></td><td>CODEDELEGATOR</td><td>63.5</td><td>53.7</td><td>48.5</td><td>46.0</td></tr><tr><td></td><th rowspan="3">Retail</th><td>ReAct</td><td>78.7</td><td>68.9</td><td>62.9</td><td>58.8</td></tr><tr><td></td><td>CodeAct</td><td>75.0</td><td>65.3</td><td>59.3</td><td>57.1</td></tr><tr><td></td><td>CODEDELEGATOR</td><td>80.9</td><td>70.3</td><td>64.5</td><td>60.5</td></tr><tr><th rowspan="3">GPT5.0</th><th rowspan="3">Airline</th><td>ReAct</td><td>57.0</td><td>49.3</td><td>45.0</td><td>42.0</td></tr><tr><td>CodeAct</td><td>56.5</td><td>47.3</td><td>41.5</td><td>40.0</td></tr><tr><td>CODEDELEGATOR</td><td>62.0</td><td>50.7</td><td>44.5</td><td>42.0</td></tr></tbody></table>
+<table><caption><div class="caption">Table 4: Results on MCPMark (DeepSeekV3.2). We report pass@1 (%).</div></caption><tbody><tr><th>Domain</th><th>ReAct</th><th>CodeAct</th><th>CODEDELEGATOR</th></tr><tr><td>Filesystem</td><td>35.0</td><td>39.0</td><td>49.2</td></tr><tr><td>GitHub</td><td>18.5</td><td>27.9</td><td>38.0</td></tr><tr><td>Notion</td><td>13.4</td><td>19.4</td><td>34.8</td></tr><tr><td>Playwright</td><td>13.0</td><td>9.7</td><td>27.0</td></tr><tr><td>PostgreSQL</td><td>52.4</td><td>36.2</td><td>41.7</td></tr><tr><td>Total</td><td>25.8</td><td>26.4</td><td>38.4</td></tr></tbody></table>
+<h2>5.3 Results on AE Scenario</h2>
+<p>Table 4 presents results on MCPMark across five MCP tool domains. CODEDELEGATOR achieves the highest overall success rate at 38.4%, outperforming both ReAct (25.8%) and CodeAct (26.4%) by approximately 12% absolute. Despite its greater expressiveness, CodeAct performs nearly identically to ReAct, consistent with our findings that context pollution offsets the flexibility of code-based actions. The advantage of CODEDELEGATOR is particularly pronounced in domains requiring complex multi-step interactions: GitHub (+10.1% over CodeAct), Notion (+15.4%), and Playwright (+17.3%), where role separation and EPSS provide the greatest benefit for tracking intermediate state across API calls. The exception is PostgreSQL, where ReAct achieves the highest accuracy at 52.4%. We attribute this to transactional semantics: SQL statements wrapped in code loops can cause partial failures that leave inconsistent states, whereas ReAct's single-call-per-step pattern naturally aligns with atomic transaction boundaries.</p>
+<table><caption><div class="caption">Table 5: Ablation study on MCPMark.</div></caption><tbody><tr><th>Variant</th><th>Total</th></tr><tr><th>CODEDELEGATOR (full)</th><td>38.4</td></tr><tr><th>w/o EPSS</th><td>-4.7</td></tr><tr><th>w/o Role Separation</th><td>-10.5</td></tr></tbody></table>
+<h2>6 Analysis</h2>
+<p>Ablation Study. We conduct an ablation study on MCPMark to validate our components (Table 5).</p>
+<ul>
+<li style="list-style-type: '· ';">w/o Role Separation. Reverts to a single persistent agent, removing ephemeral Coders entirely. The substantial 10.5% drop confirms that spawning fresh agents per sub-task, rather than accumulating execution history in a shared context, is critical to performance.</li>
+<li style="list-style-type: '· ';">w/o EPSS. Retains the two-agent architecture but replaces EPSS's structured schemas with natural-language message passing. The 4.7% drop confirms that typed communication protocols independently reduce coordination noise beyond what role separation alone provides.</li>
+</ul>
+<p>Analysis on Complexity Scaling. Fig. 6 shows performance by difficulty on τ 2 -bench airline (DeepSeekV3.2). On Low-complexity tasks, both methods perform comparably; however, CODEDELEGATOR's advantage emerges with increasing complexity: it outperforms CodeAct by 11.2% (18.7% relatively) on Medium and 3.9% (14.5% relatively) on High tasks. CodeAct degrades sharply with complexity while CODEDELEGATOR exhibits more graceful degradation, validating that role separation becomes increasingly valuable as task complexity grows.</p>
+<p>Quantitative Analysis of Context Pollution Reduction. We analyze τ 2 -bench (retail, DeepSeekV3.2) logs along three dimensions.</p>
+<ul>
+<li style="list-style-type: '· ';">Context Growth Rate. Fig. 7 plots the average prompt tokens per LLM call at each turn. ReAct and CodeAct exhibit monotonically increasing context, reaching 8.4K and 15.0K tokens respectively, while the Delegator's context grows more slowly (peak 10.3K), confirming EPSS shields the planner from trace accumulation.</li>
+</ul>
+<figure><figcaption><div class="caption">Figure 6: passˆ1 accuracy by task complexity.</div></figcaption><img src="/proceedings/2026/fulltext/12/image_000004_71cdf8db15dc516e4491af436ed59a2f51e75a30d5aa6d15e90e420a7f771bcf.png"></figure>
+<table><caption><div class="caption">Table 6: Comparison with AutoGen on τ 2 -bench retail (DeepSeekV3.2, 114 tasks). AutoGen&#x27;s general multi-agent orchestration without targeted context isolation yields lower success rate than even single-agent baselines, confirming that context pollution requires mechanism-specific solutions.</div></caption><tbody><tr><th>Method</th><th>passˆ1 (%)</th></tr><tr><td>ReAct</td><td>73.2</td></tr><tr><td>CodeAct</td><td>76.7</td></tr><tr><td>AutoGen</td><td>59.6</td></tr><tr><td>CODEDELEGATOR</td><td>82.0</td></tr></tbody></table>
+<table><caption><div class="caption">Table 7: Efficiency comparison on τ 2 -bench retail (DeepSeekV3.2). &quot;Coder Fresh Context&quot; is the average prompt tokens at Coder initialization.</div></caption><tbody><tr><th>Metric</th><th>ReAct</th><th>CodeAct</th><th>CODEDELEGATOR</th></tr><tr><th>Success Rate (%)</th><td>73.2</td><td>76.7</td><td>82.0</td></tr><tr><th>Avg Max Prompt Tok</th><td>8,436</td><td>14,994</td><td>10,266</td></tr><tr><th>Avg Total Prompt Tok</th><td>83,606</td><td>90,176</td><td>79,364</td></tr><tr><th>Coder Fresh Context</th><td>-</td><td>-</td><td>6,777</td></tr></tbody></table>
+<ul>
+<li style="list-style-type: '· ';">Tool Execution Trace Ratio. Fig. 8 shows tool traces constitute 25.5% of CodeAct's context and 21.7% of ReAct's, but only 9.6% of the Delegator's-a 55% relative reduction. Traces are confined to ephemeral Coders (11.1%), validating EPSS's asymmetric filtering.</li>
+<li style="list-style-type: '· ';">Per-Coder Context and Efficiency. Each Coder starts with a median context of 6,616 tokens, well below single-agent baselines. Despite running multiple agents, total prompt tokens per task (79.4K, Table 7) are lower than ReAct (83.6K) and CodeAct (90.2K), yielding the best cost-per-solved-task with the highest success rate (82.0%).</li>
+</ul>
+<h2>7 Conclusion</h2>
+<p>We presented CODEDELEGATOR, a multi-agent framework that mitigates context pollution in code-as-action agents via role separation: a persistent Delegator plans while ephemeral Coders execute sub-tasks in isolated contexts. EphemeralPersistent State Separation (EPSS) ensures only validated results propagate upward. Experiments on τ 2 -bench and MCPMark show consistent improvements over CodeAct, especially on hard tasks, and confirm that EPSS reduces tool-trace contamination by over 55% relative to shared-context baselines while lowering total token consumption.</p>
+<figure><img src="/proceedings/2026/fulltext/12/image_000005_048e00afff92fe84f0e0aa70a5c0250f74e054ee26e109d9098663269a9372fb.png"></figure>
+<figure><figcaption><div class="caption">Figure 7: Average prompt tokens per LLM call at each turn index (τ 2 -bench retail). CODEDELEGATOR&#x27;s planner context grows more</div></figcaption><img src="/proceedings/2026/fulltext/12/image_000006_bbc9f198c88233e3bd25e061a4caee265002ab38b55a7d35b997565c42733826.png"></figure>
+<figure><figcaption><div class="caption">Figure 8: Average tool-execution trace ratio in agent context (estimated). CodeDel denotes CODEDELEGATOR. Its planner context contains only 9.6% tool traces vs. 25.5% for CodeAct, demonstrating effective trace isolation via EPSS.</div></figcaption><img src="/proceedings/2026/fulltext/12/image_000007_f5c42d674706853eb47a8c5857c1d9dc037b0b140ee73802b7393ad6ad13d802.png"></figure>
+<h2>Contribution Statement</h2>
+<p>Tianxiang Fei, Cheng Chen, and Yue Pan contributed equally to this work.</p></div>
+            </section>
+        
+        
+        <section role="tabpanel" id="cite" aria-labelledby="tab-cite" hidden>
+            <div class="cite" data-cite>
+                <div class="cite__formats" role="radiogroup" aria-label="Citation format">
+                                            <button type="button" data-format="acm" aria-pressed="true">ACM</button>
+                                            <button type="button" data-format="apa" aria-pressed="false">APA</button>
+                                            <button type="button" data-format="bibtex" aria-pressed="false">BibTeX</button>
+                                            <button type="button" data-format="ris" aria-pressed="false">RIS</button>
+                                    </div>
+                                    <div class="cite__text" data-format-text="acm" >Tianxiang Fei, Cheng Chen, Yue Pan, Mao Zheng, and Mingyang Song. 2026. CodeDelegator: Mitigating Context Pollution via Role Separation in Code-as-Action Agents. In <i>Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence, IJCAI-26</i>. IJCAI, 99–108. https://doi.org/10.24963/ijcai.2026/12</div>
+                                    <div class="cite__text" data-format-text="apa" hidden>Fei, T., Chen, C., Pan, Y., Zheng, M., &amp; Song, M. (2026). CodeDelegator: Mitigating Context Pollution via Role Separation in Code-as-Action Agents. In <i>Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence, IJCAI-26</i> (pp. 99–108). IJCAI. https://doi.org/10.24963/ijcai.2026/12</div>
+                                                    <pre class="cite__text" data-format-text="bibtex" hidden>@inproceedings{ijcai2026p12,
+  title     = {CodeDelegator: Mitigating Context Pollution via Role Separation in Code-as-Action Agents},
+  author    = {Fei, Tianxiang and Chen, Cheng and Pan, Yue and Zheng, Mao and Song, Mingyang},
+  booktitle = {Proceedings of the Thirty-Fifth International Joint Conference on
+               Artificial Intelligence, {IJCAI-26}},
+  publisher = {International Joint Conferences on Artificial Intelligence Organization},
+  editor    = {Diego Calvanese},
+  pages     = {99--108},
+  year      = {2026},
+  month     = {8},
+  note      = {Main Track},
+  doi       = {10.24963/ijcai.2026/12},
+  url       = {https://doi.org/10.24963/ijcai.2026/12},
+}
+</pre>
+                                    <pre class="cite__text" data-format-text="ris" hidden>TY  - CPAPER
+TI  - CodeDelegator: Mitigating Context Pollution via Role Separation in Code-as-Action Agents
+AU  - Fei, Tianxiang
+AU  - Chen, Cheng
+AU  - Pan, Yue
+AU  - Zheng, Mao
+AU  - Song, Mingyang
+T2  - Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence, IJCAI-26
+PB  - International Joint Conferences on Artificial Intelligence Organization
+PY  - 2026
+SP  - 99
+EP  - 108
+DO  - 10.24963/ijcai.2026/12
+UR  - https://doi.org/10.24963/ijcai.2026/12
+ER  - 
+</pre>
+                                <button type="button" class="button" data-copy>Copy</button>
+                <span class="cite__copied" role="status" hidden>Copied</span>
+            </div>
+        </section>
+
+        <section role="tabpanel" id="data" aria-labelledby="tab-data" hidden>
+            <p>Machine-readable versions of this paper, for tools and AI agents:</p>
+            <ul>
+                <li><a href="/proceedings/2026/12.md">Markdown</a> — metadata, abstract, full text and references</li>
+                <li><a href="/proceedings/2026/12.json">JSON</a> — metadata and structured references</li>
+                <li><a href="/proceedings/2026/bibtex/12">BibTeX</a></li>
+            </ul>
+        </section>
+    </div>
+
+            <nav class="volume-nav article-nav" aria-label="Previous and next paper">
+                            <a class="volume-nav__prev" rel="prev" href="/proceedings/2026/11"><span>Previous paper <strong>I-EDI: Robust Self-Evolution Agents via Verifiable Counterfactual Simulation</strong></span></a>
+                                        <a class="volume-nav__next" rel="next" href="/proceedings/2026/13"><span>Next paper <strong>Monitoring Data-aware Temporal Properties</strong></span></a>
+                    </nav>
+    </div>
+        </div>
+    </article>
+</main>
+
+<section class="image-grid">
+            <a class="image-grid__tile" href="https://ijcai.org/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/welcome.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">Welcome</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/future_conferences/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/future-conferences.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">Future Conferences</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/aijd/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/ai-journal.png" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">AI Journal Division</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/ijcai_proceedings/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/proceedings.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">IJCAI Proceedings</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/aboutijcai/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/about.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">About IJCAI</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/awards/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/awards.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">IJCAI Awards</span>
+        </a>
+    </section>
+
+<footer class="site-footer">
+    <div class="site-footer__bottom">
+        <div class="container">
+            <div class="footer-columns">
+                                    <div class="footer-column">
+                        <ul id="menu-footer-1" class="footer-menu"><li id="menu-item-250" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-250"><a href="https://ijcai.org/future_conferences/">Conferences</a>
+<ul class="sub-menu">
+	<li id="menu-item-251" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-251"><a href="https://ijcai.org/future_conferences/">Future Conferences</a></li>
+	<li id="menu-item-252" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-252"><a href="https://ijcai.org/past_conferences/">Past Conferences</a></li>
+</ul>
+</li>
+<li id="menu-item-253" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-253"><a href="https://ijcai.org/ijcai_proceedings/">Proceedings</a>
+<ul class="sub-menu">
+	<li id="menu-item-255" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-255"><a href="https://ijcai.org/ijcai_proceedings/">IJCAI Proceedings</a></li>
+	<li id="menu-item-424" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-424"><a href="https://ijcai.org/ai_for_good_symposium/">AI for Good Symposium</a></li>
+</ul>
+</li>
+<li id="menu-item-256" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-256"><a href="https://ijcai.org/awards/">Awards</a></li>
+</ul>                    </div>
+                                    <div class="footer-column">
+                        <ul id="menu-footer-2" class="footer-menu"><li id="menu-item-257" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-257"><a href="https://ijcai.org/trustees/current_trustees/">Trustees/officers</a>
+<ul class="sub-menu">
+	<li id="menu-item-258" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-258"><a href="https://ijcai.org/trustees/current_trustees/">Current trustees</a></li>
+	<li id="menu-item-259" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-259"><a href="https://ijcai.org/trustees/trustees_elect/">Trustees Elect</a></li>
+	<li id="menu-item-260" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-260"><a href="https://ijcai.org/officers/ijcai_secretariat/">IJCAI Secretariat</a></li>
+	<li id="menu-item-261" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-261"><a href="https://ijcai.org/officers/sponsorship_publicity/">IJCAI Sponsorship and Publicity Officers</a></li>
+	<li id="menu-item-262" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-262"><a href="https://ijcai.org/officers/ijcai_team/">IJCAI Team</a></li>
+	<li id="menu-item-263" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-263"><a href="https://ijcai.org/officers/local_arrangements_chairs/">Local Arrangements Chairs</a></li>
+	<li id="menu-item-264" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-264"><a href="https://ijcai.org/trustees/former_trustees_serving_on_the_executive_committee/">Former Trustees serving on the Executive Committee</a></li>
+	<li id="menu-item-265" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-265"><a href="https://ijcai.org/officers/other_former_officers/">Other Former Officers</a></li>
+</ul>
+</li>
+</ul>                    </div>
+                                    <div class="footer-column">
+                        <ul id="menu-footer-3" class="footer-menu"><li id="menu-item-266" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-266"><a href="https://ijcai.org/aijd/">AI Journal</a></li>
+<li id="menu-item-267" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-267"><a href="https://ijcai.org/aboutijcai/">About</a>
+<ul class="sub-menu">
+	<li id="menu-item-268" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-268"><a href="https://ijcai.org/aboutijcai/">About IJCAI</a></li>
+	<li id="menu-item-313" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-313"><a href="https://ijcai.org/documents/">Documents</a></li>
+	<li id="menu-item-269" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-269"><a href="https://ijcai.org/contact/">Contact Information</a></li>
+</ul>
+</li>
+</ul>                    </div>
+                            </div>
+
+            <a href="#top" class="back-to-top">
+                <span class="back-to-top__triangle"></span>
+                <span>Back to top</span>
+            </a>
+
+            <div class="legal-row">
+                                <a href="https://ijcai.org/publication_ethics/">Publication Ethics</a>
+                                                    <a href="https://ijcai.org/privacy_policy/">Privacy</a>
+                                <span>&copy; 2026 International Joint Conferences on Artificial Intelligence</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/ijcai/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--text-shadow--light: 0.05em 0.05em 0.1em rgba(0, 0, 0, 0.3);--wp--preset--text-shadow--strong: 0.1em 0.1em 0.25em rgba(0, 0, 0, 0.5);--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}.has-light-text-shadow{text-shadow: var(--wp--preset--text-shadow--light) !important;}.has-strong-text-shadow{text-shadow: var(--wp--preset--text-shadow--strong) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+<script id="ijcai-archive-js" src="https://ijcai.org/wp-content/themes/ijcai/assets/js/archive.js?ver=1.3.0"></script>
+<script id="ijcai-main-js" src="https://ijcai.org/wp-content/themes/ijcai/assets/js/main.js?ver=1.0.2"></script>
+<script id="wp-emoji-settings" type="application/json">
+{"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"https://ijcai.org/wp-includes/js/wp-emoji-release.min.js?ver=7.2"}}
+</script>
+<script type="module">
+/*! This file is auto-generated */
+var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof HTMLScriptElement))throw new Error("Element missing: "+e);const o=JSON.parse(t.text),s=(window._wpemojiSettings=o,"wpEmojiSettingsSupports"),i=["flag","emoji"];function c(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(s,JSON.stringify(t))}catch(e){}}function p(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const r=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===r[t])}function f(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,r){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!r(e,"\ud83e\udec8")}}function l(e,t,n,r){let a;if(!(a=("undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0})))throw new Error("Unable to obtain a 2D context for the emoji support tests.");a.textBaseline="top",a.font="600 32px Arial";const o={};return e.forEach(e=>{o[e]=t(a,e,n,r)}),o}function g(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}o.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{var e=function(){try{var e=sessionStorage.getItem(s);if(null===e)return null;var t=JSON.parse(e);if("object"==typeof t&&"number"==typeof t.timestamp&&(new Date).valueOf()<t.timestamp+604800&&"object"==typeof t.supportTests)return t.supportTests}catch(e){}return null}();if(e)t(e);else{if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&"function"==typeof URL.createObjectURL&&"undefined"!=typeof Blob)try{var n="postMessage("+l.toString()+"("+[JSON.stringify(i),u.toString(),p.toString(),f.toString()].join(",")+"));",r=new Blob([n],{type:"text/javascript"});const a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=e=>{c(e.data),a.terminate(),t(e.data)})}catch(e){}e=l(i,u,p,f);c(e),t(e)}}).then(e=>{for(const a in e){var t=a,n=e[t];o.supports[t]=n,o.supports.everything=o.supports.everything&&n,"flag"!==t&&(o.supports.everythingExceptFlag=o.supports.everythingExceptFlag&&n)}var r;o.supports.everythingExceptFlag=o.supports.everythingExceptFlag&&!o.supports.flag,o.supports.everything||((r=o.source||{}).concatemoji?g(r.concatemoji):r.wpemoji&&r.twemoji&&(g(r.twemoji),g(r.wpemoji)))});
+//# sourceURL=https://ijcai.org/wp-includes/js/wp-emoji-loader.min.js
+</script>
+</body>
+</html>

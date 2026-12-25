@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MathCritique: Enhancing LLM Reasoning via Critique Models with Test-Time and Training-Time Supervision | IJCAI</title>
+<meta name='robots' content='max-image-preview:large' />
+<meta name="citation_title" content="MathCritique: Enhancing LLM Reasoning via Critique Models with Test-Time and Training-Time Supervision">
+<meta name="citation_author" content="Xi, Zhiheng">
+<meta name="citation_author_institution" content="Fudan University">
+<meta name="citation_author" content="Yang, Dingwen">
+<meta name="citation_author_institution" content="Fudan University">
+<meta name="citation_author" content="Huang, Jixuan">
+<meta name="citation_author_institution" content="Fudan University">
+<meta name="citation_author" content="Tang, Jiafu">
+<meta name="citation_author_institution" content="Fudan University">
+<meta name="citation_author" content="Guo, Xin">
+<meta name="citation_author_institution" content="Fudan University">
+<meta name="citation_author" content="Li, Guanyu">
+<meta name="citation_author_institution" content="Fudan University">
+<meta name="citation_author" content="Ding, Yiwen">
+<meta name="citation_author_institution" content="Fudan University">
+<meta name="citation_author" content="He, Wei">
+<meta name="citation_author_institution" content="Fudan University">
+<meta name="citation_author" content="Hong, Boyang">
+<meta name="citation_author_institution" content="Fudan University">
+<meta name="citation_author" content="Dou, Shihan">
+<meta name="citation_author_institution" content="Fudan University">
+<meta name="citation_author" content="Zhan, WenYu">
+<meta name="citation_author_institution" content="Fudan University">
+<meta name="citation_author" content="Wang, Xiao">
+<meta name="citation_author_institution" content="Fudan University">
+<meta name="citation_author" content="Shi, Xiaowei">
+<meta name="citation_author_institution" content="Meituan ( China)">
+<meta name="citation_author" content="Zhai, Yitao">
+<meta name="citation_author_institution" content="Meituan ( China)">
+<meta name="citation_author" content="Weng, Rongxiang">
+<meta name="citation_author_institution" content="Meituan ( China)">
+<meta name="citation_author" content="Wang, Jingang">
+<meta name="citation_author_institution" content="Meituan ( China)">
+<meta name="citation_author" content="Zheng, Rui">
+<meta name="citation_author_institution" content="Fudan University">
+<meta name="citation_author" content="Ji, Tao">
+<meta name="citation_author_institution" content="Fudan University">
+<meta name="citation_author" content="Gui, Tao">
+<meta name="citation_author_institution" content="Fudan University; Shanghai Innovation Institute">
+<meta name="citation_author" content="Wu, Zuxuan">
+<meta name="citation_author_institution" content="Fudan University">
+<meta name="citation_author" content="Zhang, Qi">
+<meta name="citation_author_institution" content="Fudan University">
+<meta name="citation_author" content="Qiu, Xipeng">
+<meta name="citation_author_institution" content="Fudan University; Shanghai Innovation Institute">
+<meta name="citation_author" content="Huang, Xuanjing">
+<meta name="citation_author_institution" content="Fudan University">
+<meta name="citation_author" content="Jiang, Yu-Gang">
+<meta name="citation_author_institution" content="Fudan University">
+<meta name="citation_publication_date" content="2026">
+<meta name="citation_conference_title" content="Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence">
+<meta name="citation_publisher" content="International Joint Conferences on Artificial Intelligence Organization">
+<meta name="citation_firstpage" content="5982">
+<meta name="citation_lastpage" content="5990">
+<meta name="citation_doi" content="10.24963/ijcai.2026/666">
+<meta name="citation_pdf_url" content="https://ijcai.org/proceedings/2026/0666.pdf">
+<meta name="citation_abstract_html_url" content="https://ijcai.org/proceedings/2026/666">
+<link rel="canonical" href="https://ijcai.org/proceedings/2026/666">
+<link rel="alternate" type="text/markdown" href="https://ijcai.org/proceedings/2026/666.md">
+<link rel="alternate" type="application/json" href="https://ijcai.org/proceedings/2026/666.json">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"MathCritique: Enhancing LLM Reasoning via Critique Models with Test-Time and Training-Time Supervision","name":"MathCritique: Enhancing LLM Reasoning via Critique Models with Test-Time and Training-Time Supervision","abstract":"Training critique models to provide useful feedback for actor models is an effective approach in scalable oversight, especially for complex tasks like math reasoning. However, current research lacks suitable datasets for effectively training critique models and integrating them in a principled way at both test time and training time. To bridge this gap, we first propose AutoMathCritique, an automated and scalable framework for collecting critique data. Using it, we create MathCritique-76k, a dataset of $76,321$ instances paired with step-level feedback, which is then used to train critique models for generating natural-language feedback. We show that critique models consistently improve the actor’s performance—particularly on difficult queries at test time—with larger gains as inference compute scales. Building on the findings, we propose a critique-in-the-loop self-improvement method that incorporates critique-based supervision into the actor’s self-training process. Extensive experiments demonstrate that this method improves the actor’s exploration efficiency and solution diversity, especially on challenging queries, leading to a stronger actor model. Our code and datasets are at https://mathcritique.github.io/.","author":[{"@type":"Person","name":"Zhiheng Xi","url":"https://ijcai.org/authors/zhiheng-xi/","affiliation":{"@type":"Organization","name":"Fudan University"}},{"@type":"Person","name":"Dingwen Yang","url":"https://ijcai.org/authors/dingwen-yang/","affiliation":{"@type":"Organization","name":"Fudan University"}},{"@type":"Person","name":"Jixuan Huang","url":"https://ijcai.org/authors/jixuan-huang/","affiliation":{"@type":"Organization","name":"Fudan University"}},{"@type":"Person","name":"Jiafu Tang","url":"https://ijcai.org/authors/jiafu-tang/","affiliation":{"@type":"Organization","name":"Fudan University"}},{"@type":"Person","name":"Xin Guo","url":"https://ijcai.org/authors/xin-guo/","affiliation":{"@type":"Organization","name":"Fudan University"}},{"@type":"Person","name":"Guanyu Li","url":"https://ijcai.org/authors/guanyu-li/","affiliation":{"@type":"Organization","name":"Fudan University"}},{"@type":"Person","name":"Yiwen Ding","url":"https://ijcai.org/authors/yiwen-ding/","affiliation":{"@type":"Organization","name":"Fudan University"}},{"@type":"Person","name":"Wei He","url":"https://ijcai.org/authors/wei-he/","affiliation":{"@type":"Organization","name":"Fudan University"}},{"@type":"Person","name":"Boyang Hong","url":"https://ijcai.org/authors/boyang-hong/","affiliation":{"@type":"Organization","name":"Fudan University"}},{"@type":"Person","name":"Shihan Dou","url":"https://ijcai.org/authors/shihan-dou/","affiliation":{"@type":"Organization","name":"Fudan University"}},{"@type":"Person","name":"WenYu Zhan","url":"https://ijcai.org/authors/wenyu-zhan/","affiliation":{"@type":"Organization","name":"Fudan University"}},{"@type":"Person","name":"Xiao Wang","url":"https://ijcai.org/authors/xiao-wang/","affiliation":{"@type":"Organization","name":"Fudan University"}},{"@type":"Person","name":"Xiaowei Shi","url":"https://ijcai.org/authors/xiaowei-shi/","affiliation":{"@type":"Organization","name":"Meituan ( China)"}},{"@type":"Person","name":"Yitao Zhai","url":"https://ijcai.org/authors/yitao-zhai/","affiliation":{"@type":"Organization","name":"Meituan ( China)"}},{"@type":"Person","name":"Rongxiang Weng","url":"https://ijcai.org/authors/rongxiang-weng/","affiliation":{"@type":"Organization","name":"Meituan ( China)"}},{"@type":"Person","name":"Jingang Wang","url":"https://ijcai.org/authors/jingang-wang/","affiliation":{"@type":"Organization","name":"Meituan ( China)"}},{"@type":"Person","name":"Rui Zheng","url":"https://ijcai.org/authors/rui-zheng/","affiliation":{"@type":"Organization","name":"Fudan University"}},{"@type":"Person","name":"Tao Ji","url":"https://ijcai.org/authors/tao-ji/","affiliation":{"@type":"Organization","name":"Fudan University"}},{"@type":"Person","name":"Tao Gui","url":"https://ijcai.org/authors/tao-gui/","affiliation":{"@type":"Organization","name":"Fudan University; Shanghai Innovation Institute"}},{"@type":"Person","name":"Zuxuan Wu","url":"https://ijcai.org/authors/zuxuan-wu/","affiliation":{"@type":"Organization","name":"Fudan University"}},{"@type":"Person","name":"Qi Zhang","url":"https://ijcai.org/authors/qi-zhang/","affiliation":{"@type":"Organization","name":"Fudan University"}},{"@type":"Person","name":"Xipeng Qiu","url":"https://ijcai.org/authors/xipeng-qiu/","affiliation":{"@type":"Organization","name":"Fudan University; Shanghai Innovation Institute"}},{"@type":"Person","name":"Xuanjing Huang","url":"https://ijcai.org/authors/xuanjing-huang/","affiliation":{"@type":"Organization","name":"Fudan University"}},{"@type":"Person","name":"Yu-Gang Jiang","url":"https://ijcai.org/authors/yu-gang-jiang/","affiliation":{"@type":"Organization","name":"Fudan University"}}],"datePublished":"2026","isPartOf":{"@type":"Book","name":"Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence","isbn":"978-1-956792-09-6","url":"https://ijcai.org/proceedings/2026/"},"publisher":{"@type":"Organization","name":"International Joint Conferences on Artificial Intelligence Organization"},"url":"https://ijcai.org/proceedings/2026/666","keywords":"Natural Language Processing: Language models; Natural Language Processing: Language generation","identifier":{"@type":"PropertyValue","propertyID":"DOI","value":"10.24963/ijcai.2026/666"},"sameAs":"https://doi.org/10.24963/ijcai.2026/666","pageStart":5982,"pageEnd":5990,"encoding":{"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":"https://ijcai.org/proceedings/2026/0666.pdf"}}</script>
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#3858e9;--wp-admin-theme-color--rgb:56,88,233;--wp-admin-theme-color-darker-10:#2145e6;--wp-admin-theme-color-darker-10--rgb:33.0384615385,68.7307692308,230.4615384615;--wp-admin-theme-color-darker-20:#183ad6;--wp-admin-theme-color-darker-20--rgb:23.6923076923,58.1538461538,214.3076923077;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}body.admin-color-fresh{--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){body.admin-color-fresh{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}:root .has-inline-color,:root .has-link-color a,:root .has-text-color{-webkit-text-fill-color:currentColor}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;overflow-wrap:normal!important;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}@supports (not (-webkit-backdrop-filter:blur(1px))) and (not (-moz-appearance:none)){mtd[columnalign=right]{text-align:-webkit-right}mtd[columnalign=left]{text-align:-webkit-left}menclose[notation~=top]{border-top:.065em solid;padding-top:.1em}menclose[notation~=bottom]{border-bottom:.065em solid;padding-bottom:.1em}}
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+<style id="wp-block-styles-placeholder-inline-css">
+:root { --wp-internal-comment: "Placeholder for wp_hoist_late_printed_styles() to replace with the block styles printed at wp_footer." }
+/*# sourceURL=wp-block-styles-placeholder-inline-css */
+</style>
+<style id="wp-global-styles-placeholder-inline-css">
+:root { --wp-internal-comment: "Placeholder for wp_hoist_late_printed_styles() to replace with the global-styles printed at wp_footer." }
+/*# sourceURL=wp-global-styles-placeholder-inline-css */
+</style>
+<link rel='stylesheet' id='ijcai-main-css' href='https://ijcai.org/wp-content/themes/ijcai/assets/css/main.css?ver=1.0.17' media='all' />
+<link rel='stylesheet' id='ijcai-archive-css' href='https://ijcai.org/wp-content/themes/ijcai/assets/css/archive.css?ver=1.4.0' media='all' />
+<link rel="https://api.w.org/" href="https://ijcai.org/wp-json/" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://ijcai.org/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 7.2" />
+<link rel="icon" href="https://ijcai.org/wp-content/themes/ijcai/assets/img/favicon.ico?v=2" sizes="any">
+<link rel="icon" href="https://ijcai.org/wp-content/themes/ijcai/assets/img/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://ijcai.org/wp-content/themes/ijcai/assets/img/apple-touch-icon.png?v=2">
+</head>
+<body class="wp-theme-ijcai ijcai-archive ijcai-archive--article">
+
+<header class="site-header">
+    <div class="site-header__bar">
+        <span class="site-header__spacer"></span>
+        <a href="https://ijcai.org/" class="site-logo">
+            <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/logo.svg"
+                 width="247" height="105" alt="IJCAI">
+        </a>
+        <button class="nav-toggle" aria-label="Toggle navigation"
+                aria-expanded="false" aria-controls="nav-panel">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+    <nav id="nav-panel" class="nav-panel" aria-label="Primary Navigation">
+        <ul id="menu-primary" class="nav-panel__menu"><li id="menu-item-230" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-230"><a href="https://ijcai.org/future_conferences/">Conferences</a>
+<ul class="sub-menu">
+	<li id="menu-item-231" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-231"><a href="https://ijcai.org/future_conferences/">Future Conferences</a></li>
+	<li id="menu-item-232" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-232"><a href="https://ijcai.org/past_conferences/">Past Conferences</a></li>
+</ul>
+</li>
+<li id="menu-item-233" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-233"><a href="https://ijcai.org/ijcai_proceedings/">Proceedings</a>
+<ul class="sub-menu">
+	<li id="menu-item-235" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-235"><a href="https://ijcai.org/ijcai_proceedings/">IJCAI Proceedings</a></li>
+	<li id="menu-item-425" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-425"><a href="https://ijcai.org/ai_for_good_symposium/">AI for Good Symposium</a></li>
+</ul>
+</li>
+<li id="menu-item-236" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-236"><a href="https://ijcai.org/awards/">Awards</a></li>
+<li id="menu-item-237" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-237"><a href="https://ijcai.org/trustees/current_trustees/">Trustees/officers</a>
+<ul class="sub-menu">
+	<li id="menu-item-238" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-238"><a href="https://ijcai.org/trustees/current_trustees/">Current trustees</a></li>
+	<li id="menu-item-239" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-239"><a href="https://ijcai.org/trustees/trustees_elect/">Trustees Elect</a></li>
+	<li id="menu-item-240" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-240"><a href="https://ijcai.org/officers/ijcai_secretariat/">IJCAI Secretariat</a></li>
+	<li id="menu-item-241" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-241"><a href="https://ijcai.org/officers/sponsorship_publicity/">IJCAI Sponsorship and Publicity Officers</a></li>
+	<li id="menu-item-242" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-242"><a href="https://ijcai.org/officers/ijcai_team/">IJCAI Team</a></li>
+	<li id="menu-item-243" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-243"><a href="https://ijcai.org/officers/local_arrangements_chairs/">Local Arrangements Chairs</a></li>
+	<li id="menu-item-244" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-244"><a href="https://ijcai.org/trustees/former_trustees_serving_on_the_executive_committee/">Former Trustees serving on the Executive Committee</a></li>
+	<li id="menu-item-245" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-245"><a href="https://ijcai.org/officers/other_former_officers/">Other Former Officers</a></li>
+</ul>
+</li>
+<li id="menu-item-246" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-246"><a href="https://ijcai.org/aijd/">AI Journal</a></li>
+<li id="menu-item-247" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-247"><a href="https://ijcai.org/aboutijcai/">About</a>
+<ul class="sub-menu">
+	<li id="menu-item-248" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-248"><a href="https://ijcai.org/aboutijcai/">About IJCAI</a></li>
+	<li id="menu-item-314" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-314"><a href="https://ijcai.org/documents/">Documents</a></li>
+	<li id="menu-item-249" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-249"><a href="https://ijcai.org/contact/">Contact Information</a></li>
+</ul>
+</li>
+</ul>    </nav>
+</header>
+
+<main id="main" class="site-main" style="--vol-tint:rgb(205,219,231);--vol-ink:rgb(38,85,125)">
+    <header class="volume-head">
+    <details class="section-nav section-nav--overlay">
+    <summary>Proceedings</summary>
+    <ul>
+                    <li>
+                <a href="https://ijcai.org/ijcai_proceedings/">
+                    IJCAI Proceedings                </a>
+            </li>
+                    <li>
+                <a href="https://ijcai.org/ai_for_good_symposium/">
+                    AI for Good Symposium                </a>
+            </li>
+            </ul>
+</details>
+<nav class="volume-jump" aria-label="Papers">
+    <a class="volume-jump__prev" rel="prev" href="/proceedings/2026/665" aria-label="Previous paper: Improving Code Translation with Syntax-Guided and Semantic-aware Preference Optimization" title="Previous paper: Improving Code Translation with Syntax-Guided and Semantic-aware Preference Optimization"><span>Previous</span></a>    <a class="volume-jump__all" href="https://ijcai.org/proceedings/2026/#paper666" aria-label="All papers of IJCAI 2026"><span>IJCAI </span>2026</a>
+    <a class="volume-jump__next" rel="next" href="/proceedings/2026/667" aria-label="Next paper: Profiling the Voice: Speaker-Specific Phoneme Fingerprinting for Speech Deepfake Detection" title="Next paper: Profiling the Voice: Speaker-Specific Phoneme Fingerprinting for Speech Deepfake Detection"><span>Next</span></a></nav>
+    <div class="article-head entry-content">
+        <h1 class="article__title">MathCritique: Enhancing LLM Reasoning via Critique Models with Test-Time and Training-Time Supervision</h1>
+        <p class="article__authors">
+            <span title="Fudan University"><a href="https://ijcai.org/authors/zhiheng-xi/">Zhiheng Xi</a></span>, <span title="Fudan University"><a href="https://ijcai.org/authors/dingwen-yang/">Dingwen Yang</a></span>, <span title="Fudan University"><a href="https://ijcai.org/authors/jixuan-huang/">Jixuan Huang</a></span>, <span title="Fudan University"><a href="https://ijcai.org/authors/jiafu-tang/">Jiafu Tang</a></span>, <span title="Fudan University"><a href="https://ijcai.org/authors/xin-guo/">Xin Guo</a></span>, <span title="Fudan University"><a href="https://ijcai.org/authors/guanyu-li/">Guanyu Li</a></span>, <span title="Fudan University"><a href="https://ijcai.org/authors/yiwen-ding/">Yiwen Ding</a></span>, <span title="Fudan University"><a href="https://ijcai.org/authors/wei-he/">Wei He</a></span>, <span title="Fudan University"><a href="https://ijcai.org/authors/boyang-hong/">Boyang Hong</a></span>, <span title="Fudan University"><a href="https://ijcai.org/authors/shihan-dou/">Shihan Dou</a></span>, <span title="Fudan University"><a href="https://ijcai.org/authors/wenyu-zhan/">WenYu Zhan</a></span>, <span title="Fudan University"><a href="https://ijcai.org/authors/xiao-wang/">Xiao Wang</a></span>, <span title="Meituan ( China)"><a href="https://ijcai.org/authors/xiaowei-shi/">Xiaowei Shi</a></span>, <span title="Meituan ( China)"><a href="https://ijcai.org/authors/yitao-zhai/">Yitao Zhai</a></span>, <span title="Meituan ( China)"><a href="https://ijcai.org/authors/rongxiang-weng/">Rongxiang Weng</a></span>, <span title="Meituan ( China)"><a href="https://ijcai.org/authors/jingang-wang/">Jingang Wang</a></span>, <span title="Fudan University"><a href="https://ijcai.org/authors/rui-zheng/">Rui Zheng</a></span>, <span title="Fudan University"><a href="https://ijcai.org/authors/tao-ji/">Tao Ji</a></span>, <span title="Fudan University; Shanghai Innovation Institute"><a href="https://ijcai.org/authors/tao-gui/">Tao Gui</a></span>, <span title="Fudan University"><a href="https://ijcai.org/authors/zuxuan-wu/">Zuxuan Wu</a></span>, <span title="Fudan University"><a href="https://ijcai.org/authors/qi-zhang/">Qi Zhang</a></span>, <span title="Fudan University; Shanghai Innovation Institute"><a href="https://ijcai.org/authors/xipeng-qiu/">Xipeng Qiu</a></span>, <span title="Fudan University"><a href="https://ijcai.org/authors/xuanjing-huang/">Xuanjing Huang</a></span>, <span title="Fudan University"><a href="https://ijcai.org/authors/yu-gang-jiang/">Yu-Gang Jiang</a></span>        </p>
+        <div class="article__actions">
+                            <a class="action" href="/proceedings/2026/0666.pdf"><span class="action__icon" aria-hidden="true">PDF</span>Download</a>
+                                    <a class="action" href="/proceedings/2026/bibtex/666"><span class="action__icon" aria-hidden="true">Bib</span>BibTeX</a>
+            <a class="action" href="#cite" data-tab-open="cite"><span class="action__icon" aria-hidden="true">“”</span>Cite</a>
+        </div>
+    </div>
+</header>
+    <article class="panel archive-record">
+        
+        <div class="entry-content">
+            <div class="article">
+    <div class="article__grid">
+        <section class="article__abstract">
+            <h2>Abstract</h2>
+                                                <p>Training critique models to provide useful feedback for actor models is an effective approach in scalable oversight, especially for complex tasks like math reasoning. However, current research lacks suitable datasets for effectively training critique models and integrating them in a principled way at both test time and training time. To bridge this gap, we first propose AutoMathCritique, an automated and scalable framework for collecting critique data. Using it, we create MathCritique-76k, a dataset of $76,321$ instances paired with step-level feedback, which is then used to train critique models for generating natural-language feedback. We show that critique models consistently improve the actor’s performance—particularly on difficult queries at test time—with larger gains as inference compute scales. Building on the findings, we propose a critique-in-the-loop self-improvement method that incorporates critique-based supervision into the actor’s self-training process. Extensive experiments demonstrate that this method improves the actor’s exploration efficiency and solution diversity, especially on challenging queries, leading to a stronger actor model. Our code and datasets are at https://mathcritique.github.io/.</p>                                    </section>
+
+        <aside class="article__facts" aria-label="Publication details">
+            <p class="article__venue">
+                <a href="/proceedings/2026/">Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence</a>.
+                Main Track. Pages 5982–5990.             </p>
+                            <p class="article__doi"><a href="https://doi.org/10.24963/ijcai.2026/666">https://doi.org/10.24963/ijcai.2026/666</a></p>
+                                        <h2>Keywords</h2>
+                <ul>
+                                            <li>Natural Language Processing: Language models</li>
+                                            <li>Natural Language Processing: Language generation</li>
+                                    </ul>
+                                    <p class="article__copyright">&copy; 2026 International Joint Conferences on Artificial Intelligence</p>
+        </aside>
+    </div>
+
+    <div class="article-tabs" data-tabs>
+        <div class="article-tabs__list" role="tablist">
+                            <button role="tab" id="tab-references" aria-controls="references" aria-selected="true">References (36)</button>
+                                        <button role="tab" id="tab-fulltext" aria-controls="fulltext" aria-selected="false">Full text</button>
+                                    <button role="tab" id="tab-cite" aria-controls="cite" aria-selected="false">Cite</button>
+            <button role="tab" id="tab-data" aria-controls="data" aria-selected="false">Data</button>
+        </div>
+
+                    <section role="tabpanel" id="references" aria-labelledby="tab-references">
+                <ol class="references">
+                                            <li value="1">
+                            [Alemohammad et al., 2024] Sina Alemohammad, Josue Casco-Rodriguez, Lorenzo Luzi, Ahmed Imtiaz Humayun, Hossein Babaei, Daniel LeJeune, Ali Siahkoohi, and Richard G. Baraniuk. Self-consuming generative mod- els go MAD. In The Twelfth International Conference on Learning Representations, ICLR 2024, Vienna, Austria, May 7-11, 2024. OpenReview.net, 2024.                                                                                </li>
+                                            <li value="2">
+                            [Ankner et al., 2024] Zachary Ankner, Mansheej Paul, Bran- don Cui, Jonathan D. Chang, and Prithviraj Ammanabrolu. Critique-out-loud reward models. CoRR, abs/2408.11791, 2024.                                                                                </li>
+                                            <li value="3">
+                            [Brown et al., 2024] Bradley C. A. Brown, Jordan Juravsky, Ryan Saul Ehrlich, Ronald Clark, Quoc V. Le, Christo- pher Ré, and Azalia Mirhoseini. Large language monkeys: Scaling inference compute with repeated sampling. CoRR, abs/2407.21787, 2024.                                                                                </li>
+                                            <li value="4">
+                            [Cobbe et al., 2021] Karl Cobbe, Vineet Kosaraju, Moham- mad Bavarian, Mark Chen, Heewoo Jun, Lukasz Kaiser, Matthias Plappert, Jerry Tworek, Jacob Hilton, Reiichiro Nakano, Christopher Hesse, and John Schulman. Train- ing verifiers to solve math word problems. CoRR, abs/2110.14168, 2021.                                                                                </li>
+                                            <li value="5">
+                            [Ding et al., 2024] Yiwen Ding, Zhiheng Xi, Wei He, Zhuoyuan Li, Yitao Zhai, Xiaowei Shi, Xunliang Cai, Tao Gui, Qi Zhang, and Xuanjing Huang. Mitigating tail nar- rowing in llm self-improvement via socratic-guided sam- pling. arXiv preprint arXiv:2411.00750, 2024.                                                                                </li>
+                                            <li value="6">
+                            [Gao et al., 2024] Bofei Gao, Zefan Cai, Runxin Xu, Peiyi Wang, Ce Zheng, Runji Lin, Keming Lu, Junyang Lin, Chang Zhou, Wen Xiao, Junjie Hu, Tianyu Liu, and Baobao Chang. LLM critics help catch bugs in mathematics: To- wards a better mathematical verifier with natural language feedback. CoRR, abs/2406.14024, 2024.                                                                                </li>
+                                            <li value="7">
+                            [Gülçehre et al., 2023] Çaglar Gülçehre, Tom Le Paine, Sri- vatsan Srinivasan, Ksenia Konyushkova, Lotte Weerts, Ab- hishek Sharma, Aditya Siddhant, Alex Ahern, Miaosen Wang, Chenjie Gu, Wolfgang Macherey, Arnaud Doucet, Orhan Firat, and Nando de Freitas. Reinforced self-training (rest) for language modeling. CoRR, abs/2308.08998, 2023.                                                                                </li>
+                                            <li value="8">
+                            [Hendrycks et al., 2021a] Dan Hendrycks, Collin Burns, Steven Basart, Andy Zou, Mantas Mazeika, Dawn Song, and Jacob Steinhardt. Measuring massive multitask lan- guage understanding. Proceedings of the International Conference on Learning Representations (ICLR), 2021.                                                                                </li>
+                                            <li value="9">
+                            [Hendrycks et al., 2021b] Dan Hendrycks, Collin Burns, Saurav Kadavath, Akul Arora, Steven Basart, Eric Tang, Dawn Song, and Jacob Steinhardt. Measuring mathemat- ical problem solving with the MATH dataset. In Joaquin Vanschoren and Sai-Kit Yeung, editors, Proceedings of the Neural Information Processing Systems Track on Datasets and Benchmarks 1, NeurIPS Datasets and Benchmarks 2021, December 2021, virtual, 2021.                                                                                </li>
+                                            <li value="10">
+                            [Huang et al., 2023] Jiaxin Huang, Shixiang Gu, Le Hou, Yuexin Wu, Xuezhi Wang, Hongkun Yu, and Jiawei Han. Large language models can self-improve. In Houda Bouamor, Juan Pino, and Kalika Bali, editors, Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing, EMNLP 2023, Singapore, December 6-10, 2023, pages 1051-1068. Association for Computa- tional Linguistics, 2023.                                                                                </li>
+                                            <li value="11">
+                            [Huang et al., 2024] Jie Huang, Xinyun Chen, Swaroop Mishra, Huaixiu Steven Zheng, Adams Wei Yu, Xinying Song, and Denny Zhou. Large language models cannot self-correct reasoning yet. In The Twelfth International Conference on Learning Representations, ICLR 2024, Vi- enna, Austria, May 7-11, 2024. OpenReview.net, 2024.                                                                                </li>
+                                            <li value="12">
+                            [Kenton et al., 2024] Zachary Kenton, Noah Y. Siegel, János Kramár, Jonah Brown-Cohen, Samuel Albanie, Jannis Bulian, Rishabh Agarwal, David Lindner, Yunhao Tang, Noah D. Goodman, and Rohin Shah. On scalable oversight with weak llms judging strong llms. In Amir Globersons, Lester Mackey, Danielle Belgrave, Angela Fan, Ulrich Pa- quet, Jakub M. Tomczak, and Cheng Zhang, editors, Ad- vances in Neural Information Processing Systems 38: An- nual Conference on Neural Information Processing Systems 2024, NeurIPS 2024, Vancouver, BC, Canada, December 10 -15, 2024, 2024.                                                                                </li>
+                                            <li value="13">
+                            [Kumar et al., 2024] Aviral Kumar, Vincent Zhuang, Rishabh Agarwal, Yi Su, John D. Co-Reyes, Avi Singh, Kate Baumli, Shariq Iqbal, Colton Bishop, Rebecca Roelofs, Lei M. Zhang, Kay McKinney, Disha Shrivastava, Cosmin Padu- raru, George Tucker, Doina Precup, Feryal M. P. Behbahani, and Aleksandra Faust. Training language models to self- correct via reinforcement learning. CoRR, abs/2409.12917, 2024.                                                                                </li>
+                                            <li value="14">
+                            [Lanham et al., 2023] Tamera Lanham, Anna Chen, Ansh Radhakrishnan, Benoit Steiner, Carson Denison, Danny Hernandez, Dustin Li, Esin Durmus, Evan Hubinger, Jack- son Kernion, Kamile Lukosiute, Karina Nguyen, New- ton Cheng, Nicholas Joseph, Nicholas Schiefer, Oliver Rausch, Robin Larson, Sam McCandlish, Sandipan Kundu, Saurav Kadavath, Shannon Yang, Thomas Henighan, Tim- othy Maxwell, Timothy Telleen-Lawton, Tristan Hume, Zac Hatfield-Dodds, Jared Kaplan, Jan Brauner, Samuel R. Bowman, and Ethan Perez. Measuring faithfulness in chain- of-thought reasoning. CoRR, abs/2307.13702, 2023.                                                                                </li>
+                                            <li value="15">
+                            [Li et al., 2024] Xiaoyuan Li, Wenjie Wang, Moxin Li, Jun- rong Guo, Yang Zhang, and Fuli Feng. Evaluating math- ematical reasoning of large language models: A focus on error identification and correction. In Lun-Wei Ku, Andre Martins, and Vivek Srikumar, editors, Findings of the Asso- ciation for Computational Linguistics, ACL 2024, Bangkok, Thailand and virtual meeting, August 11-16, 2024, pages 11316-11360. Association for Computational Linguistics, 2024.                                                                                </li>
+                                            <li value="16">
+                            [Ling et al., 2017] Wang Ling, Dani Yogatama, Chris Dyer, and Phil Blunsom. Program induction by rationale gener- ation: Learning to solve and explain algebraic word prob- lems. ACL, 2017.                                                                                </li>
+                                            <li value="17">
+                            [LlamaTeam, 2024] AI@Meta LlamaTeam. The llama 3 herd of models. CoRR, abs/2407.21783, 2024.                                                                                </li>
+                                            <li value="18">
+                            [OpenAI, 2023] OpenAI. GPT-4 technical report. CoRR, abs/2303.08774, 2023.                                                                                </li>
+                                            <li value="19">
+                            [Paul et al., 2024] Debjit Paul, Mete Ismayilzada, Maxime Peyrard, Beatriz Borges, Antoine Bosselut, Robert West, and Boi Faltings. REFINER: reasoning feedback on inter- mediate representations. In Yvette Graham and Matthew Purver, editors, Proceedings of the 18th Conference of the European Chapter of the Association for Computational Linguistics, EACL 2024 -Volume 1: Long Papers, St. Ju- lian&#039;s, Malta, March 17-22, 2024, pages 1100-1126. Asso- ciation for Computational Linguistics, 2024.                                                                                </li>
+                                            <li value="20">
+                            [Saunders et al., 2022] William Saunders, Catherine Yeh, Jeff Wu, Steven Bills, Long Ouyang, Jonathan Ward, and Jan Leike. Self-critiquing models for assisting human eval- uators. CoRR, abs/2206.05802, 2022.                                                                                </li>
+                                            <li value="21">
+                            [Shumailov et al., 2023] Ilia Shumailov, Zakhar Shumaylov, Yiren Zhao, Yarin Gal, Nicolas Papernot, and Ross J. An- derson. The curse of recursion: Training on generated data makes models forget. CoRR, abs/2305.17493, 2023.                                                                                </li>
+                                            <li value="22">
+                            [Snell et al., 2024] Charlie Snell, Jaehoon Lee, Kelvin Xu, and Aviral Kumar. Scaling LLM test-time compute opti- mally can be more effective than scaling model parameters. CoRR, abs/2408.03314, 2024.                                                                                </li>
+                                            <li value="23">
+                            [Song et al., 2023] Yisheng Song, Ting Wang, Puyu Cai, Sub- rota K. Mondal, and Jyoti Prakash Sahoo. A compre- hensive survey of few-shot learning: Evolution, applica- tions, challenges, and opportunities. ACM Comput. Surv., 55(13s):271:1-271:40, 2023.                                                                                </li>
+                                            <li value="24">
+                            [Sun et al., 2024] Zhiqing Sun, Longhui Yu, Yikang Shen, Weiyang Liu, Yiming Yang, Sean Welleck, and Chuang Gan. Easy-to-hard generalization: Scalable alignment beyond human supervision. In Amir Globersons, Lester Mackey, Danielle Belgrave, Angela Fan, Ulrich Paquet, Jakub M. Tomczak, and Cheng Zhang, editors, Advances in Neural Information Processing Systems 38: Annual Con- ference on Neural Information Processing Systems 2024, NeurIPS 2024, Vancouver, BC, Canada, December 10 -15, 2024, 2024.                                                                                </li>
+                                            <li value="25">
+                            [Tian et al., 2024] Ye Tian, Baolin Peng, Linfeng Song, Lifeng Jin, Dian Yu, Haitao Mi, and Dong Yu. Toward self-improvement of llms via imagination, searching, and criticizing. arXiv preprint arXiv:2404.12253, 2024.                                                                                </li>
+                                            <li value="26">
+                            [Tong et al., 2024] Yuxuan Tong, Xiwen Zhang, Rui Wang, Ruidong Wu, and Junxian He. Dart-math: Difficulty-aware rejection tuning for mathematical problem-solving. CoRR, abs/2407.13690, 2024.                                                                                </li>
+                                            <li value="27">
+                            [Wang et al., 2023] Xuezhi Wang, Jason Wei, Dale Schuur- mans, Quoc V. Le, Ed H. Chi, Sharan Narang, Aakanksha Chowdhery, and Denny Zhou. Self-consistency improves chain of thought reasoning in language models. In The Eleventh International Conference on Learning Represen- tations, ICLR 2023, Kigali, Rwanda, May 1-5, 2023. Open- Review.net, 2023.                                                                                </li>
+                                            <li value="28">
+                            [Wang et al., 2024] Peiyi Wang, Lei Li, Zhihong Shao, Runxin Xu, Damai Dai, Yifei Li, Deli Chen, Yu Wu, and Zhifang Sui. Math-shepherd: Verify and reinforce llms step-by-step without human annotations. In Lun-Wei Ku, Andre Martins, and Vivek Srikumar, editors, Proceedings of the 62nd Annual Meeting of the Association for Compu- tational Linguistics (Volume 1: Long Papers), ACL 2024, Bangkok, Thailand, August 11-16, 2024, pages 9426-9439. Association for Computational Linguistics, 2024.                                                                                </li>
+                                            <li value="29">
+                            [Welleck et al., 2023] Sean Welleck, Ximing Lu, Peter West, Faeze Brahman, Tianxiao Shen, Daniel Khashabi, and Yejin Choi. Generating sequences by learning to self-correct. In The Eleventh International Conference on Learning Rep- resentations, ICLR 2023, Kigali, Rwanda, May 1-5, 2023. OpenReview.net, 2023.                                                                                </li>
+                                            <li value="30">
+                            [Xi et al., 2023] Zhiheng Xi, Senjie Jin, Yuhao Zhou, Rui Zheng, Songyang Gao, Jia Liu, Tao Gui, Qi Zhang, and Xu- anjing Huang. Self-polish: Enhance reasoning in large lan- guage models via problem refinement. In Houda Bouamor, Juan Pino, and Kalika Bali, editors, Findings of the As- sociation for Computational Linguistics: EMNLP 2023, Singapore, December 6-10, 2023, pages 11383-11406. As- sociation for Computational Linguistics, 2023.                                                                                </li>
+                                            <li value="31">
+                            [Xi et al., 2024] Zhiheng Xi, Yiwen Ding, Wenxiang Chen, Boyang Hong, Honglin Guo, Junzhe Wang, Dingwen Yang, Chenyang Liao, Xin Guo, Wei He, Songyang Gao, Lu Chen, Rui Zheng, Yicheng Zou, Tao Gui, Qi Zhang, Xipeng Qiu, Xuanjing Huang, Zuxuan Wu, and Yu-Gang Jiang. Agent- gym: Evolving large language model-based agents across diverse environments. CoRR, abs/2406.04151, 2024.                                                                                </li>
+                                            <li value="32">
+                            [Xu et al., 2024] Wenda Xu, Guanglei Zhu, Xuandong Zhao, Liangming Pan, Lei Li, and William Wang. Pride and prejudice: LLM amplifies self-bias in self-refinement. In                                                                                </li>
+                                            <li value="33">
+                            Lun-Wei Ku, Andre Martins, and Vivek Srikumar, editors, Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), ACL 2024, Bangkok, Thailand, August 11-16, 2024, pages 15474-15492. Association for Computational Linguistics, 2024.                                                                                </li>
+                                            <li value="34">
+                            [Yao et al., 2024] Weiran Yao, Shelby Heinecke, Juan Carlos Niebles, Zhiwei Liu, Yihao Feng, Le Xue, Rithesh R. N., Zeyuan Chen, Jianguo Zhang, Devansh Arpit, Ran Xu, Phil Mui, Huan Wang, Caiming Xiong, and Silvio Savarese. Retroformer: Retrospective large language agents with pol- icy gradient optimization. In The Twelfth International Conference on Learning Representations, ICLR 2024, Vi- enna, Austria, May 7-11, 2024. OpenReview.net, 2024.                                                                                </li>
+                                            <li value="35">
+                            [Ye et al., 2023] Seonghyeon Ye, Yongrae Jo, Doyoung Kim, Sungdong Kim, Hyeonbin Hwang, and Minjoon Seo. Selfee: Iterative self-revising llm empowered by self- feedback generation. Blog post, May 2023.                                                                                </li>
+                                            <li value="36">
+                            [Zelikman et al., 2022] Eric Zelikman, Yuhuai Wu, Jesse Mu, and Noah D. Goodman. Star: Bootstrapping reasoning with reasoning. In Sanmi Koyejo, S. Mohamed, A. Agarwal, Danielle Belgrave, K. Cho, and A. Oh, editors, Advances in Neural Information Processing Systems 35: Annual Con- ference on Neural Information Processing Systems 2022, NeurIPS 2022, New Orleans, LA, USA, November 28 - December 9, 2022, 2022.                                                                                </li>
+                                    </ol>
+                <p class="tab-note">References were extracted automatically from the PDF and may contain errors.</p>
+            </section>
+        
+                    <section role="tabpanel" id="fulltext" aria-labelledby="tab-fulltext" hidden>
+                <p class="tab-note">Full text extracted automatically from the PDF; figures, tables and equations may differ. The PDF is the version of record.</p>
+                <div class="fulltext"><h2>1 Introduction</h2>
+<p>With the rapid development of large language models (LLMs) [OpenAI, 2023; LlamaTeam, 2024], providing supervision that is both scalable and effective for them has become a key challenge (i.e., the scalable oversight problem), especially for complex tasks such as mathematical reasoning [Kenton et al., 2024; Sun et al., 2024]. Training critique models is a promising approach, as they can provide reliable and useful feedback to help actor models identify issues and refine their responses [Welleck et al., 2023; Wang et al., 2024;</p>
+<p>† Corresponding authors.</p>
+<p>Yao et al., 2024]. However, the open-source community currently lacks a suitable dataset for effectively training critique models and for integrating them into actor models in a principled way during both training and inference.</p>
+<p>To bridge this gap, we first propose an automated and scalable framework AutoMathCritique to collect diverse and high-quality step-level critique data without substantial human annotation (Section 3). It consists of three stages: (1) flawed reasoning construction, (2) critique generation, and (3) data filtering. First, we synthesize diverse erroneous reasoning paths using controlled error injection (e.g., specifying error location or content), which also yields hints for critique. Next, annotator models label step-level correctness and provide constructive feedback given the reasoning path and optional hints. Finally, the reasoning model revises its response based on the critiques, and we apply Monte Carlo sampling [Wang et al., 2024] to improve critique quality. A case is illustrated in Figure 1 of Appendix A.</p>
+<p>Next, using AutoMathCritique, we create MathCritique76k, a critique dataset containing 76, 321 samples, which is subsequently used to fine-tune a critique model. With the critique model's assistance, the actor model improves its exploration efficiency and reasoning quality at test time, leading to a significant enhancement in final performance (Section 4). Through in-depth analysis, we find that the critique models are particularly effective in difficult queries, and notably, these performance gains scale favorably with increased test-time compute [Snell et al., 2024; Brown et al., 2024].</p>
+<p>Motivated by test-time insights, we further propose a critique-in-the-loop self-improvement method (Section 5), which integrates a critique model into the actor's exploration and learning. With critique supervision and increased exploration compute on hard queries, our approach improves exploration efficiency and solution diversity, mitigating tail narrowing [Ding et al., 2024] during iterative training. We validate its effectiveness through extensive experiments and provide further analysis (Section 6).</p>
+<p>In summary, our main contributions are:</p>
+<ul>
+<li style="list-style-type: '· ';">We propose AutoMathCritique, a scalable framework for collecting step-level critique data, and use it to build MathCritique-76k.</li>
+</ul>
+<p>Stage1: Flawed Reasoning Paths Construction</p>
+<p>Stage2: Critique Generation</p>
+<figure><figcaption><div class="caption">Stage3: Data Filtering</div></figcaption><img src="/proceedings/2026/fulltext/666/image_000000_1d9892737c06ae2d8b6eb4a3609a1eb7054e7a9971e2fcd2e8d7c714a52da90d.png"></figure>
+<p>Figure 1: The overview of AutoMathCritique framework.</p>
+<ul>
+<li style="list-style-type: '· ';">We fine-tune critique models and show that their feedback improves actor reasoning at test time, especially on hard queries and with more inference compute.</li>
+<li style="list-style-type: '· ';">Inspired by test-time insights, we propose critique-in-theloop self-improvement method, which integrates critique models into actor self-training.</li>
+<li style="list-style-type: '· ';">We conduct extensive experiments and analyses to validate our method. The results demonstrate its effectiveness in enhancing exploration efficiency and solution diversity.</li>
+</ul>
+<h2>2 Preliminaries</h2>
+<p>In the two-player setting studied in this paper, there are two roles: the actor model and the critique model. Also, there are three tasks [Saunders et al., 2022]: reasoning, critique, and refinement.</p>
+<p>In the reasoning task, the actor model πθ is given a problem x and is prompted to generate a response y = πθ(x).</p>
+<p>Next, the critique model πϕ performs the critique task, where, given the problem and response, it generates critical feedback c = πϕ(x, y). Notably, if the oracle reward of the response is not given, the critique task consists of two subtasks: the discriminative task and the feedback generation task. The former determines whether the response contains flaws, while the latter generates constructive natural language feedback.</p>
+<p>Finally, for the refinement task, given the problem, response, and critique, the actor generates a new response y′ = πθ(x, y, c). Alternatively, we can define direct refinement y′ = πθ(x, y), where the actor provides an improved answer only based on an existing answer, which is also referred to as "self-correction" [Welleck et al., 2023].</p>
+<table><caption><div class="caption">Table 1: Statistics of MathCritique-76k.</div></caption><tbody><tr><th>Dataset</th><th>Query</th><th>Golden reasoning path</th><th>Critique</th></tr><tr><td>GSM8K</td><td>7, 473</td><td>7, 473</td><td>37, 873</td></tr><tr><td>MATH</td><td>7, 500</td><td>7, 498</td><td>38, 448</td></tr><tr><td>Total</td><td>15, 973</td><td>15, 971</td><td>76, 321</td></tr></tbody></table>
+<h2>3 AutoMathCritique: A Framework for Critique Data Collection</h2>
+<p>To train critique models that offer step-level supervision and constructive feedback for reasoning, we introduce AutoMathCritique-an automated and scalable framework for collecting critique data. As shown in Figure 1, this framework consists of three main stages: flawed reasoning path construction, critique generation, and data filtering.</p>
+<p>Using AutoMathCritique, we create a dataset containing 76, 321 samples named MathCritique-76k. The construction queries are drawn from the training sets of two widely used datasets in the field of mathmatical reasoning: GSM8K [Cobbe et al., 2021] and MATH [Hendrycks et al., 2021b]. The statistics are listed in Table 1, and further details are provided in Appendix C.</p>
+<h2>3.1 Construction of Flawed Reasoning Paths</h2>
+<p>To construct a dataset of flawed reasoning paths, we leverage several distinct response generation (RG) approaches that induce diverse errors (i.e., location or specific details), with Llama3-8B [LlamaTeam, 2024] serving as the primary sampling model.</p>
+<p>RG1: sampling from scratch. The actor generates a response solely from the query. We use repeated sampling to obtain flawed responses.</p>
+<p>RG2: generating error-location-aware response. Starting from a specific step of a correct response, we modify the model's hyperparameters (e.g., increasing temperature) to sample a flawed response. This ensures all preceding steps are exactly the same as the original correct response, while subsequent steps may contain errors.</p>
+<p>RG3: introducing detailed mistakes. The model is explicitly prompted to implant mistakes into a correct solution. Inspired by previous work [Lanham et al., 2023; Li et al., 2024], our prompt enumerates common reasoning error types and provides few-shot examples. Once an error is inserted, the model continues reasoning from the erroneous step for up to 16 attempts, until it reaches a flawed answer. Finally, we balance the number of data among different error types in the dataset.</p>
+<h2>3.2 Generation of Critiques</h2>
+<p>Step-level critique generation. We enhance quality by checking each step to identify the first error in the solution. Specifically, we employ two methods to generate step-level critique data: (1) We instruct the critique annotator (GPT-4o) to directly identify the location of the first error and provide corresponding feedback. (2) We instruct the annotator model to label step by step, stopping the process once the first error is detected, at which point they provide the corresponding feedback.</p>
+<p>Critique generation based on varying information about errors. Our construction strategy varies the hint information provided, depending on the correctness of the response and its generation method. For correct responses, no hints are given, and the critique is collected only if every step is correctly labeled by the annotator. For flawed responses, the prompts are designed accordingly: RG1 prompts include a correct reference; RG2 prompts are augmented with the likely starting point of the errors; and RG3 prompts further incorporate detailed information about the mistakes.</p>
+<h2>3.3 Data Filtering</h2>
+<p>To enhance data quality, we apply a filtering process through Monte Carlo sampling: each (query, response, critique) tuple is refined by the actor model for 10 trials, and the critique data is retained only if its accuracy exceeds a predefined threshold τ = 0.3. To further assess the quality, we conduct a human evaluation on 500 randomly sampled critiques from the dataset, repeated 5 times. The rate of low-quality data is approximately 1.2%, suggesting the high quality of our dataset.</p>
+<h2>4 Critique Models Improves Reasoning through Test-Time Supervision</h2>
+<p>Using MathCritique-76k, we train critique models to provide step-level supervision and useful feedback on reasoning paths, along with the actor models with reasoning and refinement ability, with details provided in Appendix D.</p>
+<p>Then, we investigate the impact of trained critique models in supporting the reasoning model at test-time (see top of Figure 2). Detailed setups can be found in Appendix E.</p>
+<figure><figcaption><div class="caption">Figure 2: Illustration of how critique models provide supervision and feedback for actor models.</div></figcaption><img src="/proceedings/2026/fulltext/666/image_000001_0be4546bb348220c3f025052b1575b7d67d5216b95dea6229330480bbfa7bac5.png"></figure>
+<p>Critique models are highly effective at identifying the correctness of reasoning, offering constructive feedback for erroneous responses, and improving the overall accuracy of the actor. First, we compare our critique models with SOTA models used as critics. Results in Table 2 show that our 8B critique model significantly outperforms GPT-3.5, while our 70B model achieves performance on par with the GPT-4 series. Specifically, our 8B model surpasses GPT-3.5-Turbo in reasoning path judgment accuracy, and demonstrates a helpfulness improvement of 17.70% on GSM8K and 1.93% on MATH. The 70Bmodel advances further: its discriminability exceeds GPT-4-Turbo and GPT-4o on GSM8K and closely matches them on MATH; its correction accuracy on both datasets approaches that of GPT-4 series models, ultimately guiding the actor to comparable levels of accuracy.</p>
+<p>Critique models assist the actor in better handling challenging queries. Next, we investigate the distribution of performance gains brought by the critique model across different difficulty levels. The results are illustrated in Figure 3, where the queries are categorized into 5 difficulty levels based on the number of correct responses among 100 samples [Hendrycks et al., 2021b]. It is evident that on both training and testing sets, critique models provide minimal benefit for simpler queries-where the actor already performs well-but significantly improve performance on more challenging problems. This phenomenon is more pronounced on the training set, offering valuable insights for incorporating critique supervision during training (Section 5) [Tong et al., 2024].</p>
+<p>Scaling up test-time compute consistently improves reasoning performance. Moreover, we investigate whether incorporating critique models can further elevate the performance ceiling as test-time compute scales. A widely used metric is majority voting (MV@K) [Wang et al., 2023], which measures whether the most frequent answer among K parallel samples is correct, reflecting the model's consistency in generating high-quality responses. As shown in Figure 4, without critique models, MV@K performance improves with increased compute but quickly plateaus, even at higher levels like MV@2K and MV@3K. In contrast, with critique models, performance surpasses the baseline significantly under the same computing budget. These findings indicate that critique models effectively improve the exploration efficiency and quality of the actor, extending the performance ceiling when allocated more inference-time compute.</p>
+<table><caption><div class="caption">Table 2: Test-ime evaluation results of critique models on GSM8K and MATH. &quot;Acc.&quot; represents accuracy; &quot;Discrimin.&quot; refers to the accuracy of determining whether a reasoning path contains errors; &quot;Helpfulness&quot; indicates the proportion of cases in which the actor model corrects its wrong answers with the help of critique models.</div></caption><tbody><tr><th rowspan="2">Critique Model</th><th colspan="3">GSM8K</th><th colspan="3">MATH</th></tr><tr><th>Acc.</th><th>Discrimin.</th><th>Helpfulness</th><th>Acc.</th><th>Discrimin.</th><th>Helpfulness</th></tr><tr><th>No Critique Model</th><td>54.81</td><td>-</td><td>-</td><td>17.22</td><td>-</td><td>-</td></tr><tr><th>GPT-3.5-Turbo</th><td>58.38</td><td>62.9%</td><td>13.3%</td><td>25.56</td><td>51.3%</td><td>14.3%</td></tr><tr><th>GPT-4-Turbo</th><td>77.86</td><td>91.6%</td><td>57.5%</td><td>36.00</td><td>87.6%</td><td>26.2%</td></tr><tr><th>GPT-4o</th><td>79.52</td><td>91.5%</td><td>59.7%</td><td>39.98</td><td>85.4%</td><td>30.9%</td></tr><tr><th>Critique Model-8B</th><td>63.31</td><td>79.4%</td><td>31.0%</td><td>24.26</td><td>75.7%</td><td>16.2%</td></tr><tr><th>Critique Model-70B</th><td>76.88</td><td>92.3%</td><td>55.3%</td><td>33.94</td><td>82.3%</td><td>23.9%</td></tr></tbody></table>
+<figure><figcaption><div class="caption">Figure 3: The impact of using critique models on performance across different difficulty levels.</div></figcaption><img src="/proceedings/2026/fulltext/666/image_000002_62f0831c52197839a056a73e74ac6eea81641ea75d88cc3cc779b918c3c7e076.png"></figure>
+<figure><figcaption><div class="caption">Figure 4: Majority voting (MV@K) performance when scaling testtime compute. &quot;2K&quot; and &quot;3K&quot; denote using 2× and 3× the sampling amount, respectively.</div></figcaption><img src="/proceedings/2026/fulltext/666/image_000003_5af493e1871a2c710d730eb85f6f3d81067bfe41f739ddd76c88e72621eaa9a3.png"></figure>
+<h2>5 Critique-in-the-loop Self-Improvement for Better Reasoning Models</h2>
+<p>In Section 4, we observe that critique models significantly aid in raising the reasoning performance when scaling up inference compute. To further leverage their strengths, we present a critique-in-the-loop self-improvement method, which scales up exploration compute on challenging queries and leads to the development of stronger reasoning models (see Figure 2).</p>
+<h2>5.1 Critique-in-the-loop Self-improvement</h2>
+<p>Vanilla self-improvement. Self-improvement is an iterative method that leverages the actor model's correct responses to progressively enhance its performance [Huang et al., 2023; Tian et al., 2024]; each of the T iterations consists of two steps: exploration and learning.</p>
+<p>In the exploration step of iteration t, we sample N responses for each query xj ∈ Dreason from the previous model πt-1 θ , i.e., ˆ yj = πt-1 θ (xj). Each data point is then filtered using the reward function r(x, y), where only correct solutions are retained to form a new dataset Dt = {(x, y)}|Dt | j=1 .</p>
+<p>In the learning step of iteration t, the new dataset Dt is used to fine-tune the actor reasoning model πθ. The training loss is as in Equation 2 and we also include the original reasoning set Dreason and refinement set Drefine [Gülçehre et al., 2023].</p>
+<p>A key challenge in self-improvement is obtaining diverse, correct answers per query during the exploration step [Huang et al., 2023; Tian et al., 2024]. However, models often suffer from "tail narrowing": over-sample easy queries while undersample hard ones. This bias accumulates across iterations, resulting in a long-tail distribution that ultimately leads to performance plateau or even degradation [Ding et al., 2024].</p>
+<h2>Introduce critique models for high-coverage exploration.</h2>
+<p>Our method enhances vanilla self-improvement by integrating critique models πϕ during exploration. At iteration t, πϕ provides feedback on incorrect responses from actor πtθ , prompting πtθ to refine them. The resulting correct solutions are then added to the next training set. This process broadens solution coverage for harder queries, effectively mitigating the tail-narrowing problem [Ding et al., 2024].</p>
+<figure><figcaption><div class="caption">Figure 5: The evaluating results of critique-in-the-loop selfimprovement. &quot;SI&quot; means self-improvement.</div></figcaption><img src="/proceedings/2026/fulltext/666/image_000004_77678918bdb4d95c2a95f73d20ccb564be577fee644a28665d026ae77d5ccc32.png"></figure>
+<figure><figcaption><div class="caption">Figure 6: The difference in the proportion of training data obtained from the exploration steps of the critique-in-the-loop compared to the vanilla self-improvement.</div></figcaption><img src="/proceedings/2026/fulltext/666/image_000005_1187273592d50596552f51afad029f9716a9bbddc7d50b0f14379eda3be93145.png"></figure>
+<p>Difficulty-aware compute allocation for exploration. Building on our findings in Section 4, we allocate more compute to harder problems. This enables additional response generation, critique, and refinement to obtain high-quality and diverse solutions. Concretely, we adopt a simple difficultybased strategy: for incorrect initial responses, we performL times of critique and refinement; for correct ones, we add them directly to the training set. This mitigates the long-tail issue of self-improvement, enhances sampling quality, and improves overall performance [Ding et al., 2024].</p>
+<p>We summarize the critique-in-the-loop self-improvement in Algorithm 1 of Appendix B.</p>
+<h2>5.2 Experiments</h2>
+<h2>Implementation Details</h2>
+<p>To mitigate overfitting, we follow [Zelikman et al., 2022] and always fine-tune the original model π0 θ instead of the previous model πt-1 θ . After the learning step, a new dataset of better quality samples can be created once again [Xi et al., 2024]. More details are discussed in Appendix F.</p>
+<h2>Empirical Results and Findings</h2>
+<p>Critique-in-the-loop self-improvement consistently improves reasoning performance. The evaluation results in Figure 5 reveal that: (1) Performance improves with increasing sampling number N during exploration, demonstrating the benefit of enhanced compute. (2) Our method consistently outperforms vanilla self-improvement, especially with larger N. (3) The vanilla method quickly suffers from the tail narrowing issue [Ding et al., 2024] and reaches a bottleneck, while our method maintains steady improvement.</p>
+<figure><figcaption><div class="caption">Figure 7: The performance differences between our method and vanilla self-improvement on test sets.</div></figcaption><img src="/proceedings/2026/fulltext/666/image_000006_1317544bbd9431809f0c38db151d5dbd153df36d242d6d0acd828837c84f3115.png"></figure>
+<p>Critique-in-the-loop self-improvement balances the solution distribution across difficulty levels, and enhances performance on challenging queries in the test set. Figure 6 show that our method samples a higher proportion of solutions for challenging queries during exploration. This significantly balances the data distribution, mitigates the tail-narrowing issue, and consequently results in stronger test-time performance, with our approach significantly outperforms the vanilla baseline on harder problems (see Figure 7).</p>
+<p>Combining test-time supervision with training-time supervisions yields more performance gains. We evaluate the combined use of critique models at both training- and test-time. We include two baselines: (1) self-correction, where the actor model directly refines its own reasoning (an SFT-based version of SCoRe [Kumar et al., 2024]); and (2) LMSI [Huang et al., 2023] as the vanilla self-improvement baseline. The training data consist of original datasets (GSM8K and MATH) and correction data derived from our refinement data by removing critiques, and reformatted into (query, original response, new response) triplets.</p>
+<p>Results in Table 3 reveal that: (1) Integrating critique models during test-time consistently enhances performance, especially without training-time critique supervision. (2) With training-time critique, the additional benefit of test-time critique supervision becomes marginal, suggesting successful "distillation" from the critic into the actor during training. (3) Using separate critique models outperforms self-correction, consistent with prior work that highlights models' limited selfrefinement capability without external feedback [Huang et al., 2024; Xu et al., 2024] and potential objective conflicts [Huang et al., 2024]. (4) Compared to vanilla self-improvement + response-only, the approach of supervised fine-tuning + testtime critique supervision achieves better performance with less training compute (though more test-time compute), particularly on the more challenging MATH dataset.</p>
+<h2>6 Discussion and Analysis</h2>
+<p>Ablation study. Table 5 presents an ablation on two design aspects: (1) difficulty-aware compute allocation and (2) critique v.s. refinement generation compute allocation. We find both are essential: performance drops significantly without difficulty-aware allocation, highlighting its role in countering tail narrowing [Ding et al., 2024]; and also drops when allocating more compute to refinement generation, showing that critique variety, not refinement depth, is critical for final gains.</p>
+<table><caption><div class="caption">Table 3: Evaluation of training-time and test-time method combinations. &quot;Self-Correction Fine-tuning&quot; refers to training a model with both reasoning and correction capabilities. For test-time, &quot;response only&quot; represents the actor model directly generation; &quot;w/ critique model&quot; indicates using a critique model to provide feedback; and &quot;self-correction&quot; refers to the model performing correction by itself. The best performance is in bold and underlined, while the second-best performance is underlined.</div></caption><tbody><tr><th>Training-time</th><th>Test-time</th><th colspan="3">GSM8K</th><th colspan="3">MATH</th></tr><tr><td></td><td></td><th>Acc.</th><th>Pass@5</th><th>MV@5</th><th>Acc.</th><th>Pass@5</th><th>MV@5</th></tr><tr><th>Supervised Fine-tuning</th><th>response only</th><td>54.8</td><td>75.2</td><td>54.5</td><td>17.2</td><td>35.0</td><td>15.6</td></tr><tr><td></td><th>w/ critique model</th><td>63.3</td><td>87.6</td><td>75.4</td><td>24.3</td><td>47.4</td><td>30.7</td></tr><tr><th rowspan="2">Self-Correction Fine-tuning</th><th>response only</th><td>54.2</td><td>73.1</td><td>53.4</td><td>18.1</td><td>32.4</td><td>16.6</td></tr><tr><th>self-correction</th><td>60.1</td><td>81.5</td><td>67.2</td><td>24.2</td><td>41.7</td><td>26.1</td></tr><tr><th rowspan="2">Vanilla Self-Improvement</th><th>response only</th><td>64.6</td><td>83.4</td><td>70.6</td><td>20.2</td><td>38.5</td><td>23.0</td></tr><tr><th>w/ critique model</th><td>70.2</td><td>90.8</td><td>78.2</td><td>27.0</td><td>48.8</td><td>31.4</td></tr><tr><th rowspan="2">Critique-in-the-loop Self-Improvement</th><th>response only</th><td>75.5</td><td>89.1</td><td>80.1</td><td>31.3</td><td>51.0</td><td>35.1</td></tr><tr><th>w/ critique model</th><td>75.8</td><td>91.8</td><td>82.8</td><td>31.4</td><td>53.1</td><td>36.8</td></tr></tbody></table>
+<table><caption><div class="caption">Table 4: Evaluation results of different methods on out-of-domain tasks. The best performance is in bold and underlined, while the second-best performance is underlined.</div></caption><tbody><tr><th>Training-time</th><th>Test-time</th><th>AQUA-RAT</th><th>MMLU (Math)</th><th>MMLU (Physics)</th></tr><tr><th>Supervised Fine-tuning</th><td>response only w/ critique</td><td>31.5 36.2</td><td>40.1 47.2</td><td>33.2 37.5</td></tr><tr><td></td><td>model</td><td></td><td></td><td></td></tr><tr><th>Self-Correction Fine-tuning</th><td>response only</td><td>29.5</td><td>42.8</td><td>32.4</td></tr><tr><td></td><td>self-correction</td><td>26.8</td><td>46.0</td><td>27.7</td></tr><tr><th>Vanilla Self-Improvement</th><td>response only</td><td>34.3</td><td>47.5</td><td>40.0</td></tr><tr><td></td><td>w/ critique model</td><td>38.6</td><td>51.5</td><td>43.9</td></tr><tr><th rowspan="2">Critique-in-the-loop Self-Improvement</th><td>response only</td><td>42.5</td><td>50.9</td><td>46.6</td></tr><tr><td>w/ critique model</td><td>45.7</td><td>53.7</td><td>49.0</td></tr></tbody></table>
+<table><caption><div class="caption">Table 5: Ablation study of critique-in-the-loop.</div></caption><tbody><tr><th>N</th><th>Method</th><th>GSM8K</th><th>MATH</th></tr><tr><td rowspan="2">N=3</td><td>Ours w/o Difficulty Aware</td><td>69.1 65.8</td><td>25.5 23.9</td></tr><tr><td>More Refinement</td><td>68.8</td><td>25.5</td></tr><tr><td rowspan="3">N=5</td><td>Ours</td><td>72.3</td><td>28.0 26.6</td></tr><tr><td>w/o Difficulty Aware</td><td>69.4</td><td></td></tr><tr><td>More Refinement</td><td>71.2</td><td>27.7 31.3</td></tr><tr><td rowspan="3">N=10</td><td>Ours w/o Difficulty Aware</td><td>75.4</td><td>27.9</td></tr><tr><td></td><td>70.1</td><td></td></tr><tr><td>More Refinement</td><td>73.8</td><td>31.6</td></tr></tbody></table>
+<p>Generalization of actor models and critique models. We evaluate the generalization of our method on out-of-domain reasoning tasks in university-level mathematics and physics, using three evaluation tasks: AQUA-RAT [Ling et al., 2017], MMLU (Math), and MMLU (Physics) [Hendrycks et al., 2021a]. Results of accuracy in Table 4 demonstrate strong outof-domain generalization. Our actor model consistently outperforms baselines, and integrating the critique model yields additional gains across all training-time methods. Notably, these gains are slightly larger than those observed on in-domain tasks (Table 3), highlighting the critique model's critical role in generalization. Meanwhile, the self-correction method degrades performance on two datasets, further illustrating models' limitations in self-evaluation and self-refinement.</p>
+<p>Scaling properties of critique models. Furthermore, we explore the potential of our critique models when supervising actors with different scales. Results in Figure 3 in Appendix H show that the 3B critique model successfully supervises actor models with various scales, with performance further enhanced with oracle reward functions. This indicates that smaller critique models can effectively guide larger actors, and oracle reward models provide additional supervisory signal. More details are provided in Appendix H.</p>
+<p>How do critique models improve correct frequency and majority voting? Following [Brown et al., 2024], we investigate the relationship between the correct frequency in multiple samples and the performance of majority voting, particularly under the influence of critique models. Figure 8 reveals a critical failure mode without critique models: a high-frequency incorrect answer (e.g., 45%) may outweigh a relatively frequent correct answer (e.g., 40%), leading majority voting to fail. In contrast, critique models address this through their discriminative ability and helpful feedback to suppress incorrect paths and boost the relative frequency of correct answers, thereby improving both the overall correct frequency and the performance of majority voting.</p>
+<p>Should test-time compute be scaled sequentially or in parallel? We compare two implementations of test-time compute: parallel sampling of (response, critique, refinement) triplets and sequential generation. Figure 9 indicates that the parallel strategy achieves higher Pass@K, likely due to the greater sampling diversity of the actors. Furthermore, majority voting analysis in Figure 10 demonstrates a performance trade-off [Snell et al., 2024]: parallel implementations perform better in lower compute budget, while sequential implementations scale better with higher computation. This inspires us in the development of the critique-in-the-loop self-improvement method. More details are discussed in Appendix I.</p>
+<p>Moreover, for detailed computational cost analysis of our method, please refer to Appendix G.</p>
+<p>Number of samples Number of samples</p>
+<figure><img src="/proceedings/2026/fulltext/666/image_000007_b37bab99ffaf11e55450bf2dcc82d072fd1b4ef438a5c5373af254c562e61895.png"></figure>
+<figure><figcaption><div class="caption">Figure 8: Fraction of correct samples (out of 1,000 per query) on test sets, with bars sorted accordingly. &quot;w/o Critic&quot; and &quot;w/ Critic&quot; refer to settings without and with a critique model, respectively.</div></figcaption><img src="/proceedings/2026/fulltext/666/image_000008_bde118c8b59eb344a3a0b60d0865a32a0efa59d791f05e4aed69ab9a1523c44d.png"></figure>
+<figure><figcaption><div class="caption">Figure 9: Pass@K performance of different strategies. Generating (response, critique, refinement) in parallel outperforms generating them sequentially.</div></figcaption><img src="/proceedings/2026/fulltext/666/image_000009_9cdea9a092d68d5bd6c9569ea7c7b64452d46f44908e777182c28d291c4bb5fe.png"></figure>
+<p>Figure 10: Evaluation results of different answer selection techniques. "Parallel MV" refers to generating K triplets in parallel and selecting the most frequent answer; "Sequential MV" refers to selecting the most frequent answer from linearly generated responses and refinements; "Sequential Final" selects the K-th response.</p>
+<h2>7 RelatedWork</h2>
+<p>Developing models for critique, reflection and correction. Building models that can critique, reflect, and correct is a promising route to scalable supervision across diverse domains [Welleck et al., 2023; Xi et al., 2023; Paul et al., 2024]. Early efforts primarily rely on prompting techniques to elicit self-correction; however, these methods often underperform without oracle rewards, as models struggle to reliably indentify their own mistakes [Huang et al., 2024; Xu et al., 2024]. To address this, recent studies shift toward fine-tuning strategies to instill critique and correction capabilities. Yet, these methods are constrained by the need for substantial human annotation, while reinforcement learning depending on carefully engineered rewards [Kumar et al., 2024;</p>
+<p>Gao et al., 2024; Ankner et al., 2024]. Moreover, suitable reasoning datasets for training critique models remain scarce. In this paper, we introduce AutoMathCritique, a scalable pipeline for synthesizing high-quality critique data. The trained critique models provide effective supervision that yields stable gains for the actor, both at training- and test-time.</p>
+<p>Self-improvement for LLMs. Prior work improves LLM reasoning by training on expert-labeled step-by-step trajectories, but large-scale annotation is costly and difficult to scale [Song et al., 2023]. While self-improvement methods leveraging self-generated data offer a more scalable alternative, they often suffer from tail narrowing, leading to diminishing returns [Shumailov et al., 2023; Alemohammad et al., 2024; Ding et al., 2024]. Some works train correction models to allocate more compute toward sequential self-corrections during test-time [Ye et al., 2023; Paul et al., 2024]. In this paper, we fine-tune critique models to provide reliable step-level supervision and actionable feedback during both training and inference. This improves sampling efficiency and quality, ultimately strengthening the actor's reasoning performance.</p>
+<h2>8 Conclusion</h2>
+<p>In this work, we study scalable oversight through training critique models. We first propose AutoMathCritique, an automated and scalable framework for constructing critique data, and use it to build the MathCritique-76k dataset. We then train critique models capable of providing step-level supervision and effective feedback. By incorporating critique-based supervision at both test time and training time, we show that critique models can significantly improve actor model performance. Finally, we conduct extensive experiments and analyses, and hope our findings offer valuable insights to the research community.</p>
+<h2>Acknowledgements</h2>
+<p>The authors wish to thank all anonymous reviewers. This work was partially funded by National Natural Science Foundation of China (No.62576106, 62476061, 62376061).</p>
+<h2>Contribution Statement</h2>
+<p>Zhiheng Xi and Dingwen Yang share co-first authorship.</p></div>
+            </section>
+        
+        
+        <section role="tabpanel" id="cite" aria-labelledby="tab-cite" hidden>
+            <div class="cite" data-cite>
+                <div class="cite__formats" role="radiogroup" aria-label="Citation format">
+                                            <button type="button" data-format="acm" aria-pressed="true">ACM</button>
+                                            <button type="button" data-format="apa" aria-pressed="false">APA</button>
+                                            <button type="button" data-format="bibtex" aria-pressed="false">BibTeX</button>
+                                            <button type="button" data-format="ris" aria-pressed="false">RIS</button>
+                                    </div>
+                                    <div class="cite__text" data-format-text="acm" >Zhiheng Xi, Dingwen Yang, Jixuan Huang, Jiafu Tang, Xin Guo, Guanyu Li, Yiwen Ding, Wei He, Boyang Hong, Shihan Dou, WenYu Zhan, Xiao Wang, Xiaowei Shi, Yitao Zhai, Rongxiang Weng, Jingang Wang, Rui Zheng, Tao Ji, Tao Gui, Zuxuan Wu, Qi Zhang, Xipeng Qiu, Xuanjing Huang, and Yu-Gang Jiang. 2026. MathCritique: Enhancing LLM Reasoning via Critique Models with Test-Time and Training-Time Supervision. In <i>Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence, IJCAI-26</i>. IJCAI, 5982–5990. https://doi.org/10.24963/ijcai.2026/666</div>
+                                    <div class="cite__text" data-format-text="apa" hidden>Xi, Z., Yang, D., Huang, J., Tang, J., Guo, X., Li, G., Ding, Y., He, W., Hong, B., Dou, S., Zhan, W., Wang, X., Shi, X., Zhai, Y., Weng, R., Wang, J., Zheng, R., Ji, T., Gui, T., Wu, Z., Zhang, Q., Qiu, X., Huang, X., &amp; Jiang, Y. (2026). MathCritique: Enhancing LLM Reasoning via Critique Models with Test-Time and Training-Time Supervision. In <i>Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence, IJCAI-26</i> (pp. 5982–5990). IJCAI. https://doi.org/10.24963/ijcai.2026/666</div>
+                                                    <pre class="cite__text" data-format-text="bibtex" hidden>@inproceedings{ijcai2026p666,
+  title     = {MathCritique: Enhancing LLM Reasoning via Critique Models with Test-Time and Training-Time Supervision},
+  author    = {Xi, Zhiheng and Yang, Dingwen and Huang, Jixuan and Tang, Jiafu and Guo, Xin and Li, Guanyu and Ding, Yiwen and He, Wei and Hong, Boyang and Dou, Shihan and Zhan, WenYu and Wang, Xiao and Shi, Xiaowei and Zhai, Yitao and Weng, Rongxiang and Wang, Jingang and Zheng, Rui and Ji, Tao and Gui, Tao and Wu, Zuxuan and Zhang, Qi and Qiu, Xipeng and Huang, Xuanjing and Jiang, Yu-Gang},
+  booktitle = {Proceedings of the Thirty-Fifth International Joint Conference on
+               Artificial Intelligence, {IJCAI-26}},
+  publisher = {International Joint Conferences on Artificial Intelligence Organization},
+  editor    = {Diego Calvanese},
+  pages     = {5982--5990},
+  year      = {2026},
+  month     = {8},
+  note      = {Main Track},
+  doi       = {10.24963/ijcai.2026/666},
+  url       = {https://doi.org/10.24963/ijcai.2026/666},
+}
+</pre>
+                                    <pre class="cite__text" data-format-text="ris" hidden>TY  - CPAPER
+TI  - MathCritique: Enhancing LLM Reasoning via Critique Models with Test-Time and Training-Time Supervision
+AU  - Xi, Zhiheng
+AU  - Yang, Dingwen
+AU  - Huang, Jixuan
+AU  - Tang, Jiafu
+AU  - Guo, Xin
+AU  - Li, Guanyu
+AU  - Ding, Yiwen
+AU  - He, Wei
+AU  - Hong, Boyang
+AU  - Dou, Shihan
+AU  - Zhan, WenYu
+AU  - Wang, Xiao
+AU  - Shi, Xiaowei
+AU  - Zhai, Yitao
+AU  - Weng, Rongxiang
+AU  - Wang, Jingang
+AU  - Zheng, Rui
+AU  - Ji, Tao
+AU  - Gui, Tao
+AU  - Wu, Zuxuan
+AU  - Zhang, Qi
+AU  - Qiu, Xipeng
+AU  - Huang, Xuanjing
+AU  - Jiang, Yu-Gang
+T2  - Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence, IJCAI-26
+PB  - International Joint Conferences on Artificial Intelligence Organization
+PY  - 2026
+SP  - 5982
+EP  - 5990
+DO  - 10.24963/ijcai.2026/666
+UR  - https://doi.org/10.24963/ijcai.2026/666
+ER  - 
+</pre>
+                                <button type="button" class="button" data-copy>Copy</button>
+                <span class="cite__copied" role="status" hidden>Copied</span>
+            </div>
+        </section>
+
+        <section role="tabpanel" id="data" aria-labelledby="tab-data" hidden>
+            <p>Machine-readable versions of this paper, for tools and AI agents:</p>
+            <ul>
+                <li><a href="/proceedings/2026/666.md">Markdown</a> — metadata, abstract, full text and references</li>
+                <li><a href="/proceedings/2026/666.json">JSON</a> — metadata and structured references</li>
+                <li><a href="/proceedings/2026/bibtex/666">BibTeX</a></li>
+            </ul>
+        </section>
+    </div>
+
+            <nav class="volume-nav article-nav" aria-label="Previous and next paper">
+                            <a class="volume-nav__prev" rel="prev" href="/proceedings/2026/665"><span>Previous paper <strong>Improving Code Translation with Syntax-Guided and Semantic-aware Preference Optimization</strong></span></a>
+                                        <a class="volume-nav__next" rel="next" href="/proceedings/2026/667"><span>Next paper <strong>Profiling the Voice: Speaker-Specific Phoneme Fingerprinting for Speech Deepfake Detection</strong></span></a>
+                    </nav>
+    </div>
+        </div>
+    </article>
+</main>
+
+<section class="image-grid">
+            <a class="image-grid__tile" href="https://ijcai.org/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/welcome.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">Welcome</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/future_conferences/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/future-conferences.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">Future Conferences</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/aijd/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/ai-journal.png" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">AI Journal Division</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/ijcai_proceedings/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/proceedings.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">IJCAI Proceedings</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/aboutijcai/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/about.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">About IJCAI</span>
+        </a>
+            <a class="image-grid__tile" href="https://ijcai.org/awards/">
+            <span class="image-grid__img">
+                <img src="https://ijcai.org/wp-content/themes/ijcai/assets/img/grid/awards.jpg" alt="" loading="lazy">
+            </span>
+            <span class="image-grid__caption">IJCAI Awards</span>
+        </a>
+    </section>
+
+<footer class="site-footer">
+    <div class="site-footer__bottom">
+        <div class="container">
+            <div class="footer-columns">
+                                    <div class="footer-column">
+                        <ul id="menu-footer-1" class="footer-menu"><li id="menu-item-250" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-250"><a href="https://ijcai.org/future_conferences/">Conferences</a>
+<ul class="sub-menu">
+	<li id="menu-item-251" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-251"><a href="https://ijcai.org/future_conferences/">Future Conferences</a></li>
+	<li id="menu-item-252" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-252"><a href="https://ijcai.org/past_conferences/">Past Conferences</a></li>
+</ul>
+</li>
+<li id="menu-item-253" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-253"><a href="https://ijcai.org/ijcai_proceedings/">Proceedings</a>
+<ul class="sub-menu">
+	<li id="menu-item-255" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-255"><a href="https://ijcai.org/ijcai_proceedings/">IJCAI Proceedings</a></li>
+	<li id="menu-item-424" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-424"><a href="https://ijcai.org/ai_for_good_symposium/">AI for Good Symposium</a></li>
+</ul>
+</li>
+<li id="menu-item-256" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-256"><a href="https://ijcai.org/awards/">Awards</a></li>
+</ul>                    </div>
+                                    <div class="footer-column">
+                        <ul id="menu-footer-2" class="footer-menu"><li id="menu-item-257" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-257"><a href="https://ijcai.org/trustees/current_trustees/">Trustees/officers</a>
+<ul class="sub-menu">
+	<li id="menu-item-258" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-258"><a href="https://ijcai.org/trustees/current_trustees/">Current trustees</a></li>
+	<li id="menu-item-259" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-259"><a href="https://ijcai.org/trustees/trustees_elect/">Trustees Elect</a></li>
+	<li id="menu-item-260" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-260"><a href="https://ijcai.org/officers/ijcai_secretariat/">IJCAI Secretariat</a></li>
+	<li id="menu-item-261" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-261"><a href="https://ijcai.org/officers/sponsorship_publicity/">IJCAI Sponsorship and Publicity Officers</a></li>
+	<li id="menu-item-262" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-262"><a href="https://ijcai.org/officers/ijcai_team/">IJCAI Team</a></li>
+	<li id="menu-item-263" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-263"><a href="https://ijcai.org/officers/local_arrangements_chairs/">Local Arrangements Chairs</a></li>
+	<li id="menu-item-264" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-264"><a href="https://ijcai.org/trustees/former_trustees_serving_on_the_executive_committee/">Former Trustees serving on the Executive Committee</a></li>
+	<li id="menu-item-265" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-265"><a href="https://ijcai.org/officers/other_former_officers/">Other Former Officers</a></li>
+</ul>
+</li>
+</ul>                    </div>
+                                    <div class="footer-column">
+                        <ul id="menu-footer-3" class="footer-menu"><li id="menu-item-266" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-266"><a href="https://ijcai.org/aijd/">AI Journal</a></li>
+<li id="menu-item-267" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-267"><a href="https://ijcai.org/aboutijcai/">About</a>
+<ul class="sub-menu">
+	<li id="menu-item-268" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-268"><a href="https://ijcai.org/aboutijcai/">About IJCAI</a></li>
+	<li id="menu-item-313" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-313"><a href="https://ijcai.org/documents/">Documents</a></li>
+	<li id="menu-item-269" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-269"><a href="https://ijcai.org/contact/">Contact Information</a></li>
+</ul>
+</li>
+</ul>                    </div>
+                            </div>
+
+            <a href="#top" class="back-to-top">
+                <span class="back-to-top__triangle"></span>
+                <span>Back to top</span>
+            </a>
+
+            <div class="legal-row">
+                                <a href="https://ijcai.org/publication_ethics/">Publication Ethics</a>
+                                                    <a href="https://ijcai.org/privacy_policy/">Privacy</a>
+                                <span>&copy; 2026 International Joint Conferences on Artificial Intelligence</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/ijcai/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--text-shadow--light: 0.05em 0.05em 0.1em rgba(0, 0, 0, 0.3);--wp--preset--text-shadow--strong: 0.1em 0.1em 0.25em rgba(0, 0, 0, 0.5);--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}.has-light-text-shadow{text-shadow: var(--wp--preset--text-shadow--light) !important;}.has-strong-text-shadow{text-shadow: var(--wp--preset--text-shadow--strong) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+<script id="ijcai-archive-js" src="https://ijcai.org/wp-content/themes/ijcai/assets/js/archive.js?ver=1.3.0"></script>
+<script id="ijcai-main-js" src="https://ijcai.org/wp-content/themes/ijcai/assets/js/main.js?ver=1.0.2"></script>
+<script id="wp-emoji-settings" type="application/json">
+{"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"https://ijcai.org/wp-includes/js/wp-emoji-release.min.js?ver=7.2"}}
+</script>
+<script type="module">
+/*! This file is auto-generated */
+var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof HTMLScriptElement))throw new Error("Element missing: "+e);const o=JSON.parse(t.text),s=(window._wpemojiSettings=o,"wpEmojiSettingsSupports"),i=["flag","emoji"];function c(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(s,JSON.stringify(t))}catch(e){}}function p(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const r=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===r[t])}function f(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,r){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!r(e,"\ud83e\udec8")}}function l(e,t,n,r){let a;if(!(a=("undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0})))throw new Error("Unable to obtain a 2D context for the emoji support tests.");a.textBaseline="top",a.font="600 32px Arial";const o={};return e.forEach(e=>{o[e]=t(a,e,n,r)}),o}function g(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}o.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{var e=function(){try{var e=sessionStorage.getItem(s);if(null===e)return null;var t=JSON.parse(e);if("object"==typeof t&&"number"==typeof t.timestamp&&(new Date).valueOf()<t.timestamp+604800&&"object"==typeof t.supportTests)return t.supportTests}catch(e){}return null}();if(e)t(e);else{if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&"function"==typeof URL.createObjectURL&&"undefined"!=typeof Blob)try{var n="postMessage("+l.toString()+"("+[JSON.stringify(i),u.toString(),p.toString(),f.toString()].join(",")+"));",r=new Blob([n],{type:"text/javascript"});const a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=e=>{c(e.data),a.terminate(),t(e.data)})}catch(e){}e=l(i,u,p,f);c(e),t(e)}}).then(e=>{for(const a in e){var t=a,n=e[t];o.supports[t]=n,o.supports.everything=o.supports.everything&&n,"flag"!==t&&(o.supports.everythingExceptFlag=o.supports.everythingExceptFlag&&n)}var r;o.supports.everythingExceptFlag=o.supports.everythingExceptFlag&&!o.supports.flag,o.supports.everything||((r=o.source||{}).concatemoji?g(r.concatemoji):r.wpemoji&&r.twemoji&&(g(r.twemoji),g(r.wpemoji)))});
+//# sourceURL=https://ijcai.org/wp-includes/js/wp-emoji-loader.min.js
+</script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+[
+  {
+    "name": ".gitignore",
+    "path": ".gitignore",
+    "sha": "7411826d0f92c0b7a44e53160f1aa9c5eda15598",
+    "size": 3634,
+    "url": "https://api.github.com/repos/spiral-rl/spiral/contents/.gitignore?ref=main",
+    "html_url": "https://github.com/spiral-rl/spiral/blob/main/.gitignore",
+    "git_url": "https://api.github.com/repos/spiral-rl/spiral/git/blobs/7411826d0f92c0b7a44e53160f1aa9c5eda15598",
+    "download_url": "https://raw.githubusercontent.com/spiral-rl/spiral/main/.gitignore",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/spiral-rl/spiral/contents/.gitignore?ref=main",
+      "git": "https://api.github.com/repos/spiral-rl/spiral/git/blobs/7411826d0f92c0b7a44e53160f1aa9c5eda15598",
+      "html": "https://github.com/spiral-rl/spiral/blob/main/.gitignore"
+    }
+  },
+  {
+    "name": "LICENSE",
+    "path": "LICENSE",
+    "sha": "087d2112637a82a1ccfe452c908eb0bcd38b43ce",
+    "size": 1066,
+    "url": "https://api.github.com/repos/spiral-rl/spiral/contents/LICENSE?ref=main",
+    "html_url": "https://github.com/spiral-rl/spiral/blob/main/LICENSE",
+    "git_url": "https://api.github.com/repos/spiral-rl/spiral/git/blobs/087d2112637a82a1ccfe452c908eb0bcd38b43ce",
+    "download_url": "https://raw.githubusercontent.com/spiral-rl/spiral/main/LICENSE",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/spiral-rl/spiral/contents/LICENSE?ref=main",
+      "git": "https://api.github.com/repos/spiral-rl/spiral/git/blobs/087d2112637a82a1ccfe452c908eb0bcd38b43ce",
+      "html": "https://github.com/spiral-rl/spiral/blob/main/LICENSE"
+    }
+  },
+  {
+    "name": "Makefile",
+    "path": "Makefile",
+    "sha": "a78b6796979cc9369cab653e4756e4538a424fbf",
+    "size": 2139,
+    "url": "https://api.github.com/repos/spiral-rl/spiral/contents/Makefile?ref=main",
+    "html_url": "https://github.com/spiral-rl/spiral/blob/main/Makefile",
+    "git_url": "https://api.github.com/repos/spiral-rl/spiral/git/blobs/a78b6796979cc9369cab653e4756e4538a424fbf",
+    "download_url": "https://raw.githubusercontent.com/spiral-rl/spiral/main/Makefile",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/spiral-rl/spiral/contents/Makefile?ref=main",
+      "git": "https://api.github.com/repos/spiral-rl/spiral/git/blobs/a78b6796979cc9369cab653e4756e4538a424fbf",
+      "html": "https://github.com/spiral-rl/spiral/blob/main/Makefile"
+    }
+  },
+  {
+    "name": "README.md",
+    "path": "README.md",
+    "sha": "609429b4ee396849974be3fe3cddd9305ca28967",
+    "size": 7239,
+    "url": "https://api.github.com/repos/spiral-rl/spiral/contents/README.md?ref=main",
+    "html_url": "https://github.com/spiral-rl/spiral/blob/main/README.md",
+    "git_url": "https://api.github.com/repos/spiral-rl/spiral/git/blobs/609429b4ee396849974be3fe3cddd9305ca28967",
+    "download_url": "https://raw.githubusercontent.com/spiral-rl/spiral/main/README.md",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/spiral-rl/spiral/contents/README.md?ref=main",
+      "git": "https://api.github.com/repos/spiral-rl/spiral/git/blobs/609429b4ee396849974be3fe3cddd9305ca28967",
+      "html": "https://github.com/spiral-rl/spiral/blob/main/README.md"
+    }
+  },
+  {
+    "name": "assets",
+    "path": "assets",
+    "sha": "4c7ec94b36d15ac0f4f4eccc944e3d74ccca99df",
+    "size": 0,
+    "url": "https://api.github.com/repos/spiral-rl/spiral/contents/assets?ref=main",
+    "html_url": "https://github.com/spiral-rl/spiral/tree/main/assets",
+    "git_url": "https://api.github.com/repos/spiral-rl/spiral/git/trees/4c7ec94b36d15ac0f4f4eccc944e3d74ccca99df",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/spiral-rl/spiral/contents/assets?ref=main",
+      "git": "https://api.github.com/repos/spiral-rl/spiral/git/trees/4c7ec94b36d15ac0f4f4eccc944e3d74ccca99df",
+      "html": "https://github.com/spiral-rl/spiral/tree/main/assets"
+    }
+  },
+  {
+    "name": "cmd",
+    "path": "cmd",
+    "sha": "1eb5ac2329e968a51b4ffa691cda674fa8d51848",
+    "size": 0,
+    "url": "https://api.github.com/repos/spiral-rl/spiral/contents/cmd?ref=main",
+    "html_url": "https://github.com/spiral-rl/spiral/tree/main/cmd",
+    "git_url": "https://api.github.com/repos/spiral-rl/spiral/git/trees/1eb5ac2329e968a51b4ffa691cda674fa8d51848",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/spiral-rl/spiral/contents/cmd?ref=main",
+      "git": "https://api.github.com/repos/spiral-rl/spiral/git/trees/1eb5ac2329e968a51b4ffa691cda674fa8d51848",
+      "html": "https://github.com/spiral-rl/spiral/tree/main/cmd"
+    }
+  },
+  {
+    "name": "data",
+    "path": "data",
+    "sha": "3b174379b8f895648e509362299bc7de8563c5e6",
+    "size": 0,
+    "url": "https://api.github.com/repos/spiral-rl/spiral/contents/data?ref=main",
+    "html_url": "https://github.com/spiral-rl/spiral/tree/main/data",
+    "git_url": "https://api.github.com/repos/spiral-rl/spiral/git/trees/3b174379b8f895648e509362299bc7de8563c5e6",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/spiral-rl/spiral/contents/data?ref=main",
+      "git": "https://api.github.com/repos/spiral-rl/spiral/git/trees/3b174379b8f895648e509362299bc7de8563c5e6",
+      "html": "https://github.com/spiral-rl/spiral/tree/main/data"
+    }
+  },
+  {
+    "name": "docs",
+    "path": "docs",
+    "sha": "e3cd6bd71f86502b2f24961a7db391dc995c8062",
+    "size": 0,
+    "url": "https://api.github.com/repos/spiral-rl/spiral/contents/docs?ref=main",
+    "html_url": "https://github.com/spiral-rl/spiral/tree/main/docs",
+    "git_url": "https://api.github.com/repos/spiral-rl/spiral/git/trees/e3cd6bd71f86502b2f24961a7db391dc995c8062",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/spiral-rl/spiral/contents/docs?ref=main",
+      "git": "https://api.github.com/repos/spiral-rl/spiral/git/trees/e3cd6bd71f86502b2f24961a7db391dc995c8062",
+      "html": "https://github.com/spiral-rl/spiral/tree/main/docs"
+    }
+  },
+  {
+    "name": "evals",
+    "path": "evals",
+    "sha": "1f3f3c208fd9be4d187b3b98043b633580c736a0",
+    "size": 0,
+    "url": "https://api.github.com/repos/spiral-rl/spiral/contents/evals?ref=main",
+    "html_url": "https://github.com/spiral-rl/spiral/tree/main/evals",
+    "git_url": "https://api.github.com/repos/spiral-rl/spiral/git/trees/1f3f3c208fd9be4d187b3b98043b633580c736a0",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/spiral-rl/spiral/contents/evals?ref=main",
+      "git": "https://api.github.com/repos/spiral-rl/spiral/git/trees/1f3f3c208fd9be4d187b3b98043b633580c736a0",
+      "html": "https://github.com/spiral-rl/spiral/tree/main/evals"
+    }
+  },
+  {
+    "name": "pyproject.toml",
+    "path": "pyproject.toml",
+    "sha": "e797730cfe1ac43a80d96ab1720b06372ba81270",
+    "size": 1688,
+    "url": "https://api.github.com/repos/spiral-rl/spiral/contents/pyproject.toml?ref=main",
+    "html_url": "https://github.com/spiral-rl/spiral/blob/main/pyproject.toml",
+    "git_url": "https://api.github.com/repos/spiral-rl/spiral/git/blobs/e797730cfe1ac43a80d96ab1720b06372ba81270",
+    "download_url": "https://raw.githubusercontent.com/spiral-rl/spiral/main/pyproject.toml",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/spiral-rl/spiral/contents/pyproject.toml?ref=main",
+      "git": "https://api.github.com/repos/spiral-rl/spiral/git/blobs/e797730cfe1ac43a80d96ab1720b06372ba81270",
+      "html": "https://github.com/spiral-rl/spiral/blob/main/pyproject.toml"
+    }
+  },
+  {
+    "name": "run.sh",
+    "path": "run.sh",
+    "sha": "f5b8c152b1c1c0b71b4688a2353b22fb05f283a1",
+    "size": 2220,
+    "url": "https://api.github.com/repos/spiral-rl/spiral/contents/run.sh?ref=main",
+    "html_url": "https://github.com/spiral-rl/spiral/blob/main/run.sh",
+    "git_url": "https://api.github.com/repos/spiral-rl/spiral/git/blobs/f5b8c152b1c1c0b71b4688a2353b22fb05f283a1",
+    "download_url": "https://raw.githubusercontent.com/spiral-rl/spiral/main/run.sh",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/spiral-rl/spiral/contents/run.sh?ref=main",
+      "git": "https://api.github.com/repos/spiral-rl/spiral/git/blobs/f5b8c152b1c1c0b71b4688a2353b22fb05f283a1",
+      "html": "https://github.com/spiral-rl/spiral/blob/main/run.sh"
+    }
+  },
+  {
+    "name": "run_multi_node.sh",
+    "path": "run_multi_node.sh",
+    "sha": "81dca22295f19095265ff6227031cf3cc4dd1bbb",
+    "size": 2997,
+    "url": "https://api.github.com/repos/spiral-rl/spiral/contents/run_multi_node.sh?ref=main",
+    "html_url": "https://github.com/spiral-rl/spiral/blob/main/run_multi_node.sh",
+    "git_url": "https://api.github.com/repos/spiral-rl/spiral/git/blobs/81dca22295f19095265ff6227031cf3cc4dd1bbb",
+    "download_url": "https://raw.githubusercontent.com/spiral-rl/spiral/main/run_multi_node.sh",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/spiral-rl/spiral/contents/run_multi_node.sh?ref=main",
+      "git": "https://api.github.com/repos/spiral-rl/spiral/git/blobs/81dca22295f19095265ff6227031cf3cc4dd1bbb",
+      "html": "https://github.com/spiral-rl/spiral/blob/main/run_multi_node.sh"
+    }
+  },
+  {
+    "name": "spiral",
+    "path": "spiral",
+    "sha": "f14cd55f6f2181898879fae918b103a772647477",
+    "size": 0,
+    "url": "https://api.github.com/repos/spiral-rl/spiral/contents/spiral?ref=main",
+    "html_url": "https://github.com/spiral-rl/spiral/tree/main/spiral",
+    "git_url": "https://api.github.com/repos/spiral-rl/spiral/git/trees/f14cd55f6f2181898879fae918b103a772647477",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/spiral-rl/spiral/contents/spiral?ref=main",
+      "git": "https://api.github.com/repos/spiral-rl/spiral/git/trees/f14cd55f6f2181898879fae918b103a772647477",
+      "html": "https://github.com/spiral-rl/spiral/tree/main/spiral"
+    }
+  },
+  {
+    "name": "tinker",
+    "path": "tinker",
+    "sha": "21214c0c86d63a664b6f57c2726825c6340cc6b9",
+    "size": 0,
+    "url": "https://api.github.com/repos/spiral-rl/spiral/contents/tinker?ref=main",
+    "html_url": "https://github.com/spiral-rl/spiral/tree/main/tinker",
+    "git_url": "https://api.github.com/repos/spiral-rl/spiral/git/trees/21214c0c86d63a664b6f57c2726825c6340cc6b9",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/spiral-rl/spiral/contents/tinker?ref=main",
+      "git": "https://api.github.com/repos/spiral-rl/spiral/git/trees/21214c0c86d63a664b6f57c2726825c6340cc6b9",
+      "html": "https://github.com/spiral-rl/spiral/tree/main/tinker"
+    }
+  },
+  {
+    "name": "train_spiral.py",
+    "path": "train_spiral.py",
+    "sha": "38a3571cf2d9c0c412af2b79d622b10b7ccf7a37",
+    "size": 41593,
+    "url": "https://api.github.com/repos/spiral-rl/spiral/contents/train_spiral.py?ref=main",
+    "html_url": "https://github.com/spiral-rl/spiral/blob/main/train_spiral.py",
+    "git_url": "https://api.github.com/repos/spiral-rl/spiral/git/blobs/38a3571cf2d9c0c412af2b79d622b10b7ccf7a37",
+    "download_url": "https://raw.githubusercontent.com/spiral-rl/spiral/main/train_spiral.py",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/spiral-rl/spiral/contents/train_spiral.py?ref=main",
+      "git": "https://api.github.com/repos/spiral-rl/spiral/git/blobs/38a3571cf2d9c0c412af2b79d622b10b7ccf7a37",
+      "html": "https://github.com/spiral-rl/spiral/blob/main/train_spiral.py"
+    }
+  }
+]

@@ -19,3 +19,4 @@
 2026-12-26 | From Player to Master: Enhancing Test-Time Learning of LLM Agents via Reinforcement Learning over Memory | ICML 2026 | https://proceedings.mlr.press/v306/cai26b.html
 2026-12-27 | SPIRAL: Self-Play on Zero-Sum Games Incentivizes Reasoning via Multi-Agent Multi-Turn Reinforcement Learning | ICLR 2026 | https://proceedings.iclr.cc/paper_files/paper/2026/hash/3ba7c8c36b71b2fc31fae3361aefefbf-Abstract-Conference.html
 2026-12-28 | Reinforcement Learning on Pre-Training Data | ACL 2026 | https://aclanthology.org/2026.acl-long.506/
+2026-12-29 | Beyond the Context Window: Scaling Agentic RL via End-to-end Optimized Context Compression | ACL 2026 | https://aclanthology.org/2026.acl-long.966/

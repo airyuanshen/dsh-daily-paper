@@ -22,3 +22,4 @@
 2026-12-29 | Beyond the Context Window: Scaling Agentic RL via End-to-end Optimized Context Compression | ACL 2026 | https://aclanthology.org/2026.acl-long.966/
 2026-12-30 | Reinforcement Learning for Self-Improving Agent with Skill Library | ACL 2026 | https://aclanthology.org/2026.acl-long.69/
 2026-12-31 | The Optimal Token Baseline: Variance Reduction for Long-Horizon LLM-RL | ICML 2026 | https://proceedings.mlr.press/v306/li26hy.html
+2027-01-01 | Scaling Small Agents Through Strategy Auctions | ICML 2026 | https://proceedings.mlr.press/v306/alazraki26a.html

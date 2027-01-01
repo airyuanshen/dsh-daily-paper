@@ -1,0 +1,282 @@
+4 | <span class=acl-fixed-case>O</span>cto<span class=acl-fixed-case>T</span>ools: A Multi-Agent Framework with Extensible Tools for Complex Reasoning | https://aclanthology.org/2026.acl-long.1/
+2 | No Reader Left Behind: Multi-Agent Summaries Everyone Can Understand | https://aclanthology.org/2026.acl-long.2/
+3 | <span class=acl-fixed-case>P</span>oster<span class=acl-fixed-case>F</span>orest: Hierarchical Multi-Agent Collaboration for Scientific Poster Generation | https://aclanthology.org/2026.acl-long.15/
+2 | Your Reasoning Model Knows What Counts: Self-Guided Chain-of-Thought Pruning for Efficient Reasoning | https://aclanthology.org/2026.acl-long.25/
+2 | <span class=acl-fixed-case>I</span>m<span class=acl-fixed-case>R</span>easoner: Improving Memory-based Language Models for Reasoning-in-a-Haystack Tasks | https://aclanthology.org/2026.acl-long.26/
+2 | How Memory Management Impacts <span class=acl-fixed-case>LLM</span> Agents: An Empirical Study of Experience-Following Behavior | https://aclanthology.org/2026.acl-long.27/
+3 | <span class=acl-fixed-case>A</span>gent<span class=acl-fixed-case>R</span>outer: A Knowledge-Graph-Guided <span class=acl-fixed-case>LLM</span> Router for Collaborative Multi-Agent Question Answering | https://aclanthology.org/2026.acl-long.33/
+2 | <span class=acl-fixed-case>R</span>e<span class=acl-fixed-case>E</span>x-<span class=acl-fixed-case>SQL</span>: Reasoning with Execution-Aware Reinforcement Learning for Text-to-<span class=acl-fixed-case>SQL</span> | https://aclanthology.org/2026.acl-long.35/
+3 | <span class=acl-fixed-case>M</span>em<span class=acl-fixed-case>S</span>earch-o1: Empowering Large Language Models with Reasoning-Aligned Memory Growth in Agentic Search | https://aclanthology.org/2026.acl-long.41/
+2 | <span class=acl-fixed-case>RAM</span>-<span class=acl-fixed-case>SD</span>: Retrieval-Augmented Multi-agent framework for Sarcasm Detection | https://aclanthology.org/2026.acl-long.64/
+2 | Grammar Search for Multi-Agent Systems | https://aclanthology.org/2026.acl-long.75/
+2 | <span class=acl-fixed-case>Z</span>oom<span class=acl-fixed-case>R</span>: Memory Efficient Reasoning through Multi-Granularity Key Value Retrieval | https://aclanthology.org/2026.acl-long.76/
+2 | Explicit Trait Inference for Multi-Agent Coordination | https://aclanthology.org/2026.acl-long.77/
+3 | Towards Robust Real-World Spreadsheet Understanding with Multi-Agent Multi-Format Reasoning | https://aclanthology.org/2026.acl-long.86/
+2 | <span class=acl-fixed-case>SATQ</span>uest: A Verifier for Logical Reasoning Evaluation and Reinforcement Fine-Tuning of <span class=acl-fixed-case>LLM</span>s | https://aclanthology.org/2026.acl-long.96/
+2 | <span class=acl-fixed-case>C</span>hat<span class=acl-fixed-case>R</span>1: Reinforcement Learning for Conversational Reasoning and Retrieval Augmented Question Answering | https://aclanthology.org/2026.acl-long.103/
+3 | Mixture-of-Minds: Multi-Agent Reinforcement Learning for Table Understanding | https://aclanthology.org/2026.acl-long.112/
+2 | Coordinating Search-Informed Reasoning and Reasoning-Guided Search in Claim Verification | https://aclanthology.org/2026.acl-long.119/
+2 | Rethinking Sample Polarity in Reinforcement Learning with Verifiable Rewards | https://aclanthology.org/2026.acl-long.134/
+3 | <span class=acl-fixed-case>COMPASS</span>: Enhancing Agent Long-Horizon Reasoning with Evolving Context | https://aclanthology.org/2026.acl-long.152/
+2 | Collaborative Chain-of-Agents for Parametric-Retrieved Knowledge Synergy | https://aclanthology.org/2026.acl-long.167/
+2 | Crossing the Reward Bridge: Expanding Reinforcement Learning with Verifiable Rewards Across Diverse Domains | https://aclanthology.org/2026.acl-long.178/
+3 | <span class=acl-fixed-case>D</span><span class=tex-math><sup>2</sup></span><span class=acl-fixed-case>P</span>lan: Dual-Agent Dynamic Global Planning for Complex Retrieval-Augmented Reasoning | https://aclanthology.org/2026.acl-long.216/
+2 | Simple-<span class=acl-fixed-case>VGC</span>: Enhancing Visual Grounding in Multimodal Reasoning via Adaptive Tool Composition | https://aclanthology.org/2026.acl-long.223/
+3 | <span class=acl-fixed-case>MCP</span>-Flow: Facilitating <span class=acl-fixed-case>LLM</span> Agents to Master Real-World, Diverse and Scaling <span class=acl-fixed-case>MCP</span> Tools | https://aclanthology.org/2026.acl-long.231/
+2 | Miner: Mining Intrinsic Mastery for Data-Efficient <span class=acl-fixed-case>RL</span> in Large Reasoning Models | https://aclanthology.org/2026.acl-long.237/
+2 | Incentivizing Parametric Knowledge via Reinforcement Learning with Verifiable Rewards for Cross-Cultural Entity Translation | https://aclanthology.org/2026.acl-long.254/
+2 | <span class=acl-fixed-case>S</span>pec-o3: A Tool-Augmented Vision-Language Agent for Rare Celestial Object Candidate Vetting via Automated Spectral Inspection | https://aclanthology.org/2026.acl-long.256/
+2 | Dual-Cluster Memory Agent: Resolving Multi-Paradigm Ambiguity in Optimization Problem Solving | https://aclanthology.org/2026.acl-long.266/
+2 | Lying with Truths: Open-Channel Multi-Agent Collusion for Belief Manipulation via Generative Montage | https://aclanthology.org/2026.acl-long.270/
+2 | <span class=acl-fixed-case>ACE</span>-Router: Generalizing History-Aware Routing from <span class=acl-fixed-case>MCP</span> Tools to the Agent Web | https://aclanthology.org/2026.acl-long.281/
+4 | <span class=acl-fixed-case>FS</span>-Researcher: Test-Time Scaling for Long-Horizon Research Tasks with File-System-Based Agents | https://aclanthology.org/2026.acl-long.288/
+3 | <span class=acl-fixed-case>T</span>ri<span class=acl-fixed-case>E</span>x: A Game-based Tri-View Framework for Explaining Internal Reasoning in Multi-Agent <span class=acl-fixed-case>LLM</span>s | https://aclanthology.org/2026.acl-long.292/
+2 | Efficient Multi-Agent System Training with Data Influence-Oriented Tree Search | https://aclanthology.org/2026.acl-long.296/
+2 | Hierarchical Reinforcement Learning with Augmented Step-Level Transitions for <span class=acl-fixed-case>LLM</span> Agents | https://aclanthology.org/2026.acl-long.318/
+2 | Planning-Guided Tutoring with Assessment-Driven Memory for Pedagogical <span class=acl-fixed-case>LLM</span> Tutors | https://aclanthology.org/2026.acl-long.325/
+2 | When <span class=acl-fixed-case>KV</span> Cache Reuse Fails in Multi-Agent Systems: Cross-Candidate Interaction is Crucial for <span class=acl-fixed-case>LLM</span> Judges | https://aclanthology.org/2026.acl-long.327/
+4 | Evo-Attacker: Memory-Augmented Reinforcement Learning for Long-Horizon Tool Attacks on <span class=acl-fixed-case>LLM</span>-<span class=acl-fixed-case>MAS</span> | https://aclanthology.org/2026.acl-long.330/
+3 | <span class=acl-fixed-case>ET</span>-Agent: Incentivizing Effective Tool-Integrated Reasoning Agent via Behavior Calibration | https://aclanthology.org/2026.acl-long.333/
+4 | <span class=acl-fixed-case>D</span>eep<span class=acl-fixed-case>P</span>lanning: Benchmarking Long-Horizon Agentic Planning with Verifiable Constraints | https://aclanthology.org/2026.acl-long.335/
+2 | Beyond Accuracy: Unveiling Inefficiency Patterns in Tool-Integrated Reasoning | https://aclanthology.org/2026.acl-long.339/
+2 | Boundary-Guided Policy Optimization for Memory-efficient <span class=acl-fixed-case>RL</span> of Diffusion Large Language Models | https://aclanthology.org/2026.acl-long.343/
+2 | <span class=acl-fixed-case>C</span>hart<span class=acl-fixed-case>V</span>erse: Scaling Chart Reasoning via Reliable Programmatic Synthesis from Scratch | https://aclanthology.org/2026.acl-long.344/
+2 | <span class=acl-fixed-case>N</span>eo<span class=acl-fixed-case>AMT</span>: Neologism-Aware Agentic Machine Translation with Reinforcement Learning | https://aclanthology.org/2026.acl-long.345/
+2 | <span class=acl-fixed-case>SPPO</span>: Sequence-Level <span class=acl-fixed-case>PPO</span> for Long-Horizon Reasoning Tasks | https://aclanthology.org/2026.acl-long.356/
+2 | <span class=acl-fixed-case>AMATA</span>: Adaptive Multi-Agent Trajectory Alignment for Knowledge-Intensive Question Answering | https://aclanthology.org/2026.acl-long.359/
+3 | Dynamic Long Context Reasoning over Compressed Memory via End-to-End Reinforcement Learning | https://aclanthology.org/2026.acl-long.365/
+2 | <span class=acl-fixed-case>M</span>em2<span class=acl-fixed-case>A</span>ct<span class=acl-fixed-case>B</span>ench: A Benchmark for Evaluating Long-Term Memory Utilization in Task-Oriented Autonomous Agents | https://aclanthology.org/2026.acl-long.370/
+2 | Taming "Zombie" Agents: A <span class=acl-fixed-case>M</span>arkov State-Aware Framework for Resilient Multi-Agent Evolution | https://aclanthology.org/2026.acl-long.373/
+3 | The Reasoning Trap: How Enhancing <span class=acl-fixed-case>LLM</span> Reasoning Amplifies Tool Hallucination | https://aclanthology.org/2026.acl-long.376/
+2 | <span class=acl-fixed-case>A</span>gent<span class=acl-fixed-case>C</span>o<span class=acl-fixed-case>M</span>a: A Compositional Benchmark Mixing Commonsense and Mathematical Reasoning in Real-World Scenarios | https://aclanthology.org/2026.acl-long.380/
+2 | Look Light, Think Heavy: What Multimodal Chain-of-Thought Reasoning Can and Cannot Do | https://aclanthology.org/2026.acl-long.387/
+2 | <span class=acl-fixed-case>M</span>ul<span class=acl-fixed-case>V</span>ul: Retrieval-augmented Multi-Agent Code Vulnerability Detection via Cross-Model Prompt Evolution | https://aclanthology.org/2026.acl-long.391/
+2 | From Laboratory to Real-World Applications: Benchmarking Agentic Code Reasoning at the Repository Level | https://aclanthology.org/2026.acl-long.399/
+2 | Visual Attention Reasoning via Hierarchical Search and Self-Verification | https://aclanthology.org/2026.acl-long.406/
+2 | Experience-driven Multi-turn Reinforcement Learning for <span class=acl-fixed-case>GUI</span> Agents | https://aclanthology.org/2026.acl-long.428/
+2 | Tracing the Roots: A Multi-Agent Framework for Uncovering Data Lineage in Post-Training <span class=acl-fixed-case>LLM</span>s | https://aclanthology.org/2026.acl-long.435/
+3 | <span class=acl-fixed-case>VIGIL</span>: Defending <span class=acl-fixed-case>LLM</span> Agents Against Tool-Stream Injection via Verify-Before-Commit | https://aclanthology.org/2026.acl-long.443/
+2 | <span class=acl-fixed-case>E</span>vo<span class=acl-fixed-case>S</span>ci: A Bio-Inspired Multi-Agent Framework for the Evolution of Scientific Discovery | https://aclanthology.org/2026.acl-long.447/
+4 | Scaling External Knowledge Input Beyond Context Windows of <span class=acl-fixed-case>LLM</span>s via Multi-Agent Collaboration | https://aclanthology.org/2026.acl-long.468/
+3 | <span class=acl-fixed-case>OCR</span>-Memory: Optical Context Retrieval for Long-Horizon Agent Memory | https://aclanthology.org/2026.acl-long.474/
+2 | When Agents Look the Same: Quantifying Distillation-Induced Similarity in Tool-Use Behaviors | https://aclanthology.org/2026.acl-long.478/
+3 | Memory-Augmented <span class=acl-fixed-case>LLM</span>-based Multi-Agent System for Automated Feature Generation on Tabular Data | https://aclanthology.org/2026.acl-long.503/
+2 | Learning from the Irrecoverable: Error-Localized Policy Optimization for Tool-Integrated <span class=acl-fixed-case>LLM</span> Reasoning | https://aclanthology.org/2026.acl-long.504/
+2 | The Confidence Dichotomy: Analyzing and Mitigating Miscalibration in Tool-Use Agents | https://aclanthology.org/2026.acl-long.520/
+2 | <span class=acl-fixed-case>S</span>afe<span class=acl-fixed-case>MCP</span>: Proactive Power Regulation for <span class=acl-fixed-case>LLM</span> Agent Defense via Environment-Grounded Look-Ahead Reasoning | https://aclanthology.org/2026.acl-long.522/
+3 | From Verbatim to Gist: Distilling Pyramidal Multimodal Memory via Semantic Information Bottleneck for Long-Horizon Video Agents | https://aclanthology.org/2026.acl-long.533/
+2 | Chain-of-Memory: Lightweight Memory Construction with Dynamic Evolution for <span class=acl-fixed-case>LLM</span> Agents | https://aclanthology.org/2026.acl-long.534/
+2 | <span class=acl-fixed-case>M</span>atch<span class=acl-fixed-case>TIR</span>: Fine-Grained Supervision for Tool-Integrated Reasoning via Bipartite Matching | https://aclanthology.org/2026.acl-long.549/
+2 | Knowledge is Not Enough: Injecting <span class=acl-fixed-case>RL</span> Skills for Continual Adaptation | https://aclanthology.org/2026.acl-long.550/
+2 | Beyond Noise: Characterizing Creative Potential in Unverifiable <span class=acl-fixed-case>LLM</span> Hallucinations | https://aclanthology.org/2026.acl-long.554/
+2 | Mock Worlds, Real Skills: Building Small Agentic Language Models with Synthetic Tasks, Simulated Environments, and Rubric-Based Rewards | https://aclanthology.org/2026.acl-long.570/
+2 | <span class=acl-fixed-case>UR</span><span class=tex-math><sup>2</sup></span> : Unify <span class=acl-fixed-case>RAG</span> and Reasoning through Reinforcement Learning | https://aclanthology.org/2026.acl-long.580/
+3 | <span class=acl-fixed-case>M</span>emory-<span class=acl-fixed-case>R</span>1: Enhancing Large Language Model Agents to Manage and Utilize Memories via Reinforcement Learning | https://aclanthology.org/2026.acl-long.583/
+3 | <span class=acl-fixed-case>C</span>ost<span class=acl-fixed-case>B</span>ench: Evaluating Multi-Turn Cost-Optimal Planning and Adaptation in Dynamic Environments for <span class=acl-fixed-case>LLM</span> Tool-Use Agents | https://aclanthology.org/2026.acl-long.584/
+2 | Lightweight <span class=acl-fixed-case>LLM</span> Agent Memory with Small Language Models | https://aclanthology.org/2026.acl-long.588/
+2 | Interleaved Tool-Call Reasoning for Protein Function Understanding | https://aclanthology.org/2026.acl-long.592/
+2 | Breaking Down and Building Up: Mixture of Skill-Based Vision-and-Language Navigation Agents | https://aclanthology.org/2026.acl-long.595/
+2 | A Goal Without a Plan Is Just a Wish: Efficient and Effective Global Planner Training for Long-Horizon Agent Tasks | https://aclanthology.org/2026.acl-long.597/
+2 | <span class=acl-fixed-case>GLARE</span>: Agentic Reasoning for Legal Judgment Prediction | https://aclanthology.org/2026.acl-long.600/
+2 | <span class=acl-fixed-case>DORA</span>: A Dual-Objective Reinforcement Learning Framework for Effective and Efficient Multimodal Agentic Search | https://aclanthology.org/2026.acl-long.605/
+3 | Current Agents Fail to Leverage World Model as Tool for Foresight | https://aclanthology.org/2026.acl-long.623/
+2 | <span class=acl-fixed-case>H</span>e<span class=acl-fixed-case>L</span>a-Mem: Hebbian Learning and Associative Memory for <span class=acl-fixed-case>LLM</span> Agents | https://aclanthology.org/2026.acl-long.625/
+2 | Closing the Spatial Execution Gap in Digital Whiteboards via Verifiable Reinforcement Learning | https://aclanthology.org/2026.acl-long.630/
+3 | <span class=acl-fixed-case>E</span>xec<span class=acl-fixed-case>V</span>erify: White-Box <span class=acl-fixed-case>RL</span> with Verifiable Stepwise Rewards for Code Execution Reasoning | https://aclanthology.org/2026.acl-long.631/
+2 | Communication-Efficient Desire Alignment for Proactive Embodied Human–Agent Interaction | https://aclanthology.org/2026.acl-long.641/
+2 | Mango: Multi-Agent Web Navigation via Global-View Optimization | https://aclanthology.org/2026.acl-long.646/
+2 | <span class=acl-fixed-case>DPW</span>riter: Reinforcement Learning with Diverse Planning Branching for Creative Writing | https://aclanthology.org/2026.acl-long.647/
+2 | Discovery and Reinforcement of Tool-Integrated Reasoning Chains via Rollout Trees | https://aclanthology.org/2026.acl-long.649/
+3 | When Identity Skews Debate: Anonymization for Bias-Reduced Multi-Agent Reasoning | https://aclanthology.org/2026.acl-long.650/
+2 | <span class=acl-fixed-case>T</span>eam<span class=acl-fixed-case>F</span>usion: Supporting Open-ended Teamwork with Multi-Agent Systems | https://aclanthology.org/2026.acl-long.657/
+3 | <span class=acl-fixed-case>F</span>in<span class=acl-fixed-case>C</span>hain: A Symbolic Benchmark for Verifiable Chain-of-Thought Financial Reasoning | https://aclanthology.org/2026.acl-long.662/
+2 | Controllable Memory Usage: Balancing Anchoring and Innovation in Long-Term Human–Agent Interaction | https://aclanthology.org/2026.acl-long.670/
+2 | Spatial-Agent: Agentic Geo-spatial Reasoning with Scientific Core Concepts | https://aclanthology.org/2026.acl-long.679/
+2 | <span class=acl-fixed-case>PRIME</span>: A Process-Outcome Alignment Benchmark for Verifiable Reasoning in Mathematics and Engineering | https://aclanthology.org/2026.acl-long.683/
+2 | <span class=acl-fixed-case>ZARA</span>: Training-Free Motion Time-Series Reasoning via Evidence-Grounded <span class=acl-fixed-case>LLM</span> Agents | https://aclanthology.org/2026.acl-long.684/
+2 | Agentic Rubrics as Contextual Verifiers for <span class=acl-fixed-case>SWE</span> Agents | https://aclanthology.org/2026.acl-long.697/
+2 | Adaptive Constraint Propagation: Scaling Structured Inference for Large Language Models via Meta-Reinforcement Learning | https://aclanthology.org/2026.acl-long.701/
+2 | <span class=acl-fixed-case>STR</span>easoner: Empowering <span class=acl-fixed-case>LLM</span>s for Spatio-Temporal Reasoning in Time Series via Spatial-Aware Reinforcement Learning | https://aclanthology.org/2026.acl-long.702/
+2 | Not All Tokens Matter: Towards Efficient <span class=acl-fixed-case>LLM</span> Reasoning via Token Significance in Reinforcement Learning | https://aclanthology.org/2026.acl-long.726/
+2 | Every Response Counts: Quantifying Uncertainty of <span class=acl-fixed-case>LLM</span>-based Multi-Agent Systems through Tensor Decomposition | https://aclanthology.org/2026.acl-long.737/
+2 | Guided by Gut: Efficient Test-Time Scaling with Reinforced Intrinsic Confidence | https://aclanthology.org/2026.acl-long.739/
+2 | <span class=acl-fixed-case>A</span>lign<span class=acl-fixed-case>USER</span>: Human-Aligned <span class=acl-fixed-case>LLM</span> Agents via World Models for Recommender System Evaluation | https://aclanthology.org/2026.acl-long.747/
+3 | <span class=acl-fixed-case>APEX</span>-<span class=acl-fixed-case>MEM</span>: Agentic Semi-Structured Memory with Temporal Reasoning for Long-Term Conversational <span class=acl-fixed-case>AI</span> | https://aclanthology.org/2026.acl-long.749/
+3 | From Query to Counsel: Structured Reasoning with a Multi-Agent Framework and Dataset for Legal Consultation | https://aclanthology.org/2026.acl-long.776/
+2 | Your Reasoning Model is Secretly a Reward Model - Optimization-Free Verification from Experience | https://aclanthology.org/2026.acl-long.788/
+2 | Multi-Agent-as-Judge: Aligning <span class=acl-fixed-case>LLM</span>-Agent-Based Automated Evaluation with Multi-Dimensional Human Evaluation | https://aclanthology.org/2026.acl-long.790/
+2 | Free Energy-Driven Reinforcement Learning with Adaptive Advantage Shaping for Unsupervised Reasoning in <span class=acl-fixed-case>LLM</span>s | https://aclanthology.org/2026.acl-long.797/
+2 | <span class=acl-fixed-case>ETR</span>: Entropy Trend Reward for Efficient Chain-of-Thought Reasoning | https://aclanthology.org/2026.acl-long.799/
+3 | <span class=acl-fixed-case>CIA</span>: Inferring the Communication Topology from <span class=acl-fixed-case>LLM</span>-based Multi-Agent Systems | https://aclanthology.org/2026.acl-long.815/
+2 | <span class=acl-fixed-case>TRN</span>-<span class=acl-fixed-case>R</span>1-Zero: Text-rich Network Reasoning via <span class=acl-fixed-case>LLM</span>s with Reinforcement Learning Only | https://aclanthology.org/2026.acl-long.823/
+2 | Model-Based Imaginative Planning for Embodied Agents | https://aclanthology.org/2026.acl-long.827/
+2 | <span class=acl-fixed-case>P</span>ro<span class=acl-fixed-case>A</span>ctor: Timing-Aware Reinforcement Learning for Proactive Task Scheduling Agents | https://aclanthology.org/2026.acl-long.832/
+2 | <span class=acl-fixed-case>GBV</span>-<span class=acl-fixed-case>SQL</span>: Guided Generation and <span class=acl-fixed-case>SQL</span>2<span class=acl-fixed-case>T</span>ext Back-Translation Validation for Multi-Agent <span class=acl-fixed-case>T</span>ext2<span class=acl-fixed-case>SQL</span> | https://aclanthology.org/2026.acl-long.837/
+2 | Branch-and-Browse: Efficient and Controllable Web Exploration with Tree-Structured Reasoning and Action Memory | https://aclanthology.org/2026.acl-long.838/
+2 | <span class=acl-fixed-case>C</span>hart<span class=acl-fixed-case>A</span>gent: A Multimodal Agent for Visually Grounded Reasoning in Complex Chart Question Answering | https://aclanthology.org/2026.acl-long.843/
+2 | <span class=acl-fixed-case>T</span>ool<span class=acl-fixed-case>PRM</span>: Fine-Grained Inference Scaling of Structured Outputs for Function Calling | https://aclanthology.org/2026.acl-long.855/
+2 | <span class=acl-fixed-case>GTA</span>: Generating Long-horizon Tasks for Web Agents at Scale | https://aclanthology.org/2026.acl-long.856/
+2 | <span class=acl-fixed-case>RFS</span>-Guard: Detecting Reasoning Hallucinations via Cross-Phase Routing Focus in Large Reasoning Models | https://aclanthology.org/2026.acl-long.885/
+2 | Chain-of-Thought Compression Should Not Be Blind: <span class=acl-fixed-case>V</span>-Skip for Efficient Multimodal Reasoning via Dual-Path Anchoring | https://aclanthology.org/2026.acl-long.887/
+2 | Fine-Mem: Fine-Grained Feedback Alignment for Long-Horizon Memory Management | https://aclanthology.org/2026.acl-long.900/
+2 | <span class=acl-fixed-case>UI</span>-Copilot: Advancing Long-Horizon <span class=acl-fixed-case>GUI</span> Automation via Tool-Integrated Policy Optimization | https://aclanthology.org/2026.acl-long.904/
+3 | <span class=acl-fixed-case>HTMR</span>: Hybrid Token Masking Reinforcement Learning with Verifiable Rewards for Event Argument Extraction with Multi-Perspective Reasoning | https://aclanthology.org/2026.acl-long.910/
+2 | Seeing the Whole Elephant: A Benchmark for Failure Attribution in <span class=acl-fixed-case>LLM</span>-based Multi-Agent Systems | https://aclanthology.org/2026.acl-long.912/
+2 | Why <span class=acl-fixed-case>LLM</span>s Hallucinate on Structured Knowledge: A Mechanistic Analysis of Reasoning over Linearized Representations | https://aclanthology.org/2026.acl-long.914/
+2 | Less is More: Improving <span class=acl-fixed-case>LLM</span> Reasoning with Minimal Test-Time Intervention | https://aclanthology.org/2026.acl-long.921/
+4 | Leibniz: Theory-of-Mind Driven Neuro-Symbolic Logical Reasoning via Multi-Agent Collaboration | https://aclanthology.org/2026.acl-long.924/
+2 | Chaining the Evidence: Robust Reinforcement Learning for Deep Search Agents with Citation-Aware Rubric Rewards | https://aclanthology.org/2026.acl-long.950/
+2 | Think Natively: Unlocking Multilingual Reasoning with Consistency-Enhanced Reinforcement Learning | https://aclanthology.org/2026.acl-long.951/
+3 | Visual Inception: Compromising Long-term Planning in Agentic Recommenders via Multimodal Memory Poisoning | https://aclanthology.org/2026.acl-long.954/
+2 | Agentic Memory: Learning Unified Long-Term and Short-Term Memory Management for Large Language Model Agents | https://aclanthology.org/2026.acl-long.981/
+2 | Step-<span class=acl-fixed-case>GRPO</span>: Internalizing Dynamic Early Exit for Efficient Reasoning | https://aclanthology.org/2026.acl-long.990/
+2 | <span class=acl-fixed-case>MIRTH</span>: Mutual-Information Reasoning with Temporal Hubs for Vision-Language-Action Agents | https://aclanthology.org/2026.acl-long.1016/
+2 | Learning from Cognition: Enhancing <span class=acl-fixed-case>RL</span> Efficiency for <span class=acl-fixed-case>LLM</span> Reasoning via Hierarchical Metacognitive Decomposition and Refinement | https://aclanthology.org/2026.acl-long.1022/
+3 | <span class=acl-fixed-case>SPIO</span>: Ensemble and Selective Strategies via <span class=acl-fixed-case>LLM</span>-Based Multi-Agent Planning in Automated Data Science | https://aclanthology.org/2026.acl-long.1039/
+2 | Aligning Agents via Planning: A Benchmark for Trajectory-Level Reward Modeling | https://aclanthology.org/2026.acl-long.1062/
+2 | <span class=acl-fixed-case>G</span>r<span class=acl-fixed-case>ACE</span>: A Generative Approach to Better Confidence Elicitation and Efficient Test-Time Scaling in Large Language Models | https://aclanthology.org/2026.acl-long.1069/
+2 | Beyond Meta-Reasoning: Metacognitive Consolidation for Self-Improving <span class=acl-fixed-case>LLM</span> Reasoning | https://aclanthology.org/2026.acl-long.1095/
+2 | <span class=acl-fixed-case>SPARK</span>: Strategic Policy-Aware Exploration via Dynamic Branching for Long-Horizon Agentic Learning | https://aclanthology.org/2026.acl-long.1100/
+2 | <span class=acl-fixed-case>W</span>eb<span class=acl-fixed-case>A</span>ggregator: Enhancing Compositional Reasoning Capabilities of Deep Research Agent Foundation Models | https://aclanthology.org/2026.acl-long.1124/
+3 | <span class=acl-fixed-case>SEARL</span>: Joint Optimization of Policy and Tool Graph Memory for Self-Evolving Agents | https://aclanthology.org/2026.acl-long.1125/
+2 | <span class=acl-fixed-case>PARIF</span>: Pushing the <span class=acl-fixed-case>P</span>areto Frontier of Instruction Following and Reasoning with Curriculum Reinforcement Learning | https://aclanthology.org/2026.acl-long.1136/
+2 | Agentic Oversight via Dialectic Reasoning | https://aclanthology.org/2026.acl-long.1143/
+3 | Agent Newsroom: Efficient Chronological Report Generation via Dynamic Multi-Agent Collaboration | https://aclanthology.org/2026.acl-long.1149/
+2 | Locomo-Plus: Beyond-Factual Cognitive Memory Evaluation Framework for <span class=acl-fixed-case>LLM</span> Agents | https://aclanthology.org/2026.acl-long.1150/
+2 | <span class=acl-fixed-case>W</span>eb<span class=acl-fixed-case>S</span>ynthesis: World Model-Guided <span class=acl-fixed-case>M</span>onte <span class=acl-fixed-case>C</span>arlo Tree Search for Efficient <span class=acl-fixed-case>W</span>eb<span class=acl-fixed-case>A</span>gent Trajectory Synthesis | https://aclanthology.org/2026.acl-long.1157/
+2 | <span class=acl-fixed-case>A</span>gent<span class=acl-fixed-case>GL</span>: Towards Agentic Graph Learning with <span class=acl-fixed-case>LLM</span>s via Reinforcement Learning | https://aclanthology.org/2026.acl-long.1161/
+2 | <span class=acl-fixed-case>R</span>e<span class=acl-fixed-case>L</span>ook: Vision-Grounded <span class=acl-fixed-case>RL</span> with a Multimodal <span class=acl-fixed-case>LLM</span> Critic for Agentic Web Coding | https://aclanthology.org/2026.acl-long.1167/
+3 | Cognitive Scaffold: From Fluid Context to Crystallized Memory for Long-Horizon <span class=acl-fixed-case>D</span>eep<span class=acl-fixed-case>R</span>esearch Agents | https://aclanthology.org/2026.acl-long.1170/
+2 | <span class=acl-fixed-case>T</span>emp-<span class=acl-fixed-case>R</span>1: A Unified Autonomous Agent for Complex Temporal <span class=acl-fixed-case>KGQA</span> via Reverse Curriculum Reinforcement Learning | https://aclanthology.org/2026.acl-long.1184/
+2 | Stop Fixating on Prompts: Reasoning Hijacking and Constraint Tightening for Red-Teaming <span class=acl-fixed-case>LLM</span> Agents | https://aclanthology.org/2026.acl-long.1197/
+2 | <span class=acl-fixed-case>M</span>a<span class=acl-fixed-case>DS</span>: Long-Horizon <span class=acl-fixed-case>GUI</span> Automation via Synergizing Dual-Layer Memory and Multi-Round Debate | https://aclanthology.org/2026.acl-long.1202/
+2 | <span class=acl-fixed-case>C</span>onf<span class=acl-fixed-case>S</span>pec: Efficient Step-Level Speculative Reasoning via Confidence-Gated Verification | https://aclanthology.org/2026.acl-long.1221/
+2 | <span class=acl-fixed-case>AIM</span>-<span class=acl-fixed-case>C</span>o<span class=acl-fixed-case>T</span>: Active Information-driven Multimodal Chain-of-Thought for Vision-Language Reasoning | https://aclanthology.org/2026.acl-long.1227/
+3 | <span class=acl-fixed-case>D</span>oc<span class=acl-fixed-case>L</span>ens: A Tool-Augmented Multi-Agent Framework for Long Visual Document Understanding | https://aclanthology.org/2026.acl-long.1234/
+2 | Beyond Self-Report: Bridging the Intention-Behavior Gap in Critical Thinking Assessment via Interpretable Multi-Agent System | https://aclanthology.org/2026.acl-long.1236/
+2 | <span class=acl-fixed-case>R</span>e<span class=acl-fixed-case>C</span>o<span class=acl-fixed-case>QA</span>: A Benchmark for Tool-Augmented and Multi-Step Reasoning in Real Estate Question and Answering | https://aclanthology.org/2026.acl-long.1242/
+2 | <span class=acl-fixed-case>L</span>ive<span class=acl-fixed-case>C</span>ulture<span class=acl-fixed-case>B</span>ench: a Multi-Agent, Multi-Cultural Benchmark for Large Language Models in Dynamic Social Simulations | https://aclanthology.org/2026.acl-long.1247/
+2 | Enabling Agents to Communicate Entirely in Latent Space | https://aclanthology.org/2026.acl-long.1248/
+2 | Stop When Enough: Adaptive Early-Stopping for Chain-of-Thought Reasoning | https://aclanthology.org/2026.acl-long.1256/
+2 | A Multi-Agent Framework for Feature-Constrained Difficulty Control in Reading Comprehension Item Generation | https://aclanthology.org/2026.acl-long.1267/
+2 | Hetero-Designer: Automated Design of Multi-Agent Systems with Heterogeneous <span class=acl-fixed-case>LLM</span>s | https://aclanthology.org/2026.acl-long.1272/
+3 | <span class=acl-fixed-case>O</span>pti<span class=acl-fixed-case>C</span>o: Adaptive Distributed Training Optimization via Collaborative Agent Reasoning | https://aclanthology.org/2026.acl-long.1283/
+2 | <span class=acl-fixed-case>M</span>ath<span class=acl-fixed-case>C</span>anvas: Intrinsic Visual Chain-of-Thought for Multimodal Mathematical Reasoning | https://aclanthology.org/2026.acl-long.1287/
+2 | Rethinking the Role of Entropy in Optimizing Tool-Use Behaviors for Large Language Model Agents | https://aclanthology.org/2026.acl-long.1288/
+2 | <span class=acl-fixed-case>A</span>gent<span class=acl-fixed-case>A</span>sk: Multi-Agent Systems Need to Ask | https://aclanthology.org/2026.acl-long.1294/
+2 | <span class=acl-fixed-case>MAGNET</span>: Towards Adaptive <span class=acl-fixed-case>GUI</span> Agents with Memory-Driven Knowledge Evolution | https://aclanthology.org/2026.acl-long.1299/
+2 | Conflict-Aware Memory for Embodied Agents: Enhancing Vector Data Quality via Detection Rules | https://aclanthology.org/2026.acl-long.1306/
+2 | <span class=acl-fixed-case>G</span>enesis<span class=acl-fixed-case>F</span>unc: Multi-Agent Data Generation for Accurate and Generalizable Function-Calling | https://aclanthology.org/2026.acl-long.1319/
+2 | Learn Like Humans: Use Meta-cognitive Reflection for Efficient Self-Improvement | https://aclanthology.org/2026.acl-long.1329/
+2 | Think Faster Than Words: Efficient <span class=acl-fixed-case>LLM</span> Chain-of-Thought Reasoning via Dynamic Shortcut Decoding | https://aclanthology.org/2026.acl-long.1330/
+2 | Don’t Act Blindly: Robust <span class=acl-fixed-case>GUI</span> Automation via Action-Effect Verification and Self-Correction | https://aclanthology.org/2026.acl-long.1335/
+2 | Beyond Itinerary Planning—A Real-World Benchmark for Multi-Turn and Tool-Using Travel Tasks | https://aclanthology.org/2026.acl-long.1347/
+2 | <span class=acl-fixed-case>MARS</span>-<span class=acl-fixed-case>RA</span>: Rank Aggregation for Credit Assignment via Multimodal Comparisons in Embodied Multi-Agent Cooperation | https://aclanthology.org/2026.acl-long.1349/
+2 | <span class=acl-fixed-case>SILO</span>-<span class=acl-fixed-case>BENCH</span>: A Scalable Environment for Evaluating Distributed Coordination in Multi-Agent <span class=acl-fixed-case>LLM</span> Systems | https://aclanthology.org/2026.acl-long.1354/
+2 | <span class=acl-fixed-case>MPR</span>-<span class=acl-fixed-case>GUI</span>: Benchmarking and Enhancing Multilingual Perception and Reasoning in <span class=acl-fixed-case>GUI</span> Agents | https://aclanthology.org/2026.acl-long.1375/
+2 | <span class=acl-fixed-case>C</span>o<span class=acl-fixed-case>V</span>er<span class=acl-fixed-case>RL</span>: Breaking the Consensus Trap in Label-Free Reasoning via Generator-Verifier Co-Evolution | https://aclanthology.org/2026.acl-long.1376/
+2 | Less Languages, Less Tokens: An Efficient Unified Logic Cross-lingual Chain-of-Thought Reasoning Framework | https://aclanthology.org/2026.acl-long.1379/
+2 | <span class=acl-fixed-case>A</span>gent<span class=acl-fixed-case>S</span>limming: Towards Efficient and Cost-Aware Multi-Agent Systems | https://aclanthology.org/2026.acl-long.1387/
+3 | End-to-End Optimization of <span class=acl-fixed-case>LLM</span>-Driven Multi-Agent Search Systems via Heterogeneous-Group-Based Reinforcement Learning | https://aclanthology.org/2026.acl-long.1399/
+2 | Translation with Thought: Difficulty-Adaptive Reasoning via Reinforcement Learning for Multi-Domain Machine Translation | https://aclanthology.org/2026.acl-long.1400/
+2 | <span class=acl-fixed-case>M</span>aven<span class=acl-fixed-case>C</span>oder: Competitive Code Generation via Model Adaptive Planning Strategies and Multi-Perspective Verification Enhancement | https://aclanthology.org/2026.acl-long.1403/
+2 | Explainable and Fine-Grained Safeguarding of <span class=acl-fixed-case>LLM</span> Multi-Agent Systems via Bi-Level Graph Anomaly Detection | https://aclanthology.org/2026.acl-long.1407/
+2 | <span class=acl-fixed-case>CURE</span>-<span class=acl-fixed-case>M</span>ed: Curriculum-Informed Reinforcement Learning for Multilingual Medical Reasoning | https://aclanthology.org/2026.acl-long.1416/
+2 | <span class=acl-fixed-case>EA</span>-Agent: A Structured Multi-Step Reasoning Agent for Entity Alignment | https://aclanthology.org/2026.acl-long.1420/
+3 | <span class=acl-fixed-case>Q</span>uantum<span class=acl-fixed-case>QA</span>: Enhancing Scientific Reasoning via Physics-Consistent Dataset and Verification-Aware Reinforcement Learning | https://aclanthology.org/2026.acl-long.1423/
+2 | <span class=acl-fixed-case>R</span>e<span class=acl-fixed-case>C</span>reate: Reasoning and Creating Domain Agents Driven by Experience | https://aclanthology.org/2026.acl-long.1432/
+3 | Verify Before You Commit: Towards Faithful Reasoning in <span class=acl-fixed-case>LLM</span> Agents via Self-Auditing | https://aclanthology.org/2026.acl-long.1440/
+2 | <span class=acl-fixed-case>TAMAS</span>: Benchmarking Adversarial Risks in Multi-Agent <span class=acl-fixed-case>LLM</span> Systems | https://aclanthology.org/2026.acl-long.1442/
+3 | Scaling Behaviors of <span class=acl-fixed-case>LLM</span> Reinforcement Learning Post-Training: An Empirical Study in Mathematical Reasoning | https://aclanthology.org/2026.acl-long.1444/
+2 | <span class=acl-fixed-case>MM</span>-<span class=acl-fixed-case>S</span>tance<span class=acl-fixed-case>D</span>et: Retrieval-Augmented Multi-modal Multi-agent Stance Detection | https://aclanthology.org/2026.acl-long.1450/
+2 | <span class=acl-fixed-case>R</span>easoning<span class=acl-fixed-case>G</span>uard: Safeguarding Large Reasoning Models with Inference-time Safety Aha Moments | https://aclanthology.org/2026.acl-long.1453/
+2 | <span class=acl-fixed-case>E</span>mo<span class=acl-fixed-case>MAS</span>: Emotion-Aware Multi-Agent System for High-Stakes Edge-Deployable Negotiation with <span class=acl-fixed-case>B</span>ayesian Orchestration | https://aclanthology.org/2026.acl-long.1464/
+2 | <span class=acl-fixed-case>R</span>eview<span class=acl-fixed-case>G</span>rounder: Improving Review Substantiveness with Rubric-Guided, Tool-Integrated Agents | https://aclanthology.org/2026.acl-long.1477/
+2 | The Retrieval Bottleneck: Scaling Laws for Reinforcement Learning in <span class=acl-fixed-case>RAG</span> | https://aclanthology.org/2026.acl-long.1478/
+2 | <span class=acl-fixed-case>E</span>vo<span class=acl-fixed-case>S</span>park: Endogenous Interactive Agent Societies for Unified Long-Horizon Narrative Evolution | https://aclanthology.org/2026.acl-long.1480/
+2 | Why Do <span class=acl-fixed-case>LLM</span>-based Web Agents Fail? A Hierarchical Planning Perspective | https://aclanthology.org/2026.acl-long.1483/
+2 | <span class=acl-fixed-case>RLS</span>eek: Evidence-Grounded Reasoning for <span class=acl-fixed-case>RAG</span> Hallucination Detection | https://aclanthology.org/2026.acl-long.1492/
+2 | Injecting Context via Situation Working Memory for Logical Reasoning with <span class=acl-fixed-case>LLM</span>s | https://aclanthology.org/2026.acl-long.1499/
+2 | <span class=acl-fixed-case>S</span>im<span class=acl-fixed-case>PBL</span>: A Multi-Agent Framework for Project-Based Learning | https://aclanthology.org/2026.acl-long.1512/
+2 | A Multi-Agent Framework for High-Interaction Terminal Simulation | https://aclanthology.org/2026.acl-long.1515/
+2 | <span class=acl-fixed-case>RSM</span>e<span class=acl-fixed-case>M</span>: Knowledge-Enhanced Memory Evolution for Remote <span class=acl-fixed-case>S</span>ensing Agents with Systematic Evaluation | https://aclanthology.org/2026.acl-long.1519/
+2 | Leveraging Outline-Optimized Generative Interactions and Critique for Self-Refining Outlines with Reinforcement Learning | https://aclanthology.org/2026.acl-long.1525/
+2 | Scaling Test-Time Compute to Achieve <span class=acl-fixed-case>IOI</span> Gold Medal with Open-Weight Models | https://aclanthology.org/2026.acl-long.1532/
+4 | <span class=acl-fixed-case>MARS</span><span class=tex-math><sup>2</sup></span>: Scaling Multi-Agent Tree Search via Reinforcement Learning for Code Generation | https://aclanthology.org/2026.acl-long.1538/
+2 | Mitigating Lost in Multi-turn Conversation via Curriculum <span class=acl-fixed-case>RL</span> with Verifiable Accuracy and Abstention Rewards | https://aclanthology.org/2026.acl-long.1540/
+2 | <span class=acl-fixed-case>N</span>eural<span class=acl-fixed-case>FSM</span>: Adaptive Multi-Agent Coordination via Learning Finite-State Execution Policy | https://aclanthology.org/2026.acl-long.1543/
+3 | Ranking Reasoning <span class=acl-fixed-case>LLM</span>s under Test-Time Scaling | https://aclanthology.org/2026.acl-long.1544/
+3 | <span class=acl-fixed-case>PRISM</span>: Probing Reasoning, Instruction, and Source Memory in <span class=acl-fixed-case>LLM</span> Hallucinations | https://aclanthology.org/2026.acl-long.1551/
+2 | <span class=acl-fixed-case>MTSQL</span>-<span class=acl-fixed-case>R</span>1: Towards Long-Horizon Multi-Turn Text-to-<span class=acl-fixed-case>SQL</span> via Agentic Training | https://aclanthology.org/2026.acl-long.1563/
+2 | <span class=acl-fixed-case>T</span>ool<span class=acl-fixed-case>S</span>cope: Enhancing <span class=acl-fixed-case>LLM</span> Agent Tool Use through Tool Merging and Context-Aware Filtering | https://aclanthology.org/2026.acl-long.1573/
+2 | Conjunctive Prompt Attacks in Multi-Agent <span class=acl-fixed-case>LLM</span> Systems | https://aclanthology.org/2026.acl-long.1577/
+2 | <span class=acl-fixed-case>RIMRULE</span>: Improving Tool-Using Language Agents via <span class=acl-fixed-case>MDL</span>-Guided Rule Learning | https://aclanthology.org/2026.acl-long.1599/
+2 | <span class=acl-fixed-case>GAM</span>: Hierarchical Graph-based Agentic Memory for <span class=acl-fixed-case>LLM</span> Agents | https://aclanthology.org/2026.acl-long.1600/
+2 | What Deserves Memory: Adaptive Memory Distillation for <span class=acl-fixed-case>LLM</span> Agents | https://aclanthology.org/2026.acl-long.1607/
+3 | <span class=acl-fixed-case>TPS</span>-Bench: Evaluating <span class=acl-fixed-case>AI</span> Agents’ Tool Planning & Scheduling Abilities in Compounding Tasks | https://aclanthology.org/2026.acl-long.1614/
+2 | <span class=acl-fixed-case>C</span>ity<span class=acl-fixed-case>VG</span>: Contrastive Fine-Tuning and Reward-Based Chain-of-Thought Reasoning for Zero-Shot City-Scale 3<span class=acl-fixed-case>D</span> Visual Grounding | https://aclanthology.org/2026.acl-long.1617/
+2 | <span class=acl-fixed-case>HARPO</span>: Hierarchical Agentic Reasoning for User-Aligned Conversational Recommendation | https://aclanthology.org/2026.acl-long.1646/
+2 | Graph Reasoning Paradigm: Structured and Symbolic Reasoning with Topology-Aware Reinforcement Learning for Large Language Models | https://aclanthology.org/2026.acl-long.1660/
+2 | Empowering <span class=acl-fixed-case>GUI</span> Agents via Autonomous Experience Exploration and Hindsight Experience Utilization for Task Planning | https://aclanthology.org/2026.acl-long.1670/
+2 | <span class=acl-fixed-case>P</span>a<span class=acl-fixed-case>T</span>: Planning-after-Trial for Efficient Test-Time Code Generation | https://aclanthology.org/2026.acl-long.1703/
+2 | Rethinking Reasoning-Intensive Retrieval: Evaluating and Advancing Retrievers in Agentic Search Systems | https://aclanthology.org/2026.acl-long.1705/
+2 | <span class=acl-fixed-case>ARCHITECT</span>: Uncertainty-Aware Dynamic Tool Learning via Causal Intervention for Open-World Agents | https://aclanthology.org/2026.acl-long.1707/
+2 | <span class=acl-fixed-case>MAGMA</span>: A Multi-Graph based Agentic Memory Architecture for <span class=acl-fixed-case>AI</span> Agents | https://aclanthology.org/2026.acl-long.1709/
+2 | Enhancing Reinforcement Learning for Radiology Report Generation with Evidence-aware Rewards and Self-correcting Preference Learning | https://aclanthology.org/2026.acl-long.1718/
+2 | Beyond Majority Voting: Towards Fine-grained and More Reliable Reward Signal for Test-Time Reinforcement Learning | https://aclanthology.org/2026.acl-long.1727/
+2 | Beyond <span class=acl-fixed-case>M</span>arkovian Forgetfulness: Episodic Memory for Reasoning-Intensive Retrieval | https://aclanthology.org/2026.acl-long.1728/
+3 | <span class=acl-fixed-case>CSRP</span>: Chain-of-Thought Reasoning for <span class=acl-fixed-case>C</span>hinese Text Correction via Reinforcement Learning with Efficiency-Aware Rewards | https://aclanthology.org/2026.acl-long.1733/
+2 | On Emergent Social World Models — Evidence for Functional Integration of Theory of Mind and Pragmatic Reasoning in Language Models | https://aclanthology.org/2026.acl-long.1735/
+2 | <span class=acl-fixed-case>T</span>ool<span class=acl-fixed-case>O</span>mni: Enabling Open-World Tool Use via Agentic learning with Proactive Retrieval and Grounded Execution | https://aclanthology.org/2026.acl-long.1736/
+3 | <span class=acl-fixed-case>L</span>egal<span class=acl-fixed-case>G</span>raph<span class=acl-fixed-case>RAG</span>: Multi-Agent Graph Retrieval-Augmented Generation for Reliable Legal Reasoning | https://aclanthology.org/2026.acl-long.1738/
+3 | <span class=tex-math>R<sup>3</sup></span>: End-to-End Reasoning-based Planning for Multi-step Retrosynthesis via Reinforcement Learning | https://aclanthology.org/2026.acl-long.1745/
+3 | Execution as Verification: Fine-Grained Self-Correcting Reasoning for Complex <span class=acl-fixed-case>KBQA</span> | https://aclanthology.org/2026.acl-long.1747/
+2 | Revealing Procedural Reasoning Structures in Chain-of-Thought Training via Span-Level Gradient Organization | https://aclanthology.org/2026.acl-long.1754/
+2 | <span class=acl-fixed-case>F</span>air<span class=acl-fixed-case>QE</span>: Multi-Agent Framework for Mitigating Gender Bias in Translation Quality Estimation | https://aclanthology.org/2026.acl-long.1757/
+2 | Dynamic Generation of Multi <span class=acl-fixed-case>LLM</span> Agents Communication Topologies with Graph Diffusion Models | https://aclanthology.org/2026.acl-long.1764/
+2 | <span class=acl-fixed-case>C</span>o<span class=acl-fixed-case>M</span>e<span class=acl-fixed-case>T</span>: Collaborative Memory Transformer for Efficient Long Context Modeling | https://aclanthology.org/2026.acl-long.1779/
+3 | <span class=acl-fixed-case>M</span>em<span class=acl-fixed-case>C</span>o<span class=acl-fixed-case>RL</span>: Alternating Co-Optimization of Memory Retrieval and Utilization via Collaborative Reinforcement Learning | https://aclanthology.org/2026.acl-long.1804/
+2 | One Refiner to Unlock Them All: Inference-Time Reasoning Elicitation via Reinforcement Query Refinement | https://aclanthology.org/2026.acl-long.1807/
+2 | Can Reasoning Path still be Effective as Input? Bridging Post-Reasoning to Chain-of-Thought Compression | https://aclanthology.org/2026.acl-long.1810/
+2 | <span class=acl-fixed-case>B</span>lind<span class=acl-fixed-case>G</span>uard: Safeguarding <span class=acl-fixed-case>LLM</span>-based Multi-Agent Systems under Unknown Attacks | https://aclanthology.org/2026.acl-long.1819/
+3 | <span class=acl-fixed-case>MARCH</span>: Multi-Agent Reinforced Check for Hallucination | https://aclanthology.org/2026.acl-long.1828/
+2 | Chain-of-Thought as a Lens: Evaluating Structured Reasoning Alignment between Human Preferences and Large Language Models | https://aclanthology.org/2026.acl-long.1834/
+3 | Towards Trustworthy Smart Contract Synthesis: A Multi-Agent Framework with Lean-Based Verification | https://aclanthology.org/2026.acl-long.1836/
+2 | On-the-Fly <span class=acl-fixed-case>VLA</span> Adaptation via Test-Time Reinforcement Learning | https://aclanthology.org/2026.acl-long.1863/
+3 | <span class=acl-fixed-case>L</span>ong<span class=acl-fixed-case>V</span>ideo<span class=acl-fixed-case>A</span>gent: Multi-Agent Reasoning with Long Videos | https://aclanthology.org/2026.acl-long.1876/
+2 | Scaling Reasoning, Losing Control: Evaluating Instruction Following in Large Reasoning Models | https://aclanthology.org/2026.acl-long.1878/
+2 | Mem-Gallery: Benchmarking Multimodal Long-Term Conversational Memory for <span class=acl-fixed-case>MLLM</span> Agents | https://aclanthology.org/2026.acl-long.1892/
+2 | Long-Context Reasoning Through Proxy-Based Chain-of-Thought Tuning | https://aclanthology.org/2026.acl-long.1917/
+3 | From Proof to Program: Characterizing Tool-Induced Reasoning Hallucinations in Large Language Models | https://aclanthology.org/2026.acl-long.1951/
+2 | Paper Circle: An Open-source Multi-agent Research Discovery and Analysis Framework | https://aclanthology.org/2026.acl-long.1952/
+3 | Empowering Multi-Turn Tool-Integrated Agentic Reasoning with Group Turn Policy Optimization | https://aclanthology.org/2026.acl-long.1962/
+2 | <span class=acl-fixed-case>B</span>io<span class=acl-fixed-case>P</span>ro<span class=acl-fixed-case>A</span>gent: Neuro-Symbolic Grounding for Constrained Scientific Planning | https://aclanthology.org/2026.acl-long.1981/
+2 | Value of Information: A Framework for Human–Agent Communication | https://aclanthology.org/2026.acl-long.1987/
+2 | How do Role Models Shape Collective Morality? Exemplar-Driven Moral Learning in Multi-Agent Simulation | https://aclanthology.org/2026.acl-long.1992/
+2 | <span class=acl-fixed-case>R</span>e<span class=acl-fixed-case>A</span>ct<span class=acl-fixed-case>R</span>: Reasoning through Error-Activated Reflection for <span class=acl-fixed-case>LLM</span> Post-Training | https://aclanthology.org/2026.acl-long.1993/
+3 | Speech-Hands: A Self-Reflection Voice Agentic Approach to Speech Recognition and Audio Reasoning with Omni Perception | https://aclanthology.org/2026.acl-long.1997/
+2 | Sparse-<span class=acl-fixed-case>RL</span>: Breaking the Memory Wall in <span class=acl-fixed-case>LLM</span> Reinforcement Learning via Stable Sparse Rollouts | https://aclanthology.org/2026.acl-long.2000/
+2 | From Trajectories to Graphs: Contract-Checked Editing for Verifier-Guided <span class=acl-fixed-case>LLM</span> Reasoning | https://aclanthology.org/2026.acl-long.2004/
+2 | <span class=acl-fixed-case>EVOTOOL</span>: Self-Evolving Tool-Use Policy Optimization in <span class=acl-fixed-case>LLM</span> Agents via Blame-Aware Mutation and Diversity-Aware Selection | https://aclanthology.org/2026.acl-long.2016/
+3 | <span class=acl-fixed-case>M</span>ol<span class=acl-fixed-case>M</span>em: Memory-Augmented Agentic Reinforcement Learning for Sample-Efficient Molecular Optimization | https://aclanthology.org/2026.acl-long.2024/
+2 | <span class=acl-fixed-case>LANG</span>: Reinforcement Learning for Multilingual Reasoning with Language-Adaptive Hint Guidance | https://aclanthology.org/2026.acl-long.2029/
+2 | <span class=acl-fixed-case>PPA</span>-Plan: Proactive Pitfall Avoidance for Reliable Planning in Long-Context <span class=acl-fixed-case>LLM</span> Reasoning | https://aclanthology.org/2026.acl-long.2032/
+3 | <span class=acl-fixed-case>T</span>rajectory2<span class=acl-fixed-case>T</span>ask: Training Robust Tool-Calling Agents with Synthesized Yet Verifiable Data for Complex User Intents | https://aclanthology.org/2026.acl-long.2037/
+2 | <span class=acl-fixed-case>AIPO</span>: Adaptive Information Guided Token-Level Reinforcement Learning for Large Language Model Reasoning | https://aclanthology.org/2026.acl-long.2057/
+3 | <span class=acl-fixed-case>M</span>em<span class=acl-fixed-case>R</span>ec: Collaborative Memory-Augmented Agentic Recommender System | https://aclanthology.org/2026.acl-long.2061/
+3 | Parallel Test-Time Scaling for Latent Reasoning Models | https://aclanthology.org/2026.acl-long.2069/
+2 | <span class=acl-fixed-case>TI</span>n<span class=acl-fixed-case>R</span>: Exploring Tool-Internalized Reasoning in Large Language Models | https://aclanthology.org/2026.acl-long.2077/
+2 | Revealing the Seen, Imagining the Beyond: A Survey of Image-Grounded Chain-of-Thought Reasoning in Multimodal <span class=acl-fixed-case>LLM</span>s | https://aclanthology.org/2026.acl-long.2087/
+2 | Render-of-Thought: Rendering Textual Chain-of-Thought as Images for Visual Latent Reasoning | https://aclanthology.org/2026.acl-long.2097/
+2 | <span class=acl-fixed-case>E</span>con<span class=acl-fixed-case>P</span>rover: Towards More Economical Test-Time Scaling for Automated Theorem Proving | https://aclanthology.org/2026.acl-long.2121/
+2 | Thinking-Based Non-Thinking: Solving the Reward Hacking Problem in Training Hybrid Reasoning Models via Reinforcement Learning | https://aclanthology.org/2026.acl-long.2122/
+2 | <span class=acl-fixed-case>LLM</span>-Based Multi-Agent Systems for Clinical Workflows: A Survey of <span class=acl-fixed-case>AI</span> Hospitals | https://aclanthology.org/2026.acl-long.2123/
+3 | <span class=acl-fixed-case>E</span>ver<span class=acl-fixed-case>M</span>em<span class=acl-fixed-case>OS</span>: A Self-Organizing Memory Operating System for Structured Long-Horizon Reasoning | https://aclanthology.org/2026.acl-long.2125/
+3 | <span class=acl-fixed-case>P</span>rivacy-<span class=acl-fixed-case>R</span>1: Privacy-Aware Multi-<span class=acl-fixed-case>LLM</span> Agent Collaboration via Reinforcement Learning | https://aclanthology.org/2026.acl-long.2130/
+2 | <span class=acl-fixed-case>P</span>aper2<span class=acl-fixed-case>R</span>ebuttal: A Multi-Agent Framework for Transparent Author Response Assistance | https://aclanthology.org/2026.acl-long.2140/
+2 | <span class=acl-fixed-case>TEA</span>-Bench: A Systematic Benchmarking of Tool-enhanced Emotional Support Dialogue Agent | https://aclanthology.org/2026.acl-long.2152/
+2 | <span class=acl-fixed-case>CHOIR</span>: Harmonizing Structured Persona Diversity for Robust Collaborative <span class=acl-fixed-case>LLM</span> Reasoning | https://aclanthology.org/2026.acl-long.2175/
+3 | Solve-Detect-Verify: Inference-Time Scaling with Flexible Generative Verifier | https://aclanthology.org/2026.acl-long.2190/
+2 | <span class=acl-fixed-case>KARL</span>: Reinforcement Learning for <span class=acl-fixed-case>LLM</span> Agents on Multi-Turn Knowledge-Intensive Agentic Tasks | https://aclanthology.org/2026.acl-long.2196/
+2 | <span class=acl-fixed-case>N</span>atural<span class=acl-fixed-case>GAIA</span>: A Verifiable Benchmark and Hierarchical Framework for Long-Horizon <span class=acl-fixed-case>GUI</span> Tasks | https://aclanthology.org/2026.acl-long.2207/
+2 | Constructing coherent spatial memory in <span class=acl-fixed-case>LLM</span> agents through graph rectification | https://aclanthology.org/2026.acl-long.2222/

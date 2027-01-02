@@ -24,3 +24,4 @@
 2026-12-31 | The Optimal Token Baseline: Variance Reduction for Long-Horizon LLM-RL | ICML 2026 | https://proceedings.mlr.press/v306/li26hy.html
 2027-01-01 | Scaling Small Agents Through Strategy Auctions | ICML 2026 | https://proceedings.mlr.press/v306/alazraki26a.html
 2027-01-02 | LLMs Get Lost In Multi-Turn Conversation | ICLR 2026 | https://proceedings.iclr.cc/paper_files/paper/2026/hash/59f6421e64707225fdf5b28840679a07-Abstract-Conference.html
+2027-01-03 | Just-In-Time Reinforcement Learning: Continual Learning in LLM Agents Without Gradient Updates | ICML 2026 | https://proceedings.mlr.press/v306/li26cv.html
